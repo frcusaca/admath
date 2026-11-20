@@ -196,6 +196,11 @@ How this list is organised:
 
 # Log
 
+## (75): the inner product for any number of entries
+*2026-11-20 15:28* done
+
+Part 0.4, after the two-entry example: a_1 b_1 + a_2 b_2 + ... + a_k b_k, with subscripts named (bold) as entry numbers, the dots explained, a_1 b_1 read like 5x, the two-entry example rewritten in the new form, and the switch to Python's a[0], a[1], ..., a[k - 1]. The teacher guide note follows in its own pass.
+
 ## (74): M 0.3.11, the straight path and the two legs with numbers
 *2026-11-20 15:26* changed
 
