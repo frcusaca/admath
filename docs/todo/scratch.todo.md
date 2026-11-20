@@ -49,8 +49,8 @@ How this list is organised:
   - [x] (7) Add "heading" to the Words table in AGENTS.md, in the same commit as (5).
   - [x] (8) Teacher guide 00: mention the word in the Part 0.1 lesson notes.
 
-- [ ] (68) Review 2026-11-20. Pictures earlier: today a screen of reading comes before the first drawn vector. Show $\mathbf{P}$, $\mathbf{Q}$ and the move $\mathbf{Q} - \mathbf{P}$ as coloured, labeled arrows near the start, and talk about them together. Then draw $\mathbf{Q} - \mathbf{P}$ again starting at home: as a direction its meaning on its own is clear, but "how to get from $\mathbf{P}$ to $\mathbf{Q}$" no longer shows. These are illustrations that match what Part 0.2 explains in detail later.
-- [ ] (69) Review 2026-11-20. Draw "my house plus the school" (adding two points), with the landing spot marked "?".
+- [x] (68) Review 2026-11-20. Pictures earlier: today a screen of reading comes before the first drawn vector. Show $\mathbf{P}$, $\mathbf{Q}$ and the move $\mathbf{Q} - \mathbf{P}$ as coloured, labeled arrows near the start, and talk about them together. Then draw $\mathbf{Q} - \mathbf{P}$ again starting at home: as a direction its meaning on its own is clear, but "how to get from $\mathbf{P}$ to $\mathbf{Q}$" no longer shows. These are illustrations that match what Part 0.2 explains in detail later.
+- [x] (69) Review 2026-11-20. Draw "my house plus the school" (adding two points), with the landing spot marked "?".
 
 #### Part 0.2: Adding, subtracting and scaling
 
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (68), (69): Part 0.1 draws P, Q and Q - P early, and my house plus the school
+*2026-11-20 15:20* done
+
+Right after Q - P is defined: a picture of P, Q (arrows from home) and Q - P (from P to Q), talked about together; then Q - P again from home, with P and Q as dots, saying the direction is clear but the way from P to Q no longer shows. After the table: my house [1, 4] plus the school [4, -1], the school's arrow moved to start at the house, landing on a dot marked ?. Each with a guess before the cell. Checked the three pictures by eye (labels clear of other arrows).
 
 ## (62)-(65), (67): Part 0.0's definition, position names, square root and labeled digit
 *2026-11-20 15:16* done
