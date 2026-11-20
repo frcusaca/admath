@@ -24,8 +24,8 @@ How this list is organised:
 
 #### Part 0.0: What is a vector?
 
-- [ ] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
-- [ ] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
+- [x] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
+- [x] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
   - Coordinates with one-letter names $(x, y, z)$: the **x-coordinate**, also called the **x-component**.
   - Other vectors: "the strength component of the Knight".
   - Counting positions: mathematicians count **entries** from 1 (1st entry, 2nd entry, ...).
@@ -33,10 +33,10 @@ How this list is organised:
   - Keep what the old section said: $(3, 4)$ and $(4, 3)$ are different spots, and red against blue.
   - Decided 2026-11-20 (words): "slot" is fine in the introduction, but the course moves toward **entry $i$** for a position's number and **-component** or **-coordinate** when being precise and formal. When relaxed, "the strength of Knight $\mathbf{k}$" formally means "the strength-component of the Knight vector $\mathbf{k}$". This is where a reader looks up "entry 5 of $\mathbf{v}$": entries are counted from the front, starting at 1, so the first number in a vector is entry 1. Make it obvious, so new learners do not mix it up with part numbers. A memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." Entry 1 is Python's `[0]`; say so where code first reaches into a vector.
   - AGENTS.md: add entry, component and coordinate to the Words table (with the rule above and the memory hook), and update "Counting starts at 0" to name the one exception, entries.
-- [ ] (64) Review 2026-11-20. Chapter 0 may be more wordy. The calculator cell's comment: `# ** means "to the power of": 2 ** 5 is five 2s multiplied, 2 * 2 * 2 * 2 * 2`. And open the section with a square root as an example (for instance `np.sqrt(25)`: which number times itself makes 25?), which Part 0.3 needs later.
-- [ ] (65) Review 2026-11-20. The seven-segment digit needs more words on how seven numbers describe a digit, and a picture with each bar labeled by its position number.
+- [x] (64) Review 2026-11-20. Chapter 0 may be more wordy. The calculator cell's comment: `# ** means "to the power of": 2 ** 5 is five 2s multiplied, 2 * 2 * 2 * 2 * 2`. And open the section with a square root as an example (for instance `np.sqrt(25)`: which number times itself makes 25?), which Part 0.3 needs later.
+- [x] (65) Review 2026-11-20. The seven-segment digit needs more words on how seven numbers describe a digit, and a picture with each bar labeled by its position number.
   - [x] (66) Draw the labeled digit. The user remembers it from a summer chat; it is not in this repository's history (107 commits, all branches), the `linalg-circle` folder, or any Claude Code transcript here (searched 2026-11-20), so rebuild it from the description: the seven bars drawn faintly, each with its small entry number (1 to 7, counting from 1 as entries do, see (63)) placed on the bar. Then a small example, the digit 1, lit, with the small numbers still showing on every bar. Either a `labels` option on `draw_digit` (plain code, rule 4, with a test) or one drawing in the lesson. (The user said "8-segments": check whether a decimal point is meant; the vector has 7 slots today.)
-  - [ ] (67) The lesson text and the labeled picture before "Before you run it: which digit is this?"; check coin M 0.0.7's wording and its answer against the labels.
+  - [x] (67) The lesson text and the labeled picture before "Before you run it: which digit is this?"; check coin M 0.0.7's wording and its answer against the labels.
 
 #### Part 0.1: Vectors as moves
 
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (62)-(65), (67): Part 0.0's definition, position names, square root and labeled digit
+*2026-11-20 15:16* done
+
+The definition now says each slot is always a number about the same thing, with a small Knight table (9, 100, 0.1, and the nonsense -1). Position names: reaching into vectors replaces The order is a promise (by what it means and the strength-component, x-coordinate or x-component, entry i counted from 1, the Part/entry hook, entry 1 is Python's [0]), keeping [3, 4] against [4, 3] and red against blue. The calculator opens with np.sqrt(25) and a wordier ** comment. The digit: how seven entries describe it, a labeled blank display, then the 1 lit with its numbers. Since the lesson now shows the 1, M 0.0.7 asks for the digits 2 and 8 (key and check updated). Teacher guide notes come in its own pass.
 
 ## (60), (61): a link back to Shift + Enter
 *2026-11-20 15:12* changed
