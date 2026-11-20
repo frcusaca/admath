@@ -166,7 +166,7 @@ How this list is organised:
 
 - [ ] (80) To discuss (TBD, 2026-11-20): weigh numbering parts as a vector, for example a sub-heading "Part $= (0, 1, 2)$", against the current "Part 0.1.2". Pros and cons for kids (it practises vectors and entries; it may look odd as a heading), whether it is written in LaTeX in the heading or in a cell, and how it fits Mastery Coin ids (`M 0.4.10`), `%%your_turn 0.2.1` names, and the site's table of contents.
 
-- [ ] (81) Organize the user's notes and inputs into a dated folder, for example `inputs/YYYY/MM/DD/descriptive_filename.md` (requested 2026-11-20). First: move `alt-lingo-brain-rot.md` and `alt-lingo-comics.md` (added 2026-11-20, now at the repo root). Decide whether `inputs/` sits at the top or under `docs/` (internal: never published; a site test checks `docs/`, so a top-level `inputs/` needs the same guard). Update AGENTS.md's map (it lists the two files at the root until then), `tools/copyright.py`'s rules if a new folder needs one, and `tools/check_gitignore.py`'s lists.
+- [x] (81) Organize the user's notes and inputs into a dated folder, for example `inputs/YYYY/MM/DD/descriptive_filename.md` (requested 2026-11-20). First: move `alt-lingo-brain-rot.md` and `alt-lingo-comics.md` (added 2026-11-20, now at the repo root). Decide whether `inputs/` sits at the top or under `docs/` (internal: never published; a site test checks `docs/`, so a top-level `inputs/` needs the same guard). Update AGENTS.md's map (it lists the two files at the root until then), `tools/copyright.py`'s rules if a new folder needs one, and `tools/check_gitignore.py`'s lists.
 
 ## Fixes
 
@@ -175,6 +175,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (81): notes and inputs in inputs/YYYY/MM/DD/
+*2026-11-20 13:43* done
+
+The alt-lingo notes moved to inputs/2026/11/20/. AGENTS.md maps inputs/ (internal, never published), the site test checks that inputs/ is on neither site, and check_gitignore knows it is source.
 
 ## (81) created: a dated folder for notes and inputs
 *2026-11-20 13:39* planning
