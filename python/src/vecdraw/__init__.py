@@ -136,11 +136,12 @@ def angle_between(a, b):
     return round(float(degrees), 2)     # two decimal places is plenty
 
 
-def draw_digit(segments, color="#D55E00"):
+def draw_digit(segments, color="#D55E00", numbers=False):
     """Draw a calculator digit from 7 numbers: 1 lights a bar, 0 leaves it dark.
 
     The bars, in order: top, upper right, lower right, bottom,
     lower left, upper left, middle.
+    With numbers=True, each bar also shows its entry number, 1 to 7.
     """
     # where each bar sits: (left, bottom, width, height)
     bars = [(1, 9.2, 4, 0.8),       # top
@@ -155,6 +156,11 @@ def draw_digit(segments, color="#D55E00"):
         left, bottom, width, height = bars[i]
         shade = color if segments[i] == 1 else "#DDDDDD"    # lit or dark
         ax.add_patch(plt.Rectangle((left, bottom), width, height, color=shade))
+        if numbers:
+            # write the bar's entry number in its middle: entries count from 1
+            ax.text(left + width / 2, bottom + height / 2, str(i + 1),
+                    color="black", fontsize=8, fontweight="bold",
+                    ha="center", va="center")
     ax.set_xlim(0, 6)
     ax.set_ylim(0, 10.2)
     ax.set_aspect("equal")

@@ -54,3 +54,21 @@ def test_every_old_function_is_still_there():
     for name in ["new_grid", "draw_vector", "draw_path", "draw_point", "draw_dots",
                  "draw_skewed_grid", "draw_digit", "angle_between", "show", "COLORS"]:
         assert hasattr(vecdraw, name), name
+
+
+def test_draw_digit_numbers_each_bar_from_1_to_7():
+    # The lesson's labeled digit: every bar shows its entry number, lit or not.
+    vecdraw.draw_digit([0, 1, 1, 0, 0, 0, 0], numbers=True)
+    ax = plt.gca()
+    shown = []
+    for t in ax.texts:
+        shown.append(t.get_text())
+    assert shown == ["1", "2", "3", "4", "5", "6", "7"]
+    # entry 1 (the top bar) is written on the top bar, entry 7 on the middle one
+    assert np.allclose(ax.texts[0].get_position(), (3.0, 9.6))
+    assert np.allclose(ax.texts[6].get_position(), (3.0, 5.1))
+
+
+def test_draw_digit_without_numbers_writes_nothing():
+    vecdraw.draw_digit([1, 1, 1, 0, 0, 0, 0])
+    assert len(plt.gca().texts) == 0

@@ -35,7 +35,7 @@ How this list is organised:
   - AGENTS.md: add entry, component and coordinate to the Words table (with the rule above and the memory hook), and update "Counting starts at 0" to name the one exception, entries.
 - [ ] (64) Review 2026-11-20. Chapter 0 may be more wordy. The calculator cell's comment: `# ** means "to the power of": 2 ** 5 is five 2s multiplied, 2 * 2 * 2 * 2 * 2`. And open the section with a square root as an example (for instance `np.sqrt(25)`: which number times itself makes 25?), which Part 0.3 needs later.
 - [ ] (65) Review 2026-11-20. The seven-segment digit needs more words on how seven numbers describe a digit, and a picture with each bar labeled by its position number.
-  - [ ] (66) Draw the labeled digit. The user remembers it from a summer chat; it is not in this repository's history (107 commits, all branches), the `linalg-circle` folder, or any Claude Code transcript here (searched 2026-11-20), so rebuild it from the description: the seven bars drawn faintly, each with its small entry number (1 to 7, counting from 1 as entries do, see (63)) placed on the bar. Then a small example, the digit 1, lit, with the small numbers still showing on every bar. Either a `labels` option on `draw_digit` (plain code, rule 4, with a test) or one drawing in the lesson. (The user said "8-segments": check whether a decimal point is meant; the vector has 7 slots today.)
+  - [x] (66) Draw the labeled digit. The user remembers it from a summer chat; it is not in this repository's history (107 commits, all branches), the `linalg-circle` folder, or any Claude Code transcript here (searched 2026-11-20), so rebuild it from the description: the seven bars drawn faintly, each with its small entry number (1 to 7, counting from 1 as entries do, see (63)) placed on the bar. Then a small example, the digit 1, lit, with the small numbers still showing on every bar. Either a `labels` option on `draw_digit` (plain code, rule 4, with a test) or one drawing in the lesson. (The user said "8-segments": check whether a decimal point is meant; the vector has 7 slots today.)
   - [ ] (67) The lesson text and the labeled picture before "Before you run it: which digit is this?"; check coin M 0.0.7's wording and its answer against the labels.
 
 #### Part 0.1: Vectors as moves
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (66): draw_digit can number its bars
+*2026-11-20 15:10* done
+
+draw_digit(segments, numbers=True) writes each bar's entry number, 1 to 7, in the middle of the bar, on lit and dark bars alike, with two tests. Checked by eye on the blank digit and on the digit 1. The user's "8-segments" stays 7: the vector has seven entries and nothing in the lesson uses a decimal point.
 
 ## (63), (79): entries, components and questions every kid understands, in AGENTS.md
 *2026-11-20 15:07* changed
