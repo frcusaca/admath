@@ -196,6 +196,11 @@ How this list is organised:
 
 # Log
 
+## (63), (79): entries, components and questions every kid understands, in AGENTS.md
+*2026-11-20 15:07* changed
+
+AGENTS.md's Words table now has entry i (counted from 1; entry 1 is Python's [0]; the Part/entry memory hook) and -component / -coordinate, and slot is the introduction's word; Counting starts at 0 names entries as the one exception. Prose has the (79) rule, and COURSE_DESIGN.md's checklist points at it. The lesson side of (63) and the audit of (79) follow.
+
 ## notebook-i18n/ gets its folder; math and code translation thought through (98)
 *2026-11-20 14:58* planning
 

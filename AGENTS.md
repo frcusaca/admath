@@ -113,8 +113,10 @@ convention, add it here in the same commit.
 
 | Word | Meaning in this course | Where it is introduced |
 | --- | --- | --- |
-| slot | one position in a vector; the everyday word | Part 0.0 |
+| slot | one position in a vector; the everyday word, used in the introduction (Part 0.0) and wherever relaxed talk is enough | Part 0.0 |
 | element | the number in a slot; the math word | Part 0.0 |
+| entry, entry $i$ | a position in a vector named by its number, counted from the front **starting at 1**: the first number in a vector is entry 1, so "entry 5 of $\mathbf{v}$" is its fifth number. Entry 1 is Python's `[0]`; say so where code reaches into a vector. Subscripts count the same way: $v_1$ is entry 1. Memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." The course moves from "slot" toward "entry" | Part 0.0, "Position names: reaching into vectors" |
+| -component, -coordinate | the precise, formal name for one entry by what it means: the **x-coordinate** (also **x-component**) of $[x, y]$; the **strength-component** of the Knight vector $\mathbf{k}$. Relaxed talk, "the strength of Knight $\mathbf{k}$", means the same thing | Part 0.0, "Position names: reaching into vectors" |
 | element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling) | Part 0.0, "A new word" |
 | dimension | the number of slots; not "space" | Part 0.0 |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
@@ -123,7 +125,10 @@ convention, add it here in the same commit.
 
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
-- Counting starts at 0: chapters are 00, 01, …, and Python's first slot is `[0]`.
+- Counting starts at 0: chapters are 00, 01, …, parts are 0.0, 0.1, …, and Python's
+  first slot is `[0]`. The one exception is **entries**, which count from 1 as
+  mathematicians do: entry 1 is Python's `[0]`, and $v_1$ is the first number of
+  $\mathbf{v}$. Make the switch obvious wherever both meet (the memory hook above).
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
   `#### M 0.3.1` with the problem below it (`check-coins` enforces the shape).
 - Extra material that is not on the coin track goes in a
@@ -161,6 +166,10 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   prediction prompt that comes before code cells, but phrase it as an invitation.
 - Short sentences and plain words, as everywhere in the course; connect them,
   so that the paragraph reads as one thought and not as a list of facts.
+- **Every kid can understand the question.** Even when a fifth grader cannot
+  solve a problem, they should mostly understand what it asks. Hard questions
+  (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
+  with other numbers, or simpler words where the asking itself is the hard part.
 
 ### Colour
 
