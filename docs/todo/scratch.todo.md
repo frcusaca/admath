@@ -73,9 +73,9 @@ How this list is organised:
 
 - [x] (70) Review 2026-11-20. More pictures early in Part 0.2: adding tip to tail, subtracting and scaling, drawn next to the formulas; and the difference again, now with the detailed explanation that Part 0.1's picture (68) previewed.
 - [x] (71) Review 2026-11-20. "Does the order matter?" needs a picture: $\mathbf{a}$ then $\mathbf{b}$, and $\mathbf{b}$ then $\mathbf{a}$, meeting at the same corner. Decided 2026-11-20: it goes after the "Your turn" (`%%your_turn 0.2.1`, draw $\mathbf{b}$ first), so it does not answer it before the kid tries.
-- [ ] (72) Review 2026-11-20. The triangle inequality in the Mastery Coins, in two steps.
+- [x] (72) Review 2026-11-20. The triangle inequality in the Mastery Coins, in two steps.
   - [x] (73) Mastery Coins 0.2, where addition is defined: a qualitative coin, "Does the straight path look shorter than the two legs?" New id M 0.2.12 (add, never renumber), with an answer-key row.
-  - [ ] (74) Mastery Coins 0.3, after length: the same question with numbers, pointing back to M 0.2.12. New id M 0.3.11, with an answer-key row. Teacher guide: coin count 71 to 73 (opening and "What changed"); connect to Deep 4 and Deep 8, which already explore it.
+  - [x] (74) Mastery Coins 0.3, after length: the same question with numbers, pointing back to M 0.2.12. New id M 0.3.11, with an answer-key row. Teacher guide: coin count 71 to 73 (opening and "What changed"); connect to Deep 4 and Deep 8, which already explore it.
 
 #### Part 0.4: The inner product
 
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (72), (74), and the guide's side of (62), (63), (66)-(71), (75), (77), (78): teacher guide 00
+*2026-11-20 15:33* done
+
+One pass: 73 coins in the opening and in What changed (naming M 0.2.12 and M 0.3.11); Part 0.0's new definition, position names (entry i from 1, -component, the memory hook), the labeled digit and why M 0.0.7 now asks for the 2, the square root; Part 0.1's and Part 0.2's new pictures; M 0.3.11 with Deep 4 and Deep 8; Part 0.4's general definition and subscripts; Deep 9's and Deep 10's step pictures; entries in Python trouble. Check the key passes.
 
 ## (76)-(78): pictures for the chase
 *2026-11-20 15:31* done
