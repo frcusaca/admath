@@ -196,6 +196,11 @@ How this list is organised:
 
 # Log
 
+## (74): M 0.3.11, the straight path and the two legs with numbers
+*2026-11-20 15:26* changed
+
+New gold coin M 0.3.11 after M 0.3.10, pointing back to M 0.2.12: three pairs with whole-number lengths ([6, 0] and [0, 8]; [4, 3] and [-4, 3]; [6, 8] and [9, 12], the tie), and a rule to write. Key row (names the triangle inequality, Deep 4 and Deep 8) and checks for both new coins in Check the key. The coin count in the guide comes with its own pass.
+
 ## (70), (71), (73): Part 0.2's pictures and M 0.2.12
 *2026-11-20 15:24* done
 
