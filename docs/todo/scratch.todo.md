@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (60)
+# Open (81)
 
 <!--
 How this list is organised:
@@ -17,6 +17,27 @@ How this list is organised:
 
 ### Module 0
 
+#### Introduction and "About this notebook"
+
+- [ ] (60) Review 2026-11-20. In "About this notebook", after "Run the cell again, and it shows the answer.", say how: "(Shift + Enter, as in ...)", with the words in the parentheses linked to the opening's "To run a cell" sentence.
+  - [ ] (61) The link needs an anchor that works in Jupyter, Colab and the site: heading anchors differ between them (Jupyter keeps case and colons, Quarto lowercases). Try an explicit `<a id="run-a-cell"></a>` in the opening; test it in Colab, which may strip ids.
+
+#### Part 0.0: What is a vector?
+
+- [ ] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
+- [ ] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
+  - Coordinates with one-letter names $(x, y, z)$: the **x-coordinate**, also called the **x-component**.
+  - Other vectors: "the strength component of the Knight".
+  - Counting positions: mathematicians count **entries** from 1 (1st entry, 2nd entry, ...).
+  - In this course, by name: "the strength of Knight $\mathbf{k}_1$", or, if that is confusing, "the strength entry of the Knight vector $\mathbf{k}_1$". Later chapters may use the other names; they all mean the same thing: how to get to one number inside a vector.
+  - Keep what the old section said: $(3, 4)$ and $(4, 3)$ are different spots, and red against blue.
+  - Decided 2026-11-20 (words): "slot" is fine in the introduction, but the course moves toward **entry $i$** for a position's number and **-component** or **-coordinate** when being precise and formal. When relaxed, "the strength of Knight $\mathbf{k}$" formally means "the strength-component of the Knight vector $\mathbf{k}$". This is where a reader looks up "entry 5 of $\mathbf{v}$": entries are counted from the front, starting at 1, so the first number in a vector is entry 1. Make it obvious, so new learners do not mix it up with part numbers. A memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." Entry 1 is Python's `[0]`; say so where code first reaches into a vector.
+  - AGENTS.md: add entry, component and coordinate to the Words table (with the rule above and the memory hook), and update "Counting starts at 0" to name the one exception, entries.
+- [ ] (64) Review 2026-11-20. Chapter 0 may be more wordy. The calculator cell's comment: `# ** means "to the power of": 2 ** 5 is five 2s multiplied, 2 * 2 * 2 * 2 * 2`. And open the section with a square root as an example (for instance `np.sqrt(25)`: which number times itself makes 25?), which Part 0.3 needs later.
+- [ ] (65) Review 2026-11-20. The seven-segment digit needs more words on how seven numbers describe a digit, and a picture with each bar labeled by its position number.
+  - [ ] (66) Draw the labeled digit. The user remembers it from a summer chat; it is not in this repository's history (107 commits, all branches), the `linalg-circle` folder, or any Claude Code transcript here (searched 2026-11-20), so rebuild it from the description: the seven bars drawn faintly, each with its small entry number (1 to 7, counting from 1 as entries do, see (63)) placed on the bar. Then a small example, the digit 1, lit, with the small numbers still showing on every bar. Either a `labels` option on `draw_digit` (plain code, rule 4, with a test) or one drawing in the lesson. (The user said "8-segments": check whether a decimal point is meant; the vector has 7 slots today.)
+  - [ ] (67) The lesson text and the labeled picture before "Before you run it: which digit is this?"; check coin M 0.0.7's wording and its answer against the labels.
+
 #### Part 0.1: Vectors as moves
 
 - [x] (0) Lesson 0: introduce the word "heading" early, where vectors first mean a direction
@@ -27,6 +48,9 @@ How this list is organised:
   - [x] (6) Tie the later uses back to it: Part 0.3's "speed times heading" and Deep 9's heading and facing.
   - [x] (7) Add "heading" to the Words table in AGENTS.md, in the same commit as (5).
   - [x] (8) Teacher guide 00: mention the word in the Part 0.1 lesson notes.
+
+- [ ] (68) Review 2026-11-20. Pictures earlier: today a screen of reading comes before the first drawn vector. Show $\mathbf{P}$, $\mathbf{Q}$ and the move $\mathbf{Q} - \mathbf{P}$ as coloured, labeled arrows near the start, and talk about them together. Then draw $\mathbf{Q} - \mathbf{P}$ again starting at home: as a direction its meaning on its own is clear, but "how to get from $\mathbf{P}$ to $\mathbf{Q}$" no longer shows. These are illustrations that match what Part 0.2 explains in detail later.
+- [ ] (69) Review 2026-11-20. Draw "my house plus the school" (adding two points), with the landing spot marked "?".
 
 #### Part 0.2: Adding, subtracting and scaling
 
@@ -47,6 +71,22 @@ How this list is organised:
   - [x] (16) Decided 2026-11-19: no new Mastery Coin and no "Beyond the coins"; the short Part 0.2 piece with a picture is enough.
   - [x] (17) Teacher guide 00: lesson note, and answers if (16) adds a problem.
 
+- [ ] (70) Review 2026-11-20. More pictures early in Part 0.2: adding tip to tail, subtracting and scaling, drawn next to the formulas; and the difference again, now with the detailed explanation that Part 0.1's picture (68) previewed.
+- [ ] (71) Review 2026-11-20. "Does the order matter?" needs a picture: $\mathbf{a}$ then $\mathbf{b}$, and $\mathbf{b}$ then $\mathbf{a}$, meeting at the same corner. Decided 2026-11-20: it goes after the "Your turn" (`%%your_turn 0.2.1`, draw $\mathbf{b}$ first), so it does not answer it before the kid tries.
+- [ ] (72) Review 2026-11-20. The triangle inequality in the Mastery Coins, in two steps.
+  - [ ] (73) Mastery Coins 0.2, where addition is defined: a qualitative coin, "Does the straight path look shorter than the two legs?" New id M 0.2.12 (add, never renumber), with an answer-key row.
+  - [ ] (74) Mastery Coins 0.3, after length: the same question with numbers, pointing back to M 0.2.12. New id M 0.3.11, with an answer-key row. Teacher guide: coin count 71 to 73 (opening and "What changed"); connect to Deep 4 and Deep 8, which already explore it.
+
+#### Part 0.4: The inner product
+
+- [ ] (75) Review 2026-11-20. After the 2-slot example, the general definition: for $(a_1, a_2, \dots, a_k)$ and $(b_1, b_2, \dots, b_k)$, $\langle \mathbf{a}, \mathbf{b} \rangle = a_1 b_1 + a_2 b_2 + \dots + a_k b_k$. These subscripts count from 1 like the $L_p$ section's $v_1, \dots, v_n$; say once how they match Python's `[0]`, `[1]`, ... (ties to (63)). Teacher guide Part 0.4 to match.
+
+#### The Deep End
+
+- [ ] (76) Review 2026-11-20. The chaser problems (Deep 9 and Deep 10) need more illustrations.
+  - [ ] (77) Deep 9: a picture of several time steps of a chase, numbered, ending with the chaser touching the NPC's box. Probably a small drawing function in Deep 9's setup cell.
+  - [ ] (78) Deep 10: a picture for "the same moment": two paths that cross, once with both there at the same step (caught) and once at different steps (missed).
+
 ## Style
 
 ### Prose: read like good English
@@ -66,6 +106,10 @@ How this list is organised:
 - [x] (51) Rethink what an opening does (2026-11-20). A topic sentence works best when it tells the reader what the coming section is about; grabbing attention is one strategy, not the definition of an introductory sentence or paragraph. Good English composition has many practices that make reading faster, communication clearer and the reading pleasant (an attention grabber helps with the last).
   - [x] (52) Rewrite AGENTS.md's Prose subsection: openings and topic sentences first inform (what this section is about, what you will be able to do); an attention grabber is one tool among several; list the other practices worth keeping (one idea per paragraph, given-before-new, signposts between sections, parallel structure in lists, concluding sentences that say what was learned).
   - [x] (53) Re-read the openings written on 2026-11-19 (Module 0's introduction and the openings of Notebooks 1 to 4, and the Part openings of Module 0) against (52): each should also tell the reader what is coming. Do it in the same pass as (50), so each notebook is opened once.
+
+### Questions every kid can understand
+
+- [ ] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
 
 ### Words: inner product and dot product
 
@@ -120,6 +164,8 @@ How this list is organised:
 
 - [x] (50) Notebooks 1 to 4 still write math as code, in the old style: `3 * (2, -1) + 2 * (1, 4)`, `c * a + d * b`, `1*c + 3*d = 107`, `(2, -1)` dot `(3, 6)`. AGENTS.md's Style wants LaTeX with bold vectors, `2\mathbf{a}` for scaling and no `*` outside code (Lesson 0 was converted on 2026-11-18). Converting changes lesson wording everywhere in those notebooks. Decided 2026-11-20: yes, LaTeX is better; do it together with (48), and with a deeper prose pass (21) to (24), so each notebook is opened once.
 
+- [ ] (80) To discuss (TBD, 2026-11-20): weigh numbering parts as a vector, for example a sub-heading "Part $= (0, 1, 2)$", against the current "Part 0.1.2". Pros and cons for kids (it practises vectors and entries; it may look odd as a heading), whether it is written in LaTeX in the heading or in a cell, and how it fits Mastery Coin ids (`M 0.4.10`), `%%your_turn 0.2.1` names, and the site's table of contents.
+
 ## Fixes
 
 - [x] (49) Module 4, Deep 1 points to "Notebook 0, Part 5" for what is special about $\mathbf{p}$ and $\mathbf{q}$ (they are perpendicular). Perpendicular and the sign rule are Part 0.4 today.
@@ -127,6 +173,16 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (63), (66), (71) updated; (80) created
+*2026-11-20 13:20* planning
+
+(63): "slot" in the introduction, then "entry i" (counting from 1) and "-component" or "-coordinate" when precise; "strength of Knight k" means "strength-component of the Knight vector k"; memory hook: Part counts from 0, entry counts from 1. (66): the remembered labeled-digit picture was not found anywhere local; rebuild it from the description (small entry numbers on each bar, then the digit 1 with the numbers still showing). (71): the order picture goes after the Your turn. (80): discuss numbering parts as a vector, "Part = (0, 1, 2)".
+
+## (60)-(79): review of Module 0, part 1
+*2026-11-20 13:04* planning
+
+From the user's review (more review is coming; nothing is changed yet): how to run a cell again (60, 61); the definition of a vector (62); position names instead of "The order is a promise" (63); a wordier calculator cell with a square root (64); the seven-segment digit with labeled bars (65-67, no such picture exists yet); pictures earlier in Part 0.1 and Part 0.2, including adding two points with a "?" and the order picture (68-71); the triangle inequality as two new coins (72-74); the general inner product (75); illustrations for the chase (76-78); questions every kid can understand (79).
 
 ## (46), and with it (36) and (27): Colab sends a cell id
 *2026-11-20 06:34* done
