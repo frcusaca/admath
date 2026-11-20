@@ -422,6 +422,11 @@ the standard library's `tomllib`). For this course it lives at `i18n/config.toml
   `en-x-brainrot`), the gettext locale name if different (`en@brainrot`), the
   output folder, the database folder, the script direction (`ltr`/`rtl`), the
   fallback mark, and the Quarto `lang` value (for brain-rot, `en`).
+  Naming rule used in every document: the **tag** names the language in
+  commands (`LANG=zh-Hans`, `--lang zh-Hans`) and in the database folder
+  (`i18n/zh-Hans/`); a short **suffix** (`zh`, `ar`, `brainrot`) names
+  everything built for it: `notebooks-zh/`, `_quarto-zh.yml` (profile `zh`),
+  `.build/site-zh/` and `_site-zh/`.
 - **R-CFG-3** [P1] Masking: placeholder delimiters; which inline HTML tags are
   masked; the hover-hint pattern; skip patterns for whole blocks and whole lines
   (the copyright line, coin headings).
@@ -531,7 +536,7 @@ English edits, see what changed, and write or fix the translation in a browser
 (scratch items (94) to (97)).
 
 - **R-UI-1** [P1] A local web server, started by one command
-  (`make i18n-review LANG=zh`), listening on 127.0.0.1 only, with a random
+  (`make i18n-review LANG=zh-Hans`), listening on 127.0.0.1 only, with a random
   token in the URL it prints, so other users on the machine and other sites in
   the browser cannot write to it.
 - **R-UI-2** [P1] A queue: by default every **new** and **fuzzy** segment of the
