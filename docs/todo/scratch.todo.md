@@ -83,9 +83,9 @@ How this list is organised:
 
 #### The Deep End
 
-- [ ] (76) Review 2026-11-20. The chaser problems (Deep 9 and Deep 10) need more illustrations.
-  - [ ] (77) Deep 9: a picture of several time steps of a chase, numbered, ending with the chaser touching the NPC's box. Probably a small drawing function in Deep 9's setup cell.
-  - [ ] (78) Deep 10: a picture for "the same moment": two paths that cross, once with both there at the same step (caught) and once at different steps (missed).
+- [x] (76) Review 2026-11-20. The chaser problems (Deep 9 and Deep 10) need more illustrations.
+  - [x] (77) Deep 9: a picture of several time steps of a chase, numbered, ending with the chaser touching the NPC's box. Probably a small drawing function in Deep 9's setup cell.
+  - [x] (78) Deep 10: a picture for "the same moment": two paths that cross, once with both there at the same step (caught) and once at different steps (missed).
 
 ## Style
 
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (76)-(78): pictures for the chase
+*2026-11-20 15:31* done
+
+Deep 9's setup cell has draw_steps(my_points, npc_points, title): numbered dots for you, numbered squares for the NPC, the touch box at the last step, legend below. A made-up five-step chase, caught at step 4, comes right after the setup cell with a guess before it. Deep 10 opens with two crossings at [1.5, 1.5]: same step (caught at step 2) and different steps (missed), then its questions. Pictures checked by eye (numbers clear of the edges and the legend).
 
 ## (75): the inner product for any number of entries
 *2026-11-20 15:28* done
