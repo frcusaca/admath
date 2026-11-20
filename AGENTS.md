@@ -43,6 +43,17 @@ render to a website and PDFs with Quarto.
    wrote it. If you cannot find out your exact model id, write `Model: unknown`
    instead of guessing. Commits are made with the repository's noreply address
    (`git config user.email`, see SECURITY.md SEC-006), never a personal one.
+10. **Use open source liberally.** Borrow freely from open-source and openly
+   licensed material: ideas, architectures, organisations of a subject, and
+   code, for the math content and for the tools that build the course
+   (decided 2026-11-20). A person filters what comes in for accuracy and for
+   whether we want it. Keep each source's license and credit: note it in
+   `LICENSE.md`'s "Third-party material" (or a `THIRD_PARTY_NOTICES.md` next
+   to the code) and in the commit message. Our code is under Prosperity 3.0
+   and the lessons under CC BY-NC-SA 4.0, so permissive sources (MIT, BSD,
+   Apache, CC BY, CC0, SIL OFL) can be copied in with their notice; copyleft
+   sources (GPL, LGPL, CC BY-SA) usually cannot be mixed in. Ask the user
+   before copying those (rule 6 covers license changes).
 
 ## Style
 
@@ -318,6 +329,36 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 - **Setup cell in Colab:** `%pip install "vecdraw @ git+<url>@<ref>#subdirectory=python"`.
   Locally it puts `python/src` on `sys.path` instead. Either way it ends with
   `%reload_ext vecdraw._predict` (written by `make sync-setup`).
+
+## Other versions of the lessons (i18n)
+
+Alternate versions of the lessons, such as the comic and the brain-rot
+registers (ideas in `inputs/2026/11/20/`), and other languages, are handled
+as **translations (i18n)**, decided 2026-11-20. The first test languages are
+**Chinese**, **brain-rot** and **Arabic** (a right-to-left script). Status:
+planned, not built yet (scratch list).
+
+- The English notebooks in `notebooks/` stay the only source of truth. Nobody
+  edits a translated copy by hand.
+- Translations live in a translation database, one entry per paragraph, list
+  item, heading or table row of a markdown cell, keyed by notebook, cell id and
+  position, with a fingerprint of the English text it was made from. A changed
+  fingerprint marks the translation stale.
+- Math, code, links, cell ids, Mastery Coin ids, `%%your_turn` names and the
+  markers the checks look for are never translated: they are masked as
+  placeholders, and every translation must give them back unchanged.
+- A tool generates the translated notebooks from the English and the database.
+  The generated copies are committed (so Colab links work) and checked to be up
+  to date, like the explorer's built file.
+- The tool is factored out as its own generic package, `notebook-i18n`: nothing
+  course-specific in it; the course's rules (what to mask, which markers) come
+  from a configuration file. It builds on gettext PO semantics through `polib`,
+  and freely copies ideas and permissively licensed code from open-source
+  i18n tools (rule 10), such as mdbook-i18n-helpers and sphinx-intl.
+  No existing package does this for notebooks (`nbtranslate` was checked on
+  2026-11-20: line-based, no masking, broken on the v4 notebook format).
+- Cell ids stay the same across versions, so a later version can link "the same
+  spot in another version".
 
 ## Where to make common changes
 

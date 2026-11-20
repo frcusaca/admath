@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (82)
+# Open (98)
 
 <!--
 How this list is organised:
@@ -158,6 +158,25 @@ How this list is organised:
   - Use the proper name: `%guess_first` and `%%your_turn` are **notebook magic commands** (one `%` for a line, two for a whole cell), not Python. Let the reader try each one right there ("here, try this and that with it").
   - Move the `%guess_first` introduction from Part 0.0's calculator section into this section, and mention `%%your_turn` before its first use in Part 0.2. Also the "Keep your work" note may move here. Update teacher guide 00's Conventions to match.
 
+## Other versions (i18n)
+
+- [ ] (82) Alternate versions of the lessons as i18n, decided 2026-11-20; the first test languages are **Chinese**, **brain-rot** and **Arabic** (comic later): English stays the source of truth, a translation database (paragraph-level, keyed by notebook, cell id and position, with the English fingerprint), generated copies committed. Architecture recorded in AGENTS.md, "Other versions of the lessons (i18n)". Research report: the Opus subagent's report of 2026-11-20 (options A to D; A recommended).
+  - [ ] (83) Build `notebook-i18n` as its own generic package (like `python/` holds `vecdraw`): extract markdown cells into segments, mask math, code spans, links, HTML comments and configured markers as placeholders, store them in a PO or YAML database through `polib`, merge when the English changes (fuzzy/stale like `msgmerge`), and build translated notebooks (stale segments fall back to English with a visible mark). Course rules in a config file. Copy ideas and permissively licensed code from open-source tools freely (AGENTS.md rule 10; mdbook-i18n-helpers is Apache-2.0 or MIT: check, and keep its notice). Tests. Decide the folder and name (`i18n/` with `notebook_i18n`?), and later whether it becomes its own repository (ask before publishing anything).
+  - [ ] (84) Course wiring: `make i18n-extract`, `make i18n-build`, `make check-i18n` (database up to date, placeholders intact, generated copies up to date, and the existing checks (latex, coins, your-turn, clean) run on the generated copies; nothing in them names `inputs/` or `docs/`). Generated copies outside `notebooks/` (e.g. `notebooks-zh/`, `notebooks-brainrot/`, `notebooks-ar/`), so the existing globs do not pick them up. AGENTS.md map, copyright rules, gitignore lists.
+  - [ ] (85) Decide: the database format (PO, which tools like Poedit and Weblate read, or YAML, easier to edit with context).
+  - [ ] (86) Decide: each lingo's term rules. Do nicknames replace "inner product", "slot" and so on, or sit next to them? The hover-only stage of the vocabulary fade cannot stay (a hover hint is never the only place something is said).
+  - [ ] (87) Decide: a glossary per lingo, approved by the user as course material, since `inputs/` may not be quoted in lessons. Write its math in course notation (square brackets, bold vectors, angle brackets, no product signs, slots from 0).
+  - [ ] (88) Decide: delivery. A separate site per version, or links on the student site? Colab links from the committed copies. Publishing needs the user's approval.
+  - [ ] (89) Decide: scope. Student notebooks only, or teacher guides too?
+  - [ ] (90) Translate, Chinese, brain-rot and Arabic first: Module 0 first (about 10,000 words), then Modules 1 to 4 (about 1,100 each), per lingo.
+  - [ ] (92) Chinese specifics: Simplified or Traditional (locale `zh-Hans` or `zh-Hant`); a translator or reviewer who reads it; Chinese fonts for the PDF (TinyTeX needs a CJK font and xeCJK or similar) and a check that KaTeX, Quarto and Colab show it; how math words are said (向量 vector, 内积 inner product, 分量 component); punctuation around inline math.
+  - [ ] (93) Arabic specifics (added 2026-11-20 as the right-to-left test language; Hindi was suggested, but Devanagari runs left to right; Hebrew, Persian and Urdu are the other right-to-left choices). What it tests: right-to-left paragraphs (`dir="rtl"`) with left-to-right math, code and numbers inside (bidirectional text; inline `$...$` and `` `code` `` may need isolating, e.g. `<span dir="ltr">`); letter joining and shaping in Jupyter, Colab, KaTeX's `\text{}`, Quarto and the PDF (LuaLaTeX or XeLaTeX with an Arabic font, babel or polyglossia); Western or Arabic-Indic digits in prose; whether vectors and tables keep left-to-right order (math does, by convention); mirrored punctuation and brackets around math; whether the explorer and navigation strip need `dir` handling. A reader or reviewer who reads Arabic.
+  - [ ] (94) Requirement (user, 2026-11-20): after a run of English updates, open a web UI (a translation server with a browser client) that steps through every segment the database lacks or has stale, shows what changed in the English, and lets the user write or fix the translation there. This makes `notebook-i18n` a sizable project; plan it in phases (extract and build first, then the review UI).
+    - [ ] (95) Survey existing open-source translation servers before building one, since they already do this for PO files: Weblate (GPL; run as a separate service, which does not put its license on our code), Pontoon (Mozilla), Tolgee, Pootle (no longer maintained), and the desktop editor Poedit. Verify each license and how it shows "fuzzy" entries with the previous English (`#| msgid`). Rule 10: copying their ideas is fine; copying GPL code into our repository is not.
+    - [ ] (96) What our UI must show that general tools may not: the segment rendered (KaTeX math, the placeholders for masked math and code shown as read-only chips), the surrounding cell and part for context (where in the vocabulary fade, for the alt registers), right-to-left editing for Arabic, and a check before saving that every placeholder is back. If a general tool cannot do that well, a small own server (Python, reading and writing the PO or YAML database through `notebook-i18n`) plus a simple browser page is the fallback.
+    - [ ] (97) This tips decision (85) toward PO files: they open in Weblate, Pontoon and Poedit with no code of ours, and `msgmerge` already keeps the old English for review.
+  - [ ] (91) Later: anchors that jump to the same spot in another version (same cell ids; the site build adds an anchor per cell and links to the other versions).
+
 ## Structure
 
 - [x] (48) Renumber every module to count from 0, like Module 0: "Module N" titles, parts N.0, N.1, ...; today Modules 1 to 4 are titled "Notebook N" with Part 1, Part 2, .... Update the chapter navigation, `index.qmd`, every cross-reference ("Part 6 of Notebook 1"), and the `%%your_turn` names (45).
@@ -175,6 +194,26 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## i18n: a web UI to review new and stale segments (94)-(97)
+*2026-11-20 14:05* planning
+
+The user wants to step through untranslated and stale segments in a web UI after English updates. Existing PO translation servers (Weblate, Pontoon, Tolgee) and Poedit may cover it; what we need beyond them is listed in (96). This favors PO files for the database (85).
+
+## i18n: Arabic as the right-to-left test language
+*2026-11-20 14:03* planning
+
+The user asked for a right-to-left language in the first set; Hindi was named, but Devanagari is left to right, so Arabic (93), with what it tests: bidirectional text around math and code, shaping, PDF fonts, digits.
+
+## i18n: Chinese and brain-rot first; open source used liberally
+*2026-11-20 14:02* planning
+
+The user picked Chinese and brain-rot as the first two test languages (92 created for Chinese specifics), and asked AGENTS.md to say we borrow open-source ideas and code liberally, with human filtering: now rule 10, with the license caveat (permissive sources fine with their notice; copyleft only after asking).
+
+## (82)-(91): other versions as i18n, and a notebook-i18n package
+*2026-11-20 14:00* planning
+
+The user chose an i18n system over three hand-kept copies. nbtranslate (2016, v0.0.1, not on PyPI) was read: line-based, no masking, its apply step only handles the old v3 format, so we build `notebook-i18n` on polib. AGENTS.md records the architecture.
 
 ## (81): notes and inputs in inputs/YYYY/MM/DD/
 *2026-11-20 13:43* done
