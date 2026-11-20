@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (81)
+# Open (82)
 
 <!--
 How this list is organised:
@@ -166,6 +166,8 @@ How this list is organised:
 
 - [ ] (80) To discuss (TBD, 2026-11-20): weigh numbering parts as a vector, for example a sub-heading "Part $= (0, 1, 2)$", against the current "Part 0.1.2". Pros and cons for kids (it practises vectors and entries; it may look odd as a heading), whether it is written in LaTeX in the heading or in a cell, and how it fits Mastery Coin ids (`M 0.4.10`), `%%your_turn 0.2.1` names, and the site's table of contents.
 
+- [ ] (81) Organize the user's notes and inputs into a dated folder, for example `inputs/YYYY/MM/DD/descriptive_filename.md` (requested 2026-11-20). First: move `alt-lingo-brain-rot.md` and `alt-lingo-comics.md` (added 2026-11-20, now at the repo root). Decide whether `inputs/` sits at the top or under `docs/` (internal: never published; a site test checks `docs/`, so a top-level `inputs/` needs the same guard). Update AGENTS.md's map (it lists the two files at the root until then), `tools/copyright.py`'s rules if a new folder needs one, and `tools/check_gitignore.py`'s lists.
+
 ## Fixes
 
 - [x] (49) Module 4, Deep 1 points to "Notebook 0, Part 5" for what is special about $\mathbf{p}$ and $\mathbf{q}$ (they are perpendicular). Perpendicular and the sign rule are Part 0.4 today.
@@ -173,6 +175,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (81) created: a dated folder for notes and inputs
+*2026-11-20 13:39* planning
+
+The user's alt-lingo notes got their copyright lines and a row in AGENTS.md's map, so `make check` passes again; (81) moves them, and later inputs, into `inputs/YYYY/MM/DD/`.
 
 ## (63), (66), (71) updated; (80) created
 *2026-11-20 13:20* planning

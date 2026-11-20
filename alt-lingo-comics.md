@@ -1,3 +1,5 @@
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 # Living Epithets: A Creative Companion for Linear Algebra Storytelling
 
 *A descriptive guide and idea palette for humans and AI collaborators building an interactive linear algebra adventure for 5th–9th grade readers.*
