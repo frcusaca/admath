@@ -71,10 +71,10 @@ How this list is organised:
   - [x] (16) Decided 2026-11-19: no new Mastery Coin and no "Beyond the coins"; the short Part 0.2 piece with a picture is enough.
   - [x] (17) Teacher guide 00: lesson note, and answers if (16) adds a problem.
 
-- [ ] (70) Review 2026-11-20. More pictures early in Part 0.2: adding tip to tail, subtracting and scaling, drawn next to the formulas; and the difference again, now with the detailed explanation that Part 0.1's picture (68) previewed.
-- [ ] (71) Review 2026-11-20. "Does the order matter?" needs a picture: $\mathbf{a}$ then $\mathbf{b}$, and $\mathbf{b}$ then $\mathbf{a}$, meeting at the same corner. Decided 2026-11-20: it goes after the "Your turn" (`%%your_turn 0.2.1`, draw $\mathbf{b}$ first), so it does not answer it before the kid tries.
+- [x] (70) Review 2026-11-20. More pictures early in Part 0.2: adding tip to tail, subtracting and scaling, drawn next to the formulas; and the difference again, now with the detailed explanation that Part 0.1's picture (68) previewed.
+- [x] (71) Review 2026-11-20. "Does the order matter?" needs a picture: $\mathbf{a}$ then $\mathbf{b}$, and $\mathbf{b}$ then $\mathbf{a}$, meeting at the same corner. Decided 2026-11-20: it goes after the "Your turn" (`%%your_turn 0.2.1`, draw $\mathbf{b}$ first), so it does not answer it before the kid tries.
 - [ ] (72) Review 2026-11-20. The triangle inequality in the Mastery Coins, in two steps.
-  - [ ] (73) Mastery Coins 0.2, where addition is defined: a qualitative coin, "Does the straight path look shorter than the two legs?" New id M 0.2.12 (add, never renumber), with an answer-key row.
+  - [x] (73) Mastery Coins 0.2, where addition is defined: a qualitative coin, "Does the straight path look shorter than the two legs?" New id M 0.2.12 (add, never renumber), with an answer-key row.
   - [ ] (74) Mastery Coins 0.3, after length: the same question with numbers, pointing back to M 0.2.12. New id M 0.3.11, with an answer-key row. Teacher guide: coin count 71 to 73 (opening and "What changed"); connect to Deep 4 and Deep 8, which already explore it.
 
 #### Part 0.4: The inner product
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (70), (71), (73): Part 0.2's pictures and M 0.2.12
+*2026-11-20 15:24* done
+
+The tip-to-tail picture now sits right after the adding formula; subtracting gets its own picture (a - b from the tip of b to the tip of a) and the detailed why that Part 0.1 previewed (b plays P, a plays Q; b + [2, 6] lands on a slot by slot); scaling draws a, 2a (beside it) and -1a next to the formula. After the %%your_turn 0.2.1 cell, both trips (a then b, b then a, same colors per arrow) meet at a + b. New gold coin M 0.2.12: does the straight path look shorter than the two legs ([4, 0] and [1, 3]; then [2, 1] and [4, 2], a tie), with its key row. Pictures checked by eye.
 
 ## (68), (69): Part 0.1 draws P, Q and Q - P early, and my house plus the school
 *2026-11-20 15:20* done
