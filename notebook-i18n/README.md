@@ -36,6 +36,10 @@ Arabic (right to left).
 | --- | --- |
 | `docs/research-2026-11-20-options.md` | How other systems translate content, what our repository already offers, and four designs (A recommended). |
 | `docs/translating-math-and-code.md` | What happens to LaTeX math, code comments, plot labels, printed strings and variable names, and how to keep them consistent. |
+| `docs/specification.md` | The requirements, numbered (R-SEG-1, R-MASK-4, ...): segments, masking, code text, merge, database, build, configuration, checks, right to left and CJK, the review UI, licensing. |
+| `docs/usecases.md` | Actors and numbered use cases (UC-1 to UC-13) with flows, alternatives and acceptance criteria. |
+| `docs/design.md` | Components, data flow and data structures; how the tool plugs into the course; the review UI survey and recommendation; testing; what is borrowed from where. |
+| `docs/execution-plan.md` | Phases 0 to 5 in small testable steps with efforts, risks and exit criteria, and the decisions (D-1 to D-20) the user makes before each phase. |
 
 Generated documents for this project (research, designs, reports) go in
 `docs/`. The tool's code will go here too once it is written.
