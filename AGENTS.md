@@ -238,6 +238,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
 | `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept by the todo skill's format: `# Open (next id)` and a prepend-only `# Log`. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
+| `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
 | `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`). Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
 | `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
 | `Makefile` | The single entry point. |

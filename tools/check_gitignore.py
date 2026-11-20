@@ -48,7 +48,7 @@ SOURCE = [
     "python/src/vecdraw/__init__.py", "python/src/vecdraw/lib/helpers.py", "python/src/vecdraw/static/angle-explorer.iife.js",
     "python/tests/test_drawing.py", "python/pyproject.toml", "python/LICENSE.md",
     "explorer/src/lib/util.ts", "explorer/src/build/x.ts", "explorer/e2e/new.spec.ts", "explorer/reference/x.html",
-    "tools/lib/x.py", "tools/build_site.py", "tools/stage_site.py", "docs/var/notes.md", "docs/parts/x.md", "inputs/2026/11/20/notes.md",
+    "tools/lib/x.py", "tools/build_site.py", "tools/stage_site.py", "docs/var/notes.md", "docs/parts/x.md", "inputs/2026/11/20/notes.md", "notebook-i18n/README.md", "notebook-i18n/docs/x.md",
     "LICENSES/CC-BY-NC-SA-4.0.txt", "requirements.txt", "package-lock.json", ".nvmrc", "course.toml",
     "_quarto.yml", "_quarto-student.yml", "index.qmd", "Makefile", ".gitignore",
 ]

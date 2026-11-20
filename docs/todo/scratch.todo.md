@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (98)
+# Open (99)
 
 <!--
 How this list is organised:
@@ -161,7 +161,7 @@ How this list is organised:
 ## Other versions (i18n)
 
 - [ ] (82) Alternate versions of the lessons as i18n, decided 2026-11-20; the first test languages are **Chinese**, **brain-rot** and **Arabic** (comic later): English stays the source of truth, a translation database (paragraph-level, keyed by notebook, cell id and position, with the English fingerprint), generated copies committed. Architecture recorded in AGENTS.md, "Other versions of the lessons (i18n)". Research report: the Opus subagent's report of 2026-11-20 (options A to D; A recommended).
-  - [ ] (83) Build `notebook-i18n` as its own generic package (like `python/` holds `vecdraw`): extract markdown cells into segments, mask math, code spans, links, HTML comments and configured markers as placeholders, store them in a PO or YAML database through `polib`, merge when the English changes (fuzzy/stale like `msgmerge`), and build translated notebooks (stale segments fall back to English with a visible mark). Course rules in a config file. Copy ideas and permissively licensed code from open-source tools freely (AGENTS.md rule 10; mdbook-i18n-helpers is Apache-2.0 or MIT: check, and keep its notice). Tests. Decide the folder and name (`i18n/` with `notebook_i18n`?), and later whether it becomes its own repository (ask before publishing anything).
+  - [ ] (83) Build `notebook-i18n` as its own generic package (like `python/` holds `vecdraw`): extract markdown cells into segments, mask math, code spans, links, HTML comments and configured markers as placeholders, store them in a PO or YAML database through `polib`, merge when the English changes (fuzzy/stale like `msgmerge`), and build translated notebooks (stale segments fall back to English with a visible mark). Course rules in a config file. Copy ideas and permissively licensed code from open-source tools freely (AGENTS.md rule 10; mdbook-i18n-helpers is Apache-2.0 or MIT: check, and keep its notice). Tests. Folder decided 2026-11-20: `notebook-i18n/` at the top (its README and generated documents in `notebook-i18n/docs/`); the Python package name is still open (`notebook_i18n`?). and later whether it becomes its own repository (ask before publishing anything).
   - [ ] (84) Course wiring: `make i18n-extract`, `make i18n-build`, `make check-i18n` (database up to date, placeholders intact, generated copies up to date, and the existing checks (latex, coins, your-turn, clean) run on the generated copies; nothing in them names `inputs/` or `docs/`). Generated copies outside `notebooks/` (e.g. `notebooks-zh/`, `notebooks-brainrot/`, `notebooks-ar/`), so the existing globs do not pick them up. AGENTS.md map, copyright rules, gitignore lists.
   - [ ] (85) Decide: the database format (PO, which tools like Poedit and Weblate read, or YAML, easier to edit with context).
   - [ ] (86) Decide: each lingo's term rules. Do nicknames replace "inner product", "slot" and so on, or sit next to them? The hover-only stage of the vocabulary fade cannot stay (a hover hint is never the only place something is said).
@@ -175,6 +175,7 @@ How this list is organised:
     - [ ] (95) Survey existing open-source translation servers before building one, since they already do this for PO files: Weblate (GPL; run as a separate service, which does not put its license on our code), Pontoon (Mozilla), Tolgee, Pootle (no longer maintained), and the desktop editor Poedit. Verify each license and how it shows "fuzzy" entries with the previous English (`#| msgid`). Rule 10: copying their ideas is fine; copying GPL code into our repository is not.
     - [ ] (96) What our UI must show that general tools may not: the segment rendered (KaTeX math, the placeholders for masked math and code shown as read-only chips), the surrounding cell and part for context (where in the vocabulary fade, for the alt registers), right-to-left editing for Arabic, and a check before saving that every placeholder is back. If a general tool cannot do that well, a small own server (Python, reading and writing the PO or YAML database through `notebook-i18n`) plus a simple browser page is the fallback.
     - [ ] (97) This tips decision (85) toward PO files: they open in Weblate, Pontoon and Poedit with no code of ours, and `msgmerge` already keeps the old English for review.
+  - [ ] (98) Math, code and consistency, from `notebook-i18n/docs/translating-math-and-code.md` (2026-11-20): translate the notebooks only, never the rendered LaTeX or HTML (those need per-language configuration: Quarto `lang` and `dir`, PDF fonts). Mask math whole, but lift `\text{...}` inside math out as small segments; consider a lint that keeps words out of math (`\mathbf{red}`, `\text{weights}`). In code: translate comments and the strings shown to the reader (allowlisted call sites found with `ast`), never strings used as values in logic, and keep names in English in the first phases. One glossary per language feeds prose, math text, comments and labels. Plots: a CJK font for Chinese; matplotlib does not shape Arabic, so a vecdraw text helper using arabic-reshaper and python-bidi (licenses to verify). Phases 1 to 5 in that document.
   - [ ] (91) Later: anchors that jump to the same spot in another version (same cell ids; the site build adds an anchor per cell and links to the other versions).
 
 ## Structure
@@ -194,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## notebook-i18n/ gets its folder; math and code translation thought through (98)
+*2026-11-20 14:58* planning
+
+The project now has `notebook-i18n/` (README, and `docs/` with the research report and a design note on math, code and consistency). AGENTS.md maps it; it is never published (site test). (98) summarizes the design note.
 
 ## i18n: a web UI to review new and stale segments (94)-(97)
 *2026-11-20 14:05* planning
