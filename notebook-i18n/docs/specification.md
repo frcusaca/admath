@@ -141,8 +141,12 @@ sees and translates as a whole.
   and trims the ends; nothing else. A change in wording, punctuation, emphasis
   (`**`) or placeholder order changes the fingerprint.
 - **R-FP-3** [P1] Because math, code and links are masked, a change *inside*
-  them does not change the fingerprint (R-MASK-12, UC-6). A change in the
+  them does not change the fingerprint (R-MASK-12, UC-4). A change in the
   number, kind or order of placeholders does.
+- **R-FP-4** [P1] As information only, each entry also records a fingerprint
+  of its placeholder contents (the math, code and URLs behind the
+  placeholders). A difference is never staleness; it lets the review UI list
+  "segments whose math changed since they were translated" (R-UI-2, UC-4).
 
 ### States
 
@@ -242,7 +246,7 @@ protected.
   order (markers at the start of a segment, R-CFG-4).
 - **R-MASK-12** [P1] The content behind a placeholder is always taken from the
   *current* English at build time, never from the database. So a fix inside
-  math or code reaches every language at once, without review (UC-6).
+  math or code reaches every language at once, without review (UC-4).
 - **R-MASK-13** [P1] Emphasis (`**bold**`, `*italic*`) is not masked; it is
   part of the translatable text. The checker verifies that the translation has
   as many emphasis spans as the English (R-CHK-2) and that they render (R-CJK-3).
@@ -532,7 +536,8 @@ English edits, see what changed, and write or fix the translation in a browser
   the browser cannot write to it.
 - **R-UI-2** [P1] A queue: by default every **new** and **fuzzy** segment of the
   chosen language, in notebook and cell order; filters for notebook, state,
-  and text search; a count of what is left.
+  and text search; a count of what is left; and an information-only filter
+  for segments whose placeholder contents changed (R-FP-4).
 - **R-UI-3** [P1] For a fuzzy segment, the UI shows the previous English, the
   current English and a word-level diff between them, next to the old
   translation.
