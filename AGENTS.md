@@ -63,12 +63,12 @@ convention, add it here in the same commit.
 | A vector or a point | `\mathbf{a}`, `\mathbf{P}` | bold upright |
 | Its length-1 version | `\hat{\mathbf{a}}` | bold with a hat |
 | A number, a scale factor, time | `c`, `d`, `t` | thin italics |
-| A coordinate or an axis | `x`, `y`, `z`, as in `(x, y)` | thin italics, never bold |
-| A written-out vector | `(3, 4)` | plain numbers in parentheses |
+| A coordinate or an axis | `x`, `y`, `z`, as in `[x, y]` | thin italics, never bold |
+| A written-out vector or point | `[3, 4]` | plain numbers in square brackets, like Python's `np.array([3, 4])` |
 | Inner product | `\langle \mathbf{a}, \mathbf{b} \rangle` | angle brackets |
 | Length | `\lVert \mathbf{a} \rVert` | double bars |
 
-- The same letter can be both: `x` is a coordinate in `(x, y)` but a vector in
+- The same letter can be both: `x` is a coordinate in `[x, y]` but a vector in
   "find the vector $\mathbf{x}$". Decide from the sentence, never by search and replace.
 - In Part 0.2's build-up ("5 apples", `5x`, `cx + dy`), `x` and `y` are *things*,
   so they stay thin; they turn bold when the lesson says they are vectors.
@@ -81,12 +81,16 @@ convention, add it here in the same commit.
   cross products), and kids who already use them for ordinary multiplication
   would mix them up. `check-latex` fails on them; code spans are exempt.
 - A number times a number: `(3)(4)`. A number times a vector: `2\mathbf{a}` or
-  `2(3, 4)`. Two lengths: `\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert`.
+  `2[3, 4]`. Two lengths: `\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert`.
   Division: `\div` or `\frac{}{}`. Read `5x` aloud as "five x".
 - Python's `*` is the only multiplication star, and only in code. Say so
   where code first scales a vector (`2 * a`).
-- Lists of slot names are written in parentheses, the same shape as the numbers
-  they name: (strength, stealth, armor, magic, luck) next to $(9, 3, 8, 1, 5)$.
+- Vectors and points are written with square brackets, like Python: `[3, 4]`,
+  never `(3, 4)` (decided 2026-11-20). Parentheses stay for grouping, for
+  multiplying numbers and for function calls.
+- Lists of slot names are written in square brackets, the same shape as the numbers
+  they name: [strength, stealth, armor, magic, luck] next to $[9, 3, 8, 1, 5]$.
+  In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
 - One exception, on purpose: Part 0.4's note "Another name, and other symbols"
   shows $\mathbf{u} \cdot \mathbf{v}$ and $3 \times 4$ to say what other books do.
   Its cell starts with `<!-- check-latex: product signs shown on purpose -->`,
@@ -171,7 +175,7 @@ A hint is extra help, never the only place something is said: touch screens
 cannot hover, and the PDF drops it.
 
 ```html
-<span title="A pizza order is (pepperoni, mushroom, olive). Check the table above." style="text-decoration: underline dotted; cursor: help">pizza orders</span>
+<span title="A pizza order is [pepperoni, mushroom, olive]. Check the table above." style="text-decoration: underline dotted; cursor: help">pizza orders</span>
 ```
 
 The dotted underline shows there is something to hover over. Keep the words
