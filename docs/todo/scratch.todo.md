@@ -20,7 +20,7 @@ How this list is organised:
 #### Introduction and "About this notebook"
 
 - [ ] (60) Review 2026-11-20. In "About this notebook", after "Run the cell again, and it shows the answer.", say how: "(Shift + Enter, as in ...)", with the words in the parentheses linked to the opening's "To run a cell" sentence.
-  - [ ] (61) The link needs an anchor that works in Jupyter, Colab and the site: heading anchors differ between them (Jupyter keeps case and colons, Quarto lowercases). Try an explicit `<a id="run-a-cell"></a>` in the opening; test it in Colab, which may strip ids.
+  - [ ] (61) The link needs an anchor that works in Jupyter, Colab and the site: heading anchors differ between them (Jupyter keeps case and colons, Quarto lowercases). Try an explicit `<a id="run-a-cell"></a>` in the opening; test it in Colab, which may strip ids. Done 2026-11-20 for the site (the anchor and the link survive Quarto); still to try by hand in Colab and in Jupyter.
 
 #### Part 0.0: What is a vector?
 
@@ -195,6 +195,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (60), (61): a link back to Shift + Enter
+*2026-11-20 15:12* changed
+
+Module 0's opening has an explicit anchor, <a id="run-a-cell"></a>, before "To run a cell", and About this notebook's "Run the cell again" now says (Shift + Enter, as at the top of this notebook), linked to it. The built site keeps both. Colab and Jupyter are not tested yet, so (60) and (61) stay open.
 
 ## (66): draw_digit can number its bars
 *2026-11-20 15:10* done
