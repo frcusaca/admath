@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (99)
+# Open (110)
 
 <!--
 How this list is organised:
@@ -109,7 +109,18 @@ How this list is organised:
 
 ### Questions every kid can understand
 
-- [ ] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
+- [x] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
+- [ ] (99) Found by (79), 2026-11-20. M 0.2.11 (gold): the three readings $(-5)\mathbf{x}$, $-(5\mathbf{x})$ and $5(-\mathbf{x})$ are hard to tell apart on sight. Needs a worked example with other numbers (say $-2[1, 1]$ read all three ways) or simpler words for each reading before the coin.
+- [ ] (100) Found by (79), 2026-11-20. M 0.3.9 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
+- [ ] (101) Found by (79), 2026-11-20. M 0.4.10 (gold) and Deep 3: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
+- [ ] (102) Found by (79), 2026-11-20. M 0.5.10 (gold): "the angle between two runners" is abstract. Needs a picture of the two [distance, time] vectors in meters and seconds and in kilometers and minutes, or simpler words for what that angle measures.
+- [ ] (103) Found by (79), 2026-11-20. M 0.6.9 (gold): the flying NPC at $[2, 3, 6]$ and $[2, 6, 3]$, with $\mathbf{f} = [0, 0, 1]$. Needs a side view ($y$ up) showing the two spots, the looking direction and the view cone.
+- [ ] (104) Found by (79), 2026-11-20. Part 0.3, Beyond the coins: the $L_p$ formula comes before kids have a reason to ask "how big is a vector, other ways?". Needs a picture of the three ways to measure $[3, 4]$ (taxi blocks, the crow's straight line, king moves) before the formula.
+- [ ] (105) Found by (79), 2026-11-20. Deep 7, question 4: "Give the NPC a field of view" does not say what that means in code. Needs an example pointing at Part 0.6's view number ($\langle \mathbf{f}, \hat{\mathbf{d}} \rangle$ at least 0.5).
+- [ ] (106) Found by (79), 2026-11-20. Deep 8, question 1: "a vector with $\lVert \mathbf{v} \rVert_1 = \sqrt{n} \, \lVert \mathbf{v} \rVert_2$" is hard to read. Needs a worked example with numbers (both sides for $[1, 2]$, not a tie, then for a tie) or simpler words for $\sqrt{n}$.
+- [ ] (107) Found by (79), 2026-11-20. Deep 9, question 3, "Aim ahead": needs a picture of the NPC now, its velocity arrow, the spot a moment ahead, and the chaser heading there while facing the NPC.
+- [ ] (108) Found by (79), 2026-11-20. Deep 10, question 2, "Ride along with the NPC": needs a picture of the move $\mathbf{r}_0 + s\mathbf{d}$ from you to the NPC at a few moments $s$ between 0 and 1 (numbered, like `draw_steps`).
+- [ ] (109) Found by (79), 2026-11-20. Deep 10, question 6: "its graph is a curve with a lowest point" needs the graph itself: size squared against $s$, with the lowest point and the part between $s = 0$ and $s = 1$ marked.
 
 ### Words: inner product and dot product
 
@@ -195,6 +206,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (79) audit: (99)-(109) created
+*2026-11-20 15:35* done
+
+Read the gold coins, Part 0.3's Beyond the coins and the Deep End against the new rule; nothing rewritten. Eleven questions need a picture, an example or simpler words: M 0.2.11, M 0.3.9, M 0.4.10 with Deep 3, M 0.5.10, M 0.6.9, the L_p opening, Deep 7 q4, Deep 8 q1, Deep 9 q3, Deep 10 q2 and q6. The other gold coins and Deep tasks read clearly enough.
 
 ## (72), (74), and the guide's side of (62), (63), (66)-(71), (75), (77), (78): teacher guide 00
 *2026-11-20 15:33* done
