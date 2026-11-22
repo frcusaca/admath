@@ -208,8 +208,22 @@ How this list is organised:
   - AGENTS.md: the id shape next to the Mastery Coins rule.
 - [ ] (146) Review 2026-11-22: the user asked whether Module 1's warm-up is LaTeX. It is (converted 2026-11-20, commit 2e86980): `$3[2, -1] + 2[1, 4]$`, `$\lVert [8, 6] \rVert$`, `$\langle [2, -1], [3, 6] \rangle$`. Text copied from the rendered page comes out one character per line, followed by a second plain copy: that is KaTeX's hidden MathML (for screen readers) being copied along with the visible math, not a sign that the source is wrong. Nothing to change; close after the user confirms.
 
-- [ ] (149) Review 2026-11-22: introduce **lambda notation** somewhere in Module 1 (early, before the linear combinations get wordy), and take the space and time to do it well, with a dozen or two exercises and examples.
-  - A short blurb on lambda calculus: a way to write a rule as a thing of its own. $f = \lambda x.\, 2x$ means "$f$ takes a number $x$ and gives back $2x$", so $f(1)$ is $2$ (Python: `f(1)` outputs `2`). A little history in one or two sentences (Alonzo Church, the 1930s; it is where Python's `lambda` gets its name).
+- [ ] (149) Review 2026-11-22: introduce **lambda notation** in Module 1 (early, before the linear combinations get wordy), and take the space and time to do it well, with a dozen or two exercises and examples. Clarified by the user 2026-11-22, the shape of the introduction:
+  1. One or two sentences about lambda calculus, then: "$\lambda x.\, 2x$ means: give me a number $x$, and I give back $2x$", the same rule as the Python block right below it.
+  2. "In Python we type it out like this": `lambda x, y: 5 * x + 6 * y + 1` (Python uses a colon; the user's note wrote `=`), with its math form $\lambda (x, y).\, 5x + 6y + 1$.
+  3. The same function written with `def`, as a block, and execution examples that call both and show they agree:
+     ```python
+     lambda_func = lambda x, y: 5 * x + 6 * y + 1
+
+     def def_func(x, y):
+         return 5 * x + 6 * y + 1
+
+     print("lambda_func(1, 2) is", lambda_func(1, 2))   # 18
+     print("def_func(1, 2) is", def_func(1, 2))         # 18, the same
+     print("lambda_func(0, 0) is", lambda_func(0, 0))   # 1
+     print("def_func(0, 0) is", def_func(0, 0))         # 1
+     ```
+     (labeled prints, item (128); a prediction prompt before the cell; maybe `%guess_first lambda_func(1, 2)`).
   - Three ways to write the same rule, side by side, for a few examples ($\lambda x.\, 2x$; $\lambda x.\, x + 3$; $\lambda x.\, x^2$; $\lambda (c, d).\, c\mathbf{a} + d\mathbf{b}$): math, `f = lambda x: 2 * x`, and the `def` form (`def f(x):` / `return 2 * x`).
   - Then use it to cut words from the linear combinations: $\text{trip} = \lambda (c, d).\, c\mathbf{a} + d\mathbf{b}$, so "where do 2 minutes of mode $\mathbf{a}$ and 1 of mode $\mathbf{b}$ take you?" is just $\text{trip}(2, 1)$, in math and in code (`trip = lambda c, d: c * a + d * b`). Module 3's `trip(c, d, e)` "Your turn" and Module 4's `address` can point back to it.
   - A dozen or two exercises, easy to harder, mixed kinds ((111)'s labels): evaluate by hand ($f(3)$ for $f = \lambda x.\, 2x$); match each lambda to its `def`; write the lambda for "add 5", "double then add 1"; **Try it.** cells with `%guess_first f(4)` and `___` skeletons ((129)); a vector-valued one ($\lambda t.\, t[1, 2]$, then $g(3)$); two inputs ($\lambda (x, y).\, x + 2y$); composing two lambdas ($f(g(2))$); a **Silly time.** machine that eats a number and spits out its double, drawn as a box; the linear-combination `trip` with a few minute amounts, drawn with `draw_path`; finding $c$ and $d$ so that $\text{trip}(c, d)$ hits a charger.
