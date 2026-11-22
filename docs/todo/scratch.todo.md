@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (139)
+# Open (140)
 
 <!--
 How this list is organised:
@@ -25,6 +25,10 @@ How this list is organised:
 #### Part 0.0: What is a vector?
 
 - [ ] (138) Review 2026-11-22: code comments that name slots use square brackets too, like the prose (AGENTS.md: slot-name lists are written in brackets): `# x, y, z in studs.  y is up.` becomes `# [x, y, z] in studs. y is up.` Found 2026-11-22 in Module 0: `9c4f93a5` and `your-turn-color-cell` (`# red, green, blue` -> `# [red, green, blue]`), `760169e9` (`# pepperoni, mushroom, olive`, `# cups of flour, eggs, cups of milk`), `5bd7009c` (the studs comment), `15a1bb8f` (`# meters, seconds`, and its `# kilometers, minutes`). Leave `# 3 steps east, 4 steps north` (it describes this move, not the slot names). Check Modules 1 to 4 and the teacher guide the same way, and add the rule to AGENTS.md's Symbols bullet on slot-name lists ("in prose, tables, hover hints and code comments").
+- [ ] (139) Review 2026-11-22: introduce the bracketed list of entry names as a **name vector** (or "column name vector"): [name of entry 1, name of entry 2, ...], such as [strength, stealth, armor, magic, luck] for the Knight and [x, y, z] for a Roblox spot. Place it in Part 0.0's "Position names: reaching into vectors", where entries and components are named, and use the word wherever a slot-name list appears (prose, tables, hover hints, code comments; ties to (138)).
+  - Tension to resolve in the wording: Part 0.0 says a list earns the name **vector** only when adding two of them slot by slot means something, and two name lists cannot be added. Options: (a) call it a **name vector** anyway and say so in one sentence, as a small puzzle for kids ("Is a name vector really a vector? Try adding two of them."); (b) call it a **name list** or **slot names**, which keeps the definition clean; (c) use the machine-learning words the kids' ML class uses: **feature names**, or **column names** for a table of vectors (the "column name vector" fits a table whose rows are vectors, as in later modules and in pandas). Recommendation: (a) with (c) mentioned once, since the puzzle teaches the definition. Ask the user.
+  - Code: a name vector in Python is a plain list of strings, `knight_names = ["strength", "stealth", "armor", "magic", "luck"]`; `knight_names[0]` gives the name of entry 1, a nice **Try it.** next to `knight[0]` (ties to (113)).
+  - AGENTS.md's Words table: add the row once decided.
 - [x] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
 - [x] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
   - Coordinates with one-letter names $(x, y, z)$: the **x-coordinate**, also called the **x-component**.
@@ -284,6 +288,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (139): a "name vector" for the list of entry names
+*2026-11-22 11:00* planning
+
+The user's idea: introduce [name of entry 1, name of entry 2, ...] as a name vector (or column name vector). Noted the tension with Part 0.0's own definition (two name lists cannot be added), with options; recommended keeping the name and making the tension a small puzzle.
 
 ## (138): slot names in code comments get brackets too
 *2026-11-22 10:59* planning
