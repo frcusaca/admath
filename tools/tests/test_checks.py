@@ -97,6 +97,19 @@ class TestCoins:
         assert result.returncode == 1
         assert "M 3.1.1 should be M 3.1.0" in result.stderr
 
+    def test_template_parts_need_a_cell_per_coin(self, course):
+        write(course, "00_lesson.ipynb", notebook(
+            ("markdown", "#### M 0.0.0\n\none"), ("code", "print(___)"),
+            ("markdown", "#### M 0.0.1\n\n**(on paper)** two"),
+            ("markdown", "#### M 0.0.2\n\nthree\n\n#### M 0.0.3\n\nfour"),
+            ("markdown", "#### M 0.0.4\n\nfive"),
+        ))
+        write(course, "00_teacher_guide.ipynb", key("M 0.0.0", "M 0.0.1", "M 0.0.2", "M 0.0.3", "M 0.0.4"))
+        result = run(course, "check_coins.py")
+        assert "M 0.0.2, M 0.0.3 share a cell" in result.stderr
+        assert "M 0.0.4 needs its own code cell" in result.stderr
+        assert "M 0.0.0 needs" not in result.stderr and "M 0.0.1 needs" not in result.stderr
+
     def test_fails_without_a_teacher_guide(self, course):
         write(course, "03_lesson.ipynb", STUDENT)
         assert "no teacher guide" in run(course, "check_coins.py").stderr

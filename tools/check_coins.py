@@ -20,6 +20,9 @@ Coin ids look like M <module>.<part>.<n>, e.g. M 0.4.9 (capital M, a space).
 - The old form (m0.4.10) is reported wherever it appears.
 - Every coin defined in the student notebook needs exactly one row; every row
   needs a coin. A student notebook with coins but no teacher guide fails.
+- In the parts listed in TEMPLATE_PARTS, each coin sits in its own markdown
+  cell, followed by its own code cell (a template to try or check the answer),
+  unless the coin is marked **(on paper)**.
 - Coins count from 0, like the parts (AGENTS.md, "Counting from 0, counting
   from 1"): in each part the coins, in order, are M <m>.<p>.0, M <m>.<p>.1, ...
 """
@@ -35,6 +38,8 @@ DEFINED = re.compile(r"^#{1,6} (" + COIN + r")\s*$", re.MULTILINE)
 LAID_OUT = re.compile(r"^#### (" + COIN + r")\n\n\S", re.MULTILINE)
 KEY_ROW = re.compile(r"^\s*\|\s*(" + COIN + r")\s*\|", re.MULTILINE)
 ANY_ID = re.compile(r"\b" + COIN + r"\b")
+TEMPLATE_PARTS = {"0.0"}      # parts whose coins have a cell each (add each part as it is done)
+PAPER = "**(on paper)**"
 OLD_ID = re.compile(r"\bm\d+\.\d+\.\d+\b")
 
 
@@ -46,13 +51,34 @@ def markdown(nb):
     return "\n".join(text(c) for c in nb["cells"] if c["cell_type"] == "markdown")
 
 
+def template_problems(path, cells):
+    """Each coin of a TEMPLATE_PARTS part: its own cell, then a code cell (or on paper)."""
+    problems = []
+    for i, cell in enumerate(cells):
+        if cell["cell_type"] != "markdown":
+            continue
+        found = DEFINED.findall(text(cell))
+        coins = [m[0] for m in found if f"{m[1]}.{m[2]}" in TEMPLATE_PARTS]
+        if not coins:
+            continue
+        if len(found) > 1:
+            problems.append(f"{path.name}: {', '.join(m[0] for m in found)} share a cell; each coin needs its own")
+            continue
+        after = cells[i + 1] if i + 1 < len(cells) else None
+        if PAPER not in text(cell) and (after is None or after["cell_type"] != "code"):
+            problems.append(f"{path.name}: {coins[0]} needs its own code cell right after it, or the mark {PAPER}")
+    return problems
+
+
 def main():
     problems = []
     guides = {module_number(p): p for p in teacher_notebooks()}
     total = 0
     for student in student_notebooks():
         module = module_number(student)
-        md = markdown(load(student))
+        student_nb = load(student)
+        md = markdown(student_nb)
+        problems += template_problems(student, student_nb["cells"])
         for old in sorted(set(OLD_ID.findall(md))):
             problems.append(f"{student.name}: old coin id {old}; write it as M {old[1:]}")
         defined = Counter(m.group(1) for m in DEFINED.finditer(md))

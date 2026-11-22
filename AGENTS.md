@@ -129,6 +129,16 @@ convention, add it here in the same commit.
 - Counting: see "Counting from 0, counting from 1" below. It matters.
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
   `#### M 0.3.0` with the problem below it (`check-coins` enforces the shape).
+- Coin templates (Module 0, decided 2026-11-22): each coin sits in its own markdown
+  cell, followed by its own code cell, a template to try or check the answer: the
+  call that fits the problem, `___` where the kid's answer goes, labeled prints, and
+  a first line `# Fill in every ___ before you run this cell.` Bronze templates are
+  nearly complete, silver ones shorter, gold ones only a start; never give the
+  answer away in the template's shape. A coin with no cell says **(on paper)** at
+  the start of its problem. `check-coins` enforces the layout in the parts listed in
+  its `TEMPLATE_PARTS`; teacher guide 00's "Check the key" fills every template's
+  blanks from `TEMPLATE_ANSWERS`, runs it (and its commented "To check" lines), and
+  fails if a template breaks.
 - Extra material that is not on the coin track goes in a
   `### Beyond the coins: …` section after the part's coins, with its answers
   in the teacher guide and checked in its "Check the key" cell.
@@ -474,6 +484,10 @@ planned, not built yet (scratch list).
 - **Kernels use TCP on 127.0.0.1;** IPC fails on paths longer than 108 characters (SECURITY.md SEC-009).
 - **The system TeX Live may be unable to load fonts in LuaLaTeX;** PDFs use TinyTeX in `.tools/`.
 - **The parity e2e test is skipped offline** (the reference page loads Google Fonts).
+- **The blank `___` cannot index a NumPy array** (`knight[___]` raises `IndexError`,
+  and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
+  the slot as a value, `slot = ___`, and put the indexing in a commented "To check"
+  line the kid uncomments: `# print("knight[slot] is", knight[slot])`.
 
 ## Keep this file up to date
 
