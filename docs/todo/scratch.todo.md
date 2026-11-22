@@ -70,7 +70,7 @@ How this list is organised:
   - [x] (8) Teacher guide 00: mention the word in the Part 0.1 lesson notes.
 
 - [x] (68) Review 2026-11-20. Pictures earlier: today a screen of reading comes before the first drawn vector. Show $\mathbf{P}$, $\mathbf{Q}$ and the move $\mathbf{Q} - \mathbf{P}$ as coloured, labeled arrows near the start, and talk about them together. Then draw $\mathbf{Q} - \mathbf{P}$ again starting at home: as a direction its meaning on its own is clear, but "how to get from $\mathbf{P}$ to $\mathbf{Q}$" no longer shows. These are illustrations that match what Part 0.2 explains in detail later.
-- [ ] (137) Review 2026-11-22: Part 0.1's first picture (cell `pq-picture`): the arrows $\mathbf{P} = [1, 2]$ and $\mathbf{Q} = [4, 6]$ are too close together (from home they point about 63 and 56 degrees, so they nearly overlap). Choose points that point clearly different ways but keep the move $\mathbf{Q} - \mathbf{P} = [3, 4]$, so the rest of Part 0.1 (the move [3, 4], the heading paragraph, the length 5 in Part 0.3) stays the same. Candidates, all with non-negative coordinates so the subtraction stays easy: $\mathbf{P} = [1, 0]$, $\mathbf{Q} = [4, 4]$ (0 and 45 degrees apart, but $\mathbf{P}$ lies on the axis line); $\mathbf{P} = [2, 0]$, $\mathbf{Q} = [5, 4]$ (0 and 39 degrees); or allow a negative entry, $\mathbf{P} = [-2, 1]$, $\mathbf{Q} = [1, 5]$ (153 and 79 degrees, very clear, but $1 - (-2)$ is harder for an early example). Look at each picture before choosing. Update every place that names this P and Q: the text "The move from $\mathbf{P} = [1, 2]$ to $\mathbf{Q} = [4, 6]$ ...", the car and station cell, the "heading toward" sentence in "Which way is it headed?", and teacher guide 00's Part 0.1 worked example 1. Also cut the caption's promise "you will meet both properly in a moment" (item (110)): say in one line what `new_grid` and `draw_vector` do, right there.
+- [x] (137) Review 2026-11-22: Part 0.1's first picture (cell `pq-picture`): the arrows $\mathbf{P} = [1, 2]$ and $\mathbf{Q} = [4, 6]$ are too close together (from home they point about 63 and 56 degrees, so they nearly overlap). Choose points that point clearly different ways but keep the move $\mathbf{Q} - \mathbf{P} = [3, 4]$, so the rest of Part 0.1 (the move [3, 4], the heading paragraph, the length 5 in Part 0.3) stays the same. Candidates, all with non-negative coordinates so the subtraction stays easy: $\mathbf{P} = [1, 0]$, $\mathbf{Q} = [4, 4]$ (0 and 45 degrees apart, but $\mathbf{P}$ lies on the axis line); $\mathbf{P} = [2, 0]$, $\mathbf{Q} = [5, 4]$ (0 and 39 degrees); or allow a negative entry, $\mathbf{P} = [-2, 1]$, $\mathbf{Q} = [1, 5]$ (153 and 79 degrees, very clear, but $1 - (-2)$ is harder for an early example). Look at each picture before choosing. Update every place that names this P and Q: the text "The move from $\mathbf{P} = [1, 2]$ to $\mathbf{Q} = [4, 6]$ ...", the car and station cell, the "heading toward" sentence in "Which way is it headed?", and teacher guide 00's Part 0.1 worked example 1. Also cut the caption's promise "you will meet both properly in a moment" (item (110)): say in one line what `new_grid` and `draw_vector` do, right there.
 - [x] (69) Review 2026-11-20. Draw "my house plus the school" (adding two points), with the landing spot marked "?".
 
 #### Part 0.2: Adding, subtracting and scaling
@@ -134,7 +134,7 @@ How this list is organised:
     - Element-wise: **Try it.** add two pizza orders in one line, right after the word is defined (the pizza cell moves up).
     - Units: **Silly time.** A snack bar with [200 calories, 200 grams of protein]: which number is "bigger"? Is that even a fair question? (Answer now, not "later": no, they are different units.)
     - Dimension: **On paper.** Write the dimension of: your backpack vector, a colour, the Knight, a calculator digit, a tic-tac-toe board.
-  - [ ] (114) Brainstorm, Part 0.1 (moves). Ideas:
+  - [x] (114) Brainstorm, Part 0.1 (moves). Ideas:
     - **Stand up.** Walk the move [3, 4]: 3 steps east, then 4 steps north. Then walk [-3, -4]. Where are you?
     - **With a partner.** Treasure hunt: one partner names a start point and a move on grid paper; the other says where the treasure is.
     - **Silly time.** "My house plus the school": add your own address numbers to a friend's. Where do you land? (Nowhere useful: that is the point.)
@@ -176,7 +176,7 @@ How this list is organised:
   - [ ] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
   - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
   - [ ] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
-  - [ ] (140) Review 2026-11-22: what a Module 0 coin template should look like, with M 0.1.0 as the model ("Draw the vector $[4, 3]$ starting at home. Where is its tip?"). Its cell has a drawing call in the from-point, to-point form and a labeled print with blanks for the answer, for example:
+  - [x] (140) Review 2026-11-22: what a Module 0 coin template should look like, with M 0.1.0 as the model ("Draw the vector $[4, 3]$ starting at home. Where is its tip?"). Its cell has a drawing call in the from-point, to-point form and a labeled print with blanks for the answer, for example:
     ```python
     # Fill in every ___ before you run this cell.
     new_grid(6)
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Part 0.1: doing, new P and Q, draw_arrow, coin templates
+*2026-11-22 11:51* done
+
+Part 0.1 gets a Stand up (walk [3, 4] and back), a With a partner treasure hunt, an On paper point-or-move drawing, a Stand up pointing at directions, and a Silly time street-address sum (114). P and Q are now [-2, 1] and [1, 5] (137: of the three candidates, only this one draws P, Q and Q - P clearly apart; the others put Q and Q - P nearly on top of each other), so the move stays [3, 4]; the text, the heading-toward sentence, the car-and-station cell and teacher guide 00's worked example follow. The caption says what new_grid, draw_vector and draw_arrow do right there, the bold letters say why at once, and the "Part 0.2 explains" promise is gone (110). The car and station use draw_arrow (141). Labeled prints (128: 2acac0f7), the studs comment in brackets (138). Coins 0.1 each have a cell and template, M 0.1.0 exactly the (140) model; Check the key runs all ten.
 
 ## Module 0, Part 0.0: doing, counting from 0 and from 1, name vectors, coin templates
 *2026-11-22 11:48* done

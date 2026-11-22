@@ -38,7 +38,7 @@ DEFINED = re.compile(r"^#{1,6} (" + COIN + r")\s*$", re.MULTILINE)
 LAID_OUT = re.compile(r"^#### (" + COIN + r")\n\n\S", re.MULTILINE)
 KEY_ROW = re.compile(r"^\s*\|\s*(" + COIN + r")\s*\|", re.MULTILINE)
 ANY_ID = re.compile(r"\b" + COIN + r"\b")
-TEMPLATE_PARTS = {"0.0"}      # parts whose coins have a cell each (add each part as it is done)
+TEMPLATE_PARTS = {"0.0", "0.1"}      # parts whose coins have a cell each (add each part as it is done)
 PAPER = "**(on paper)**"
 OLD_ID = re.compile(r"\bm\d+\.\d+\.\d+\b")
 
