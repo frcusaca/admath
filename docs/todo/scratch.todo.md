@@ -163,9 +163,9 @@ How this list is organised:
   - [ ] (122) Module 2 (span): the same; ideas: **On paper.** colour every spot the rover can reach; **Silly time.** a broken rover whose two modes point the same way; **With a partner.** guess the shape of a span before the dots appear.
   - [ ] (123) Modules 3 and later: fewer active bits (one or two per part), as the subject deepens; decide the threshold with (112).
   - [x] (124) Teacher guide 00: a short note per part on running the **Stand up.** and **With a partner.** bits in a room (and what to do when a kid works alone: talk to a parent, a stuffed animal, or the screen).
-  - [ ] (125) Each activity needs to stay inside the course's rules: square-bracket vectors, no product signs, "inner product", colour never the only signal, a picture's prediction before its code cell, a workspace cell for any code a kid writes (`check-your-turn`).
+  - [x] (125) Each activity needs to stay inside the course's rules: square-bracket vectors, no product signs, "inner product", colour never the only signal, a picture's prediction before its code cell, a workspace cell for any code a kid writes (`check-your-turn`).
   - [ ] (126) Order of work, when this is picked up: (111) and (112) first (the rule and the measuring check), then Module 0 part by part ((113) to (120)), teacher guide (124), then Modules 1 and 2 ((121), (122)).
-  - [ ] (127) Fold in with the (79) audit items (99) to (109): several of those pictures (taxi and king, aim ahead, ride along) can be activities too, so do them in the same pass over each part.
+  - [x] (127) Fold in with the (79) audit items (99) to (109): several of those pictures (taxi and king, aim ahead, ride along) can be activities too, so do them in the same pass over each part.
 
 ## Mastery Coins with a template cell each
 
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (125), (127): done with the Module 0 and 1 passes; (145) waits for a decision
+*2026-11-22 12:14* done
+
+Every new activity follows the course's rules (125): square brackets, no product signs, inner product, labels on every arrow, a guess before each picture, blanks only in exercise cells (check-your-turn). The audit items (99)-(109) were folded into the same part-by-part pass (127). (145), the CY = [m, p, q] ids, is not done: moving each Check yourself question next to the part it checks would put it before the words it uses (span, dependent, basis and dimension are defined in each module's closing "The name for this", after the parts); needs the user's decision.
 
 ## (138): slot names in code comments get brackets, everywhere
 *2026-11-22 12:13* done
