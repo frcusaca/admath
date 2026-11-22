@@ -144,7 +144,7 @@ How this list is organised:
     - **Stand up.** A dance move as a vector: do it, do it times 2 (twice as big), times -1 (backwards), times 0 (freeze).
     - **Silly time.** Does order matter for socks then shoes? (Yes.) For two moves? (No.) Why is adding moves different?
     - **Try it.** after each formula: one line of NumPy with `%guess_first` (subtraction, scaling).
-  - [ ] (116) Brainstorm, Part 0.3 (length). Ideas:
+  - [x] (116) Brainstorm, Part 0.3 (length). Ideas:
     - **On paper.** Measure the diagonal of a sheet of paper with a ruler, then work it out with the Pythagorean theorem. How close?
     - **Stand up.** Taxi against crow: walk [3, 4] along the floor tiles (7 steps) and straight across (about 5).
     - **With a partner.** Chess king race on a grid ($L_\infty$) before the $L_p$ formula (ties to (104)).
@@ -266,11 +266,11 @@ How this list is organised:
 
 - [x] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
 - [x] (99) Found by (79), 2026-11-20. M 0.2.10 (gold): the three readings $(-5)\mathbf{x}$, $-(5\mathbf{x})$ and $5(-\mathbf{x})$ are hard to tell apart on sight. Needs a worked example with other numbers (say $-2[1, 1]$ read all three ways) or simpler words for each reading before the coin.
-- [ ] (100) Found by (79), 2026-11-20. M 0.3.8 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
+- [x] (100) Found by (79), 2026-11-20. M 0.3.8 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
 - [ ] (101) Found by (79), 2026-11-20. M 0.4.9 (gold) and Deep 2: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
 - [ ] (102) Found by (79), 2026-11-20. M 0.5.9 (gold): "the angle between two runners" is abstract. Needs a picture of the two [distance, time] vectors in meters and seconds and in kilometers and minutes, or simpler words for what that angle measures.
 - [ ] (103) Found by (79), 2026-11-20. M 0.6.8 (gold): the flying NPC at $[2, 3, 6]$ and $[2, 6, 3]$, with $\mathbf{f} = [0, 0, 1]$. Needs a side view ($y$ up) showing the two spots, the looking direction and the view cone.
-- [ ] (104) Found by (79), 2026-11-20. Part 0.3, Beyond the coins: the $L_p$ formula comes before kids have a reason to ask "how big is a vector, other ways?". Needs a picture of the three ways to measure $[3, 4]$ (taxi blocks, the crow's straight line, king moves) before the formula.
+- [x] (104) Found by (79), 2026-11-20. Part 0.3, Beyond the coins: the $L_p$ formula comes before kids have a reason to ask "how big is a vector, other ways?". Needs a picture of the three ways to measure $[3, 4]$ (taxi blocks, the crow's straight line, king moves) before the formula.
 - [ ] (105) Found by (79), 2026-11-20. Deep 6, question 3: "Give the NPC a field of view" does not say what that means in code. Needs an example pointing at Part 0.6's view number ($\langle \mathbf{f}, \hat{\mathbf{d}} \rangle$ at least 0.5).
 - [ ] (106) Found by (79), 2026-11-20. Deep 7, question 0: "a vector with $\lVert \mathbf{v} \rVert_1 = \sqrt{n} \, \lVert \mathbf{v} \rVert_2$" is hard to read. Needs a worked example with numbers (both sides for $[1, 2]$, not a tie, then for a tie) or simpler words for $\sqrt{n}$.
 - [ ] (107) Found by (79), 2026-11-20. Deep 8, question 2, "Aim ahead": needs a picture of the NPC now, its velocity arrow, the spot a moment ahead, and the chaser heading there while facing the NPC.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Part 0.3: doing, the taxi, the crow and the king, coin templates
+*2026-11-22 11:58* done
+
+Part 0.3 gets an On paper (measure a sheet's diagonal), a Stand up (walk [3, 4] along tiles and straight) and, in Beyond the coins, a With a partner taxi-and-king race and a picture of the taxi, the crow and the king before the L_p formula (104, looked at: each route labeled once, no overlaps), with two On paper sizes. v_1 is now named as entry 1 (Python's v[0]). Labeled prints (128: 9a2145cc, 11e82372, 73d9c1fb). Each of the 11 coins has its own cell and template; M 0.3.8's template draws the move from above with axes named x: east and z: north (100, looked at).
 
 ## Module 0, Part 0.2: doing, three readings of a negative copy, coin templates
 *2026-11-22 11:54* done
