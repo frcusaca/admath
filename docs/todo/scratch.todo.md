@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (140)
+# Open (143)
 
 <!--
 How this list is organised:
@@ -161,6 +161,16 @@ How this list is organised:
   - [ ] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
   - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
   - [ ] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
+  - [ ] (140) Review 2026-11-22: what a Module 0 coin template should look like, with M 0.1.1 as the model ("Draw the vector $[4, 3]$ starting at home. Where is its tip?"). Its cell has a drawing call in the from-point, to-point form and a labeled print with blanks for the answer, for example:
+    ```python
+    # Fill in every ___ before you run this cell.
+    new_grid(6)
+    draw_arrow([0, 0], [4, 3], label="[4, 3]")   # an arrow from one point to another
+    print("The tip is at:", [___, ___])          # fill in each blank with a number
+    ```
+    (The user wrote "The time is at:"; read as "The tip is at:".) Module 0 is a first tutorial on many skills at once (Python, NumPy, drawing, vectors), so its templates are the most complete in the course: they show the call, and the kid fills in numbers (ties to (133)).
+    - [ ] (141) The from-point, to-point form does not exist yet: `draw_vector(v, start=P)` takes a move and a start. Add `draw_arrow(start, end, label=None, ...)` (or `draw_vector(v, start=P, end=Q)`; decide) to vecdraw, in plain kid-readable code (rule 4), with a test; it draws the move `end - start` from `start`, and gives back the tip like `draw_vector` does. Also answers a blank kindly (136). Use it where a lesson thinks in points (Part 0.1's car and station, house and school).
+    - [ ] (142) The user wrote "M0.1.1 to be M0.1.0 [sic]": number the coins from 0, like parts (M 0.1.0, M 0.1.1, ...)? Decide. For: matches "counting starts at 0" for everything except entries (the memory hook in AGENTS.md). Against: it renames all 73 coins (rule 1: ids change only when asked), the teacher guide's key and "Check the key", the bronze/silver/gold ranges ("coins 1 to 5 are bronze" becomes "0 to 4"), and every reference to a coin ("M 0.2.11", "M 0.4.6", "the coin M 0.2.12"). If yes, do it in one commit with a script, and have `check-coins` enforce numbering from 0. Ask the user.
   - [ ] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
     - Test with `is`: the blank is one object (a sentinel), so `if value is BLANK:` is exact. It must also catch a blank inside a list or array, such as `draw_digit([1, 1, ___, 0, 0, 0, 0])` or `np.array([___, 4])` (an array of objects): a plain loop over the entries, checking each with `is`.
     - Where the sentinel lives: in vecdraw itself (for example `python/src/vecdraw/_blank.py`, private so `import *` does not copy it), so `__init__.py` can import it; the magics extension (`_predict.py`) pushes that same object into the notebook as `___`. One object, so `is` works everywhere.
@@ -288,6 +298,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (140)-(142): M 0.1.1 as the model coin template; draw_arrow; coins from 0?
+*2026-11-22 11:02* planning
+
+The user's picture of a Module 0 coin cell: a from-point, to-point drawing call and print("The tip is at:", [___, ___]). vecdraw has no from-to form yet (141). The user also wrote M 0.1.0 for M 0.1.1: numbering coins from 0 is recorded as a decision (142).
 
 ## (139): a "name vector" for the list of entry names
 *2026-11-22 11:00* planning
