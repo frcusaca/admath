@@ -72,3 +72,53 @@ def test_draw_digit_numbers_each_bar_from_1_to_7():
 def test_draw_digit_without_numbers_writes_nothing():
     vecdraw.draw_digit([1, 1, 1, 0, 0, 0, 0])
     assert len(plt.gca().texts) == 0
+
+
+def test_the_blank_is_kind_in_every_drawing_function(capsys):
+    from vecdraw import _blank
+
+    blank = _blank.BLANK
+    calls = [
+        ("new_grid", lambda: vecdraw.new_grid(blank)),
+        ("draw_vector", lambda: vecdraw.draw_vector(blank)),
+        ("draw_vector", lambda: vecdraw.draw_vector([3, 4], start=[blank, 1])),
+        ("draw_point", lambda: vecdraw.draw_point([blank, 2])),
+        ("draw_path", lambda: vecdraw.draw_path([[1, 2], [blank, 1]])),
+        ("draw_dots", lambda: vecdraw.draw_dots([[1, 2], [3, blank]])),
+        ("draw_skewed_grid", lambda: vecdraw.draw_skewed_grid(blank, [0, 1])),
+        ("angle_between", lambda: vecdraw.angle_between(np.array([blank, 4]), [1, 0])),
+        ("draw_digit", lambda: vecdraw.draw_digit([1, 1, blank, 0, 0, 0, 0])),
+    ]
+    for name, call in calls:
+        call()                              # no error
+        out = capsys.readouterr().out
+        assert out == name + " got a blank: " + _blank.BLANK_MESSAGE + "\n"
+
+
+def test_a_tip_from_a_blank_is_a_blank_too(capsys):
+    from vecdraw import _blank
+
+    new_grid(6)
+    tip = draw_vector([_blank.BLANK, 4])
+    assert tip is _blank.BLANK
+    draw_vector([1, 1], start=tip)           # still no error
+    assert capsys.readouterr().out.count("got a blank") == 2
+
+
+def test_arithmetic_on_a_blank_stays_a_blank():
+    from vecdraw import _blank
+
+    blank = _blank.BLANK
+    assert blank + 1 is blank and 2 * blank is blank and -blank is blank
+    assert str(blank) == _blank.BLANK_MESSAGE == repr(blank)
+    total = np.array([blank, 4]) + np.array([1, 2])
+    assert total[0] is blank and total[1] == 6
+    assert np.dot(np.array([blank, 4]), np.array([1, 2])) is blank
+
+
+def test_numbers_are_not_blanks():
+    from vecdraw import _blank
+
+    assert not _blank.holds_blank(np.array([1.0, 2.0]))
+    assert not _blank.holds_blank([[1, 2], (3, 4)])
+    assert not _blank.holds_blank("___")

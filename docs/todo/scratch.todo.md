@@ -191,7 +191,7 @@ How this list is organised:
       - `%%your_turn` names: the third number counts from 0 (`0.2.1` becomes `0.2.0`; four cells in Module 0 today), and the docs that show examples (AGENTS.md, `_predict.py`'s docstring, tests).
       - Decided 2026-11-22 (user: "consistency is IMPORTANT"): numbered list items inside a problem count from 0 too (questions 0., 1., 2. of a Deep problem, the proficiency check, the "Your turn" lists, the counting section's 10 exercises). Markdown lets a list start at 0 (`0. first`; CommonMark sets `start="0"`): verify that Jupyter, Colab, the site (Quarto, Pandoc) and the PDF all show 0 and not 1, before converting; and update AGENTS.md's counting table (its "numbered list items: open" line).
       - Scratch-list ids already count from 0.
-  - [ ] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
+  - [x] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
     - Test with `is`: the blank is one object (a sentinel), so `if value is BLANK:` is exact. It must also catch a blank inside a list or array, such as `draw_digit([1, 1, ___, 0, 0, 0, 0])` or `np.array([___, 4])` (an array of objects): a plain loop over the entries, checking each with `is`.
     - Where the sentinel lives: in vecdraw itself (for example `python/src/vecdraw/_blank.py`, private so `import *` does not copy it), so `__init__.py` can import it; the magics extension (`_predict.py`) pushes that same object into the notebook as `___`. One object, so `is` works everywhere.
     - What happens: print the reminder (naming the function, e.g. "draw_digit got a blank: ...") and return without drawing; no traceback. Rule 4: one small helper with a plain loop and a comment, called at the top of each drawing function; no decorators.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (129), (136): the blank ___ in vecdraw
+*2026-11-22 11:31* changed
+
+python/src/vecdraw/_blank.py holds the one blank object (its reminder is the decided wording; arithmetic on it stays a blank) and holds_blank, a plain loop that finds a blank inside lists and object arrays. The setup's extension pushes it into the notebook as ___ (IPython never overwrites a ___ set this way; tested). Every drawing function checks its inputs with _got_blank and prints "<name> got a blank: ..." instead of crashing; functions that give back a tip give back the blank. Tests for each function, arithmetic, and the no-extra-names rule. The AGENTS.md rule, the check and the lesson's introduction follow.
 
 ## Decisions: CY = [1, 2, 0], lists count from 0, "name vector"; (150) a help appendix
 *2026-11-22 11:23* changed

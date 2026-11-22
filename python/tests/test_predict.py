@@ -101,3 +101,15 @@ def test_loading_adds_no_names_for_the_kids(shell):
     shell.run_cell("from vecdraw import *")
     added = set(shell.user_ns) - before
     assert not {"_predict", "predict", "_guessed", "_originals", "guess_first", "your_turn"} & added
+    assert not {"_blank", "Blank", "BLANK", "BLANK_MESSAGE", "holds_blank", "_got_blank"} & added
+    assert "___" in shell.user_ns           # the one name it adds on purpose: the blank
+
+
+def test_the_blank_prints_its_reminder_and_survives_outputs(shell, capsys):
+    from vecdraw import _blank
+
+    shell.run_cell('print("3 * 5 is", ___)')
+    assert _blank.BLANK_MESSAGE in capsys.readouterr().out
+    for n in range(4):                      # IPython moves old outputs through _, __ and ___
+        shell.run_cell(str(n))
+    assert shell.user_ns["___"] is _blank.BLANK

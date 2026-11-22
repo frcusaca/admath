@@ -13,6 +13,8 @@ The setup cell loads them with  %load_ext vecdraw._predict
         The cell runs only after you change it. 0.5.1 is the exercise's
         name: Module 0, Part 0.5, the first "Your turn" in that part.
 
+Loading them also puts the blank, ___, in the notebook (see _blank.py).
+
 They remember what they have seen until the notebook restarts. The memory
 lives here, in this module, never among your own variables. The module's
 name starts with "_" so that `from vecdraw import *` does not copy it.
@@ -102,5 +104,10 @@ def your_turn(line, cell):
 
 def load_ipython_extension(ipython):
     """Called by %load_ext vecdraw._predict."""
+    from vecdraw import _blank
+
     ipython.register_magic_function(guess_first, "line", "guess_first")
     ipython.register_magic_function(your_turn, "cell", "your_turn")
+    # The blank for exercises: the one name this adds to the notebook. IPython
+    # keeps old outputs in _, __ and ___, but never overwrites a ___ set here.
+    ipython.push({"___": _blank.BLANK})

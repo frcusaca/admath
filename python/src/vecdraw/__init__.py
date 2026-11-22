@@ -10,6 +10,9 @@ Change something, run the cell again, and see what happens.
 import numpy as np
 import matplotlib.pyplot as plt
 
+# The blank, ___, that exercises leave for your answer. It lives in _blank.py.
+from vecdraw import _blank
+
 # Colors that are easy to tell apart (also for color-blind readers).
 COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9"]
 
@@ -17,9 +20,24 @@ _size = 6     # how far the graph paper reaches in each direction
 _count = 0    # how many arrows we have drawn so far (picks the next color)
 
 
+def _got_blank(name, things):
+    """Check the things a function was given for a blank, ___.
+
+    If one of them is (or holds) a blank, say so kindly and give back True,
+    so the function can stop instead of crashing.
+    """
+    for thing in things:
+        if _blank.holds_blank(thing):
+            print(name + " got a blank: " + _blank.BLANK_MESSAGE)
+            return True
+    return False
+
+
 def new_grid(size=6):
     """Start a fresh sheet of graph paper that runs from -size to +size."""
     global _size, _count
+    if _got_blank("new_grid", [size]):
+        return None
     _size = size
     _count = 0
     fig, ax = plt.subplots(figsize=(6, 6))
@@ -58,6 +76,8 @@ def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip"):
     Gives back the tip of the arrow (start + v), so the next arrow
     can begin where this one ended.
     """
+    if _got_blank("draw_vector", [v, start]):
+        return _blank.BLANK              # no tip yet: the next arrow gets a blank too
     ax = _paper()
     v = np.array(v, dtype=float)
     start = np.array(start, dtype=float)
@@ -83,6 +103,8 @@ def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip"):
 
 def draw_point(p, label=None, color="black"):
     """Draw a dot at the point p, with an optional name next to it."""
+    if _got_blank("draw_point", [p]):
+        return None
     ax = _paper()
     ax.plot(p[0], p[1], "o", color=color, markersize=8, zorder=4)
     if label is not None:
@@ -95,6 +117,8 @@ def draw_path(steps, start=(0, 0), labels=None):
 
     Gives back the place where the trip ends.
     """
+    if _got_blank("draw_path", [steps, start]):
+        return _blank.BLANK
     place = np.array(start, dtype=float)
     for i, step in enumerate(steps):
         name = labels[i] if labels is not None else None
@@ -104,6 +128,8 @@ def draw_path(steps, start=(0, 0), labels=None):
 
 def draw_dots(points, color="gray", size=18):
     """Draw many points at once. points is a list of [x, y] pairs."""
+    if _got_blank("draw_dots", [points]):
+        return None
     ax = _paper()
     points = np.array(points, dtype=float)
     ax.scatter(points[:, 0], points[:, 1], s=size, color=color, zorder=2)
@@ -111,6 +137,8 @@ def draw_dots(points, color="gray", size=18):
 
 def draw_skewed_grid(b1, b2, color="#E69F00"):
     """Draw the slanted graph paper you get from the two moves b1 and b2."""
+    if _got_blank("draw_skewed_grid", [b1, b2]):
+        return None
     ax = _paper()
     n = 3 * _size                           # enough lines to cover the sheet
     b1 = np.array(b1, dtype=float)
@@ -128,6 +156,8 @@ def draw_skewed_grid(b1, b2, color="#E69F00"):
 
 def angle_between(a, b):
     """The angle between vectors a and b, in degrees."""
+    if _got_blank("angle_between", [a, b]):
+        return _blank.BLANK
     a = np.array(a, dtype=float)
     b = np.array(b, dtype=float)
     cosine = np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
@@ -143,6 +173,8 @@ def draw_digit(segments, color="#D55E00", numbers=False):
     lower left, upper left, middle.
     With numbers=True, each bar also shows its entry number, 1 to 7.
     """
+    if _got_blank("draw_digit", [segments]):
+        return None
     # where each bar sits: (left, bottom, width, height)
     bars = [(1, 9.2, 4, 0.8),       # top
             (5, 5.2, 0.8, 4),       # upper right
