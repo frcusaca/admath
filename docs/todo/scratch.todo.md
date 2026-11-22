@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (129)
+# Open (130)
 
 <!--
 How this list is organised:
@@ -93,6 +93,13 @@ How this list is organised:
   - Measured 2026-11-22 (paragraphs in a row with no code cell, Module 0): Part 0.0's start, 27 before the calculator cell; Part 0.2's subtraction-to-scaling stretch, 15; Part 0.3's "Beyond the coins", 11; Part 0.1's two readings, 10; Parts 0.1 and 0.4 openings, 7; Part 0.2 "Typed out", Part 0.3 opening and Deep 9, 6.
   - Promises to cut or keep right there: "So entry 1 of a vector is the one Python calls `[0]`. You will see that in a moment." (Part 0.0, before any code); "Part 0.2 tells you why" (Part 0.1, bold letters); "It will need some care later, when we ask how long a vector is" (Part 0.0, units); "a `for` loop, which we will learn next time" (Deep 4).
   - [ ] (128) Review 2026-11-22: prints in Module 0. A code cell has 1 or 2 prints; with 3 or more, every print carries a label that says what it shows, like `print("3 * 5 is", 3 * 5)`, so a kid can match each output line to its question. Write the rule in AGENTS.md (Style, near "Predict, then run"), and add it to the check of (112) (count `print(` lines per code cell; with 3 or more, each must start with a string). Measured 2026-11-22, Module 0 cells with 3 or more unlabeled prints (12): the calculator cell `081ff076` (4), "Your first vectors" `8c696360` (4), Part 0.1's first move `2acac0f7` (3), Part 0.2's arithmetic `9f164b71` (5), velocity `3310646f` (3), speed and heading `9a2145cc` (3), the length Your turn `11e82372` (3), the $L_p$ functions `73d9c1fb` (3), "What about the size?" `924f6040` (4), closing speed `eba32720` (3), Deep 1 `0daf1e44` (3), Deep 5 `812b9324` (3). Either split such a cell into smaller cells (often better: one prediction each, and room for a **Try it.** of (111)) or label the prints. Do it in the same pass over each part as (113) to (119). Decide whether Modules 1 and later follow the same rule.
+  - [ ] (129) Review 2026-11-22: exercise skeletons keep the label and leave only the value for the kid: `print("3 * 5 is", ???)`. Notes from a quick test (2026-11-22): `???` is not Python, so running the skeleton as it is gives "SyntaxError: invalid syntax", which is a confusing first message for a kid. So:
+    - Every skeleton with `???` is a `%%your_turn` cell (it does not run until changed). `check-your-turn` should fail when `???` appears in a code cell without `%%your_turn`.
+    - `%%your_turn`'s message for a cell that still contains `???` says so: "Replace every ??? with your answer, then run the cell." The fingerprint already tells `???` from an answer (tested).
+    - Builds (`VECDRAW_ALWAYS_RUN=1`) must not run a cell that still contains `???`, or the build fails. Show the skeleton on the site and the answer in the teacher guide; or the magic skips such cells in builds with a note.
+    - If a kid fills in only some of the blanks, the SyntaxError comes back. Optionally the magic catches it and says which line still has `???`.
+    - Considered: `___` (valid Python, gives "NameError: name '___' is not defined") or `...`; `???` reads most clearly as "your answer goes here", so keep it and handle it in the magic.
+    - Write the rule in AGENTS.md next to (128)'s and the "Your turn" rule: label first, `???` for the kid's part.
   - [ ] (111) The convention, in AGENTS.md (Prose, or a new "Doing" subsection) and docs/COURSE_DESIGN.md: an active bit at least every 3 paragraphs in Modules 0 to 2, thinning out later; each takes a minute or two; no "in a moment" or "later" promises a kid must remember. Give the kinds a fixed bold label each, so a check can count them: **Try it.** (a code cell of 1 to 3 lines, often with `%guess_first`), **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the same idea). The label is an invitation, not an order (Prose rule).
   - [ ] (112) A check, `check-active` (in `make check` for Modules 0 to 2, warning only at first): the longest run of markdown paragraphs with no code cell and no active label, per notebook, must be 3 or less; it prints the worst runs, like the measurement above. Tests in `tools/tests/`.
   - [ ] (113) Brainstorm, Module 0 Part 0.0 (the 27-paragraph start). Ideas:
@@ -255,6 +262,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (129): exercise skeletons like print("3 * 5 is", ???)
+*2026-11-22 10:49* planning
+
+The user's review: skeletons keep the print's label and leave ??? for the answer. ??? is a SyntaxError in Python, so such cells must be %%your_turn cells, the magic should explain ??? to the kid, and builds must not run them.
 
 ## (128): 1 or 2 prints per cell, or label them
 *2026-11-22 10:48* planning
