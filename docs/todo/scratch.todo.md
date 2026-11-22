@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (138)
+# Open (139)
 
 <!--
 How this list is organised:
@@ -24,6 +24,7 @@ How this list is organised:
 
 #### Part 0.0: What is a vector?
 
+- [ ] (138) Review 2026-11-22: code comments that name slots use square brackets too, like the prose (AGENTS.md: slot-name lists are written in brackets): `# x, y, z in studs.  y is up.` becomes `# [x, y, z] in studs. y is up.` Found 2026-11-22 in Module 0: `9c4f93a5` and `your-turn-color-cell` (`# red, green, blue` -> `# [red, green, blue]`), `760169e9` (`# pepperoni, mushroom, olive`, `# cups of flour, eggs, cups of milk`), `5bd7009c` (the studs comment), `15a1bb8f` (`# meters, seconds`, and its `# kilometers, minutes`). Leave `# 3 steps east, 4 steps north` (it describes this move, not the slot names). Check Modules 1 to 4 and the teacher guide the same way, and add the rule to AGENTS.md's Symbols bullet on slot-name lists ("in prose, tables, hover hints and code comments").
 - [x] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
 - [x] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
   - Coordinates with one-letter names $(x, y, z)$: the **x-coordinate**, also called the **x-component**.
@@ -283,6 +284,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (138): slot names in code comments get brackets too
+*2026-11-22 10:59* planning
+
+The user's review: "# x, y, z in studs. y is up." should read "# [x, y, z] in studs". Six more Module 0 comments list slots without brackets (listed in the item).
 
 ## (137): Part 0.1's first picture, P and Q too close together
 *2026-11-22 10:55* planning
