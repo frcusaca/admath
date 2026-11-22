@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (130)
+# Open (136)
 
 <!--
 How this list is organised:
@@ -146,6 +146,16 @@ How this list is organised:
   - [ ] (126) Order of work, when this is picked up: (111) and (112) first (the rule and the measuring check), then Module 0 part by part ((113) to (120)), teacher guide (124), then Modules 1 and 2 ((121), (122)).
   - [ ] (127) Fold in with the (79) audit items (99) to (109): several of those pictures (taxi and king, aim ahead, ride along) can be activities too, so do them in the same pass over each part.
 
+## Mastery Coins with a template cell each
+
+- [ ] (130) Review 2026-11-22: give Module 0's Mastery Coins a code cell each, with a template for that problem, so a kid can try or check it right there. Example, M 0.0.7: `draw_digit(___)` then `show()`, and the kid types `[1, 1, 1, 1, 1, 1, 0]` in place of the blank. A more gradual start in the early modules: much scaffolding in Module 0, less in Module 1, little later.
+  - Today (measured 2026-11-22): each part's coins sit in one markdown cell (10 to 12 coins), followed by one "Scratch space" code cell; only 5 coins are marked **(code)** (M 0.0.5, M 0.1.8, M 0.2.10, M 0.5.8, M 0.6.10); the rest are done on paper. Modules 1 to 4 have no Mastery Coins ("Check yourself" lists instead).
+  - [ ] (131) Layout: split each part's coin cell so every coin is its own markdown cell (`#### M 0.0.7` and its problem), followed by its own template code cell. Keep "### Mastery Coins 0.x" and the bronze, silver and gold labels. Check that `check-coins` (which reads the markdown joined together) still passes; teach it, if needed, that a coin's template cell belongs to it. Remove the old per-part "Scratch space" cells once every coin has its own.
+  - [ ] (132) What a template holds, by coin: the vecdraw or NumPy call that fits the problem, with `___` (item (129)) where the kid's answer goes, a label on every print (item (128)), and a reminder comment. Paper coins keep "Do it on paper first" and use the cell to check: for example M 0.2.1, `print("[2, 5] + [4, 1] is", ___)` with a comment "type your paper answer as np.array([...]), then check: print(np.array([2, 5]) + np.array([4, 1]))". Decide per coin; some (explain-in-words coins such as M 0.0.9, M 0.0.10) get a markdown answer cell instead, or no cell.
+  - [ ] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
+  - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
+  - [ ] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
+
 ## Style
 
 ### Prose: read like good English
@@ -265,6 +275,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (130)-(135): a template cell for every Mastery Coin
+*2026-11-22 10:53* planning
+
+The user's review: Module 0's coins should each get a code cell with a template for that problem (M 0.0.7: draw_digit(___)), a gradual start that thins out in later modules. Today each part's coins share one markdown cell and one scratch cell, and only 5 coins are code coins.
 
 ## (129) wording made clearer
 *2026-11-22 10:52* changed
