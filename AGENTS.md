@@ -23,7 +23,8 @@ render to a website and PDFs with Quarto.
    `make strip` removes outputs; never let Quarto execute `notebooks/` in place.
 4. **`python/src/vecdraw/__init__.py` is read by 10-year-olds.** No decorators,
    comprehensions, lambdas or type tricks in the drawing functions; plain loops,
-   plain names, a comment per idea. Don't add `__all__`.
+   plain names, a comment per idea. Don't add `__all__`. This rule is about the
+   library, not the lessons: a lesson may teach lambdas (Module 1 does).
 5. **In the explorer, blue and orange mean only the sign of the inner product.**
 6. **Ask the user first** before pushing, creating or changing remotes, publishing
    anything (site, package), changing licenses, or rewriting pushed history.
@@ -153,8 +154,7 @@ where both meet says which is which.
 | --- | --- | --- |
 | Chapters, sections, subsections: modules, parts, Mastery Coins, Deep End problems, the third number of a `%%your_turn` name | **0** | Module 0; Part 0.0, 0.1, …; M 0.1.0, M 0.1.1, …; Deep 0, Deep 1, …; `%%your_turn 0.2.0` |
 | Python (and NumPy) indexing | **0** | `knight[0]` is the first number; the last of 5 is `knight[4]` |
-| Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} 
-Vert_p$'s $v_1, \dots, v_n$ |
+| Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} \rVert_p$'s $v_1, \dots, v_n$ |
 
 - So entry $i$ is Python's `[i - 1]`, and Python's `[i]` is entry $i + 1$. Say so
   wherever code reaches into a vector that the math names by entries.
@@ -168,6 +168,39 @@ Vert_p$'s $v_1, \dots, v_n$ |
   they switch to 0 is open (scratch list (142)).
 - The lessons are being moved to this (scratch list (142)); until then some
   coins and Deep End problems still count from 1.
+
+### Doing: something to do every few paragraphs
+
+Kids learn by doing, so the lessons never make them read for long (decided 2026-11-22).
+
+- In Modules 0 to 2, an **active bit** comes at least every 3 paragraphs, and after
+  almost every new idea; later modules need fewer. Each takes a minute or two and is
+  about the idea just shown, silly or serious.
+- Each kind has a fixed bold label at the start of its paragraph, so `check-active`
+  can count them: **Try it.** (a code cell of 1 to 3 lines, often `%guess_first`),
+  **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your
+  body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the
+  same idea). "**Your turn.**" and the Mastery Coins count too. The label is an
+  invitation, not an order (Prose).
+- No promises a kid has to hold in their head: not "you will see that in a moment",
+  "Part 0.2 tells you why", "later" or "next time". Show it right there, or leave it out.
+- `check-active` reports reading runs longer than 3 paragraphs in Modules 0 to 2
+  (the Deep End is not counted); it only warns for now.
+- **Prints.** A code cell has 1 or 2 prints. With 3 or more, every print starts with
+  a label that says what it shows, `print("3 * 5 is", 3 * 5)`, so a kid can match
+  each output line to its question. Often it is better to split the cell (one
+  prediction each). `check-active` fails on unlabeled prints in the modules listed
+  in its `STRICT_PRINTS` (each module joins once it is done) and warns elsewhere.
+- **The blank, `___`.** An exercise's skeleton keeps the print's label and leaves
+  `___` (three underscores) where the kid's answer goes:
+  `print("3 * 5 is", ___)   # fill in the blank: 3 * 5`, with a first line
+  `# Fill in every ___ before you run this cell.` The setup cell defines `___`
+  (`vecdraw/_blank.py`): an unfilled cell runs and prints "(This is an empty blank.
+  Find the ___ in your code, delete it, and type your answer in its place.)", and
+  every vecdraw function answers it the same way. Put `___` where a whole answer
+  goes, not inside a longer expression. `check-your-turn` allows it only in an
+  exercise's cell (after a "Your turn", a **Try it.** or a coin, or in a
+  `%%your_turn` cell); the answers live in the teacher guide.
 
 ### Prose
 
@@ -252,7 +285,7 @@ hover version. Don't put `"` inside the note.
 | `make help` | List the targets. |
 
 `make check` runs, in order: `check-copyright`, `check-agents`, `check-gitignore`,
-`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-latex`,
+`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-active`, `check-latex`,
 `check-static`, `test-python`, `test-tools`, `test-explorer`, `test-e2e`,
 `site`, `teacher`, `test-site`, then `check-clean` again. Other targets:
 `setup-python`, `setup-node`, `setup-quarto`, `audit` (= `check-security`).
@@ -331,7 +364,8 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages and turn hover hints into footnotes. | `stage` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
-| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes. | `check-your-turn` |
+| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
+| `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict). | `check-latex` |
 | `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`). | `sync-setup`, `check-setup` |
 | `copyright.py` | Copyright + SPDX license line in every file; syncs license copies with `course.toml`. | `copyright`, `check-copyright` |

@@ -139,6 +139,52 @@ class TestYourTurn:
         ))
         assert run(course, "check_your_turn.py").returncode == 0
 
+    def test_a_blank_only_in_an_exercise(self, course):
+        write(course, "03_lesson.ipynb", notebook(
+            ("markdown", "**Your turn.** Fill it in."), ("code", 'print("3 * 5 is", ___)'),
+            ("markdown", "**Try it.** One line."), ("code", "print(___)"),
+            ("markdown", "#### M 3.1.0\n\nA coin."), ("code", "x = ___"),
+            ("code", "%%your_turn 3.1.0\ny = ___"),
+            ("code", 'print("a string with ___ is fine")'),
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 0, result.stderr
+
+    def test_fails_on_a_blank_in_an_example(self, course):
+        write(course, "03_lesson.ipynb", notebook(("markdown", "An example."), ("code", "print(___)")))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 1
+        assert "has a blank ___ but is not an exercise" in result.stderr
+
+
+class TestActive:
+    def test_reports_a_long_reading_run_and_strict_fails(self, course):
+        write(course, "01_lesson.ipynb", notebook(
+            ("markdown", "One.\n\nTwo.\n\n## A heading\n\nThree.\n\nFour."),
+            ("code", "x = 1"),
+            ("markdown", "One.\n\n**Try it.** Go.\n\nTwo.\n\nThree.\n\n---\n\n$$x$$"),
+        ))
+        result = run(course, "check_active.py")
+        assert result.returncode == 0
+        assert "1 reading runs longer than 3 paragraphs (4 at c0)" in result.stdout
+        assert run(course, "check_active.py", "--strict").returncode == 1
+
+    def test_the_deep_end_and_other_modules_are_not_counted(self, course):
+        write(course, "01_lesson.ipynb", notebook(("markdown", "# The Deep End\n\na\n\nb\n\nc\n\nd\n\ne")))
+        write(course, "05_lesson.ipynb", notebook(("markdown", "a\n\nb\n\nc\n\nd\n\ne")))
+        result = run(course, "check_active.py", "--strict")
+        assert result.returncode == 0, result.stderr
+
+    def test_prints_need_labels_from_three_on(self, course, monkeypatch):
+        write(course, "01_lesson.ipynb", notebook(
+            ("code", "print(1)\nprint(2)"),
+            ("code", 'print("a is", 1)\nprint(f"b is {2}")\nprint("c is", 3)'),
+            ("code", 'print("a is", 1)\nprint(2)\nprint("c is", 3)'),
+        ))
+        result = run(course, "check_active.py")
+        assert "cell c2 has 3 prints, 1 without a label" in result.stdout + result.stderr
+        assert "c0" not in result.stdout + result.stderr and "c1 has" not in result.stdout + result.stderr
+
 
 class TestClean:
     def test_fails_on_outputs_and_fix_removes_them(self, course):

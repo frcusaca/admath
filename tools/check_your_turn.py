@@ -12,6 +12,10 @@ In each student notebook:
   no two cells in a notebook share a name.
 - "Run all" skips an unchanged %%your_turn cell. So a later cell must not use
   a name that only such a cell makes; it would fail with NameError.
+- The blank ___ (an exercise's place for the answer) appears only in an
+  exercise's cell: a %%your_turn cell, or a code cell right after a markdown
+  cell with a "Your turn", a **Try it.** or a Mastery Coin heading. An example
+  never ships with a blank.
 """
 import ast
 import re
@@ -22,6 +26,7 @@ from nbutil import fail, load, module_number, student_notebooks, text
 YOUR_TURN_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b", re.MULTILINE)
 MAGIC_LINE = re.compile(r"^%%your_turn\b(.*)$")
 NAME = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
+EXERCISE_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b|\*\*Try it\.\*\*|^#### M \d+\.\d+\.\d+", re.MULTILINE)
 
 
 def python_only(code):
@@ -79,6 +84,12 @@ def check(path):
             continue
         lines = source.splitlines()
         magic = MAGIC_LINE.match(lines[0]) if lines else None
+        before = cells[i - 1] if i > 0 else None
+        is_exercise = magic or (before is not None and before["cell_type"] == "markdown"
+                                and EXERCISE_TEXT.search(text(before)))
+        if "___" in names_used(source) and not is_exercise:
+            problems.append(f"{path.name}: cell {cell.get('id')} has a blank ___ but is not an exercise's cell "
+                            "(after a Your turn, a Try it or a coin, or a %%your_turn cell)")
         if magic:
             name = magic.group(1).strip().strip("\"'")
             shape = NAME.match(name)

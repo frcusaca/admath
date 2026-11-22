@@ -124,8 +124,8 @@ How this list is organised:
     - A check (with (112)): every `___` in a code cell sits in a cell that follows a "Your turn" (or carries `%%your_turn`), so an example never ships with a blank. The site shows the skeleton's reminder (builds run it); answers live in the teacher guide.
     - "About this notebook" introduces the blank once, next to the magic commands ("Try it: run `print(___)`").
     - Write the rule in AGENTS.md next to (128)'s and the "Your turn" rule: label first, `___` for the kid's part.
-  - [ ] (111) The convention, in AGENTS.md (Prose, or a new "Doing" subsection) and docs/COURSE_DESIGN.md: an active bit at least every 3 paragraphs in Modules 0 to 2, thinning out later; each takes a minute or two; no "in a moment" or "later" promises a kid must remember. Give the kinds a fixed bold label each, so a check can count them: **Try it.** (a code cell of 1 to 3 lines, often with `%guess_first`), **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the same idea). The label is an invitation, not an order (Prose rule).
-  - [ ] (112) A check, `check-active` (in `make check` for Modules 0 to 2, warning only at first): the longest run of markdown paragraphs with no code cell and no active label, per notebook, must be 3 or less; it prints the worst runs, like the measurement above. Tests in `tools/tests/`.
+  - [x] (111) The convention, in AGENTS.md (Prose, or a new "Doing" subsection) and docs/COURSE_DESIGN.md: an active bit at least every 3 paragraphs in Modules 0 to 2, thinning out later; each takes a minute or two; no "in a moment" or "later" promises a kid must remember. Give the kinds a fixed bold label each, so a check can count them: **Try it.** (a code cell of 1 to 3 lines, often with `%guess_first`), **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the same idea). The label is an invitation, not an order (Prose rule).
+  - [x] (112) A check, `check-active` (in `make check` for Modules 0 to 2, warning only at first): the longest run of markdown paragraphs with no code cell and no active label, per notebook, must be 3 or less; it prints the worst runs, like the measurement above. Tests in `tools/tests/`.
   - [ ] (113) Brainstorm, Module 0 Part 0.0 (the 27-paragraph start). Ideas:
     - After the Knight: **With a partner.** Make a 3-slot vector about yourself, such as [number of pets, favourite number, hours of sleep]. Say only the numbers; your partner guesses what each slot means.
     - After the table of examples: **On paper.** Spot the vector: circle the lists where adding slot by slot means something (two shopping lists, two phone numbers, two jersey numbers, two pizza orders).
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (111), (112), and the rules of (128), (129): Doing, labeled prints, the blank
+*2026-11-22 11:34* changed
+
+AGENTS.md has a new Style subsection, Doing: an active bit every 3 paragraphs in Modules 0 to 2 with fixed labels (Try it, On paper, Stand up, With a partner, Silly time), no promises of later, prints labeled from three on, and the blank ___ for skeletons. New tools/check_active.py (make check-active, in make check): reading runs longer than 3 paragraphs warn (--strict fails; the Deep End is not counted), unlabeled prints fail in the modules listed in STRICT_PRINTS (none yet; each joins once done) and warn elsewhere. check-your-turn now fails on a ___ outside an exercise's cell. Tests. Rule 4 now says it is about the library, not the lessons. Also fixed a broken \\rVert in the counting table. Module 0's measurement today: 15 runs, the longest 29 paragraphs (Part 0.0's start); 12 unlabeled print cells.
 
 ## (141): draw_arrow(start, end)
 *2026-11-22 11:32* done

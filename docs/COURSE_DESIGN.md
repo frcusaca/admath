@@ -130,6 +130,9 @@ come first, and only then "The name for this" gives the word *linear combination
       that kids can run without reading all of it (Deep 9's setup cell).
 - [ ] A first naive attempt that works, or fails in an interesting way.
 - [ ] Prompts that ask for predictions and experiments, in order of difficulty.
+- [ ] Something to do at least every 3 paragraphs in Modules 0 to 2, with the
+      labels of `AGENTS.md`, "Doing" (**Try it.**, **On paper.**, **Stand up.**,
+      **With a partner.**, **Silly time.**), and no promises of "later".
 - [ ] The question stated in words before any formula.
 - [ ] A stub for the kid to finish (`# finish me`) with test cases that show
       where two answers differ (Deep 10's five cases: square and circle disagree
