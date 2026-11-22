@@ -125,10 +125,7 @@ convention, add it here in the same commit.
 
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
-- Counting starts at 0: chapters are 00, 01, …, parts are 0.0, 0.1, …, and Python's
-  first slot is `[0]`. The one exception is **entries**, which count from 1 as
-  mathematicians do: entry 1 is Python's `[0]`, and $v_1$ is the first number of
-  $\mathbf{v}$. Make the switch obvious wherever both meet (the memory hook above).
+- Counting: see "Counting from 0, counting from 1" below. It matters.
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
   `#### M 0.3.1` with the problem below it (`check-coins` enforces the shape).
 - Extra material that is not on the coin track goes in a
@@ -144,6 +141,33 @@ convention, add it here in the same commit.
   kid's workspace, never an instruction to edit an example further up. In
   Modules 0 and 1 that cell starts as a copy of the example (the seven-segment
   cell already draws a 7 to change into a 4); later, a skeleton with `# change me` marks.
+
+### Counting from 0, counting from 1
+
+The course counts in **two** ways, and kids must always know which one is in
+play (decided 2026-11-22). Make a big deal of it: in the lessons it has its own
+section with exercises early in Module 0 (scratch list (143)), and every place
+where both meet says which is which.
+
+| What | Counts from | Examples |
+| --- | --- | --- |
+| Chapters, sections, subsections: modules, parts, Mastery Coins, Deep End problems, the third number of a `%%your_turn` name | **0** | Module 0; Part 0.0, 0.1, …; M 0.1.0, M 0.1.1, …; Deep 0, Deep 1, …; `%%your_turn 0.2.0` |
+| Python (and NumPy) indexing | **0** | `knight[0]` is the first number; the last of 5 is `knight[4]` |
+| Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} 
+Vert_p$'s $v_1, \dots, v_n$ |
+
+- So entry $i$ is Python's `[i - 1]`, and Python's `[i]` is entry $i + 1$. Say so
+  wherever code reaches into a vector that the math names by entries.
+- In Module 0's counting section (the one subsection that hammers this in),
+  convert only with real small numbers, never a letter: $v_1$ is `v[0]`, $v_2$ is
+  `v[1]`, $v_3$ is `v[2]`, and back (`v[2]` is $v_3$), drilled until it is easy.
+  Elsewhere, letters are fine (Part 0.4's $a_1 b_1 + \dots + a_k b_k$).
+- The memory hook for kids: "If we say *Part* (or chapter, section, coin), that is
+  counting from 0. If we say *entry*, that is counting from 1. Python counts from 0."
+- Numbered list items (1., 2., 3.) are ordinary lists, not sections. Whether
+  they switch to 0 is open (scratch list (142)).
+- The lessons are being moved to this (scratch list (142)); until then some
+  coins and Deep End problems still count from 1.
 
 ### Prose
 

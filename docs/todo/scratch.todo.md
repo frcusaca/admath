@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (143)
+# Open (150)
 
 <!--
 How this list is organised:
@@ -29,6 +29,20 @@ How this list is organised:
   - Tension to resolve in the wording: Part 0.0 says a list earns the name **vector** only when adding two of them slot by slot means something, and two name lists cannot be added. Options: (a) call it a **name vector** anyway and say so in one sentence, as a small puzzle for kids ("Is a name vector really a vector? Try adding two of them."); (b) call it a **name list** or **slot names**, which keeps the definition clean; (c) use the machine-learning words the kids' ML class uses: **feature names**, or **column names** for a table of vectors (the "column name vector" fits a table whose rows are vectors, as in later modules and in pandas). Recommendation: (a) with (c) mentioned once, since the puzzle teaches the definition. Ask the user.
   - Code: a name vector in Python is a plain list of strings, `knight_names = ["strength", "stealth", "armor", "magic", "luck"]`; `knight_names[0]` gives the name of entry 1, a nice **Try it.** next to `knight[0]` (ties to (113)).
   - AGENTS.md's Words table: add the row once decided.
+- [ ] (143) Review 2026-11-22: a section of its own early in Module 0, "Counting from 0, counting from 1", that makes a big deal of the three kinds of counting (AGENTS.md has the table): chapters, sections and subsections count from 0 (Module 0, Part 0.0, coin M 0.1.0, Deep 0); Python's indexing counts from 0 (`knight[0]`); math entries and subscripts count from 1 (entry 1, $v_1$). Place it right after "Position names: reaching into vectors" and the first `knight[...]` cell, so kids have a vector and Python indexing in hand; the memory hook goes here. About 10 exercises, mixed kinds ((111)'s labels), easy first:
+  1. **On paper.** The Knight is $[9, 3, 8, 1, 5]$. What is entry 1? What is `knight[1]`? (9, then 3: not the same!)
+  2. **Try it.** `%guess_first knight[0]`, then `%guess_first knight[4]`: which entries are they?
+  3. **On paper.** Fill in a table for a 5-slot vector: entry 1 to 5 in one row, the Python index under each (0 to 4).
+  4. **Try it.** `len(knight)` is 5. What is the last Python index? What is the last entry's number? Check with `knight[len(knight) - 1]`.
+  5. **Try it.** Run `knight[5]` and read the error (IndexError): why is there no `knight[5]`? (A kind note before it: errors are fine here.)
+  6. **On paper.** The trap: for $\mathbf{v} = [7, -2, 5]$, what is $v_2$? What is `v[2]`? (-2, then 5.)
+  7. **With a partner.** Speed round: one says "entry 3", the other answers "index 2"; then swap, "index 0", "entry 1".
+  8. **On paper.** Module 0 has Parts 0.0 to 0.6. How many parts is that? (7: the fence-post puzzle.) Which is the second part?
+  9. **Silly time.** Lifts: in many countries the ground floor is floor 0, in others it is floor 1. Which floor counting do the parts of this course use? And how old is a baby in its "first year"? (0: ages count from 0 too.)
+  10. **Try it.** Fix the bug: `print("strength is", knight[1])` prints the stealth. Make it print the strength. (A `___` skeleton, item (129).)
+  - Reinforce the conversion both ways with real small numbers, never a letter: $v_1$ is `v[0]`, $v_2$ is `v[1]`, $v_3$ is `v[2]`; and `v[0]` is $v_1$, `v[2]` is $v_3$ (user, 2026-11-22). Kids should be able to do it in their heads, very easily. So most of the 10 exercises are drills of exactly this, in both directions, with numerals 1, 2, 3 (at most 5): "Write $v_3$ in Python." "Which entry is `v[1]`, as math?" A small two-column table on paper ($v_1$ | `v[0]`, ...) that kids fill in, then a **Try it.** that checks it with `print("v_2 is", v[1])`. This numerals-only rule is for this subsection only (user, 2026-11-22); elsewhere letters are fine. The general rule "$v_i$ is `v[i - 1]`" goes in the teacher guide.
+  - Then: Mastery Coins for the section (bronze: index to entry and back; silver: the trap; gold: write `entry(v, i)` that returns entry $i$ using Python's `[i - 1]`), with template cells ((130)). Teacher guide notes and answers; "Check the key" entries.
+  - Do it after, or together with, the renumbering of (142), so the section's own examples (coin names, Deep numbers) already count from 0.
 - [x] (62) Review 2026-11-20. Reword the definition: "A vector is a list of numbers in which each slot always means the same thing" suggests that a different number changes the meaning. Better: "each slot is always a number about the same thing". Then elaborate: the first number of a Knight vector is always its strength. It could be big (100), small (0.1), or even nonsense (-1); it is up to us to put useful data into vectors and to read their values sensibly. Space it out, or show the example as a small table with an extra column of notes, if that reads more clearly. Teacher guide 00, Part 0.0's "The idea", to match.
 - [x] (63) Review 2026-11-20. Replace "### The order is a promise" (confusing) with "### Position names: reaching into vectors": how we name the positions in a vector.
   - Coordinates with one-letter names $(x, y, z)$: the **x-coordinate**, also called the **x-component**.
@@ -170,7 +184,12 @@ How this list is organised:
     ```
     (The user wrote "The time is at:"; read as "The tip is at:".) Module 0 is a first tutorial on many skills at once (Python, NumPy, drawing, vectors), so its templates are the most complete in the course: they show the call, and the kid fills in numbers (ties to (133)).
     - [ ] (141) The from-point, to-point form does not exist yet: `draw_vector(v, start=P)` takes a move and a start. Add `draw_arrow(start, end, label=None, ...)` (or `draw_vector(v, start=P, end=Q)`; decide) to vecdraw, in plain kid-readable code (rule 4), with a test; it draws the move `end - start` from `start`, and gives back the tip like `draw_vector` does. Also answers a blank kindly (136). Use it where a lesson thinks in points (Part 0.1's car and station, house and school).
-    - [ ] (142) The user wrote "M0.1.1 to be M0.1.0 [sic]": number the coins from 0, like parts (M 0.1.0, M 0.1.1, ...)? Decide. For: matches "counting starts at 0" for everything except entries (the memory hook in AGENTS.md). Against: it renames all 73 coins (rule 1: ids change only when asked), the teacher guide's key and "Check the key", the bronze/silver/gold ranges ("coins 1 to 5 are bronze" becomes "0 to 4"), and every reference to a coin ("M 0.2.11", "M 0.4.6", "the coin M 0.2.12"). If yes, do it in one commit with a script, and have `check-coins` enforce numbering from 0. Ask the user.
+    - [ ] (142) Decided 2026-11-22 (user): chapters, sections and subsections all count from 0, so coins do too: M 0.1.1 becomes M 0.1.0. AGENTS.md's "Counting starts at 0" now says so. Scope, to do in one scripted pass with `check-coins` and `check-your-turn` enforcing the new numbering:
+      - Mastery Coins: all 73 in Module 0, renumbered from 0 within each part; the teacher guide's answer key and "Check the key"; every mention ("M 0.2.11", "the coin M 0.2.12", "M 0.4.6"); the bronze/silver/gold ranges ("Coins 1 to 5 are bronze" becomes "Coins 0 to 4"); scratch items that name coins.
+      - The Deep End: Deep 1 to Deep 10 become Deep 0 to Deep 9 in Module 0 (and Deep 1 to 5 or 6 in Modules 1 to 4), with every cross-reference ("Deep 4 tested this", "In Deep 9", "see Deep 8") and the teacher guide's Deep End table.
+      - `%%your_turn` names: the third number counts from 0 (`0.2.1` becomes `0.2.0`; four cells in Module 0 today), and the docs that show examples (AGENTS.md, `_predict.py`'s docstring, tests).
+      - Open: numbered list items inside a problem (questions 1., 2., 3. of a Deep problem, the proficiency check's six questions, "Check yourself" lists) are lists, not sections. Keep them counting from 1 (Markdown numbers lists from 1), or switch them too? Ask the user.
+      - Scratch-list ids already count from 0.
   - [ ] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
     - Test with `is`: the blank is one object (a sentinel), so `if value is BLANK:` is exact. It must also catch a blank inside a list or array, such as `draw_digit([1, 1, ___, 0, 0, 0, 0])` or `np.array([___, 4])` (an array of objects): a plain loop over the entries, checking each with `is`.
     - Where the sentinel lives: in vecdraw itself (for example `python/src/vecdraw/_blank.py`, private so `import *` does not copy it), so `__init__.py` can import it; the magics extension (`_predict.py`) pushes that same object into the notebook as `___`. One object, so `is` works everywhere.
@@ -178,6 +197,30 @@ How this list is organised:
     - NumPy and plain Python cannot be taught this, so the blank's own operators (`___ + 1`, `2 * ___`, `np.dot(___, b)` through `__array__`) print or raise the same short message where possible; test which ones can.
     - Tests in `python/tests/`: each function given `___`, and a list containing it, prints the reminder and does not raise; the reminder text is the same everywhere (one constant).
 
+
+## Modules 1 to 4: review points
+
+- [ ] (144) Review 2026-11-22: Module 1, Part 1.5 says "Tiny leftovers like `0.0000000001` are just the computer rounding", but the kid never sees one. Tested 2026-11-22: with $\mathbf{a} = [1, 2]$, $\mathbf{b} = [3, 1]$, `-0.2 * a + 0.4 * b` is really `[1.0000000000000002, 0.0]`, but NumPy prints only about 8 significant digits, so it shows `[1. 0.]`; `0.1 * a + 0.3 * b` is `[0.9999999999999999, 0.5]` and prints `[1.  0.5]`. Fix: show the leftover on purpose, with a short explanation of what printing does, e.g. `print(trip.tolist())` (plain Python shows every digit) or `np.set_printoptions(precision=17)`; pick amounts that do leave a leftover; then say why `np.isclose` is the right test (Module 0, Deep 5 has the same idea: tie them together).
+- [ ] (145) Review 2026-11-22: the "Check yourself" lists at the end of Modules 1 to 4 (the user likes them, though they were not asked for: they came with the starter notebooks) get a clear, unique id per question, like the Mastery Coins, so kids write the id next to each answer and a teacher can check what they wrote. The user suggested `CYP1.1.1` ("Check Yourself, Part 1.1.1"). To decide:
+  - The exact shape. Each list sits at the end of a module, not in a part; and sections count from 0. Options: `CY 1.0` to `CY 1.3` (module, question, counting from 0, with a space like `M 0.4.10`); or move each question next to the part it checks and use `CY 1.2.0` (module, part, question).
+  - Each question as its own `#### CY 1.0` heading with the problem below, like coins; the section asks "Write the id, such as CY 1.0, next to each answer."
+  - Answers: Modules 1 to 4 have no teacher guide yet; put the answers where the guides will be, and add a check like `check-coins` (every id unique, and answered once a guide exists).
+  - AGENTS.md: the id shape next to the Mastery Coins rule.
+- [ ] (146) Review 2026-11-22: the user asked whether Module 1's warm-up is LaTeX. It is (converted 2026-11-20, commit 2e86980): `$3[2, -1] + 2[1, 4]$`, `$\lVert [8, 6] \rVert$`, `$\langle [2, -1], [3, 6] \rangle$`. Text copied from the rendered page comes out one character per line, followed by a second plain copy: that is KaTeX's hidden MathML (for screen readers) being copied along with the visible math, not a sign that the source is wrong. Nothing to change; close after the user confirms.
+
+- [ ] (149) Review 2026-11-22: introduce **lambda notation** somewhere in Module 1 (early, before the linear combinations get wordy), and take the space and time to do it well, with a dozen or two exercises and examples.
+  - A short blurb on lambda calculus: a way to write a rule as a thing of its own. $f = \lambda x.\, 2x$ means "$f$ takes a number $x$ and gives back $2x$", so $f(1)$ is $2$ (Python: `f(1)` outputs `2`). A little history in one or two sentences (Alonzo Church, the 1930s; it is where Python's `lambda` gets its name).
+  - Three ways to write the same rule, side by side, for a few examples ($\lambda x.\, 2x$; $\lambda x.\, x + 3$; $\lambda x.\, x^2$; $\lambda (c, d).\, c\mathbf{a} + d\mathbf{b}$): math, `f = lambda x: 2 * x`, and the `def` form (`def f(x):` / `return 2 * x`).
+  - Then use it to cut words from the linear combinations: $\text{trip} = \lambda (c, d).\, c\mathbf{a} + d\mathbf{b}$, so "where do 2 minutes of mode $\mathbf{a}$ and 1 of mode $\mathbf{b}$ take you?" is just $\text{trip}(2, 1)$, in math and in code (`trip = lambda c, d: c * a + d * b`). Module 3's `trip(c, d, e)` "Your turn" and Module 4's `address` can point back to it.
+  - A dozen or two exercises, easy to harder, mixed kinds ((111)'s labels): evaluate by hand ($f(3)$ for $f = \lambda x.\, 2x$); match each lambda to its `def`; write the lambda for "add 5", "double then add 1"; **Try it.** cells with `%guess_first f(4)` and `___` skeletons ((129)); a vector-valued one ($\lambda t.\, t[1, 2]$, then $g(3)$); two inputs ($\lambda (x, y).\, x + 2y$); composing two lambdas ($f(g(2))$); a **Silly time.** machine that eats a number and spits out its double, drawn as a box; the linear-combination `trip` with a few minute amounts, drawn with `draw_path`; finding $c$ and $d$ so that $\text{trip}(c, d)$ hits a charger.
+  - Style: math in LaTeX ($\lambda x.\, 2x$ renders fine in KaTeX); "Predict, then run" before each code cell; labeled prints when a cell has 3 or more ((128)). In Python, a lambda body is one expression; say so where a kid would try to put a `print` or two lines inside.
+  - AGENTS.md rule 4 forbids lambdas in `python/src/vecdraw/__init__.py` (the library kids read); that rule is about the library, not the lessons. Say so explicitly in rule 4 when this lands, so no one reads it as "no lambdas anywhere".
+  - Where exactly: probably a new part early in Module 1 (after "Two drive modes", before "Reach the charger"), which shifts the part numbers after it (Parts count from 0; update cross-references such as "Part 1.5 of Module 1"). Decide with the user.
+
+## Tooling
+
+- [ ] (147) Review 2026-11-22: a live preview that refreshes when an agent (or anyone) edits a notebook. Today `make preview` stages once (`.build/site/`) and runs `quarto preview` on the staged copy, so edits in `notebooks/` do not reach it until `make stage` runs again; and `make check` stages into the same `.build/site/`, so the two collide (it happened 2026-11-22: a running preview and a `make check` broke each other's build). Plan: `make preview-watch` that stages into its own folder (`.build/preview/`), runs `quarto preview` there, and watches `notebooks/` (and the `.qmd` pages, vecdraw): when a file changes, it re-stages just that notebook (execute it, copy it in), and Quarto's preview reloads the browser. No watcher tool is installed (no entr, watchexec, inotifywait); a small standard-library polling loop (file times every second or two) in `tools/` is enough. Tests; AGENTS.md map and Commands.
+- [ ] (148) Review 2026-11-22: a way for kids to work in Colab and keep their work (a subagent is researching it, 2026-11-22). Today the notebooks open from the course links as read-only GitHub copies; the lessons say "File, then Save a copy in Drive". Outcome: a short design with options (the link that opens a copy, a "save my work" helper, Drive, downloads), a recommendation, and a prototype if cheap; then decisions for the user.
 
 ## Style
 
@@ -298,6 +341,26 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (149): lambda notation in Module 1, with a dozen or two exercises
+*2026-11-22 11:15* planning
+
+The user: introduce lambda notation in Module 1 (a short blurb on lambda calculus, f = lambda x. 2x, the def form of a few examples), take the space to do it well with a dozen or two exercises, and use it to shorten the linear combinations (trip = lambda (c, d). c a + d b).
+
+## (144)-(148): review points on Modules 1 to 4, preview and Colab
+*2026-11-22 11:12* planning
+
+Part 1.5's rounding leftover never prints (NumPy shows 8 digits; tested); "Check yourself" questions get ids like the coins; Module 1's warm-up is LaTeX (the odd paste is KaTeX's hidden MathML); a live preview that re-stages on edits and does not share .build/site with make check; a subagent researches how kids can work and save in Colab.
+
+## (143): a section on counting from 0 and from 1, with 10 exercises
+*2026-11-22 11:05* planning
+
+The user: make a big deal, in its own section, that chapters, sections and subsections count from 0, Python indexing counts from 0, and math entries count from 1, with about 10 exercises early in Module 0. AGENTS.md now has its own "Counting from 0, counting from 1" section with the table and the memory hook.
+
+## (142) decided: chapters, sections and subsections count from 0
+*2026-11-22 11:03* changed
+
+The user: chapters, sections and subsections are 0-based. So coins count from 0 (M 0.1.0), Deep problems too (Deep 0), and the third number of %%your_turn names. AGENTS.md's counting rule updated now; the lessons follow in one scripted pass. Open: numbered questions inside a problem.
 
 ## (140)-(142): M 0.1.1 as the model coin template; draw_arrow; coins from 0?
 *2026-11-22 11:02* planning
