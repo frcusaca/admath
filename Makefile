@@ -28,7 +28,7 @@ STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
-        explorer test test-python test-tools test-explorer test-e2e test-site \
+        explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
         notebooks check-static check-clean check-setup check-coins check-your-turn check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
         stage site teacher pdf preview preview-teacher colab sync-setup strip check clean distclean
 
@@ -59,13 +59,16 @@ explorer: ## Typecheck and build the explorer (standalone HTML, ES module, IIFE 
 
 # ---- tests ---------------------------------------------------------------
 
-test: test-python test-tools test-explorer test-e2e ## All unit and browser tests
+test: test-python test-tools test-live-preview test-explorer test-e2e ## All unit and browser tests
 
 test-python: ## pytest for the vecdraw package
 	$(PY) -m pytest -q python
 
 test-tools: ## pytest for the check scripts (each check must fail when it should)
 	$(PY) -m pytest -q tools/tests
+
+test-live-preview: ## pytest for notebook-live-preview (the tool behind `make preview-watch`)
+	$(PY) -m pytest -q notebook-live-preview/tests
 
 test-explorer: ## Vitest unit tests for the explorer's math and state
 	$(NPM) run test -w explorer
@@ -168,7 +171,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
 	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-active check-latex
 	@$(MAKE) check-static
-	@$(MAKE) test-python test-tools test-explorer test-e2e
+	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher
 	@$(MAKE) test-site
 	@$(MAKE) check-clean

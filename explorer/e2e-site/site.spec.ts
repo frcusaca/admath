@@ -18,11 +18,12 @@ test("no teacher guide is published with the student site", () => {
   expect(existsSync(join(site, "notebooks/00_teacher_guide.pdf"))).toBe(false);
 });
 
-test("nothing from docs/, inputs/ or notebook-i18n/ (plans, design notes, todo lists, notes) is published on either site", () => {
+test("nothing from docs/, inputs/, notebook-i18n/ or notebook-live-preview/ (plans, design notes, todo lists, notes) is published on either site", () => {
   for (const dir of [site, resolve(import.meta.dirname, "../../_site-teacher")]) {
     expect(existsSync(join(dir, "docs"))).toBe(false);
     expect(existsSync(join(dir, "inputs"))).toBe(false);
     expect(existsSync(join(dir, "notebook-i18n"))).toBe(false);
+    expect(existsSync(join(dir, "notebook-live-preview"))).toBe(false);
     const leaked = htmlFiles(dir).filter((f) => /todo|COURSE_DESIGN|PLAN/i.test(f.slice(dir.length)));
     expect(leaked).toEqual([]);
   }

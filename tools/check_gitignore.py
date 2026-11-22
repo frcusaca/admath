@@ -33,7 +33,8 @@ JUNK = [
     "node_modules/vite/package.json", "explorer/node_modules/x", "explorer/dist/lib/angle-explorer.js",
     "explorer/test-results/x.png", "explorer/playwright-report/index.html",
     # Quarto, LaTeX, the site and the bundles
-    "_site/index.html", "_site-teacher/index.html", ".build/site/_quarto.yml", ".quarto/x",
+    "_site/index.html", "_site-teacher/index.html", ".build/site/_quarto.yml",
+    ".build/preview/_quarto.yml", ".build/preview.work/state.json", ".build/preview-teacher/notebooks/x.ipynb", ".quarto/x",
     "index.quarto_ipynb", "notebooks/00_x.quarto_ipynb", "angle-explorer.tex", "angle-explorer.log",
     "notebooks/00_teacher_guide.tex", "_freeze/x", "dist/colab/admath-notebooks.zip",
     # this project's tools
@@ -49,6 +50,8 @@ SOURCE = [
     "python/tests/test_drawing.py", "python/pyproject.toml", "python/LICENSE.md",
     "explorer/src/lib/util.ts", "explorer/src/build/x.ts", "explorer/e2e/new.spec.ts", "explorer/reference/x.html",
     "tools/lib/x.py", "tools/build_site.py", "tools/stage_site.py", "docs/var/notes.md", "docs/parts/x.md", "inputs/2026/11/20/notes.md", "notebook-i18n/README.md", "notebook-i18n/docs/x.md",
+    "notebook-live-preview/README.md", "notebook-live-preview/docs/design.md",
+    "notebook-live-preview/src/notebook_live_preview/changes.py", "notebook-live-preview/tests/test_changes.py", "tools/live_preview.toml",
     "LICENSES/CC-BY-NC-SA-4.0.txt", "requirements.txt", "package-lock.json", ".nvmrc", "course.toml",
     "_quarto.yml", "_quarto-student.yml", "index.qmd", "Makefile", ".gitignore",
 ]

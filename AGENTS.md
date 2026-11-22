@@ -292,7 +292,7 @@ hover version. Don't put `"` inside the note.
 | --- | --- |
 | `make setup` | Create `.venv/`, `node_modules/`, `.tools/` (Quarto, TinyTeX) and build the explorer. Idempotent. |
 | `make check` | **Everything that can fail.** Run before every commit (~80 s, needs Chrome). |
-| `make test` | Unit and browser tests only: `test-python`, `test-tools`, `test-explorer`, `test-e2e`. |
+| `make test` | Unit and browser tests only: `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`. |
 | `make explorer` | Typecheck and build the explorer; copies the IIFE into `python/`. |
 | `make notebooks` | Execute every notebook (nothing written back). |
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
@@ -307,7 +307,7 @@ hover version. Don't put `"` inside the note.
 
 `make check` runs, in order: `check-copyright`, `check-agents`, `check-gitignore`,
 `check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-active`, `check-latex`,
-`check-static`, `test-python`, `test-tools`, `test-explorer`, `test-e2e`,
+`check-static`, `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`,
 `site`, `teacher`, `test-site`, then `check-clean` again. Other targets:
 `setup-python`, `setup-node`, `setup-quarto`, `audit` (= `check-security`).
 
@@ -325,6 +325,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
 | `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept by the todo skill's format: `# Open (next id)` and a prepend-only `# Log`. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
+| `notebook-live-preview/` | A live `quarto preview` for projects whose notebooks stay output-free (generic, not course-specific): package in `src/notebook_live_preview/`, tests in `tests/`, `README.md`, and `docs/` (specification, use cases, design with the Quarto experiments, execution plan, a drafted, **unposted** Quarto feature request). The course's settings are `tools/live_preview.toml`. Internal like `docs/`: never published (a site test checks). |
 | `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
 | `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`). Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
 | `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
@@ -466,7 +467,13 @@ planned, not built yet (scratch list).
 ## Gotchas (learned the hard way)
 
 - **Quarto writes outputs back into an `.ipynb` it executes.** Hence the staging;
-  don't add `execute: enabled: true` to `_quarto.yml`.
+  don't add `execute: enabled: true` to `_quarto.yml`. No option avoids it
+  (`freeze`, `cache`, `--output-dir` were tried, 2026-11-22; see
+  `notebook-live-preview/docs/design.md`, experiments A and D).
+- **`quarto preview` misses files that change during its first render,** before
+  it prints "Watching files for changes"; fetching the page does not help,
+  touching the file does. `notebook-live-preview` touches what it staged once
+  that line appears (design.md, experiment E).
 - **`MPLBACKEND=Agg` must not reach notebook kernels.** The Makefile exports it
   (no plot windows for tests and tools), but a kernel that inherits it never
   turns on the inline backend: `plt.show()` warns "FigureCanvasAgg is
