@@ -110,6 +110,7 @@ def test_arithmetic_on_a_blank_stays_a_blank():
 
     blank = _blank.BLANK
     assert blank + 1 is blank and 2 * blank is blank and -blank is blank
+    assert blank(3) is blank and blank(1, 2) is blank      # a blank rule, like add_five = ___
     assert str(blank) == _blank.BLANK_MESSAGE == repr(blank)
     total = np.array([blank, 4]) + np.array([1, 2])
     assert total[0] is blank and total[1] == 6

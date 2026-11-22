@@ -38,6 +38,10 @@ class Blank:
     def __neg__(self):
         return self
 
+    # Using a blank as a rule, like ___(3), is still a blank too.
+    def __call__(self, *things):
+        return self
+
 
 BLANK = Blank()      # the one and only blank
 
