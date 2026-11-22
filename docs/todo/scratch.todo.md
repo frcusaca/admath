@@ -184,7 +184,7 @@ How this list is organised:
     print("The tip is at:", [___, ___])          # fill in each blank with a number
     ```
     (The user wrote "The time is at:"; read as "The tip is at:".) Module 0 is a first tutorial on many skills at once (Python, NumPy, drawing, vectors), so its templates are the most complete in the course: they show the call, and the kid fills in numbers (ties to (133)).
-    - [ ] (141) The from-point, to-point form does not exist yet: `draw_vector(v, start=P)` takes a move and a start. Add `draw_arrow(start, end, label=None, ...)` (or `draw_vector(v, start=P, end=Q)`; decide) to vecdraw, in plain kid-readable code (rule 4), with a test; it draws the move `end - start` from `start`, and gives back the tip like `draw_vector` does. Also answers a blank kindly (136). Use it where a lesson thinks in points (Part 0.1's car and station, house and school).
+    - [x] (141) The from-point, to-point form does not exist yet: `draw_vector(v, start=P)` takes a move and a start. Add `draw_arrow(start, end, label=None, ...)` (or `draw_vector(v, start=P, end=Q)`; decide) to vecdraw, in plain kid-readable code (rule 4), with a test; it draws the move `end - start` from `start`, and gives back the tip like `draw_vector` does. Also answers a blank kindly (136). Use it where a lesson thinks in points (Part 0.1's car and station, house and school).
     - [ ] (142) Decided 2026-11-22 (user): chapters, sections and subsections all count from 0, so coins do too: M 0.1.1 becomes M 0.1.0. AGENTS.md's "Counting starts at 0" now says so. Scope, to do in one scripted pass with `check-coins` and `check-your-turn` enforcing the new numbering:
       - Mastery Coins: all 73 in Module 0, renumbered from 0 within each part; the teacher guide's answer key and "Check the key"; every mention ("M 0.2.11", "the coin M 0.2.12", "M 0.4.6"); the bronze/silver/gold ranges ("Coins 1 to 5 are bronze" becomes "Coins 0 to 4"); scratch items that name coins.
       - The Deep End: Deep 1 to Deep 10 become Deep 0 to Deep 9 in Module 0 (and Deep 1 to 5 or 6 in Modules 1 to 4), with every cross-reference ("Deep 4 tested this", "In Deep 9", "see Deep 8") and the teacher guide's Deep End table.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (141): draw_arrow(start, end)
+*2026-11-22 11:32* done
+
+vecdraw.draw_arrow(start, end, color, label, label_at) draws the move end - start from start and gives back the tip, like draw_vector; it answers a blank like the others. Tests; AGENTS.md's map lists it. Part 0.1 uses it in its own pass.
 
 ## (129), (136): the blank ___ in vecdraw
 *2026-11-22 11:31* changed

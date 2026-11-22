@@ -52,7 +52,7 @@ def test_star_import_still_provides_np_and_plt():
 
 def test_every_old_function_is_still_there():
     for name in ["new_grid", "draw_vector", "draw_path", "draw_point", "draw_dots",
-                 "draw_skewed_grid", "draw_digit", "angle_between", "show", "COLORS"]:
+                 "draw_skewed_grid", "draw_digit", "draw_arrow", "angle_between", "show", "COLORS"]:
         assert hasattr(vecdraw, name), name
 
 
@@ -122,3 +122,20 @@ def test_numbers_are_not_blanks():
     assert not _blank.holds_blank(np.array([1.0, 2.0]))
     assert not _blank.holds_blank([[1, 2], (3, 4)])
     assert not _blank.holds_blank("___")
+
+
+def test_draw_arrow_goes_from_one_point_to_another():
+    new_grid(6)
+    tip = vecdraw.draw_arrow([1, 2], [4, 6], label="move")
+    assert np.allclose(tip, [4, 6])
+    arrow = plt.gca().collections[-1]           # the quiver: starts at [1, 2], moves [3, 4]
+    assert np.allclose(arrow.get_offsets()[0], [1, 2])
+    assert np.allclose([arrow.U[0], arrow.V[0]], [3, 4])
+
+
+def test_draw_arrow_answers_a_blank(capsys):
+    from vecdraw import _blank
+
+    new_grid(6)
+    assert vecdraw.draw_arrow([0, 0], [_blank.BLANK, 3]) is _blank.BLANK
+    assert "draw_arrow got a blank" in capsys.readouterr().out

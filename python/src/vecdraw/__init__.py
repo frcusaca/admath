@@ -101,6 +101,20 @@ def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip"):
     return tip
 
 
+def draw_arrow(start, end, color=None, label=None, label_at="tip"):
+    """Draw an arrow from the point start to the point end.
+
+    The arrow is the move end - start, drawn from start.
+    Gives back the tip of the arrow, which is end.
+    """
+    if _got_blank("draw_arrow", [start, end]):
+        return _blank.BLANK
+    start = np.array(start, dtype=float)
+    end = np.array(end, dtype=float)
+    move = end - start                       # the move that takes you from start to end
+    return draw_vector(move, start=start, color=color, label=label, label_at=label_at)
+
+
 def draw_point(p, label=None, color="black"):
     """Draw a dot at the point p, with an optional name next to it."""
     if _got_blank("draw_point", [p]):
