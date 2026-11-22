@@ -79,7 +79,7 @@ How this list is organised:
 
 #### Part 0.4: The inner product
 
-- [ ] (75) Review 2026-11-20. After the 2-slot example, the general definition: for $(a_1, a_2, \dots, a_k)$ and $(b_1, b_2, \dots, b_k)$, $\langle \mathbf{a}, \mathbf{b} \rangle = a_1 b_1 + a_2 b_2 + \dots + a_k b_k$. These subscripts count from 1 like the $L_p$ section's $v_1, \dots, v_n$; say once how they match Python's `[0]`, `[1]`, ... (ties to (63)). Teacher guide Part 0.4 to match.
+- [x] (75) Review 2026-11-20. After the 2-slot example, the general definition: for $(a_1, a_2, \dots, a_k)$ and $(b_1, b_2, \dots, b_k)$, $\langle \mathbf{a}, \mathbf{b} \rangle = a_1 b_1 + a_2 b_2 + \dots + a_k b_k$. These subscripts count from 1 like the $L_p$ section's $v_1, \dots, v_n$; say once how they match Python's `[0]`, `[1]`, ... (ties to (63)). Teacher guide Part 0.4 to match.
 
 #### The Deep End
 
