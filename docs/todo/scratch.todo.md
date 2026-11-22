@@ -24,7 +24,7 @@ How this list is organised:
 
 #### Part 0.0: What is a vector?
 
-- [ ] (138) Review 2026-11-22: code comments that name slots use square brackets too, like the prose (AGENTS.md: slot-name lists are written in brackets): `# x, y, z in studs.  y is up.` becomes `# [x, y, z] in studs. y is up.` Found 2026-11-22 in Module 0: `9c4f93a5` and `your-turn-color-cell` (`# red, green, blue` -> `# [red, green, blue]`), `760169e9` (`# pepperoni, mushroom, olive`, `# cups of flour, eggs, cups of milk`), `5bd7009c` (the studs comment), `15a1bb8f` (`# meters, seconds`, and its `# kilometers, minutes`). Leave `# 3 steps east, 4 steps north` (it describes this move, not the slot names). Check Modules 1 to 4 and the teacher guide the same way, and add the rule to AGENTS.md's Symbols bullet on slot-name lists ("in prose, tables, hover hints and code comments").
+- [x] (138) Review 2026-11-22: code comments that name slots use square brackets too, like the prose (AGENTS.md: slot-name lists are written in brackets): `# x, y, z in studs.  y is up.` becomes `# [x, y, z] in studs. y is up.` Found 2026-11-22 in Module 0: `9c4f93a5` and `your-turn-color-cell` (`# red, green, blue` -> `# [red, green, blue]`), `760169e9` (`# pepperoni, mushroom, olive`, `# cups of flour, eggs, cups of milk`), `5bd7009c` (the studs comment), `15a1bb8f` (`# meters, seconds`, and its `# kilometers, minutes`). Leave `# 3 steps east, 4 steps north` (it describes this move, not the slot names). Check Modules 1 to 4 and the teacher guide the same way, and add the rule to AGENTS.md's Symbols bullet on slot-name lists ("in prose, tables, hover hints and code comments").
 - [x] (139) Review 2026-11-22: introduce the bracketed list of entry names as a **name vector** (or "column name vector"): [name of entry 1, name of entry 2, ...], such as [strength, stealth, armor, magic, luck] for the Knight and [x, y, z] for a Roblox spot. Place it in Part 0.0's "Position names: reaching into vectors", where entries and components are named, and use the word wherever a slot-name list appears (prose, tables, hover hints, code comments; ties to (138)).
   - Decided 2026-11-22 (user): just call it a **name vector**, and show one typed out, `name_vector = ["height", "weight", "age"]`; it may simply be obvious. (Its entries are words, not numbers; say so in one plain sentence, without making a puzzle of it.) Kids who find it confusing get the help appendix of (150).
   - Tension to resolve in the wording: Part 0.0 says a list earns the name **vector** only when adding two of them slot by slot means something, and two name lists cannot be added. Options: (a) call it a **name vector** anyway and say so in one sentence, as a small puzzle for kids ("Is a name vector really a vector? Try adding two of them."); (b) call it a **name list** or **slot names**, which keeps the definition clean; (c) use the machine-learning words the kids' ML class uses: **feature names**, or **column names** for a table of vectors (the "column name vector" fits a table whose rows are vectors, as in later modules and in pandas). Recommendation: (a) with (c) mentioned once, since the puzzle teaches the definition. Ask the user.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (138): slot names in code comments get brackets, everywhere
+*2026-11-22 12:13* done
+
+Module 0's comments were done part by part; now teacher guide 00's digit comment, Module 1 Deep 4's [hours of sun, millimeters of rain] and Module 4's [p, q] address, and AGENTS.md's Symbols bullet names code comments. A shape comment, # rows, columns, stays: NumPy prints shapes in parentheses.
 
 ## Module 1: rules with names (lambda), the rounding leftover shown, something to do
 *2026-11-22 12:13* done

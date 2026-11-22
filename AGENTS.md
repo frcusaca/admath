@@ -103,6 +103,8 @@ convention, add it here in the same commit.
 - Lists of slot names are written in square brackets, the same shape as the numbers
   they name: [strength, stealth, armor, magic, luck] next to $[9, 3, 8, 1, 5]$.
   In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
+  The same goes for code comments that name slots: `# [x, y, z] in studs. y is up.`, `# [red, green, blue]`
+  (not for a comment that describes one move, such as `# 3 steps east, 4 steps north`).
 - One exception, on purpose: Part 0.4's note "Another name, and other symbols"
   shows $\mathbf{u} \cdot \mathbf{v}$ and $3 \times 4$ to say what other books do.
   Its cell starts with `<!-- check-latex: product signs shown on purpose -->`,
