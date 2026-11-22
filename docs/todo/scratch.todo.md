@@ -162,7 +162,7 @@ How this list is organised:
   - [ ] (121) Module 1 (rover): the same brainstorm and pass; ideas to start: **Stand up.** be the rover with two "drive modes" (a step pattern each); **With a partner.** one names a charger, the other finds minutes of each mode; **Silly time.** a rover with a reverse gear that only plays music.
   - [ ] (122) Module 2 (span): the same; ideas: **On paper.** colour every spot the rover can reach; **Silly time.** a broken rover whose two modes point the same way; **With a partner.** guess the shape of a span before the dots appear.
   - [ ] (123) Modules 3 and later: fewer active bits (one or two per part), as the subject deepens; decide the threshold with (112).
-  - [ ] (124) Teacher guide 00: a short note per part on running the **Stand up.** and **With a partner.** bits in a room (and what to do when a kid works alone: talk to a parent, a stuffed animal, or the screen).
+  - [x] (124) Teacher guide 00: a short note per part on running the **Stand up.** and **With a partner.** bits in a room (and what to do when a kid works alone: talk to a parent, a stuffed animal, or the screen).
   - [ ] (125) Each activity needs to stay inside the course's rules: square-bracket vectors, no product signs, "inner product", colour never the only signal, a picture's prediction before its code cell, a workspace cell for any code a kid writes (`check-your-turn`).
   - [ ] (126) Order of work, when this is picked up: (111) and (112) first (the rule and the measuring check), then Module 0 part by part ((113) to (120)), teacher guide (124), then Modules 1 and 2 ((121), (122)).
   - [ ] (127) Fold in with the (79) audit items (99) to (109): several of those pictures (taxi and king, aim ahead, ride along) can be activities too, so do them in the same pass over each part.
@@ -174,7 +174,7 @@ How this list is organised:
   - [x] (131) Layout: split each part's coin cell so every coin is its own markdown cell (`#### M 0.0.6` and its problem), followed by its own template code cell. Keep "### Mastery Coins 0.x" and the bronze, silver and gold labels. Check that `check-coins` (which reads the markdown joined together) still passes; teach it, if needed, that a coin's template cell belongs to it. Remove the old per-part "Scratch space" cells once every coin has its own.
   - [x] (132) What a template holds, by coin: the vecdraw or NumPy call that fits the problem, with `___` (item (129)) where the kid's answer goes, a label on every print (item (128)), and a reminder comment. Paper coins keep "Do it on paper first" and use the cell to check: for example M 0.2.0, `print("[2, 5] + [4, 1] is", ___)` with a comment "type your paper answer as np.array([...]), then check: print(np.array([2, 5]) + np.array([4, 1]))". Decide per coin; some (explain-in-words coins such as M 0.0.8, M 0.0.9) get a markdown answer cell instead, or no cell.
   - [x] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
-  - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
+  - [x] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
   - [x] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
   - [x] (140) Review 2026-11-22: what a Module 0 coin template should look like, with M 0.1.0 as the model ("Draw the vector $[4, 3]$ starting at home. Where is its tip?"). Its cell has a drawing call in the from-point, to-point form and a labeled print with blanks for the answer, for example:
     ```python
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (124), (134): teacher guide 00 for the 2026-11-22 changes
+*2026-11-22 12:10* done
+
+Conventions: running the active bits in a room (Stand up together, pairs set before the session, a kid alone talks to a parent, a stuffed animal or the screen), blanks and coin templates, counting from 0. Per part: the new order and the name vector, answers to every new active bit and counting exercise, the new P and Q and draw_arrow, the taxi-crow-king opening, M 0.5.9's pictures, and the Deep End's new pictures and hints. Check the key recomputes the new numbers and runs all 71 coin templates with their filled-in blanks (180 checks).
 
 ## Module 0, Deep End: promises cut, labeled prints, audit pictures
 *2026-11-22 12:08* done
