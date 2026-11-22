@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (150)
+# Open (151)
 
 <!--
 How this list is organised:
@@ -26,6 +26,7 @@ How this list is organised:
 
 - [ ] (138) Review 2026-11-22: code comments that name slots use square brackets too, like the prose (AGENTS.md: slot-name lists are written in brackets): `# x, y, z in studs.  y is up.` becomes `# [x, y, z] in studs. y is up.` Found 2026-11-22 in Module 0: `9c4f93a5` and `your-turn-color-cell` (`# red, green, blue` -> `# [red, green, blue]`), `760169e9` (`# pepperoni, mushroom, olive`, `# cups of flour, eggs, cups of milk`), `5bd7009c` (the studs comment), `15a1bb8f` (`# meters, seconds`, and its `# kilometers, minutes`). Leave `# 3 steps east, 4 steps north` (it describes this move, not the slot names). Check Modules 1 to 4 and the teacher guide the same way, and add the rule to AGENTS.md's Symbols bullet on slot-name lists ("in prose, tables, hover hints and code comments").
 - [ ] (139) Review 2026-11-22: introduce the bracketed list of entry names as a **name vector** (or "column name vector"): [name of entry 1, name of entry 2, ...], such as [strength, stealth, armor, magic, luck] for the Knight and [x, y, z] for a Roblox spot. Place it in Part 0.0's "Position names: reaching into vectors", where entries and components are named, and use the word wherever a slot-name list appears (prose, tables, hover hints, code comments; ties to (138)).
+  - Decided 2026-11-22 (user): just call it a **name vector**, and show one typed out, `name_vector = ["height", "weight", "age"]`; it may simply be obvious. (Its entries are words, not numbers; say so in one plain sentence, without making a puzzle of it.) Kids who find it confusing get the help appendix of (150).
   - Tension to resolve in the wording: Part 0.0 says a list earns the name **vector** only when adding two of them slot by slot means something, and two name lists cannot be added. Options: (a) call it a **name vector** anyway and say so in one sentence, as a small puzzle for kids ("Is a name vector really a vector? Try adding two of them."); (b) call it a **name list** or **slot names**, which keeps the definition clean; (c) use the machine-learning words the kids' ML class uses: **feature names**, or **column names** for a table of vectors (the "column name vector" fits a table whose rows are vectors, as in later modules and in pandas). Recommendation: (a) with (c) mentioned once, since the puzzle teaches the definition. Ask the user.
   - Code: a name vector in Python is a plain list of strings, `knight_names = ["strength", "stealth", "armor", "magic", "luck"]`; `knight_names[0]` gives the name of entry 1, a nice **Try it.** next to `knight[0]` (ties to (113)).
   - AGENTS.md's Words table: add the row once decided.
@@ -188,7 +189,7 @@ How this list is organised:
       - Mastery Coins: all 73 in Module 0, renumbered from 0 within each part; the teacher guide's answer key and "Check the key"; every mention ("M 0.2.11", "the coin M 0.2.12", "M 0.4.6"); the bronze/silver/gold ranges ("Coins 1 to 5 are bronze" becomes "Coins 0 to 4"); scratch items that name coins.
       - The Deep End: Deep 1 to Deep 10 become Deep 0 to Deep 9 in Module 0 (and Deep 1 to 5 or 6 in Modules 1 to 4), with every cross-reference ("Deep 4 tested this", "In Deep 9", "see Deep 8") and the teacher guide's Deep End table.
       - `%%your_turn` names: the third number counts from 0 (`0.2.1` becomes `0.2.0`; four cells in Module 0 today), and the docs that show examples (AGENTS.md, `_predict.py`'s docstring, tests).
-      - Open: numbered list items inside a problem (questions 1., 2., 3. of a Deep problem, the proficiency check's six questions, "Check yourself" lists) are lists, not sections. Keep them counting from 1 (Markdown numbers lists from 1), or switch them too? Ask the user.
+      - Decided 2026-11-22 (user: "consistency is IMPORTANT"): numbered list items inside a problem count from 0 too (questions 0., 1., 2. of a Deep problem, the proficiency check, the "Your turn" lists, the counting section's 10 exercises). Markdown lets a list start at 0 (`0. first`; CommonMark sets `start="0"`): verify that Jupyter, Colab, the site (Quarto, Pandoc) and the PDF all show 0 and not 1, before converting; and update AGENTS.md's counting table (its "numbered list items: open" line).
       - Scratch-list ids already count from 0.
   - [ ] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
     - Test with `is`: the blank is one object (a sentinel), so `if value is BLANK:` is exact. It must also catch a blank inside a list or array, such as `draw_digit([1, 1, ___, 0, 0, 0, 0])` or `np.array([___, 4])` (an array of objects): a plain loop over the entries, checking each with `is`.
@@ -202,6 +203,7 @@ How this list is organised:
 
 - [ ] (144) Review 2026-11-22: Module 1, Part 1.5 says "Tiny leftovers like `0.0000000001` are just the computer rounding", but the kid never sees one. Tested 2026-11-22: with $\mathbf{a} = [1, 2]$, $\mathbf{b} = [3, 1]$, `-0.2 * a + 0.4 * b` is really `[1.0000000000000002, 0.0]`, but NumPy prints only about 8 significant digits, so it shows `[1. 0.]`; `0.1 * a + 0.3 * b` is `[0.9999999999999999, 0.5]` and prints `[1.  0.5]`. Fix: show the leftover on purpose, with a short explanation of what printing does, e.g. `print(trip.tolist())` (plain Python shows every digit) or `np.set_printoptions(precision=17)`; pick amounts that do leave a leftover; then say why `np.isclose` is the right test (Module 0, Deep 5 has the same idea: tie them together).
 - [ ] (145) Review 2026-11-22: the "Check yourself" lists at the end of Modules 1 to 4 (the user likes them, though they were not asked for: they came with the starter notebooks) get a clear, unique id per question, like the Mastery Coins, so kids write the id next to each answer and a teacher can check what they wrote. The user suggested `CYP1.1.1` ("Check Yourself, Part 1.1.1"). To decide:
+  - Decided 2026-11-22 (user): the id is a vector, "this is a vector math class after all": $\text{CY} = [1, 2, 0]$ (module 1, part 1.2, question 0, all counting from 0), so each question moves next to the part it checks. Kids write `CY = [1, 2, 0]` next to the answer. Watch the Markdown trap: a bracketed list in plain prose directly before `(` or `[` becomes a link; write the id in math or a code span. Ties to (80), numbering parts as a vector: decide them together (should coins become `M = [0, 4, 10]` too?).
   - The exact shape. Each list sits at the end of a module, not in a part; and sections count from 0. Options: `CY 1.0` to `CY 1.3` (module, question, counting from 0, with a space like `M 0.4.10`); or move each question next to the part it checks and use `CY 1.2.0` (module, part, question).
   - Each question as its own `#### CY 1.0` heading with the problem below, like coins; the section asks "Write the id, such as CY 1.0, next to each answer."
   - Answers: Modules 1 to 4 have no teacher guide yet; put the answers where the guides will be, and add a check like `check-coins` (every id unique, and answered once a guide exists).
@@ -232,6 +234,8 @@ How this list is organised:
   - Style: math in LaTeX ($\lambda x.\, 2x$ renders fine in KaTeX); "Predict, then run" before each code cell; labeled prints when a cell has 3 or more ((128)). In Python, a lambda body is one expression; say so where a kid would try to put a `print` or two lines inside.
   - AGENTS.md rule 4 forbids lambdas in `python/src/vecdraw/__init__.py` (the library kids read); that rule is about the library, not the lessons. Say so explicitly in rule 4 when this lands, so no one reads it as "no lambdas anywhere".
   - Where exactly: probably a new part early in Module 1 (after "Two drive modes", before "Reach the charger"), which shifts the part numbers after it (Parts count from 0; update cross-references such as "Part 1.5 of Module 1"). Decide with the user.
+
+- [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
 ## Tooling
 
@@ -357,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Decisions: CY = [1, 2, 0], lists count from 0, "name vector"; (150) a help appendix
+*2026-11-22 11:23* changed
+
+The user: Check-yourself ids are vectors, CY = [1, 2, 0] (module, part, question); numbered lists inside problems count from 0 for consistency; the entry-name list is simply a "name vector", shown typed out. New (150): an "additional help" appendix, "Click here if this was totally confusing".
 
 ## (149): lambda notation in Module 1, with a dozen or two exercises
 *2026-11-22 11:15* planning
