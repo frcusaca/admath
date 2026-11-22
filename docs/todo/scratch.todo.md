@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (136)
+# Open (137)
 
 <!--
 How this list is organised:
@@ -155,6 +155,13 @@ How this list is organised:
   - [ ] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
   - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
   - [ ] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
+  - [ ] (136) Review 2026-11-22: vecdraw's functions (`draw_digit`, `draw_vector`, `draw_point`, `draw_path`, `draw_dots`, `draw_skewed_grid`, `angle_between`, `new_grid`, ...) notice when they are given the blank, and answer like the blank itself does, "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)", instead of a Python error.
+    - Test with `is`: the blank is one object (a sentinel), so `if value is BLANK:` is exact. It must also catch a blank inside a list or array, such as `draw_digit([1, 1, ___, 0, 0, 0, 0])` or `np.array([___, 4])` (an array of objects): a plain loop over the entries, checking each with `is`.
+    - Where the sentinel lives: in vecdraw itself (for example `python/src/vecdraw/_blank.py`, private so `import *` does not copy it), so `__init__.py` can import it; the magics extension (`_predict.py`) pushes that same object into the notebook as `___`. One object, so `is` works everywhere.
+    - What happens: print the reminder (naming the function, e.g. "draw_digit got a blank: ...") and return without drawing; no traceback. Rule 4: one small helper with a plain loop and a comment, called at the top of each drawing function; no decorators.
+    - NumPy and plain Python cannot be taught this, so the blank's own operators (`___ + 1`, `2 * ___`, `np.dot(___, b)` through `__array__`) print or raise the same short message where possible; test which ones can.
+    - Tests in `python/tests/`: each function given `___`, and a list containing it, prints the reminder and does not raise; the reminder text is the same everywhere (one constant).
+
 
 ## Style
 
@@ -275,6 +282,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (136): vecdraw answers a blank kindly
+*2026-11-22 10:54* planning
+
+The user's review: draw_digit and the other vecdraw functions should notice the blank (with `is`, also inside a list) and print the fill-in reminder instead of a Python error. One sentinel object in vecdraw, pushed into notebooks as ___.
 
 ## (130)-(135): a template cell for every Mastery Coin
 *2026-11-22 10:53* planning
