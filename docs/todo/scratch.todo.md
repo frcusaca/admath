@@ -155,7 +155,7 @@ How this list is organised:
   - [x] (118) Brainstorm, Part 0.5 (normalized). Ideas:
     - **With a partner.** Quiz vectors: three yes/no questions as [1, 0, 1]; whose answers line up most with yours?
     - **Silly time.** A Knight that is 10 times bigger: same "kind" of character? (Normalized: yes.)
-  - [ ] (119) Brainstorm, Part 0.6 (Roblox). Ideas:
+  - [x] (119) Brainstorm, Part 0.6 (Roblox). Ideas:
     - **Stand up.** Act out the 60-degree view cone with your arms; a partner walks in and out of it.
     - **With a partner.** One is the NPC, one walks; call out "closer" or "farther" from the sign.
   - [ ] (120) The Deep End stays mostly as it is (it is optional and for kids who like reading), but cut its promises ("a `for` loop, which we will learn next time": either explain the loop in two lines or point to where Module 1 does it).
@@ -169,13 +169,13 @@ How this list is organised:
 
 ## Mastery Coins with a template cell each
 
-- [ ] (130) Review 2026-11-22: give Module 0's Mastery Coins a code cell each, with a template for that problem, so a kid can try or check it right there. Example, M 0.0.6: `draw_digit(___)` then `show()`, and the kid types `[1, 1, 1, 1, 1, 1, 0]` in place of the blank. A more gradual start in the early modules: much scaffolding in Module 0, less in Module 1, little later.
+- [x] (130) Review 2026-11-22: give Module 0's Mastery Coins a code cell each, with a template for that problem, so a kid can try or check it right there. Example, M 0.0.6: `draw_digit(___)` then `show()`, and the kid types `[1, 1, 1, 1, 1, 1, 0]` in place of the blank. A more gradual start in the early modules: much scaffolding in Module 0, less in Module 1, little later.
   - Today (measured 2026-11-22): each part's coins sit in one markdown cell (10 to 12 coins), followed by one "Scratch space" code cell; only 5 coins are marked **(code)** (M 0.0.5, M 0.1.8, M 0.2.10, M 0.5.8, M 0.6.10); the rest are done on paper. Modules 1 to 4 have no Mastery Coins ("Check yourself" lists instead).
-  - [ ] (131) Layout: split each part's coin cell so every coin is its own markdown cell (`#### M 0.0.6` and its problem), followed by its own template code cell. Keep "### Mastery Coins 0.x" and the bronze, silver and gold labels. Check that `check-coins` (which reads the markdown joined together) still passes; teach it, if needed, that a coin's template cell belongs to it. Remove the old per-part "Scratch space" cells once every coin has its own.
-  - [ ] (132) What a template holds, by coin: the vecdraw or NumPy call that fits the problem, with `___` (item (129)) where the kid's answer goes, a label on every print (item (128)), and a reminder comment. Paper coins keep "Do it on paper first" and use the cell to check: for example M 0.2.0, `print("[2, 5] + [4, 1] is", ___)` with a comment "type your paper answer as np.array([...]), then check: print(np.array([2, 5]) + np.array([4, 1]))". Decide per coin; some (explain-in-words coins such as M 0.0.8, M 0.0.9) get a markdown answer cell instead, or no cell.
-  - [ ] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
+  - [x] (131) Layout: split each part's coin cell so every coin is its own markdown cell (`#### M 0.0.6` and its problem), followed by its own template code cell. Keep "### Mastery Coins 0.x" and the bronze, silver and gold labels. Check that `check-coins` (which reads the markdown joined together) still passes; teach it, if needed, that a coin's template cell belongs to it. Remove the old per-part "Scratch space" cells once every coin has its own.
+  - [x] (132) What a template holds, by coin: the vecdraw or NumPy call that fits the problem, with `___` (item (129)) where the kid's answer goes, a label on every print (item (128)), and a reminder comment. Paper coins keep "Do it on paper first" and use the cell to check: for example M 0.2.0, `print("[2, 5] + [4, 1] is", ___)` with a comment "type your paper answer as np.array([...]), then check: print(np.array([2, 5]) + np.array([4, 1]))". Decide per coin; some (explain-in-words coins such as M 0.0.8, M 0.0.9) get a markdown answer cell instead, or no cell.
+  - [x] (133) Gradual scaffolding: bronze coins get nearly complete templates (one blank), silver fewer lines, gold only a starting line or an empty cell; Module 1 less than Module 0, and so on. Keep coins earned by explaining to a partner: the template helps check, not replace the explanation. Do not give away the answer in the template's shape (for example, the number of entries is fine; the values are not).
   - [ ] (134) Teacher guide 00: for each template, the filled-in version, and add the filled templates to "Check the key" where they can be checked by code, so a broken template fails `make check`.
-  - [ ] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
+  - [x] (135) Checks: `check-your-turn` (or the check of (112)) must accept blanks in coin template cells, not only after "Your turn"; and every coin is followed by its template cell or marked as paper-only. Decide whether coin templates use `%%your_turn` (probably not: with `___` they run safely and print the reminder).
   - [x] (140) Review 2026-11-22: what a Module 0 coin template should look like, with M 0.1.0 as the model ("Draw the vector $[4, 3]$ starting at home. Where is its tip?"). Its cell has a drawing call in the from-point, to-point form and a labeled print with blanks for the answer, for example:
     ```python
     # Fill in every ___ before you run this cell.
@@ -269,7 +269,7 @@ How this list is organised:
 - [x] (100) Found by (79), 2026-11-20. M 0.3.8 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
 - [ ] (101) Found by (79), 2026-11-20. M 0.4.9 (gold) and Deep 2: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
 - [x] (102) Found by (79), 2026-11-20. M 0.5.9 (gold): "the angle between two runners" is abstract. Needs a picture of the two [distance, time] vectors in meters and seconds and in kilometers and minutes, or simpler words for what that angle measures.
-- [ ] (103) Found by (79), 2026-11-20. M 0.6.8 (gold): the flying NPC at $[2, 3, 6]$ and $[2, 6, 3]$, with $\mathbf{f} = [0, 0, 1]$. Needs a side view ($y$ up) showing the two spots, the looking direction and the view cone.
+- [x] (103) Found by (79), 2026-11-20. M 0.6.8 (gold): the flying NPC at $[2, 3, 6]$ and $[2, 6, 3]$, with $\mathbf{f} = [0, 0, 1]$. Needs a side view ($y$ up) showing the two spots, the looking direction and the view cone.
 - [x] (104) Found by (79), 2026-11-20. Part 0.3, Beyond the coins: the $L_p$ formula comes before kids have a reason to ask "how big is a vector, other ways?". Needs a picture of the three ways to measure $[3, 4]$ (taxi blocks, the crow's straight line, king moves) before the formula.
 - [ ] (105) Found by (79), 2026-11-20. Deep 6, question 3: "Give the NPC a field of view" does not say what that means in code. Needs an example pointing at Part 0.6's view number ($\langle \mathbf{f}, \hat{\mathbf{d}} \rangle$ at least 0.5).
 - [ ] (106) Found by (79), 2026-11-20. Deep 7, question 0: "a vector with $\lVert \mathbf{v} \rVert_1 = \sqrt{n} \, \lVert \mathbf{v} \rVert_2$" is hard to read. Needs a worked example with numbers (both sides for $[1, 2]$, not a tie, then for a tie) or simpler words for $\sqrt{n}$.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Part 0.6: doing, the flying NPC from the side, coin templates
+*2026-11-22 12:05* done
+
+Part 0.6 gets a Stand up view cone with your arms and a With a partner closer-or-farther game (119). Labeled prints (128: eba32720). Each of the 10 coins has its own cell and template; M 0.6.8's draws the side view (z forward, y up, the 60-degree edges of the view, both NPC spots), which agrees with the answer: the first spot is inside, the second just outside (103, looked at). Every part of Module 0 now has coin templates, so TEMPLATE_PARTS covers 0.0 to 0.6 and the old Scratch space cells are gone.
 
 ## Module 0, Part 0.5: doing, runners drawn both ways, coin templates
 *2026-11-22 12:03* done
