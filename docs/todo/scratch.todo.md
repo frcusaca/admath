@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (110)
+# Open (128)
 
 <!--
 How this list is organised:
@@ -86,6 +86,54 @@ How this list is organised:
 - [x] (76) Review 2026-11-20. The chaser problems (Deep 9 and Deep 10) need more illustrations.
   - [x] (77) Deep 9: a picture of several time steps of a chase, numbered, ending with the chaser touching the NPC's box. Probably a small drawing function in Deep 9's setup cell.
   - [x] (78) Deep 10: a picture for "the same moment": two paths that cross, once with both there at the same step (caught) and once at different steps (missed).
+
+## Active learning: something to do every few paragraphs
+
+- [ ] (110) Review 2026-11-22: Module 0 is still too much reading with too little doing. Add small active bits, silly or serious, about the idea just shown, at least every 3 paragraphs (every paragraph where it fits) in the first three modules (0, 1, 2), fewer as the subject gets deeper. Also: never make a kid hold a promise in their head ("You will see that in a moment", "Part 0.2 tells you why", "later", "next time"): show it right there, or leave it out.
+  - Measured 2026-11-22 (paragraphs in a row with no code cell, Module 0): Part 0.0's start, 27 before the calculator cell; Part 0.2's subtraction-to-scaling stretch, 15; Part 0.3's "Beyond the coins", 11; Part 0.1's two readings, 10; Parts 0.1 and 0.4 openings, 7; Part 0.2 "Typed out", Part 0.3 opening and Deep 9, 6.
+  - Promises to cut or keep right there: "So entry 1 of a vector is the one Python calls `[0]`. You will see that in a moment." (Part 0.0, before any code); "Part 0.2 tells you why" (Part 0.1, bold letters); "It will need some care later, when we ask how long a vector is" (Part 0.0, units); "a `for` loop, which we will learn next time" (Deep 4).
+  - [ ] (111) The convention, in AGENTS.md (Prose, or a new "Doing" subsection) and docs/COURSE_DESIGN.md: an active bit at least every 3 paragraphs in Modules 0 to 2, thinning out later; each takes a minute or two; no "in a moment" or "later" promises a kid must remember. Give the kinds a fixed bold label each, so a check can count them: **Try it.** (a code cell of 1 to 3 lines, often with `%guess_first`), **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the same idea). The label is an invitation, not an order (Prose rule).
+  - [ ] (112) A check, `check-active` (in `make check` for Modules 0 to 2, warning only at first): the longest run of markdown paragraphs with no code cell and no active label, per notebook, must be 3 or less; it prints the worst runs, like the measurement above. Tests in `tools/tests/`.
+  - [ ] (113) Brainstorm, Module 0 Part 0.0 (the 27-paragraph start). Ideas:
+    - After the Knight: **With a partner.** Make a 3-slot vector about yourself, such as [number of pets, favourite number, hours of sleep]. Say only the numbers; your partner guesses what each slot means.
+    - After the table of examples: **On paper.** Spot the vector: circle the lists where adding slot by slot means something (two shopping lists, two phone numbers, two jersey numbers, two pizza orders).
+    - **Silly time.** Make the most ridiculous Knight you can: strength 1000000, luck -5. Is it still a vector? (Yes: a vector only promises what each slot means, not that the numbers make sense.)
+    - Position names: **Try it.** right there, `knight[0]` with `%guess_first`, instead of "You will see that in a moment". Then: which entry number is `knight[3]`?
+    - Element-wise: **Try it.** add two pizza orders in one line, right after the word is defined (the pizza cell moves up).
+    - Units: **Silly time.** A snack bar with [200 calories, 200 grams of protein]: which number is "bigger"? Is that even a fair question? (Answer now, not "later": no, they are different units.)
+    - Dimension: **On paper.** Write the dimension of: your backpack vector, a colour, the Knight, a calculator digit, a tic-tac-toe board.
+  - [ ] (114) Brainstorm, Part 0.1 (moves). Ideas:
+    - **Stand up.** Walk the move [3, 4]: 3 steps east, then 4 steps north. Then walk [-3, -4]. Where are you?
+    - **With a partner.** Treasure hunt: one partner names a start point and a move on grid paper; the other says where the treasure is.
+    - **Silly time.** "My house plus the school": add your own address numbers to a friend's. Where do you land? (Nowhere useful: that is the point.)
+    - Bold letters: say why right there (bold means "this is a vector or a point"), instead of "Part 0.2 tells you why".
+  - [ ] (115) Brainstorm, Part 0.2 (adding, subtracting, scaling). Ideas:
+    - **On paper.** Draw 5 stacks of paper as 5$p$; draw $-2p$ (two stacks you owe).
+    - **Stand up.** A dance move as a vector: do it, do it times 2 (twice as big), times -1 (backwards), times 0 (freeze).
+    - **Silly time.** Does order matter for socks then shoes? (Yes.) For two moves? (No.) Why is adding moves different?
+    - **Try it.** after each formula: one line of NumPy with `%guess_first` (subtraction, scaling).
+  - [ ] (116) Brainstorm, Part 0.3 (length). Ideas:
+    - **On paper.** Measure the diagonal of a sheet of paper with a ruler, then work it out with the Pythagorean theorem. How close?
+    - **Stand up.** Taxi against crow: walk [3, 4] along the floor tiles (7 steps) and straight across (about 5).
+    - **With a partner.** Chess king race on a grid ($L_\infty$) before the $L_p$ formula (ties to (104)).
+  - [ ] (117) Brainstorm, Part 0.4 (inner product). Ideas:
+    - **With a partner.** Arms as vectors: point your arms; same way is positive, a right angle is zero, opposite is negative. Call out the sign.
+    - **Silly time.** Inner product of your snack order with the price list: what does the one number mean? (The bill.)
+    - **Try it.** the general formula with 5 slots, the Knight and the Rogue.
+  - [ ] (118) Brainstorm, Part 0.5 (normalized). Ideas:
+    - **With a partner.** Quiz vectors: three yes/no questions as [1, 0, 1]; whose answers line up most with yours?
+    - **Silly time.** A Knight that is 10 times bigger: same "kind" of character? (Normalized: yes.)
+  - [ ] (119) Brainstorm, Part 0.6 (Roblox). Ideas:
+    - **Stand up.** Act out the 60-degree view cone with your arms; a partner walks in and out of it.
+    - **With a partner.** One is the NPC, one walks; call out "closer" or "farther" from the sign.
+  - [ ] (120) The Deep End stays mostly as it is (it is optional and for kids who like reading), but cut its promises ("a `for` loop, which we will learn next time": either explain the loop in two lines or point to where Module 1 does it).
+  - [ ] (121) Module 1 (rover): the same brainstorm and pass; ideas to start: **Stand up.** be the rover with two "drive modes" (a step pattern each); **With a partner.** one names a charger, the other finds minutes of each mode; **Silly time.** a rover with a reverse gear that only plays music.
+  - [ ] (122) Module 2 (span): the same; ideas: **On paper.** colour every spot the rover can reach; **Silly time.** a broken rover whose two modes point the same way; **With a partner.** guess the shape of a span before the dots appear.
+  - [ ] (123) Modules 3 and later: fewer active bits (one or two per part), as the subject deepens; decide the threshold with (112).
+  - [ ] (124) Teacher guide 00: a short note per part on running the **Stand up.** and **With a partner.** bits in a room (and what to do when a kid works alone: talk to a parent, a stuffed animal, or the screen).
+  - [ ] (125) Each activity needs to stay inside the course's rules: square-bracket vectors, no product signs, "inner product", colour never the only signal, a picture's prediction before its code cell, a workspace cell for any code a kid writes (`check-your-turn`).
+  - [ ] (126) Order of work, when this is picked up: (111) and (112) first (the rule and the measuring check), then Module 0 part by part ((113) to (120)), teacher guide (124), then Modules 1 and 2 ((121), (122)).
+  - [ ] (127) Fold in with the (79) audit items (99) to (109): several of those pictures (taxi and king, aim ahead, ride along) can be activities too, so do them in the same pass over each part.
 
 ## Style
 
@@ -206,6 +254,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (110)-(127): active learning, something to do every few paragraphs
+*2026-11-22 10:47* planning
+
+The user's review: Module 0 is too much reading with too little doing; add small active bits (silly or serious) at least every 3 paragraphs in Modules 0 to 2, fewer later, and drop "you will see that in a moment" style promises. Measured the reading runs (27 paragraphs before Part 0.0's first code cell) and brainstormed activities per part, with labels a check can count. Nothing changed in the lessons yet.
 
 ## (79) audit: (99)-(109) created
 *2026-11-20 15:35* done
