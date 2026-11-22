@@ -13,14 +13,20 @@ guide's answer key), and `make site` / `make teacher` render that copy.
 
 Two rewrites happen in the copy only: the << / >> links point at the site's
 pages instead of Colab, and hover hints (<span title="...">) become footnotes.
+
+    python tools/stage_site.py --notebook SRC --into DIR
+
+executes just one notebook and writes its site copy (both rewrites done) to
+DIR/<name>, for a preview that re-stages only the notebook that changed.
 """
 import html
 import re
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
-from nbutil import ROOT, load, save, set_text, text
+from nbutil import NOTEBOOKS, ROOT, load, save, set_text, text
 from sync_setup import NAV_IDS, chapter_neighbours, nav_html
 
 STAGE = ROOT / ".build" / "site"
@@ -55,7 +61,45 @@ def hints_to_footnotes(source, prefix):
     return body.rstrip() + "\n\n" + "\n".join(f"[^{prefix}-{i}]: {n}" for i, n in enumerate(notes, 1)) + "\n"
 
 
+def rewrite_for_site(staged):
+    """The site-only rewrites of one executed notebook copy (never of a source)."""
+    nb = load(staged)
+    # On the website, << and >> go to the neighbouring pages instead of Colab.
+    for path, prev, nxt in chapter_neighbours():
+        if path.name == staged.name:
+            strip = nav_html(prev, nxt, link=lambda q: q.with_suffix(".html").name)
+            for cell in nb["cells"]:
+                if cell.get("id") in NAV_IDS:
+                    set_text(cell, strip)
+    # Hover hints become footnotes (Jupyter and Colab keep the hover version).
+    for n, cell in enumerate(nb["cells"]):
+        if cell["cell_type"] == "markdown":
+            set_text(cell, hints_to_footnotes(text(cell), f"hint{n}"))
+    save(staged, nb)
+
+
+def stage_one(source, into):
+    """Execute one notebook into the folder `into` and rewrite it for the site."""
+    into = Path(into).resolve()
+    if into == NOTEBOOKS.resolve():
+        sys.exit("refusing to write executed notebooks over the sources in notebooks/")
+    into.mkdir(parents=True, exist_ok=True)
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "run_notebooks.py"), "--write", str(into), str(source)],
+        cwd=ROOT / "tools",
+    )
+    staged = into / Path(source).name
+    if staged.exists():
+        rewrite_for_site(staged)   # even after a failed answer-key check: the page still shows
+    sys.exit(result.returncode)
+
+
 def main():
+    if "--notebook" in sys.argv:
+        args = sys.argv[1:]
+        if len(args) != 4 or args[0] != "--notebook" or args[2] != "--into":
+            sys.exit("usage: stage_site.py --notebook SRC --into DIR")
+        stage_one(Path(args[1]).resolve(), args[3])
     missing = [r for r in RESOURCES if not (ROOT / r).exists()]
     if missing:
         sys.exit(f"missing {missing}: run `make explorer` first")
@@ -81,22 +125,8 @@ def main():
     )
     if result.returncode != 0:
         sys.exit(result.returncode)
-    # On the website, << and >> go to the neighbouring pages instead of Colab.
-    for path, prev, nxt in chapter_neighbours():
-        staged = STAGE / "notebooks" / path.name
-        nb = load(staged)
-        strip = nav_html(prev, nxt, link=lambda q: q.with_suffix(".html").name)
-        for cell in nb["cells"]:
-            if cell.get("id") in NAV_IDS:
-                set_text(cell, strip)
-        save(staged, nb)
-    # Hover hints become footnotes (Jupyter and Colab keep the hover version).
     for staged in sorted((STAGE / "notebooks").glob("*.ipynb")):
-        nb = load(staged)
-        for n, cell in enumerate(nb["cells"]):
-            if cell["cell_type"] == "markdown":
-                set_text(cell, hints_to_footnotes(text(cell), f"hint{n}"))
-        save(staged, nb)
+        rewrite_for_site(staged)
     print(f"staged the Quarto project with executed notebooks in {STAGE.relative_to(ROOT)}/")
 
 

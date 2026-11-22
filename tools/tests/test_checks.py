@@ -308,6 +308,45 @@ class TestHintsToFootnotes:
         assert hints_to_footnotes("no hints here", "hint0") == "no hints here"
 
 
+class TestStageOne:
+    """stage_site.py --notebook: one executed site copy, for the live preview."""
+
+    @staticmethod
+    def lesson(n):
+        nb = notebook(
+            ("markdown", f"# Module {n}: Title"),
+            ("markdown", "old strip"),
+            ("markdown", 'A <span title="The note." style="x">hint</span>.'),
+            ("code", "print(6 * 7)"),
+            ("markdown", "old strip"),
+            ("markdown", "<small>Copyright</small>"),
+        )
+        nb["cells"][1]["id"], nb["cells"][4]["id"] = "nav-top", "nav-bottom"
+        return nb
+
+    def test_executes_and_rewrites_one_notebook(self, course, tmp_path):
+        write(course, "00_x.ipynb", self.lesson(0))
+        write(course, "01_y.ipynb", self.lesson(1))
+        source = course / "notebooks" / "01_y.ipynb"
+        before = source.read_bytes()
+        result = run(course, "stage_site.py", "--notebook", str(source), "--into", str(tmp_path / "out"))
+        assert result.returncode == 0, result.stderr
+        assert source.read_bytes() == before
+        assert not (tmp_path / "out" / "00_x.ipynb").exists()      # only the one asked for
+        nb = json.loads((tmp_path / "out" / "01_y.ipynb").read_text())
+        cells = ["".join(c["source"]) for c in nb["cells"]]
+        assert 'href="00_x.html"' in cells[1] and cells[1] == cells[4]
+        assert cells[2].startswith("A hint[^hint2-1].")
+        assert "".join(nb["cells"][3]["outputs"][0]["text"]) == "42\n"
+
+    def test_refuses_to_write_into_the_sources(self, course):
+        write(course, "00_x.ipynb", self.lesson(0))
+        source = str(course / "notebooks" / "00_x.ipynb")
+        result = run(course, "stage_site.py", "--notebook", source, "--into", str(course / "notebooks"))
+        assert result.returncode != 0 and "refusing" in result.stderr
+        assert run(course, "stage_site.py", "--notebook", source).returncode != 0
+
+
 class TestLatex:
     def test_fails_on_bad_math_and_stray_dollar(self, course):
         write(course, "01_x.ipynb", notebook(("markdown", "good $\\langle a, b \\rangle$ and bad $\\frac{1}{$ and $5")))
