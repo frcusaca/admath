@@ -148,7 +148,7 @@ How this list is organised:
     - **On paper.** Measure the diagonal of a sheet of paper with a ruler, then work it out with the Pythagorean theorem. How close?
     - **Stand up.** Taxi against crow: walk [3, 4] along the floor tiles (7 steps) and straight across (about 5).
     - **With a partner.** Chess king race on a grid ($L_\infty$) before the $L_p$ formula (ties to (104)).
-  - [ ] (117) Brainstorm, Part 0.4 (inner product). Ideas:
+  - [x] (117) Brainstorm, Part 0.4 (inner product). Ideas:
     - **With a partner.** Arms as vectors: point your arms; same way is positive, a right angle is zero, opposite is negative. Call out the sign.
     - **Silly time.** Inner product of your snack order with the price list: what does the one number mean? (The bill.)
     - **Try it.** the general formula with 5 slots, the Knight and the Rogue.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Part 0.4: doing, a quest score, the car's left and right, coin templates
+*2026-11-22 12:01* done
+
+Part 0.4 gets a With a partner arms game for the sign, a Try it with the general inner product on five entries (the Knight and a quest score vector, not the Rogue of M 0.5.6), and a Silly time snack bill (117). Labeled prints (128: 924f6040). Each of the 10 coins has its own cell and template; M 0.4.9's draws the car's way h, the line it drives along, the station's move d and the left and right sides (101, looked at; Deep 2's picture comes with the Deep End pass).
 
 ## Module 0, Part 0.3: doing, the taxi, the crow and the king, coin templates
 *2026-11-22 11:58* done
