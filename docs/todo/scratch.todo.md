@@ -95,7 +95,7 @@ How this list is organised:
   - [ ] (128) Review 2026-11-22: prints in Module 0. A code cell has 1 or 2 prints; with 3 or more, every print carries a label that says what it shows, like `print("3 * 5 is", 3 * 5)`, so a kid can match each output line to its question. Write the rule in AGENTS.md (Style, near "Predict, then run"), and add it to the check of (112) (count `print(` lines per code cell; with 3 or more, each must start with a string). Measured 2026-11-22, Module 0 cells with 3 or more unlabeled prints (12): the calculator cell `081ff076` (4), "Your first vectors" `8c696360` (4), Part 0.1's first move `2acac0f7` (3), Part 0.2's arithmetic `9f164b71` (5), velocity `3310646f` (3), speed and heading `9a2145cc` (3), the length Your turn `11e82372` (3), the $L_p$ functions `73d9c1fb` (3), "What about the size?" `924f6040` (4), closing speed `eba32720` (3), Deep 1 `0daf1e44` (3), Deep 5 `812b9324` (3). Either split such a cell into smaller cells (often better: one prediction each, and room for a **Try it.** of (111)) or label the prints. Do it in the same pass over each part as (113) to (119). Decide whether Modules 1 and later follow the same rule.
   - [ ] (129) Review 2026-11-22: exercise skeletons keep the print's label and leave a blank for the kid's part. Decided 2026-11-22: the blank is `___` (three underscores), not `???`.
     - `???` was considered first, but `?` is not Python (IPython uses it only at the end of a line, for help: `np.dot?`), so `print("3 * 5 is", ???)` is a SyntaxError.
-    - `___` is a real name. The setup defines it as a small object that prints as "(This is an unfilled blank, you should fill the blank in the code that printed this.)", so an unfilled skeleton runs and says, right where the answer belongs: `3 * 5 is (This is an unfilled blank, ...)`. No crash, no `%%your_turn` needed (it may still be used where it helps).
+    - `___` is a real name. The setup defines it as a small object that prints as "(This is an unfilled blank. In the code that printed this, you should put the answer in place of ___, without the ___'s.)", so an unfilled skeleton runs and says, right where the answer belongs: `3 * 5 is (This is an unfilled blank. In the code that printed this, you should put the answer in place of ___, without the ___'s.)`. No crash, no `%%your_turn` needed (it may still be used where it helps).
     - Tested 2026-11-22 in a real kernel (nbclient): IPython normally keeps its last three outputs in `_`, `__` and `___`, but it does not overwrite a `___` that the user set; after three more outputs ours was still there.
     - Where it comes from: `load_ipython_extension` in `python/src/vecdraw/_predict.py` (already loaded by every setup cell) pushes `___` into the notebook's names (`from vecdraw import *` would not export it, since it starts with `_`). The "loading adds no names for the kids" test then allows exactly this one name. Plain kid-readable code: a tiny class with `__repr__` and `__str__` and a comment, in `_predict.py` or a new `_blank.py`.
     - Repeated reminders in the skeleton (user, 2026-11-22): a line at the top, "Fill in every ___ before you run this cell.", and a note on each line with a blank: `print("3 * 5 is", ___)   # fill in the blank: 3 * 5`.
@@ -266,10 +266,15 @@ How this list is organised:
 
 # Log
 
+## (129) wording: "put the answer in place of ___, without the ___'s"
+*2026-11-22 10:51* changed
+
+The blank's message now reads "(This is an unfilled blank. In the code that printed this, you should put the answer in place of ___, without the ___'s.)", per the user.
+
 ## (129) decided: the blank is ___, which prints a reminder
 *2026-11-22 10:50* changed
 
-The user chose `___`, defined by the setup as a blank that prints "(This is an unfilled blank, you should fill the blank in the code that printed this.)". Tested: IPython does not overwrite a user-set `___` with its output history. Plan: pushed by vecdraw._predict's extension, kind errors for arithmetic on a blank, reminders on every blank line, a check, and a mention in "About this notebook".
+The user chose `___`, defined by the setup as a blank that prints "(This is an unfilled blank. In the code that printed this, you should put the answer in place of ___, without the ___'s.)". Tested: IPython does not overwrite a user-set `___` with its output history. Plan: pushed by vecdraw._predict's extension, kind errors for arithmetic on a blank, reminders on every blank line, a check, and a mention in "About this notebook".
 
 ## (129): exercise skeletons like print("3 * 5 is", ???)
 *2026-11-22 10:49* planning
