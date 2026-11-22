@@ -127,6 +127,10 @@ convention, add it here in the same commit.
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
 - Counting: see "Counting from 0, counting from 1" below. It matters.
+- Lambdas: Module 1, Part 1.1 writes rules as $\lambda x.\, 2x$ and in Python as
+  `double = lambda x: 2 * x`, next to the `def` version. Naming a lambda is on purpose
+  (a rule is a value you can name); ignore PEP 8's E731 in the lessons, and exempt
+  the notebooks from it if a style checker is ever added.
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
   `#### M 0.3.0` with the problem below it (`check-coins` enforces the shape).
 - Coin templates (Module 0, decided 2026-11-22): each coin sits in its own markdown
