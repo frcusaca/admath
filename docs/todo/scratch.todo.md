@@ -139,7 +139,7 @@ How this list is organised:
     - **With a partner.** Treasure hunt: one partner names a start point and a move on grid paper; the other says where the treasure is.
     - **Silly time.** "My house plus the school": add your own address numbers to a friend's. Where do you land? (Nowhere useful: that is the point.)
     - Bold letters: say why right there (bold means "this is a vector or a point"), instead of "Part 0.2 tells you why".
-  - [ ] (115) Brainstorm, Part 0.2 (adding, subtracting, scaling). Ideas:
+  - [x] (115) Brainstorm, Part 0.2 (adding, subtracting, scaling). Ideas:
     - **On paper.** Draw 5 stacks of paper as 5$p$; draw $-2p$ (two stacks you owe).
     - **Stand up.** A dance move as a vector: do it, do it times 2 (twice as big), times -1 (backwards), times 0 (freeze).
     - **Silly time.** Does order matter for socks then shoes? (Yes.) For two moves? (No.) Why is adding moves different?
@@ -265,7 +265,7 @@ How this list is organised:
 ### Questions every kid can understand
 
 - [x] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
-- [ ] (99) Found by (79), 2026-11-20. M 0.2.10 (gold): the three readings $(-5)\mathbf{x}$, $-(5\mathbf{x})$ and $5(-\mathbf{x})$ are hard to tell apart on sight. Needs a worked example with other numbers (say $-2[1, 1]$ read all three ways) or simpler words for each reading before the coin.
+- [x] (99) Found by (79), 2026-11-20. M 0.2.10 (gold): the three readings $(-5)\mathbf{x}$, $-(5\mathbf{x})$ and $5(-\mathbf{x})$ are hard to tell apart on sight. Needs a worked example with other numbers (say $-2[1, 1]$ read all three ways) or simpler words for each reading before the coin.
 - [ ] (100) Found by (79), 2026-11-20. M 0.3.8 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
 - [ ] (101) Found by (79), 2026-11-20. M 0.4.9 (gold) and Deep 2: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
 - [ ] (102) Found by (79), 2026-11-20. M 0.5.9 (gold): "the angle between two runners" is abstract. Needs a picture of the two [distance, time] vectors in meters and seconds and in kilometers and minutes, or simpler words for what that angle measures.
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Part 0.2: doing, three readings of a negative copy, coin templates
+*2026-11-22 11:54* done
+
+Part 0.2 gets a Try it after subtracting (b - a), an On paper for 5p and -2p, a dance-move Stand up for scaling, an On paper for cx + dy, a Try it in Typed out, an On paper for -3[1, 2], and a socks-and-shoes Silly time after the order picture (115). (99): before the coins, Typed out reads -2[5, 1] three ways (scale by -2; copy, then flip; flip, then copy) with other numbers than M 0.2.10. Labeled prints (128: 9f164b71, 3310646f). Each of the 12 coins has its own cell and template; Check the key runs them.
 
 ## Module 0, Part 0.1: doing, new P and Q, draw_arrow, coin templates
 *2026-11-22 11:51* done
