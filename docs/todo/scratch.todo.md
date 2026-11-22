@@ -239,7 +239,7 @@ How this list is organised:
 
 ## Tooling
 
-- [ ] (147) Review 2026-11-22: a live preview that refreshes when an agent (or anyone) edits a notebook. Today `make preview` stages once (`.build/site/`) and runs `quarto preview` on the staged copy, so edits in `notebooks/` do not reach it until `make stage` runs again; and `make check` stages into the same `.build/site/`, so the two collide (it happened 2026-11-22: a running preview and a `make check` broke each other's build). Plan: `make preview-watch` that stages into its own folder (`.build/preview/`), runs `quarto preview` there, and watches `notebooks/` (and the `.qmd` pages, vecdraw): when a file changes, it re-stages just that notebook (execute it, copy it in), and Quarto's preview reloads the browser. No watcher tool is installed (no entr, watchexec, inotifywait); a small standard-library polling loop (file times every second or two) in `tools/` is enough. Tests; AGENTS.md map and Commands.
+- [x] (147) Review 2026-11-22: a live preview that refreshes when an agent (or anyone) edits a notebook. Today `make preview` stages once (`.build/site/`) and runs `quarto preview` on the staged copy, so edits in `notebooks/` do not reach it until `make stage` runs again; and `make check` stages into the same `.build/site/`, so the two collide (it happened 2026-11-22: a running preview and a `make check` broke each other's build). Plan: `make preview-watch` that stages into its own folder (`.build/preview/`), runs `quarto preview` there, and watches `notebooks/` (and the `.qmd` pages, vecdraw): when a file changes, it re-stages just that notebook (execute it, copy it in), and Quarto's preview reloads the browser. No watcher tool is installed (no entr, watchexec, inotifywait); a small standard-library polling loop (file times every second or two) in `tools/` is enough. Tests; AGENTS.md map and Commands.
 - [ ] (148) Review 2026-11-22: a way for kids to work in Colab and keep their work (a subagent is researching it, 2026-11-22). Today the notebooks open from the course links as read-only GitHub copies; the lessons say "File, then Save a copy in Drive". Outcome: a short design with options (the link that opens a copy, a "save my work" helper, Drive, downloads), a recommendation, and a prototype if cheap; then decisions for the user.
 
 ## Style
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (147): make preview-watch
+*2026-11-22 12:15* done
+
+Built by a subagent in notebook-live-preview/ (commits 8e3715c, c4cebda, 63a4a35 on jia): stages into .build/preview/, re-runs only the changed notebook, keeps quarto preview running, so it no longer clashes with make check. Open for the user: make preview as an alias, posting the drafted Quarto request, the name, follow-ups, packaging.
 
 ## (125), (127): done with the Module 0 and 1 passes; (145) waits for a decision
 *2026-11-22 12:14* done
