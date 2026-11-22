@@ -22,7 +22,7 @@ import sys
 from nbutil import fail, load, module_number, student_notebooks, text
 
 MODULES = {0, 1, 2}           # the modules with an active bit every few paragraphs
-STRICT_PRINTS = set()         # the modules whose prints must already be labeled (add each as it is done)
+STRICT_PRINTS = {0}           # the modules whose prints must already be labeled (add each as it is done)
 LONGEST = 3                   # the most paragraphs in a row with nothing to do
 LABELS = ["**Try it.**", "**On paper.**", "**Stand up.**", "**With a partner.**", "**Silly time.**"]
 ACTIVE = re.compile(r"^(\*\*Your turn[.!:]?\*\*|#### M \d+\.\d+\.\d+|#+ Your turn\b)")

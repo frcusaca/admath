@@ -158,7 +158,7 @@ How this list is organised:
   - [x] (119) Brainstorm, Part 0.6 (Roblox). Ideas:
     - **Stand up.** Act out the 60-degree view cone with your arms; a partner walks in and out of it.
     - **With a partner.** One is the NPC, one walks; call out "closer" or "farther" from the sign.
-  - [ ] (120) The Deep End stays mostly as it is (it is optional and for kids who like reading), but cut its promises ("a `for` loop, which we will learn next time": either explain the loop in two lines or point to where Module 1 does it).
+  - [x] (120) The Deep End stays mostly as it is (it is optional and for kids who like reading), but cut its promises ("a `for` loop, which we will learn next time": either explain the loop in two lines or point to where Module 1 does it).
   - [ ] (121) Module 1 (rover): the same brainstorm and pass; ideas to start: **Stand up.** be the rover with two "drive modes" (a step pattern each); **With a partner.** one names a charger, the other finds minutes of each mode; **Silly time.** a rover with a reverse gear that only plays music.
   - [ ] (122) Module 2 (span): the same; ideas: **On paper.** colour every spot the rover can reach; **Silly time.** a broken rover whose two modes point the same way; **With a partner.** guess the shape of a span before the dots appear.
   - [ ] (123) Modules 3 and later: fewer active bits (one or two per part), as the subject deepens; decide the threshold with (112).
@@ -267,15 +267,15 @@ How this list is organised:
 - [x] (79) Review 2026-11-20. Write in AGENTS.md (Style, and docs/COURSE_DESIGN.md if it fits there): even when a fifth grader cannot solve a problem, they should mostly understand what it asks. Then read the hardest questions (gold coins, Beyond the coins, the Deep End) against that rule and list the ones that need a picture, an example or simpler words.
 - [x] (99) Found by (79), 2026-11-20. M 0.2.10 (gold): the three readings $(-5)\mathbf{x}$, $-(5\mathbf{x})$ and $5(-\mathbf{x})$ are hard to tell apart on sight. Needs a worked example with other numbers (say $-2[1, 1]$ read all three ways) or simpler words for each reading before the coin.
 - [x] (100) Found by (79), 2026-11-20. M 0.3.8 (gold): "a chaser NPC moves 4 studs every frame toward a target, the move is $[12, 0, 9]$" asks for a 3D velocity with no picture. Needs a top view ($x$ and $z$; $y$ is up) of the chaser, the target and the move.
-- [ ] (101) Found by (79), 2026-11-20. M 0.4.9 (gold) and Deep 2: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
+- [x] (101) Found by (79), 2026-11-20. M 0.4.9 (gold) and Deep 2: "a vector that points to the car's left" assumes kids can picture a car's left from a heading. Needs a picture of a car pointing along $\mathbf{h} = [3, 4]$ with its left and right sides marked.
 - [x] (102) Found by (79), 2026-11-20. M 0.5.9 (gold): "the angle between two runners" is abstract. Needs a picture of the two [distance, time] vectors in meters and seconds and in kilometers and minutes, or simpler words for what that angle measures.
 - [x] (103) Found by (79), 2026-11-20. M 0.6.8 (gold): the flying NPC at $[2, 3, 6]$ and $[2, 6, 3]$, with $\mathbf{f} = [0, 0, 1]$. Needs a side view ($y$ up) showing the two spots, the looking direction and the view cone.
 - [x] (104) Found by (79), 2026-11-20. Part 0.3, Beyond the coins: the $L_p$ formula comes before kids have a reason to ask "how big is a vector, other ways?". Needs a picture of the three ways to measure $[3, 4]$ (taxi blocks, the crow's straight line, king moves) before the formula.
-- [ ] (105) Found by (79), 2026-11-20. Deep 6, question 3: "Give the NPC a field of view" does not say what that means in code. Needs an example pointing at Part 0.6's view number ($\langle \mathbf{f}, \hat{\mathbf{d}} \rangle$ at least 0.5).
-- [ ] (106) Found by (79), 2026-11-20. Deep 7, question 0: "a vector with $\lVert \mathbf{v} \rVert_1 = \sqrt{n} \, \lVert \mathbf{v} \rVert_2$" is hard to read. Needs a worked example with numbers (both sides for $[1, 2]$, not a tie, then for a tie) or simpler words for $\sqrt{n}$.
-- [ ] (107) Found by (79), 2026-11-20. Deep 8, question 2, "Aim ahead": needs a picture of the NPC now, its velocity arrow, the spot a moment ahead, and the chaser heading there while facing the NPC.
-- [ ] (108) Found by (79), 2026-11-20. Deep 9, question 1, "Ride along with the NPC": needs a picture of the move $\mathbf{r}_0 + s\mathbf{d}$ from you to the NPC at a few moments $s$ between 0 and 1 (numbered, like `draw_steps`).
-- [ ] (109) Found by (79), 2026-11-20. Deep 9, question 5: "its graph is a curve with a lowest point" needs the graph itself: size squared against $s$, with the lowest point and the part between $s = 0$ and $s = 1$ marked.
+- [x] (105) Found by (79), 2026-11-20. Deep 6, question 3: "Give the NPC a field of view" does not say what that means in code. Needs an example pointing at Part 0.6's view number ($\langle \mathbf{f}, \hat{\mathbf{d}} \rangle$ at least 0.5).
+- [x] (106) Found by (79), 2026-11-20. Deep 7, question 0: "a vector with $\lVert \mathbf{v} \rVert_1 = \sqrt{n} \, \lVert \mathbf{v} \rVert_2$" is hard to read. Needs a worked example with numbers (both sides for $[1, 2]$, not a tie, then for a tie) or simpler words for $\sqrt{n}$.
+- [x] (107) Found by (79), 2026-11-20. Deep 8, question 2, "Aim ahead": needs a picture of the NPC now, its velocity arrow, the spot a moment ahead, and the chaser heading there while facing the NPC.
+- [x] (108) Found by (79), 2026-11-20. Deep 9, question 1, "Ride along with the NPC": needs a picture of the move $\mathbf{r}_0 + s\mathbf{d}$ from you to the NPC at a few moments $s$ between 0 and 1 (numbered, like `draw_steps`).
+- [x] (109) Found by (79), 2026-11-20. Deep 9, question 5: "its graph is a curve with a lowest point" needs the graph itself: size squared against $s$, with the lowest point and the part between $s = 0$ and $s = 1$ marked.
 
 ### Words: inner product and dot product
 
@@ -361,6 +361,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Module 0, Deep End: promises cut, labeled prints, audit pictures
+*2026-11-22 12:08* done
+
+Deep 3 explains its for loop and if in one sentence instead of "we will learn next time" (120). Labeled prints in Deep 0, Deep 1 and Deep 4, and Deep 1's comments in brackets (128, 138), so Module 0 has no unlabeled print cell left: check-active now fails on them in Module 0 (STRICT_PRINTS = {0}). Audit pictures, each looked at: Deep 2's cell draws v and w with the car's two sides (101); Deep 6 question 3 says what a field of view is in code, Part 0.6's view number (105); Deep 7 question 0 shows a non-tie with numbers first (106); Deep 8 gets an aim-ahead picture (107); Deep 9 gets a ride-along picture of r0 + s d at s = 0, 0.5, 1 (108) and the graph of the size squared with the step shaded and its lowest point (109). Deep End questions are otherwise unchanged.
 
 ## Module 0, Part 0.6: doing, the flying NPC from the side, coin templates
 *2026-11-22 12:05* done
