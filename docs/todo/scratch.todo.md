@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (137)
+# Open (138)
 
 <!--
 How this list is organised:
@@ -50,6 +50,7 @@ How this list is organised:
   - [x] (8) Teacher guide 00: mention the word in the Part 0.1 lesson notes.
 
 - [x] (68) Review 2026-11-20. Pictures earlier: today a screen of reading comes before the first drawn vector. Show $\mathbf{P}$, $\mathbf{Q}$ and the move $\mathbf{Q} - \mathbf{P}$ as coloured, labeled arrows near the start, and talk about them together. Then draw $\mathbf{Q} - \mathbf{P}$ again starting at home: as a direction its meaning on its own is clear, but "how to get from $\mathbf{P}$ to $\mathbf{Q}$" no longer shows. These are illustrations that match what Part 0.2 explains in detail later.
+- [ ] (137) Review 2026-11-22: Part 0.1's first picture (cell `pq-picture`): the arrows $\mathbf{P} = [1, 2]$ and $\mathbf{Q} = [4, 6]$ are too close together (from home they point about 63 and 56 degrees, so they nearly overlap). Choose points that point clearly different ways but keep the move $\mathbf{Q} - \mathbf{P} = [3, 4]$, so the rest of Part 0.1 (the move [3, 4], the heading paragraph, the length 5 in Part 0.3) stays the same. Candidates, all with non-negative coordinates so the subtraction stays easy: $\mathbf{P} = [1, 0]$, $\mathbf{Q} = [4, 4]$ (0 and 45 degrees apart, but $\mathbf{P}$ lies on the axis line); $\mathbf{P} = [2, 0]$, $\mathbf{Q} = [5, 4]$ (0 and 39 degrees); or allow a negative entry, $\mathbf{P} = [-2, 1]$, $\mathbf{Q} = [1, 5]$ (153 and 79 degrees, very clear, but $1 - (-2)$ is harder for an early example). Look at each picture before choosing. Update every place that names this P and Q: the text "The move from $\mathbf{P} = [1, 2]$ to $\mathbf{Q} = [4, 6]$ ...", the car and station cell, the "heading toward" sentence in "Which way is it headed?", and teacher guide 00's Part 0.1 worked example 1. Also cut the caption's promise "you will meet both properly in a moment" (item (110)): say in one line what `new_grid` and `draw_vector` do, right there.
 - [x] (69) Review 2026-11-20. Draw "my house plus the school" (adding two points), with the landing spot marked "?".
 
 #### Part 0.2: Adding, subtracting and scaling
@@ -282,6 +283,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (137): Part 0.1's first picture, P and Q too close together
+*2026-11-22 10:55* planning
+
+The user's review: the arrows P = [1, 2] and Q = [4, 6] nearly overlap. Keep the move [3, 4] and pick points that point clearly apart (candidates in the item), updating every mention; and drop the caption's "in a moment" promise.
 
 ## (136): vecdraw answers a blank kindly
 *2026-11-22 10:54* planning
