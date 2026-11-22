@@ -133,14 +133,14 @@ Things the checks enforce, so you don't have to remember them:
   is its own level-4 heading, capital M and a space, with the problem below it:
 
   ```
-  #### M 0.4.10
+  #### M 0.4.9
 
   Find the number …
   ```
 
   Each id appears as a heading exactly once, and the module number matches the file's
   prefix. The teacher guide answers it in a table row that starts with the id:
-  `| M 0.4.10 | answer |`. The old form `m0.4.10` fails the check.
+  `| M 0.4.9 | answer |`. The old form `m0.4.10` fails the check.
 - **Math.** Inside a Markdown table, inline math must not contain `|` (it splits
   the cell): write `\lvert`/`\rVert` instead. A lone `$` (money) is reported.
 - **Horizontal rules.** A markdown cell that starts with `---` needs a blank line
@@ -185,7 +185,7 @@ notebook has bold coin ids, the coin check requires its teacher guide.
 - No decorators, comprehensions, lambdas, `*args` tricks or clever typing in
   the drawing functions. Plain loops, plain names, a comment per idea.
 - Don't add `__all__`: `from vecdraw import *` must keep exporting `np`, `plt`
-  and the shared `COLORS` list. Deep 6 asks kids to run `COLORS[0] = "black"`,
+  and the shared `COLORS` list. Deep 5 asks kids to run `COLORS[0] = "black"`,
   and the tests check that this still works.
 - Keep the function names: notebooks use them, and some print their source
   with `inspect.getsource`.
@@ -317,7 +317,7 @@ this machine):
    your system's dark/light setting.
 5. Press **Copy as NumPy** and paste into a new cell. If the message says to select
    and copy by hand, Colab blocked the clipboard: copying from the box should work.
-6. Deep 6: `COLORS[0] = "black"`, then redraw the angle gallery; arrow `a` turns black.
+6. Deep 5: `COLORS[0] = "black"`, then redraw the angle gallery; arrow `a` turns black.
 7. Run the setup cell again: it should skip the install and be instant.
 8. *Runtime → Restart session*, then run the setup and import cells again. Everything works.
 9. Under the title, click `Module 1 >>`: Module 1 opens in Colab in a **new tab**.

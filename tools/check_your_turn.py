@@ -9,7 +9,8 @@ In each student notebook:
   "## Your turn: ..." heading) is followed by a code cell: the kid's workspace.
 - A code cell that starts with "%%your_turn <name>" has a name of the form
   <module>.<part>.<n> (quotes allowed), whose module matches the notebook, and
-  no two cells in a notebook share a name.
+  no two cells in a notebook share a name. In each part they count from 0,
+  in order: <module>.<part>.0, <module>.<part>.1, ...
 - "Run all" skips an unchanged %%your_turn cell. So a later cell must not use
   a name that only such a cell makes; it would fail with NameError.
 - The blank ___ (an exercise's place for the answer) appears only in an
@@ -71,6 +72,7 @@ def check(path):
     module = module_number(path)
     cells = load(path)["cells"]
     names = Counter()
+    next_in_part = {}           # part -> the number its next %%your_turn should have
     made_by_others = set()      # names that some cell made, in a run where %%your_turn cells are skipped
     only_guarded = {}           # name -> the exercise whose skipped cell is the only one making it
     for i, cell in enumerate(cells):
@@ -94,9 +96,16 @@ def check(path):
             name = magic.group(1).strip().strip("\"'")
             shape = NAME.match(name)
             if not shape:
-                problems.append(f"{path.name}: %%your_turn needs a name like {module}.2.1, not {name!r}")
+                problems.append(f"{path.name}: %%your_turn needs a name like {module}.2.0, not {name!r}")
             elif int(shape.group(1)) != module:
                 problems.append(f"{path.name}: %%your_turn {name} belongs in Module {shape.group(1)}, not Module {module}")
+            else:
+                part = shape.group(2)
+                want = next_in_part.get(part, 0)
+                if int(shape.group(3)) != want and name not in names:
+                    problems.append(f"{path.name}: %%your_turn {name} should be {module}.{part}.{want}: "
+                                    "the exercises of a part count from 0, in order")
+                next_in_part[part] = int(shape.group(3)) + 1
             names[name] += 1
             body = "\n".join(lines[1:])
             for made in names_made(body) - made_by_others:

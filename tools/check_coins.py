@@ -4,11 +4,11 @@
 
     python tools/check_coins.py
 
-Coin ids look like M <module>.<part>.<n>, e.g. M 0.4.10 (capital M, a space).
+Coin ids look like M <module>.<part>.<n>, e.g. M 0.4.9 (capital M, a space).
 - In a student notebook, a coin is *defined* by its own level-4 heading, with
   the problem in the paragraphs below it:
 
-      #### M 0.4.10
+      #### M 0.4.9
 
       Find the number ...
 
@@ -16,10 +16,12 @@ Coin ids look like M <module>.<part>.<n>, e.g. M 0.4.10 (capital M, a space).
   notebook's. The coins sit under a "### Mastery Coins <module>.<part>" heading.
 - In the matching teacher guide (same leading number, "teacher" in the name),
   each answer-key row is a table row whose first cell is the id:
-  | M 0.4.10 | ... |
+  | M 0.4.9 | ... |
 - The old form (m0.4.10) is reported wherever it appears.
 - Every coin defined in the student notebook needs exactly one row; every row
   needs a coin. A student notebook with coins but no teacher guide fails.
+- Coins count from 0, like the parts (AGENTS.md, "Counting from 0, counting
+  from 1"): in each part the coins, in order, are M <m>.<p>.0, M <m>.<p>.1, ...
 """
 import re
 import sys
@@ -29,7 +31,7 @@ from nbutil import fail, load, module_number, student_notebooks, teacher_noteboo
 
 COIN = r"M (\d+)\.(\d+)\.(\d+)"
 DEFINED = re.compile(r"^#{1,6} (" + COIN + r")\s*$", re.MULTILINE)
-# the layout: "#### M 0.4.10" alone on its line, a blank line, then the problem
+# the layout: "#### M 0.4.9" alone on its line, a blank line, then the problem
 LAID_OUT = re.compile(r"^#### (" + COIN + r")\n\n\S", re.MULTILINE)
 KEY_ROW = re.compile(r"^\s*\|\s*(" + COIN + r")\s*\|", re.MULTILINE)
 ANY_ID = re.compile(r"\b" + COIN + r"\b")
@@ -70,6 +72,14 @@ def main():
                 problems.append(f"{student.name}: {coin} belongs to module {module_of(coin)}, not {module}")
         for coin in sorted(mentioned - set(defined)):
             problems.append(f"{student.name}: {coin} is mentioned but never defined as a heading")
+        expected = {}               # part -> the number its next coin should have
+        for m in DEFINED.finditer(md):
+            part = (m.group(2), m.group(3))
+            want = expected.get(part, 0)
+            if int(m.group(4)) != want:
+                problems.append(f"{student.name}: {m.group(1)} should be M {part[0]}.{part[1]}.{want}: "
+                                "coins in a part count from 0, in order")
+            expected[part] = int(m.group(4)) + 1
 
         guide = guides.get(module)
         if guide is None:

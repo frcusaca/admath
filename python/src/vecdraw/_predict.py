@@ -8,10 +8,11 @@ The setup cell loads them with  %load_ext vecdraw._predict
         The first time, it asks for your guess and shows nothing.
         Run the cell again to see the answer.
 
-    %%your_turn 0.5.1
+    %%your_turn 0.5.0
     ...your code...
-        The cell runs only after you change it. 0.5.1 is the exercise's
-        name: Module 0, Part 0.5, the first "Your turn" in that part.
+        The cell runs only after you change it. 0.5.0 is the exercise's
+        name: Module 0, Part 0.5, the first "Your turn" in that part
+        (counting from 0, like the parts).
 
 Loading them also puts the blank, ___, in the notebook (see _blank.py).
 
@@ -66,7 +67,7 @@ def fingerprint(code):
 def exercise_name(line):
     name = line.strip().strip("\"'")
     if not name:
-        raise ValueError('Give the exercise its name, like this:  %%your_turn 0.5.1')
+        raise ValueError('Give the exercise its name, like this:  %%your_turn 0.5.0')
     return name
 
 

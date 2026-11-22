@@ -47,7 +47,7 @@ def run(course, script, *args):
     )
 
 
-STUDENT = notebook(("markdown", "### Mastery Coins 3.1\n\n#### M 3.1.1\n\none\n\n#### M 3.1.2\n\ntwo"))
+STUDENT = notebook(("markdown", "### Mastery Coins 3.1\n\n#### M 3.1.0\n\none\n\n#### M 3.1.1\n\ntwo"))
 
 
 def key(*rows):
@@ -57,16 +57,16 @@ def key(*rows):
 class TestCoins:
     def test_passes_when_every_coin_has_one_row(self, course):
         write(course, "03_lesson.ipynb", STUDENT)
-        write(course, "03_teacher_guide.ipynb", key("M 3.1.1", "M 3.1.2"))
+        write(course, "03_teacher_guide.ipynb", key("M 3.1.0", "M 3.1.1"))
         assert run(course, "check_coins.py").returncode == 0
 
     @pytest.mark.parametrize(
         "rows, message",
         [
-            (("M 3.1.1",), "no answer-key row for M 3.1.2"),
-            (("M 3.1.1", "M 3.1.2", "M 3.1.3"), "M 3.1.3, which"),
-            (("M 3.1.1", "M 3.1.2", "M 3.1.2"), "M 3.1.2 has 2 answer-key rows"),
-            (("m3.1.1", "M 3.1.1", "M 3.1.2"), "old coin id m3.1.1"),
+            (("M 3.1.0",), "no answer-key row for M 3.1.1"),
+            (("M 3.1.0", "M 3.1.1", "M 3.1.2"), "M 3.1.2, which"),
+            (("M 3.1.0", "M 3.1.1", "M 3.1.1"), "M 3.1.1 has 2 answer-key rows"),
+            (("m3.1.1", "M 3.1.0", "M 3.1.1"), "old coin id m3.1.1"),
         ],
     )
     def test_fails_on_mismatch(self, course, rows, message):
@@ -77,18 +77,25 @@ class TestCoins:
         assert message in result.stderr
 
     def test_fails_on_duplicate_or_wrong_module_in_student(self, course):
-        write(course, "03_lesson.ipynb", notebook(("markdown", "#### M 3.1.1\n\na\n\n#### M 3.1.1\n\nb\n\n#### M 2.1.1\n\nc")))
-        write(course, "03_teacher_guide.ipynb", key("M 3.1.1", "M 2.1.1"))
+        write(course, "03_lesson.ipynb", notebook(("markdown", "#### M 3.1.0\n\na\n\n#### M 3.1.0\n\nb\n\n#### M 2.1.0\n\nc")))
+        write(course, "03_teacher_guide.ipynb", key("M 3.1.0", "M 2.1.0"))
         result = run(course, "check_coins.py")
         assert "defined 2 times" in result.stderr
         assert "belongs to module 2" in result.stderr
 
     def test_fails_on_old_id_or_bad_layout(self, course):
-        write(course, "03_lesson.ipynb", notebook(("markdown", "#### M 3.1.1\nno blank line\n\n- **m3.1.2** old")))
-        write(course, "03_teacher_guide.ipynb", key("M 3.1.1"))
+        write(course, "03_lesson.ipynb", notebook(("markdown", "#### M 3.1.0\nno blank line\n\n- **m3.1.2** old")))
+        write(course, "03_teacher_guide.ipynb", key("M 3.1.0"))
         result = run(course, "check_coins.py")
-        assert "M 3.1.1 must be a level-4 heading" in result.stderr
+        assert "M 3.1.0 must be a level-4 heading" in result.stderr
         assert "old coin id m3.1.2" in result.stderr
+
+    def test_coins_in_a_part_count_from_0_in_order(self, course):
+        write(course, "03_lesson.ipynb", notebook(("markdown", "#### M 3.1.1\n\na\n\n#### M 3.1.2\n\nb")))
+        write(course, "03_teacher_guide.ipynb", key("M 3.1.1", "M 3.1.2"))
+        result = run(course, "check_coins.py")
+        assert result.returncode == 1
+        assert "M 3.1.1 should be M 3.1.0" in result.stderr
 
     def test_fails_without_a_teacher_guide(self, course):
         write(course, "03_lesson.ipynb", STUDENT)
@@ -99,7 +106,7 @@ class TestYourTurn:
     def test_passes_with_workspaces_and_safe_guarded_cells(self, course):
         write(course, "03_lesson.ipynb", notebook(
             ("markdown", "**Your turn.** Change it."),
-            ("code", "%%your_turn 3.1.1\nb = 2\nprint(b)"),
+            ("code", "%%your_turn 3.1.0\nb = 2\nprint(b)"),
             ("markdown", "## Your turn: name it"),
             ("code", "x = 1"),
             ("code", "print(x)"),
@@ -125,19 +132,23 @@ class TestYourTurn:
         assert message in result.stderr
 
     def test_fails_on_a_repeated_name(self, course):
-        write(course, "03_lesson.ipynb", notebook(("code", "%%your_turn \"3.1.1\"\nb = 1"), ("code", "%%your_turn 3.1.1\nc = 1")))
+        write(course, "03_lesson.ipynb", notebook(("code", "%%your_turn \"3.1.0\"\nb = 1"), ("code", "%%your_turn 3.1.0\nc = 1")))
         assert "used 2 times" in run(course, "check_your_turn.py").stderr
 
     def test_fails_when_run_all_would_hit_a_name_error(self, course):
-        write(course, "03_lesson.ipynb", notebook(("code", "%%your_turn 3.1.1\nb = 1"), ("code", "print(b)")))
-        assert "`b` is made only in %%your_turn 3.1.1" in run(course, "check_your_turn.py").stderr
+        write(course, "03_lesson.ipynb", notebook(("code", "%%your_turn 3.1.0\nb = 1"), ("code", "print(b)")))
+        assert "`b` is made only in %%your_turn 3.1.0" in run(course, "check_your_turn.py").stderr
 
     def test_a_name_made_elsewhere_too_is_fine(self, course):
         write(course, "03_lesson.ipynb", notebook(
-            ("code", "b = 0"), ("code", "%%your_turn 3.1.1\nb = 1"), ("code", "print(b)"),
-            ("code", "%%your_turn 3.1.2\nc = 1"), ("code", "c = 5\nprint(c)"),
+            ("code", "b = 0"), ("code", "%%your_turn 3.1.0\nb = 1"), ("code", "print(b)"),
+            ("code", "%%your_turn 3.1.1\nc = 1"), ("code", "c = 5\nprint(c)"),
         ))
         assert run(course, "check_your_turn.py").returncode == 0
+
+    def test_exercises_in_a_part_count_from_0_in_order(self, course):
+        write(course, "03_lesson.ipynb", notebook(("code", "%%your_turn 3.1.0\nb = 1"), ("code", "%%your_turn 3.1.2\nc = 1")))
+        assert "3.1.2 should be 3.1.1" in run(course, "check_your_turn.py").stderr
 
     def test_a_blank_only_in_an_exercise(self, course):
         write(course, "03_lesson.ipynb", notebook(

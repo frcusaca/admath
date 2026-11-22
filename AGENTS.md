@@ -15,7 +15,7 @@ render to a website and PDFs with Quarto.
 ## Rules that never bend
 
 1. **Don't change the lessons by accident.** Math content, lesson wording and
-   Mastery Coin ids (`M <module>.<part>.<n>`, e.g. `M 0.4.10`) only change when the task says so.
+   Mastery Coin ids (`M <module>.<part>.<n>`, e.g. `M 0.4.9`) only change when the task says so.
 2. **Follow the [Style](#style) section** for notation, fonts, symbols, words,
    colour and hover hints. Vectors are rows; a matrix is a stack of row vectors.
    In Roblox-style 3D, y is up.
@@ -122,22 +122,22 @@ convention, add it here in the same commit.
 | dimension | the number of slots; not "space" | Part 0.0 |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
 | move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
-| heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the length-1 vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 9 calls it `go`) | Part 0.1, Part 0.3 |
+| heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the length-1 vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 8 calls it `go`) | Part 0.1, Part 0.3 |
 
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
 - Counting: see "Counting from 0, counting from 1" below. It matters.
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
-  `#### M 0.3.1` with the problem below it (`check-coins` enforces the shape).
+  `#### M 0.3.0` with the problem below it (`check-coins` enforces the shape).
 - Extra material that is not on the coin track goes in a
   `### Beyond the coins: …` section after the part's coins, with its answers
   in the teacher guide and checked in its "Check the key" cell.
 - "Predict, then run": text before a code cell asks for a prediction. Two
   magics can hold the answer back (`vecdraw/_predict.py`, loaded by the setup
   cell): `%guess_first 2 * a` asks for a guess on the first run and shows the
-  value on the next; `%%your_turn 0.5.1` on a "Your turn" cell runs it only once
+  value on the next; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
   the kid has changed the code. The name is module, part, and which "Your turn"
-  of that part it is; never a cell number. Use them only where they help.
+  of that part it is, counting from 0; never a cell number. Use them only where they help.
 - "Your turn": an exercise inside a part is followed by its own code cell, the
   kid's workspace, never an instruction to edit an example further up. In
   Modules 0 and 1 that cell starts as a copy of the example (the seven-segment
@@ -164,10 +164,15 @@ where both meet says which is which.
   Elsewhere, letters are fine (Part 0.4's $a_1 b_1 + \dots + a_k b_k$).
 - The memory hook for kids: "If we say *Part* (or chapter, section, coin), that is
   counting from 0. If we say *entry*, that is counting from 1. Python counts from 0."
-- Numbered list items (1., 2., 3.) are ordinary lists, not sections. Whether
-  they switch to 0 is open (scratch list (142)).
-- The lessons are being moved to this (scratch list (142)); until then some
-  coins and Deep End problems still count from 1.
+- Numbered list items count from 0 too (decided 2026-11-22, "consistency is
+  important"): the questions of a Deep End problem, the proficiency check, a
+  "Your turn" list, the teacher guide's worked examples. Write `0.` for the first
+  item. Markdown keeps the start, checked 2026-11-22: Quarto's HTML gets
+  `<ol start="0">`, the PDF `\setcounter{enumi}{-1}`, and Jupyter's renderer
+  (marked) writes `start="0"`, which JupyterLab's sanitizer keeps. Colab is untested.
+- `check-coins` and `check-your-turn` enforce it: in each part the coins
+  (`M 0.1.0`, `M 0.1.1`, …) and the `%%your_turn` names (`0.2.0`, `0.2.1`, …)
+  count from 0, in order. Bronze coins are 0 to 4, silver 5 to 7, gold 8 and up.
 
 ### Doing: something to do every few paragraphs
 
@@ -241,7 +246,7 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   stays distinct for colour-blind viewers. They only tell arrows apart.
 - The `<<` / `>>` navigation colours are decoration; the arrows and names carry it.
 - Exception, by decision (2026-11-18): lessons about colour itself (mixing
-  light: Module 1 Deep 2, Module 2 Deep 4) stay as they are, in plain RGB,
+  light: Module 1 Deep 1, Module 2 Deep 3) stay as they are, in plain RGB,
   made for most kids. Don't add colour-blind variants to them unless asked.
 - Accessibility (Section 508, WCAG) is a big open TO-DO; see the README. Don't
   call the course accessible or 508 compliant. New work should not make it harder.

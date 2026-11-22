@@ -25,9 +25,9 @@ as relief from work the kids have already done by hand, not as a fact to memoriz
 
 ## The pattern, step by step
 
-The model is the chase in Notebook 00's Deep End ("Deep 7: The chase",
-"Deep 9: Write the chaser's brain", "Deep 10: Did they meet?") together with
-Part 0.3's "Beyond the coins: other ways to measure size" and "Deep 8: Other
+The model is the chase in Notebook 00's Deep End ("Deep 6: The chase",
+"Deep 8: Write the chaser's brain", "Deep 9: Did they meet?") together with
+Part 0.3's "Beyond the coins: other ways to measure size" and "Deep 7: Other
 sizes, same rules?". Each step below names what that example does.
 
 1. **A real problem, small enough to build.** Something a kid would want to
@@ -36,7 +36,7 @@ sizes, same rules?". Each step below names what that example does.
    NPC is, so the move from you to it is something you must work out yourself
    ("radar echo minus me").
 2. **Build it and play with it.** Give a runnable harness and a first, naive
-   attempt, and let the kids change numbers and rules. *Chase:* Deep 9's `chase`
+   attempt, and let the kids change numbers and rules. *Chase:* Deep 8's `chase`
    cell and the first rule "look straight at it and walk straight at it". The
    prompts ask for predictions and experiments: try slower speeds, aim ahead,
    wait at one spot, change `step_time`, run away until the safety limit stops it.
@@ -46,24 +46,24 @@ sizes, same rules?". Each step below names what that example does.
 4. **Try it the slow way first: by hand, brute force, pictures.** Let the
    question be hard for a while. *Chase:* the teacher guide's Deep End table
    says kids start with the picture: the touch circle sweeps a rounded rectangle
-   during a step, and crossing it is necessary but not enough (Deep 10,
-   question 1). Deep 4 ("Is the
+   during a step, and crossing it is necessary but not enough (Deep 9,
+   question 0). Deep 3 ("Is the
    shortcut ever longer?") is the brute-force version of the same habit: 1000
    random pairs before any proof.
 5. **Notice the structure and name it.** A change of view makes the hard part
    simple. *Chase:* ride along with the NPC. The move from you to it at moment
    $s$ of the step is $\mathbf{r}_0 + s\mathbf{d}$, which is linear in $s$
-   (Deep 10, question 2). Meeting exactly is two equations in one unknown, so it
-   almost never happens; that is *why* the chase needs a touch range (question 3).
+   (Deep 9, question 1). Meeting exactly is two equations in one unknown, so it
+   almost never happens; that is *why* the chase needs a touch range (question 2).
 6. **State the rule.** Now the math falls out, and it has a name. *Chase:* a
    box touch zone (a square one is an $L_\infty$ size at most $R$) turns into a
-   **system of linear inequalities** in $s$ (question 4). A round one turns into a
-   curve in $s$ whose lowest point comes from inner products (question 6). Deep 9
-   lets kids switch between the two shapes, and question 7 asks for both in 3D.
+   **system of linear inequalities** in $s$ (question 3). A round one turns into a
+   curve in $s$ whose lowest point comes from inner products (question 5). Deep 8
+   lets kids switch between the two shapes, and question 6 asks for both in 3D.
 7. **Test the rule in code, with numbers, before trusting it.** *Chase:* kids
    finish `my_caught_in_box` and run it on five prepared cases next to
    `closest_during_step`. *Norms:* "Your turn" in Part 0.3's "Beyond the coins"
-   and Deep 8 have kids check $\lVert \mathbf{v} \rVert_\infty \le \lVert \mathbf{v} \rVert_2 \le \lVert \mathbf{v} \rVert_1$
+   and Deep 7 have kids check $\lVert \mathbf{v} \rVert_\infty \le \lVert \mathbf{v} \rVert_2 \le \lVert \mathbf{v} \rVert_1$
    and the shortcut rule with their own `lp_norm`, `max_norm` and `count_norm`,
    and find where the rules break ($L_0$, $p = 0.5$).
 8. **Use the rule to answer the original question quickly.** *Chase:* one
@@ -90,9 +90,9 @@ come first, and only then "The name for this" gives the word *linear combination
   commits to a guess, then the code answers. Committed notebooks carry no
   outputs (rule 3), so the guess is real.
 - **Mastery Coins are fluency, not discovery.** Coins (`### Mastery Coins 0.3`,
-  then `#### M 0.3.1` and so on; bronze, silver, gold) practise skills that a
+  then `#### M 0.3.0` and so on; bronze, silver, gold) practise skills that a
   part has already built, on paper unless marked **(code)**. They can carry
-  small real stories (M 0.3.9 is a chaser NPC's velocity), but they are not where
+  small real stories (M 0.3.8 is a chaser NPC's velocity), but they are not where
   new ideas are found.
 - **Discovery lives in "Beyond the coins" and the Deep End.** A
   `### Beyond the coins: ...` section after a part's coins holds extra material
@@ -101,10 +101,10 @@ come first, and only then "The name for this" gives the word *linear combination
   these"). Most of the problem-first work goes here.
 - **The teacher guide holds the answers.** `00_teacher_guide.ipynb` has the
   coin answer key (one row per coin, enforced by `check-coins`), answers to
-  "Beyond the coins" (for example "Answers to Deep 8"), and a Deep End table of
+  "Beyond the coins" (for example "Answers to Deep 7"), and a Deep End table of
   "What kids find" and "Leads to", which records the expected route, including
-  the wrong turns (Deep 10's rounded rectangle). Numbers in it are recomputed
-  in the "Check the key" cell, which must print "All N checks passed." (Deep 10
+  the wrong turns (Deep 9's rounded rectangle). Numbers in it are recomputed
+  in the "Check the key" cell, which must print "All N checks passed." (Deep 9
   checks the box test, `caught_in_box`, there).
 - **Style.** Vectors bold ($\mathbf{r}_0$, $\mathbf{d}$), numbers and moments
   thin ($s$, $R$), inner product $\langle \mathbf{a}, \mathbf{b} \rangle$, length
@@ -127,7 +127,7 @@ come first, and only then "The name for this" gives the word *linear combination
 **Student notebook**
 
 - [ ] A runnable harness: the boring setup in one cell, with a comment per idea,
-      that kids can run without reading all of it (Deep 9's setup cell).
+      that kids can run without reading all of it (Deep 8's setup cell).
 - [ ] A first naive attempt that works, or fails in an interesting way.
 - [ ] Prompts that ask for predictions and experiments, in order of difficulty.
 - [ ] Something to do at least every 3 paragraphs in Modules 0 to 2, with the
@@ -135,10 +135,10 @@ come first, and only then "The name for this" gives the word *linear combination
       **With a partner.**, **Silly time.**), and no promises of "later".
 - [ ] The question stated in words before any formula.
 - [ ] A stub for the kid to finish (`# finish me`) with test cases that show
-      where two answers differ (Deep 10's five cases: square and circle disagree
-      only on case 4).
+      where two answers differ (Deep 9's five cases: square and circle disagree
+      only on case 3).
 - [ ] The theorem, when it comes, with a "test it yourself" cell (`a <= b`
-      prints `True` or `False`; `np.isclose` for decimals, as Deep 5 explains).
+      prints `True` or `False`; `np.isclose` for decimals, as Deep 4 explains).
 - [ ] A "*This leads to: ...*" line pointing at where the idea returns.
 - [ ] Kid-readable code: plain loops and plain names, as `AGENTS.md` rule 4 asks
       of `vecdraw`. New Python ideas (`def`, `for`, `if`) get one sentence where
@@ -209,7 +209,7 @@ The course itself should grow the way a kid's understanding does.
    version in the material until it has been used in more than one place.
 3. **Add the tool or theorem that answers it directly**, in the part or module
    where it fits, and go back and point the earlier tasks at it ("This leads to:
-   ..."). Deep 7 points at Module 1, where linear combinations work out exactly
+   ..."). Deep 6 points at Module 1, where linear combinations work out exactly
    where everyone ends up.
 4. **Record the route in the teacher guide**, so the next teacher knows both the
    shortcut and the long way kids took to want it.
