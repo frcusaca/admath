@@ -17,7 +17,8 @@ pages instead of Colab, and hover hints (<span title="...">) become footnotes.
     python tools/stage_site.py --notebook SRC --into DIR
 
 executes just one notebook and writes its site copy (both rewrites done) to
-DIR/<name>, for a preview that re-stages only the notebook that changed.
+DIR/<name>. The live preview (`make preview-watch`, tools/live_preview.toml)
+runs this for each notebook that changes.
 """
 import html
 import re

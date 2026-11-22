@@ -30,7 +30,7 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
         notebooks check-static check-clean check-setup check-coins check-your-turn check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
-        stage site teacher pdf preview preview-teacher colab sync-setup strip check clean distclean
+        stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab sync-setup strip check clean distclean
 
 help: ## Show this list
 	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-zA-Z0-9_-]+):.*## (.*)$$/  make \1|\2/' | awk -F'|' '{printf "%-24s %s\n", $$1, $$2}'
@@ -145,11 +145,25 @@ pdf: stage ## Render only the PDFs (into _site/)
 	cd $(STAGE) && $(QUARTO) render --to pdf 2>&1 | $(QUIET)
 	mkdir -p _site && cp -R $(STAGE)/_site/. _site/
 
-preview: stage ## Preview the student site (from the staged copy; re-run after editing a notebook)
+preview: stage ## One-shot preview of the student site (from .build/site/; re-run after editing a notebook)
 	cd $(STAGE) && $(QUARTO) preview
 
-preview-teacher: stage ## Preview the teacher site (from the staged copy)
+preview-teacher: stage ## One-shot preview of the teacher site (from .build/site/)
 	cd $(STAGE) && $(QUARTO) preview --profile teacher
+
+# A live preview: notebook-live-preview stages into .build/preview/ (never
+# .build/site/, so `make check` can run beside it), re-executes each notebook
+# that changes and keeps `quarto preview` running on the stage.
+# Arguments for quarto preview: make preview-watch ARGS="--port 4444 --no-browser"
+LIVE := PYTHONPATH=$(ROOT)/notebook-live-preview/src $(PY) -m notebook_live_preview --config tools/live_preview.toml --quarto $(QUARTO)
+# like QUIET, but it outlives Ctrl-C, so the tool can still say goodbye and stop Quarto
+QUIET_LIVE := { trap '' INT; grep -v --line-buffered "Kernel is running over TCP" || true; }
+
+preview-watch: ## Live student preview: re-executes a notebook when it changes (in .build/preview/)
+	$(LIVE) -- $(ARGS) 2>&1 | $(QUIET_LIVE)
+
+preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
+	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
 colab: ## Bundle the student notebooks for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py

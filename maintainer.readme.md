@@ -90,7 +90,8 @@ by itself.
 | Command | What it does |
 | --- | --- |
 | `make check` | **Run before every commit.** Every check, every test, both sites (about 1.5 minutes). |
-| `make preview` | Student site in the browser (from a staged copy, see §12). |
+| `make preview-watch` | Student site in the browser, live: a notebook you (or an agent) save is executed again and its page reloads (see §12). `make preview-watch-teacher` for the teacher guides. |
+| `make preview` | Student site in the browser, one-shot (from `.build/site/`, see §12). |
 | `make strip` | Remove outputs from notebooks (and fix `---` rules Quarto would misread). |
 | `make notebooks` | Execute every notebook top to bottom. |
 | `make site` / `make teacher` | Render `_site/` / `_site-teacher/`. |
@@ -352,7 +353,11 @@ executes `notebooks/`: `tools/stage_site.py` executes copies, and Quarto renders
 those. Don't add `execute: enabled: true` to `_quarto.yml`. A plain
 `quarto render` in the repo root is safe; it just shows no outputs. For the same
 reason `make preview` previews the staged copy: after editing a notebook,
-stop it and run `make preview` again.
+stop it and run `make preview` again. `make preview-watch` does that for you:
+it keeps its own copy in `.build/preview/`, executes again each notebook that
+changes and reloads the page (`notebook-live-preview/README.md`). It is safe
+to run `make check` beside it; `make preview` and `make check` share
+`.build/site/` and break each other.
 
 **`check-gitignore` fails.** "not ignored" means a tool now leaves files git
 would commit: add a rule to `.gitignore`. "ignored, but it is source" means a

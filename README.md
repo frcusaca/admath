@@ -75,9 +75,9 @@ Conformance Report (a VPAT) that says honestly what is and is not supported.
 ## Quick start
 
 ```bash
-make setup     # .venv, node_modules, Quarto and TinyTeX in .tools/ (nothing system-wide)
-make check     # every check and test, both sites rendered
-make preview   # the student site in a browser
+make setup           # .venv, node_modules, Quarto and TinyTeX in .tools/ (nothing system-wide)
+make check           # every check and test, both sites rendered
+make preview-watch   # the student site in a browser, refreshed as notebooks change
 ```
 
 `make` with no target lists everything.

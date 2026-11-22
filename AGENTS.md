@@ -296,7 +296,8 @@ hover version. Don't put `"` inside the note.
 | `make explorer` | Typecheck and build the explorer; copies the IIFE into `python/`. |
 | `make notebooks` | Execute every notebook (nothing written back). |
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
-| `make preview` / `make preview-teacher` | Quarto preview of the staged copy. |
+| `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Quarto arguments: `ARGS="--port 4444 --no-browser"`. |
+| `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` (re-run after an edit; collides with a running `make check`). |
 | `make colab` | Zip the student notebooks into `dist/colab/`. |
 | `make sync-setup` | Write `course.toml` into every setup cell, the chapter navigation and the Prosperity license. |
 | `make strip` | Remove notebook outputs (and fix `---` rules Quarto misreads). |
@@ -383,7 +384,8 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | --- | --- | --- |
 | `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks. | – |
 | `run_notebooks.py` | Execute notebooks; teacher guides must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
-| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages and turn hover hints into footnotes. `--notebook SRC --into DIR` does that for one notebook. | `stage` |
+| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages and turn hover hints into footnotes. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
+| `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant. | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
@@ -417,6 +419,14 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 - **Notebooks → site.** `tools/stage_site.py` copies the project into `.build/site/`
   and executes the notebooks there; Quarto renders that copy, and `make site`
   moves `_site/` back. The sources are never executed in place.
+- **Notebooks → live preview.** `notebook-live-preview` (configured by
+  `tools/live_preview.toml`) keeps its own staged copy in `.build/preview/`
+  and remembers what it built in `.build/preview.work/state.json`. Every
+  second it hashes the watched files; a changed notebook is executed with
+  `tools/stage_site.py --notebook` (the same runner and site rewrites as
+  `make stage`) and renamed into the stage, where `quarto preview` re-renders
+  it and reloads the browser. A change under `python/src/vecdraw/` re-executes
+  every notebook. Never point it at `.build/site/`.
 - **Setup cell in Colab:** `%pip install "vecdraw @ git+<url>@<ref>#subdirectory=python"`.
   Locally it puts `python/src` on `sys.path` instead. Either way it ends with
   `%reload_ext vecdraw._predict` (written by `make sync-setup`).

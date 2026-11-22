@@ -1,0 +1,41 @@
+# Copyright © 2026-present CAehi.us
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+# The course's settings for notebook-live-preview (the tool in ../notebook-live-preview/).
+#   make preview-watch            student site, staged in .build/preview/
+#   make preview-watch-teacher    teacher guides, staged in .build/preview-teacher/
+# Its own stage folders, never .build/site/: `make check` stages there, and the
+# two used to break each other. Paths and globs are relative to `root`.
+
+root = ".."
+stage = ".build/preview"
+
+# Executed for the stage, one at a time, by the course's own runner:
+# run_notebooks.py (kernel without MPLBACKEND, with VECDRAW_ALWAYS_RUN=1, the
+# teacher guides' "Check the key"), then the site rewrites (<< >> links, hover hints).
+notebooks = ["notebooks/[0-9]*_*.ipynb"]
+skip = ["notebooks/*teacher*.ipynb"]
+execute = ["{python}", "tools/stage_site.py", "--notebook", "{source}", "--into", "{out_dir}"]
+
+# Copied as they are: what the Quarto project needs (as in tools/stage_site.py).
+copy = [
+    "_quarto.yml",
+    "_quarto-student.yml",
+    "_quarto-teacher.yml",
+    "course.toml",
+    "*.qmd",
+    "tools/*.py",
+    "explorer/dist/standalone/angle-explorer.html",
+]
+
+# The notebooks import vecdraw from python/src: a change there re-executes them all.
+rerun_all = ["python/src/vecdraw/**/*.py", "python/src/vecdraw/static/*"]
+
+require = { "explorer/dist/standalone/angle-explorer.html" = "run `make explorer` first" }
+
+quarto = ".tools/quarto/bin/quarto"
+
+[variant.teacher]
+stage = ".build/preview-teacher"
+notebooks = ["notebooks/*teacher*.ipynb"]
+skip = []
+preview_args = ["--profile", "teacher"]
