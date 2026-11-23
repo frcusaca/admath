@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (168)
+# Open (169)
 
 <!--
 How this list is organised:
@@ -268,6 +268,8 @@ How this list is organised:
   - [ ] (163) Name the **triangle inequality** (M 0.3.10 or Deep 7); teacher guide 00 says on purpose "the kids need not hear the name yet". The user's 2026-11-22 "okay to introduce a few new words" suggests yes; confirm.
   - [ ] (164) High priority: **origin** (M0, for "home"); **coordinates** with respect to a basis (M4's "address") and the **standard basis** $\mathbf{e}_1, \mathbf{e}_2$ (and fix M4's "(1,0)" labels); **trivial / nontrivial** linear combination (M3's "staying parked", "round trip"); **scalar multiple** and **parallel** (M0 Part 0.2, reused M2, M3); **system of linear equations** and **unknowns** (M1 Deep 0, M4); **matrix** (M4, after (161)); say **vector** in the "names for this" cells of M1 to M4.
   - [ ] (165) Medium: **norm** and **orthogonal** next to length and perpendicular; **commutative**, **associative**, **distributive**; **parallelogram**; **negative** $-\mathbf{x}$; **plane** and $\mathbb{R}^2$; **subspace**; **set of vectors** for M4's "kit"; **row / column vector**; **coefficients**. Low items in the audit (rank in bold, singular, change of basis, cosine, Deep End names) as time allows.
+    - Norm and orthogonal (user, 2026-11-22): introduce them, and bring them back again and again, especially **orthogonal** next to **right angle** and perpendicular: kids already have the idea, they need the word to stick. Same for **norm** next to length.
+  - [ ] (168) An **orthogonality** sub-part (user, 2026-11-22), probably inside Part 0.4 (the inner product) or Part 0.5 (cosine similarity): orthogonal means the inner product is 0, a right angle. Show several right angles at different places and turned different ways, in 3D, in a plotly picture kids can turn with the mouse ((151), (152)), so they see that a right angle is a right angle wherever it sits and however it is turned, and check each with the inner product. Ideas: include a pair or two that only *look* like a right angle from one side and are not (turn the picture to find out; the inner product decides); pairs that do not start at the same point (move them together first); one pair in Roblox numbers ($y$ up, (156)). With a matplotlib still for the PDF. Active bits: **Check yourself** cells for "orthogonal or not?" with the inner product.
   - [ ] (166) Identity hooks now: $\mathbf{0}$ as the identity for addition; $1\mathbf{v} = \mathbf{v}$ in the dance move; $\lambda x.\, x$ as the **identity rule** in Part 1.1. The identity matrix with (159).
   - [ ] (167) A **vocabulary reminder** for each part (user, 2026-11-22, scratch idea): a short box before or after each part listing its new words, so kids know which words to look up if they do not know them. To decide: before the part ("Words in this part") or after it ("Words you met"), or both; plain list or each word with a one-line meaning; a shared glossary at the end of each notebook (ties to (150), the help appendix), with links; whether the parts' word lists are generated from the bold definitions by a tool (one source of truth) and checked by `make check`; how it looks in Colab, on the site and in the PDF. Keep it friendly ("New words? Look them up in the glossary, or ask."), never a test.
 
@@ -395,6 +397,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (165), (168): norm and orthogonal again and again; an orthogonality sub-part in 3D
+*2026-11-22 17:48* new
+
+Say norm and orthogonal repeatedly next to length and right angle; (168) an orthogonality sub-part (Part 0.4 or 0.5) with right angles placed and turned many ways in a turnable plotly picture.
 
 ## (160)-(167): linear algebra words; vocabulary reminders
 *2026-11-22 17:45* new
