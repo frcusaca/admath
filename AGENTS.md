@@ -130,6 +130,8 @@ convention, add it here in the same commit.
 | scalar, scalar multiplication | a scalar is a single number, the kind that scales a vector (as opposed to a vector, a list of numbers); multiplying a vector by a scalar, $2\mathbf{a}$ or `2 * a`, is scalar multiplication. Use the words where a lesson scales a vector or names weights | Part 0.2, the Scaling paragraph |
 | unit vector, normalize | a vector of length 1, written $\hat{\mathbf{a}}$ ("a hat"); dividing a vector by its length to get one is normalizing it. Say "unit vector", not "length-1 vector" or "hat version" | Part 0.3 |
 | zero vector | the vector whose every entry is 0, written $\mathbf{0}$; as a move it goes nowhere, as a point it is home. Say "the zero vector" where $[0, 0]$ means that | Part 0.2, after $0[7, 2] = [0, 0]$ |
+| acute, right, obtuse, straight angle | an angle less than $90^\circ$, exactly $90^\circ$, between $90^\circ$ and $180^\circ$, and exactly $180^\circ$. Use the words wherever an inner product's sign or a view angle is read (positive inner product: acute; zero: right; negative: obtuse) | Part 0.4, the sign table |
+| orthogonal | perpendicular: two vectors whose inner product is 0, a right angle. Say both words, again and again (scratch (165)) | Part 0.4, after the sign table |
 | element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling) | Part 0.0, "A new word" |
 | dimension | the number of slots; not "space" | Part 0.0 |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
