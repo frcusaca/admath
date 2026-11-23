@@ -560,6 +560,9 @@ planned, not built yet (scratch list).
   text glyphs and writes labels as scene annotations (`layout.scene.annotations`),
   which always show. A gl3d scene clips its own axis titles: leave room with the
   camera's `eye` and `center`. Turn off `scrollZoom`, or the page cannot scroll past a 3D picture.
+- **The PDF font has no ▼ ▲ ● □:** LuaLaTeX drops them from lesson text without an error
+  (seen 2026-11-22). Where a shape carries meaning, say it in words too ("a triangle pointing down ▼").
+  Pictures are not affected: matplotlib draws its own glyphs into the PNG.
 - **The blank `___` cannot index a NumPy array** (`knight[___]` raises `IndexError`,
   and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
   the slot as a value, `slot = ___`, and put the indexing in a commented "To check"
