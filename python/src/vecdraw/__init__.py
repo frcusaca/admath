@@ -136,6 +136,10 @@ def draw_path(steps, start=(0, 0), labels=None):
     place = np.array(start, dtype=float)
     for i, step in enumerate(steps):
         name = labels[i] if labels is not None else None
+        if not np.any(step):
+            # A leg of length 0 (like 0 minutes of a mode) has no arrow,
+            # so it gets no name either: two names on one spot are confusing.
+            name = None
         place = draw_vector(step, start=place, label=name, label_at="middle")
     return place
 

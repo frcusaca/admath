@@ -32,6 +32,16 @@ def test_draw_path_ends_at_sum():
     assert np.allclose(end, [4, 1])
 
 
+def test_draw_path_does_not_name_a_leg_of_length_zero():
+    # Module 1 starts with 0 minutes of each mode: no arrows, so no names
+    # (they used to pile up on one spot, and only "b part" could be read).
+    new_grid(8)
+    end = draw_path([[0, 0], [0, 0], [1, 2]], labels=["a part", "b part", "c part"])
+    shown = [text.get_text() for text in plt.gca().texts]
+    assert shown == ["c part"]
+    assert np.allclose(end, [1, 2])
+
+
 def test_colors_list_is_shared_with_star_import():
     # Deep 6 asks kids to run COLORS[0] = "black" after `from vecdraw import *`.
     # That only works because both names point at the same list.
