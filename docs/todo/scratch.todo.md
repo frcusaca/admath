@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (151)
+# Open (156)
 
 <!--
 How this list is organised:
@@ -235,7 +235,24 @@ How this list is organised:
   - AGENTS.md rule 4 forbids lambdas in `python/src/vecdraw/__init__.py` (the library kids read); that rule is about the library, not the lessons. Say so explicitly in rule 4 when this lands, so no one reads it as "no lambdas anywhere".
   - Where: decided 2026-11-22 (user: "ok"): a new part early in Module 1, after "Two drive modes" and before "Reach the charger". It shifts the part numbers after it (Parts count from 0): update cross-references such as "Part 1.5 of Module 1" in Module 4, and any CY ids of (145).
 
+- [x] (155) Review 2026-11-22: Module 1, Parts 1.2 and 1.3. The trip picture showed a lone red "b part": the cell starts at `c = 0`, `d = 0`, so both legs had length 0 and their names landed on one spot. Now `draw_path` names no leg of length 0, both cells mark the start with a dot, and Part 1.2 says how to read the picture (the a part is $c\mathbf{a}$, the b part $d\mathbf{b}$; why the first picture is empty). And `np.array_equal` gets a two-line **Try it.** before its first use, with named vectors `p`, `q`, `r` (not `v1`, `v2`, `v3`: Module 0 teaches that $v_1$ is entry 1 of $\mathbf{v}$). Commits c304b05, e55f8c2, b7c30d0, 48ee12e.
+
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
+
+## Pictures you can turn with the mouse (plotly)
+
+- [ ] (151) Decided 2026-11-22 (user): use **plotly** for pictures that are better turned with the mouse (3D above all), in every module where it helps. Checked 2026-11-22 on PyPI: plotly 7.1.0, MIT license, free; no account, key or internet (drawing happens in the browser; the paid products, Dash Enterprise and the old Chart Studio hosting, are not needed). Colab has it preinstalled; JupyterLab and VS Code show it; on the website it stays interactive with no kernel, since plotly puts its JavaScript in the page. The PDF cannot turn anything, so each such picture also has a matplotlib still. Matplotlib's own interactive mode (`%matplotlib widget`, ipympl) was weighed and dropped: it needs a running kernel (the site would get a still), an extra setup line in Colab, and has been unreliable there.
+  - [ ] (152) The pictures live in a separate package, **not vecdraw** (user, 2026-11-22: vecdraw is the small library kids read, rule 4), named by where each picture is used, like `plot_tool.module1.part5` (the user's suggestion; the name is open). It ships in the same wheel as vecdraw (`python/pyproject.toml`'s `packages`), so the setup cell's one install brings it to Colab. Each picture gives back one object with an interactive `text/html` (plotly) and a still `image/png` (matplotlib), the pattern `vecdraw.explore.explore_angles` already uses, so Jupyter, Colab and the site show the turnable one and the PDF the still. Add plotly to `python/pyproject.toml` and `requirements.txt` (a test keeps them equal), note it in `LICENSE.md`'s third-party list if any of its code is copied in (as a dependency it is not), tests, AGENTS.md (map, "Where to make common changes"), a site test that the plotly picture renders, and the PDF using the still.
+  - [ ] (153) First user: Module 1, Part 1.5, rewritten (designed with the user 2026-11-22). The grid-search "robot" (two loops, 121 pairs) "isn't a smart thing to do; I wouldn't ask a child to do it this way", and it does not show what a loop inside a loop does.
+    - **The leftover trick first, the smart way:** one loop over `d` prints the leftover `charger - d * b`; the kid spots the leftover that is a whole number of minutes of mode $\mathbf{a} = [1, 2]$ (its second number is twice the first). For $[7, 4]$: $d = 2$ leaves $[1, 2]$, one minute of $\mathbf{a}$. The computer subtracts, the kid thinks.
+    - **The robot stays, honestly, as the dumb but tireless way**, to show what a loop inside a loop is: check every pair. Its picture, at the moment it checks a chosen pair ($c = 1$, $d = 2$): **top**, the map: where each checked trip $c\mathbf{a} + d\mathbf{b}$ landed, and the goal; **bottom**, its memory as 3D plots over the floor of pairs $(c, d)$, one for the east number and one for the north number (a point has two numbers, a height only one), each post coloured and shaped: ▼ purple too low, ▲ yellow too high, ● green hit, with a clear sheet at the goal's height and a □ "?" on the pair being checked. No blue or orange (Colour rules). The user approved the still prototype ("that png looks good") and wants to turn it with the mouse, hence (151).
+    - What it teaches for free: a half hit (c = -2, d = 3 lands at $[7, -1]$: green for east, too low for north); a real hit needs green in both. **On paper.** "What goes in the ?" Later, all 36 checked: the post tops make a tilted flat sheet.
+    - Then the robot's loop prints each check (numbered from 0, so it matches the picture), `c`, `d`, where the trip ends, and yes or no. Close: the robot needed 23 checks, the leftover trick 5.
+    - Earlier prototypes, kept as options: a flat table of pairs filled row by row (order numbers from 0, "next c" arrows, markers (a) to (d) for "what we know at the start", "after c = -2 and -1", ..., "now checking c = 1, d = 2: what did we decide?"), with or without a 2D map beside it; two parallel planes in 3D (pairs below, landings above, joined by lines).
+    - **Your turn:** the leftover trick for $[5, 0]$, then $[-2, 6]$, then a spot of your own; the robot's picture for your charger.
+    - Part 1.6 starts from "your copy of the robot"; point it at the leftover trick instead (for $[1, 0]$ no leftover is a whole number of minutes of $\mathbf{a}$; $d = 0.4$, $c = -0.2$ as now). Keep the name "robot": Module 1's Deep End (charger $[107, 64]$) and Module 3 ("let the robot search") use it.
+    - Prototype scripts (scratchpad, may be gone): `pairs_one.py`, `pairs_3d.py`, `planes.py`, `memory3d.py`.
+  - [ ] (154) Then look through every module for pictures that a kid would understand better by turning them, and use plotly only there (flat 2D pictures stay with vecdraw). Candidates: Module 2's 3D cell (matplotlib `projection="3d"` today), Module 3's three moves in 3D, Module 4's sheet $x + y + z = 0$, Module 0's Roblox scenes. Roblox's $y$ is up (rule 2), but plotly's 3D puts $z$ up by default: set the camera's up direction (or swap axes on purpose and label them) so $y$ is up.
 
 ## Tooling
 
@@ -361,6 +378,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (151)-(155): plotly for pictures you can turn; Part 1.5 redesigned; Parts 1.2, 1.3 fixed
+*2026-11-22 17:15* new, done
+
+(151) plotly, decided by the user for every module where turning a picture helps, with a matplotlib still for the PDF; (152) the pictures in their own package, not vecdraw; (153) Part 1.5's new design (the leftover trick, then the robot with a map and a 3D memory); (154) a survey of the other modules. (155) done: the lone "b part" in Parts 1.2 and 1.3, and a Try it for np.array_equal.
 
 ## (147): make preview-watch
 *2026-11-22 12:15* done
