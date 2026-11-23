@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (157)
+# Open (160)
 
 <!--
 How this list is organised:
@@ -238,6 +238,10 @@ How this list is organised:
 
 - [x] (155) Review 2026-11-22: Module 1, Parts 1.2 and 1.3. The trip picture showed a lone red "b part": the cell starts at `c = 0`, `d = 0`, so both legs had length 0 and their names landed on one spot. Now `draw_path` names no leg of length 0, both cells mark the start with a dot, and Part 1.2 says how to read the picture (the a part is $c\mathbf{a}$, the b part $d\mathbf{b}$; why the first picture is empty). And `np.array_equal` gets a two-line **Try it.** before its first use, with named vectors `p`, `q`, `r` (not `v1`, `v2`, `v3`: Module 0 teaches that $v_1$ is entry 1 of $\mathbf{v}$). Commits c304b05, e55f8c2, b7c30d0, 48ee12e.
 
+- [x] (157) Review 2026-11-22: "scalar" appeared nowhere; the user looked for where scalar-vector multiplication is taught (Module 0, Part 0.2: "5x means 5 copies", "c copies", the **Scaling** paragraph, "Typed out"). Done: Part 0.2 names a **scalar** (one number, a vector is a list) and **scalar multiplication**, says a scalar does the scaling but is not the same word ("scalar" from Latin *scala*, a ladder; Hamilton, 1846), and Module 1 builds linear combinations from it. Also **unit vector** (normalizing; replaces "length-1 vector" and "hat version" everywhere in Module 0 and teacher guide 00) and the **zero vector** $\mathbf{0}$ (Part 0.2, used in Modules 0 to 4), user 2026-11-22: "definitely define and use unit vectors and zero vector". AGENTS.md Words table. A vocabulary audit of every kid word that stands in for a linear algebra term is running (read-only), to decide which terms come next ("It is a linear algebra teaching tool, right? we're trying to teach linear algebra.").
+- [ ] (158) Later (user, 2026-11-22: "at some point, integrate this history to a going deeper section about the word scalar"): a going-deeper section (Deep End or "Beyond the coins") on where the word comes from, since "human knowledge development" is convoluted. Facts the user gathered (check each against the sources before writing): Latin *scala*, "ladder, flight of stairs", from *scandere*, "to climb"; English borrowed the adjective *scalaris*, "like a ladder", as "scalar" in the 1650s, first for things arranged in steps (botany, architecture); separately *scala* became the Middle English noun "scale" (a ladder, a graduated measuring line), and later the verb "to scale" (climb; resize in proportion); Hamilton coined the math sense in 1846 while building quaternions: the real numbers lie on one "scale of progression" from negative to positive infinity, like rungs, unlike vectors, which have direction; that a scalar "scales" a vector is a happy coincidence, not the origin. Sources: etymonline.com/word/scalar and /word/scalable; oed.com/dictionary/scalar_adj; merriam-webster.com/dictionary/scalar; en.wikipedia.org/wiki/Scalar_(mathematics); en.wikipedia.org/wiki/Classical_Hamiltonian_quaternions. Maybe also the words vector (Latin "carrier"), matrix, tensor.
+- [ ] (159) "Identity" when the time comes (user, 2026-11-22: "identity vector (when the time comes)"). There is no standard "identity vector"; likely meant: the **identity matrix** (when matrices arrive), the **standard basis vectors** $\mathbf{e}_1, \mathbf{e}_2$ (its rows; Module 4, basis), and the zero vector as the identity for addition ($\mathbf{a} + \mathbf{0} = \mathbf{a}$, already said in Part 0.2). Confirm with the user when the matrix module is planned.
+
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
 ## Pictures you can turn with the mouse (plotly)
@@ -380,6 +384,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (157)-(159): scalar, unit vector, zero vector; the word's history later; identity later
+*2026-11-22 17:40* done (157), new (158), (159)
+
+Scalar and scalar multiplication named in Part 0.2 with the word's ladder origin; unit vector (Part 0.3) and zero vector (Part 0.2) defined and used. (158) a going-deeper section on the word scalar, later. (159) identity matrix and standard basis when the time comes.
 
 ## (145): Check_Yourself = [m, p, n], answers typed into cells; Part 1.1 first
 *2026-11-22 17:35* decided, started
