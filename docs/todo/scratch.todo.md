@@ -208,6 +208,7 @@ How this list is organised:
   - Each question as its own `#### CY 1.0` heading with the problem below, like coins; the section asks "Write the id, such as CY 1.0, next to each answer."
   - Answers: Modules 1 to 4 have no teacher guide yet; put the answers where the guides will be, and add a check like `check-coins` (every id unique, and answered once a guide exists).
   - AGENTS.md: the id shape next to the Mastery Coins rule.
+  - Decided 2026-11-22 (user): **one shared numbering** for every question a kid writes an answer to, `Check_Yourself = [m, p, n]` (the user's syntax), shown as the label **Check yourself $[m, p, n]$.** like the other labels; the answer is typed into the code cell right below, which starts with that line (user: "being active ... maybe I meant producing answers in cells"); **On paper.** only for drawing, sorting, circling. The end-of-module lists keep their place, each question numbered with the part it checks. Done 2026-11-22: the rule (AGENTS.md "Doing"), `check-your-turn` and `check-active` know the label, Module 1 Part 1.1's five On paper questions became [1, 1, 0] to [1, 1, 4]. Still to do: the other On paper questions in Modules 0 and 1 (after the plotly subagent's work is merged), and the Check yourself lists of Modules 1 to 4.
 - [ ] (146) Review 2026-11-22: the user asked whether Module 1's warm-up is LaTeX. It is (converted 2026-11-20, commit 2e86980): `$3[2, -1] + 2[1, 4]$`, `$\lVert [8, 6] \rVert$`, `$\langle [2, -1], [3, 6] \rangle$`. Text copied from the rendered page comes out one character per line, followed by a second plain copy: that is KaTeX's hidden MathML (for screen readers) being copied along with the visible math, not a sign that the source is wrong. Nothing to change; close after the user confirms.
 
 - [x] (149) Review 2026-11-22: introduce **lambda notation** in Module 1 (early, before the linear combinations get wordy), and take the space and time to do it well, with a dozen or two exercises and examples. Clarified by the user 2026-11-22, the shape of the introduction:
@@ -379,6 +380,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (145): Check_Yourself = [m, p, n], answers typed into cells; Part 1.1 first
+*2026-11-22 17:35* decided, started
+
+Shared numbering for every written-answer question, label **Check yourself [m, p, n].**, answer cell starts with Check_Yourself = [m, p, n]; checks enforce it. Part 1.1 converted; Modules 0, 1 and the end-of-module lists still to do.
 
 ## (156): z is up in our 3D; Roblox keeps y up, said once with two pictures
 *2026-11-22 17:20* new

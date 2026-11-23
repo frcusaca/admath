@@ -181,6 +181,37 @@ class TestYourTurn:
         assert "has a blank ___ but is not an exercise" in result.stderr
 
 
+    def test_check_yourself_ids_pass_when_labels_and_lines_agree(self, course):
+        write(course, "03_lesson.ipynb", notebook(
+            ("markdown", "## Part 3.1: One\n\n**Check yourself $[3, 1, 0]$.** What is 2 + 2?"),
+            ("code", "Check_Yourself = [3, 1, 0]\nmy_answer = ___"),
+            ("markdown", "**Check yourself $[3, 1, 1]$.** And 3 + 3?"),
+            ("code", "Check_Yourself = [3, 1, 1]\nmy_answer = ___"),
+            ("markdown", "## Check yourself\n\n**Check yourself $[3, 1, 2]$.** Back to Part 3.1."),
+            ("code", "Check_Yourself = [3, 1, 2]   # the part it checks\nmy_answer = ___"),
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 0, result.stderr
+
+    @pytest.mark.parametrize("cells, message", [
+        ((("markdown", "## Part 3.1: One\n\n**Check yourself $[3, 1, 0]$.** Q?"), ("code", "Check_Yourself = [3, 1, 1]")),
+         "needs a code cell right after it that starts with Check_Yourself = [3, 1, 0]"),
+        ((("markdown", "## Part 3.1: One\n\n**Check yourself $[3, 1, 1]$.** Q?"), ("code", "Check_Yourself = [3, 1, 1]")),
+         "should be [3, 1, 0]"),
+        ((("markdown", "## Part 3.2: Two\n\n**Check yourself $[3, 1, 0]$.** Q?"), ("code", "Check_Yourself = [3, 1, 0]")),
+         "its id needs 2 in the middle"),
+        ((("markdown", "**Check yourself $[4, 1, 0]$.** Q?"), ("code", "Check_Yourself = [4, 1, 0]")),
+         "belongs in Module 4"),
+        ((("markdown", "Just text."), ("code", "Check_Yourself = [3, 1, 0]")),
+         "has a Check_Yourself line but no"),
+    ])
+    def test_check_yourself_ids_fail_when_they_should(self, course, cells, message):
+        write(course, "03_lesson.ipynb", notebook(*cells))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 1
+        assert message in result.stderr
+
+
 class TestActive:
     def test_reports_a_long_reading_run_and_strict_fails(self, course):
         write(course, "01_lesson.ipynb", notebook(

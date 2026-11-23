@@ -210,6 +210,19 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the
   same idea). "**Your turn.**" and the Mastery Coins count too. The label is an
   invitation, not an order (Prose).
+- **Check yourself $[m, p, n]$.** (decided 2026-11-22): a question whose answer a kid
+  writes down and a teacher may check gets an id, a vector counting from 0 like
+  everything else: module, part, and which question of that part. The kid answers in
+  the code cell right below, which starts with the same id as code,
+  `Check_Yourself = [1, 1, 0]`, so the id travels with the answer in the notebook a
+  kid hands in. The cell takes the answers in blanks and prints each next to
+  Python's own (`print("f(3): you said", my_f_of_3, "  Python says", f(3))`); a
+  yes-or-no answer is `True` or `False`. Prefer this to **On paper.** whenever the
+  answer can be typed (user, 2026-11-22: being active mostly means producing answers
+  in cells); keep **On paper.** for drawing, sorting and circling. The end-of-module
+  "Check yourself" questions use the same ids, numbered with the part they check, in
+  one sequence per part. `check-your-turn` enforces label, first line, order and
+  uniqueness.
 - No promises a kid has to hold in their head: not "you will see that in a moment",
   "Part 0.2 tells you why", "later" or "next time". Show it right there, or leave it out.
 - `check-active` reports reading runs longer than 3 paragraphs in Modules 0 to 2

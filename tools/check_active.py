@@ -8,7 +8,8 @@
 In the student notebooks of Modules 0 to 2 (AGENTS.md, "Doing"):
 - Reading runs. A run is the paragraphs in a row with nothing to do: no code
   cell, no "Your turn", no Mastery Coin and no active label (**Try it.**,
-  **On paper.**, **Stand up.**, **With a partner.**, **Silly time.**). Runs
+  **On paper.**, **Stand up.**, **With a partner.**, **Silly time.**,
+  **Check yourself [m, p, n].**). Runs
   longer than 3 paragraphs are reported, longest first. The Deep End is not
   counted (it is optional reading). For now this only warns, unless --strict.
 - Labeled prints. A code cell with 3 or more print(...) calls must start every
@@ -24,7 +25,8 @@ from nbutil import fail, load, module_number, student_notebooks, text
 MODULES = {0, 1, 2}           # the modules with an active bit every few paragraphs
 STRICT_PRINTS = {0, 1}        # the modules whose prints must already be labeled (add each as it is done)
 LONGEST = 3                   # the most paragraphs in a row with nothing to do
-LABELS = ["**Try it.**", "**On paper.**", "**Stand up.**", "**With a partner.**", "**Silly time.**"]
+LABELS = ["**Try it.**", "**On paper.**", "**Stand up.**", "**With a partner.**", "**Silly time.**",
+          "**Check yourself "]
 ACTIVE = re.compile(r"^(\*\*Your turn[.!:]?\*\*|#### M \d+\.\d+\.\d+|#+ Your turn\b)")
 DEEP_END = re.compile(r"^# The Deep End\b", re.MULTILINE)
 SKIP_CELLS = {"nav-top", "nav-bottom", "copyright"}

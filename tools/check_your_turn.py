@@ -15,8 +15,14 @@ In each student notebook:
   a name that only such a cell makes; it would fail with NameError.
 - The blank ___ (an exercise's place for the answer) appears only in an
   exercise's cell: a %%your_turn cell, or a code cell right after a markdown
-  cell with a "Your turn", a **Try it.** or a Mastery Coin heading. An example
-  never ships with a blank.
+  cell with a "Your turn", a **Try it.**, a **Check yourself [m, p, n].** or a
+  Mastery Coin heading. An example never ships with a blank.
+- "Check yourself" ids (AGENTS.md, "Doing"): a paragraph that starts with
+  **Check yourself $[m, p, n]$.** is followed by a code cell whose first line
+  is Check_Yourself = [m, p, n], the same id. m is the notebook's module; inside
+  a "Part m.p" section, p is that part; in each part the n's count from 0, in
+  order; no id is used twice; and no cell has a Check_Yourself line without
+  its label.
 """
 import ast
 import re
@@ -27,7 +33,10 @@ from nbutil import fail, load, module_number, student_notebooks, text
 YOUR_TURN_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b", re.MULTILINE)
 MAGIC_LINE = re.compile(r"^%%your_turn\b(.*)$")
 NAME = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
-EXERCISE_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b|\*\*Try it\.\*\*|^#### M \d+\.\d+\.\d+", re.MULTILINE)
+EXERCISE_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b|\*\*Try it\.\*\*|^\*\*Check yourself |^#### M \d+\.\d+\.\d+", re.MULTILINE)
+CHECK_LABEL = re.compile(r"^\*\*Check yourself \$\[(\d+), (\d+), (\d+)\]\$\.\*\*", re.MULTILINE)
+CHECK_LINE = re.compile(r"^Check_Yourself = \[(\d+), (\d+), (\d+)\]")
+PART_HEADING = re.compile(r"^#+ Part (\d+)\.(\d+)\b")
 
 
 def python_only(code):
@@ -65,6 +74,55 @@ def names_used(code):
     except SyntaxError:
         return set()
     return {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+
+
+def check_ids(path, module, cells):
+    """The "Check yourself" ids: labels, the code lines under them, their order."""
+    problems = []
+    part = None                 # the "Part m.p" section we are in, if any
+    next_n = {}                 # part -> the n its next "Check yourself" should have
+    seen = set()
+    labeled_cells = set()       # positions of the code cells that follow a label
+    for i, cell in enumerate(cells):
+        source = text(cell)
+        if cell["cell_type"] != "markdown":
+            continue
+        for line in source.splitlines():
+            heading = PART_HEADING.match(line)
+            if heading:
+                part = int(heading.group(2))
+            elif line.startswith("## "):
+                part = None     # "The name for this", "Check yourself", the Deep End: no part
+        for label in CHECK_LABEL.finditer(source):
+            m, p, n = (int(x) for x in label.groups())
+            name = f"[{m}, {p}, {n}]"
+            after = cells[i + 1] if i + 1 < len(cells) else None
+            first = text(after).splitlines()[0] if after is not None and text(after).strip() else ""
+            line = CHECK_LINE.match(first) if after is not None and after["cell_type"] == "code" else None
+            if line is None or tuple(int(x) for x in line.groups()) != (m, p, n):
+                problems.append(f"{path.name}: Check yourself {name} needs a code cell right after it "
+                                f"that starts with Check_Yourself = {name}")
+            else:
+                labeled_cells.add(i + 1)
+            if m != module:
+                problems.append(f"{path.name}: Check yourself {name} belongs in Module {m}, not Module {module}")
+            if part is not None and p != part:
+                problems.append(f"{path.name}: Check yourself {name} sits in Part {module}.{part}; its id needs {part} in the middle")
+            want = next_n.get(p, 0)
+            if n != want and name not in seen:
+                problems.append(f"{path.name}: Check yourself {name} should be [{m}, {p}, {want}]: "
+                                "the ids of a part count from 0, in order")
+            next_n[p] = n + 1
+            if name in seen:
+                problems.append(f"{path.name}: Check yourself {name} is used twice; each needs its own id")
+            seen.add(name)
+    for i, cell in enumerate(cells):
+        if cell["cell_type"] == "code" and i not in labeled_cells:
+            for line in text(cell).splitlines():
+                if CHECK_LINE.match(line):
+                    problems.append(f"{path.name}: cell {cell.get('id')} has a Check_Yourself line but no "
+                                    "**Check yourself [m, p, n].** label right before it")
+    return problems
 
 
 def check(path):
@@ -120,6 +178,7 @@ def check(path):
         made_by_others |= made
         for name in made:
             only_guarded.pop(name, None)
+    problems += check_ids(path, module, cells)
     for name, count in names.items():
         if count > 1:
             problems.append(f"{path.name}: %%your_turn {name} is used {count} times; each exercise needs its own name")
