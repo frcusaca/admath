@@ -113,3 +113,55 @@ def test_the_blank_prints_its_reminder_and_survives_outputs(shell, capsys):
     for n in range(4):                      # IPython moves old outputs through _, __ and ___
         shell.run_cell(str(n))
     assert shell.user_ns["___"] is _blank.BLANK
+
+
+# check_tool and needs_tool: unit tests for tools built in one part and used later.
+
+@pytest.fixture
+def tools(shell):
+    from vecdraw import _tools
+    _tools._working.clear()
+    return _tools
+
+
+def test_the_setup_provides_check_tool_and_needs_tool(shell, tools):
+    assert shell.user_ns["check_tool"] is tools.check_tool
+    assert shell.user_ns["needs_tool"] is tools.needs_tool
+
+
+def test_a_passing_check_lets_later_cells_use_the_tool(shell, tools, capsys):
+    result = shell.run_cell("trip = lambda c: [c, 2 * c]\ncheck_tool('trip', trip(1), [1, 2])")
+    assert result.success
+    assert "trip works" in capsys.readouterr().out
+    assert shell.run_cell("needs_tool('trip', 'Part 3.1')\nprint('ok')").success
+
+
+def test_a_failing_check_stops_with_a_red_error(shell, tools, capsys):
+    result = shell.run_cell("trip = lambda c: [c, c]\ncheck_tool('trip', trip(1), [1, 2])")
+    assert not result.success
+    assert isinstance(result.error_in_exec, tools.NotFinishedYet)
+    assert "should give [1, 2], but it gives [1, 1]" in str(result.error_in_exec)
+    later = shell.run_cell("needs_tool('trip', 'Part 3.1')")
+    assert not later.success
+    assert "Go back to Part 3.1" in str(later.error_in_exec)
+
+
+def test_one_failing_check_in_a_run_keeps_the_tool_unfinished(shell, tools):
+    shell.run_cell("f = lambda c: c\ncheck_tool('f', f(0), 0)\ncheck_tool('f', f(1), 2)")
+    assert not shell.run_cell("needs_tool('f', 'Part 1.1')").success
+
+
+def test_a_blank_answer_is_not_finished(shell, tools):
+    assert not shell.run_cell("check_tool('f', ___, 3)").success
+
+
+def test_needs_tool_stops_when_the_tool_was_never_checked(shell, tools):
+    result = shell.run_cell("needs_tool('trip', 'Part 3.1')")
+    assert isinstance(result.error_in_exec, tools.NotFinishedYet)
+
+
+def test_a_build_only_prints(shell, tools, monkeypatch, capsys):
+    monkeypatch.setenv(_predict.ALWAYS_RUN, "1")
+    assert shell.run_cell("check_tool('f', 1, 2)").success
+    assert shell.run_cell("needs_tool('f', 'Part 1.1')").success
+    assert "in your notebook the cell stops here" in capsys.readouterr().out

@@ -248,6 +248,16 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   exercise's cell (after a "Your turn", a **Try it.** or a coin, or in a
   `%%your_turn` cell); the answers live in the teacher guide.
 
+- **Tools built for later.** When a kid builds something in one part that a later part
+  uses (Module 3, Part 3.1's `trip(c, d, e)`), the building cell ends with checks,
+  `check_tool("trip", trip(1, 1, -1), [0, 0])`, a few unit tests with different inputs
+  (pick ones the skeleton fails), and the text says what the checks are. Each later
+  cell that uses the tool starts with `needs_tool("trip", "Part 3.1")`, so a kid who
+  skipped or broke the tool sees a red message right where it matters, saying which
+  part to finish (decided 2026-11-22). In a build both only print, since nobody fills
+  the skeleton in; a later cell's output in a build can then be wrong, so prefer
+  lesson-made rules (a lambda) in cells whose output the site must show.
+
 ### Prose
 
 The lessons are English prose that happens to contain a second language of
@@ -380,6 +390,7 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 | --- | --- |
 | `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `angle_between`, `show`, `COLORS`). |
 | `src/vecdraw/_blank.py` | The blank `___` for exercises: one object (`BLANK`, tested with `is`) that prints "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)"; arithmetic on it stays a blank. `_predict.py` puts it in the notebook as `___`; every drawing function in `__init__.py` answers it with the same reminder instead of an error. |
+| `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.1")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
 | `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
 | `src/vecdraw/explore.py` | `explore_angles(*vectors, names=None)`: displays an object whose mimebundle has `text/html` (embedded explorer) and `image/png` (matplotlib fallback for PDF). |
 | `src/vecdraw/static/angle-explorer.iife.js` | **Generated** by `make explorer`; committed so `pip install git+…` needs no Node. `check-static` compares it with a fresh build. |
@@ -536,6 +547,10 @@ planned, not built yet (scratch list).
   and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
   the slot as a value, `slot = ___`, and put the indexing in a commented "To check"
   line the kid uncomments: `# print("knight[slot] is", knight[slot])`.
+
+- **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
+  per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
+  `set_custom_exc` call would replace it.
 
 ## Keep this file up to date
 

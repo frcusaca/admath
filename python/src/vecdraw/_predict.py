@@ -14,7 +14,8 @@ The setup cell loads them with  %load_ext vecdraw._predict
         name: Module 0, Part 0.5, the first "Your turn" in that part
         (counting from 0, like the parts).
 
-Loading them also puts the blank, ___, in the notebook (see _blank.py).
+Loading them also puts the blank, ___, in the notebook (see _blank.py), and
+check_tool and needs_tool (see _tools.py).
 
 They remember what they have seen until the notebook restarts. The memory
 lives here, in this module, never among your own variables. The module's
@@ -109,6 +110,10 @@ def load_ipython_extension(ipython):
 
     ipython.register_magic_function(guess_first, "line", "guess_first")
     ipython.register_magic_function(your_turn, "cell", "your_turn")
-    # The blank for exercises: the one name this adds to the notebook. IPython
-    # keeps old outputs in _, __ and ___, but never overwrites a ___ set here.
+    # The blank for exercises. IPython keeps old outputs in _, __ and ___, but
+    # never overwrites a ___ set here.
     ipython.push({"___": _blank.BLANK})
+    # Unit tests for tools a kid builds in one part and uses in a later one.
+    from vecdraw import _tools
+    ipython.push({"check_tool": _tools.check_tool, "needs_tool": _tools.needs_tool})
+    ipython.set_custom_exc((_tools.NotFinishedYet,), _tools.show_red)   # a short red message, no traceback

@@ -398,6 +398,11 @@ How this list is organised:
 
 # Log
 
+## Tools built for later get unit tests: check_tool, needs_tool
+*2026-11-22 18:00* done
+
+User: for things like Part 3.1 where we define something used later, check the kid has done it, otherwise show a red error where things broke (a unit test). vecdraw/_tools.py; Part 3.1's trip has three checks. No later cell uses trip(c, d, e) since Module 3's loops call lambdas; ask whether one should (with needs_tool).
+
 ## (165), (168): norm and orthogonal again and again; an orthogonality sub-part in 3D
 *2026-11-22 17:48* new
 
