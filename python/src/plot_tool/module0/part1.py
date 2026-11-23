@@ -5,7 +5,7 @@ which_way_is_up - one list of 3 numbers, drawn in two 3D worlds (Module 0, Part 
 
     which_way_is_up([3, 2, 4])
 
-Left: our pictures (and plotly, and most math books), where z is up.
+Left: this course and most math books (and plotly), where z is up.
 Right: Roblox Studio, where y is up and z points toward you.
 The same numbers make two different arrows, so always check which slot is up.
 
@@ -22,7 +22,7 @@ SHADOW = "#777777"      # the arrow's shadow on the floor
 PAPER = "#e3e3e3"       # the floor's graph paper
 
 # Room directions: [east, away from you, up].
-OURS = {"title": "Our pictures (and plotly): z is up", "up": "z",
+OURS = {"title": "This course and most math books: z is up", "up": "z",
         "x": [1, 0, 0], "y": [0, 1, 0], "z": [0, 0, 1]}
 ROBLOX = {"title": "Roblox Studio: y is up", "up": "y",
           "x": [1, 0, 0], "y": [0, 0, 1], "z": [0, -1, 0]}
