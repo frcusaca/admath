@@ -1,0 +1,179 @@
+# Copyright © 2026-present CAehi.us
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+import base64
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from plot_tool import _figure
+from plot_tool.module0.part1 import OURS, ROBLOX, _tip, which_way_is_up
+from plot_tool.module1.part5 import _checked, _compare, robot_picture
+
+A = [1, 2]
+B = [3, 1]
+CHARGER = [7, 4]
+
+
+def robot(**stop):
+    return robot_picture(A, B, CHARGER, range(-2, 4), range(-2, 4), **stop)
+
+
+def figure_json(html):
+    """The figure handed to Plotly.newPlot, read back from the HTML."""
+    match = re.search(r"var figure = (\{.*\});\n", html)
+    assert match
+    return json.loads(match.group(1))
+
+
+@pytest.fixture(autouse=True)
+def fresh_session(monkeypatch):
+    """Each test starts as a new Python session that has not sent plotly's program yet."""
+    monkeypatch.setattr(_figure, "_plotly_program_sent", False)
+
+
+# ---- Module 1, Part 1.5: the robot -----------------------------------------------
+
+def test_the_robot_checks_c_first_then_every_d_and_counts_from_0():
+    picture = robot(stop_c=1, stop_d=2)
+    memory = picture.data
+    assert len(memory["checks"]) == 36
+    assert [(k["c"], k["d"]) for k in memory["checks"][:7]] == [
+        (-2, -2), (-2, -1), (-2, 0), (-2, 1), (-2, 2), (-2, 3), (-1, -2)]
+    assert memory["now"] == 22            # the lesson says: check number 22, the 23rd check
+    assert len(_checked(memory)) == 22
+    assert "check number 22, counting from 0" in repr(picture)
+
+
+def test_a_half_hit_is_green_in_one_number_only():
+    memory = robot(stop_c=1, stop_d=2).data
+    half = [k for k in memory["checks"] if (k["c"], k["d"]) == (-2, 3)][0]
+    assert half["spot"].tolist() == [7, -1]
+    assert _compare(half["spot"][0], CHARGER[0]) == "hit"
+    assert _compare(half["spot"][1], CHARGER[1]) == "low"
+    hits = [k for k in _checked(memory) if _compare(k["spot"][0], 7) == "hit" and _compare(k["spot"][1], 4) == "hit"]
+    assert hits == []                     # the real hit, c = 1 and d = 2, is the one being checked
+
+
+def test_without_a_stop_every_pair_is_checked():
+    picture = robot()
+    assert picture.data["now"] is None
+    assert len(_checked(picture.data)) == 36
+    assert "after all 36 checks" in repr(picture)
+
+
+@pytest.mark.parametrize(
+    "args, kwargs, message",
+    [
+        ((A, B, CHARGER, range(-2, 4), range(-2, 4)), {"stop_c": 1}, "both stop_c and stop_d"),
+        ((A, B, CHARGER, range(-2, 4), range(-2, 4)), {"stop_c": 9, "stop_d": 2}, "never checks c = 9"),
+        (([1, 2, 3], B, CHARGER, range(3), range(3)), {}, "a must be a vector with 2 numbers"),
+        ((A, B, [7], range(3), range(3)), {}, "charger must be"),
+        ((A, B, CHARGER, [], range(3)), {}, "c_values is empty"),
+    ],
+)
+def test_robot_friendly_errors(args, kwargs, message):
+    with pytest.raises(ValueError, match=message):
+        robot_picture(*args, **kwargs)
+
+
+def test_robot_bundle_has_html_png_and_text():
+    bundle = robot(stop_c=1, stop_d=2)._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "text/html", "image/png"}
+    assert base64.b64decode(bundle["image/png"]).startswith(b"\x89PNG")
+
+
+def test_robot_plotly_figure_has_a_map_and_two_3d_memories():
+    figure = figure_json(robot(stop_c=1, stop_d=2).html())
+    layout = figure["layout"]
+    assert "scene" in layout and "scene2" in layout
+    assert layout["scene"]["annotations"][0]["text"] == "goal: east = 7"
+    assert layout["scene2"]["annotations"][0]["text"] == "goal: north = 4"
+    assert layout["scene"]["zaxis"]["title"]["text"] == "east"
+    # the map's gray dots: one per finished check
+    dots = [t for t in figure["data"] if t["type"] == "scatter" and t.get("hoverinfo") == "text"][0]
+    assert len(dots["hovertext"]) == 22
+    assert dots["hovertext"][5] == "check 5: c = -2, d = 3, lands at [7, -1]"
+    # shapes as well as colours: the tops are ▼, ▲ and circles, and the ? is there
+    texts = [str(t.get("text")) for t in figure["data"] if t["type"] == "scatter3d"]
+    assert any("▼" in t for t in texts) and any("▲" in t for t in texts) and any("?" in t for t in texts)
+
+
+def test_robot_uses_no_blue_or_orange():
+    html = robot(stop_c=1, stop_d=2).html(include_program=False).lower()
+    figure = html.split("var config", 1)[0]
+    for color in ["#0072b2", "#56b4e9", "#e69f00", "#d55e00", "#1c6bb0", "#c44d1c"]:
+        assert color not in figure
+
+
+# ---- Module 0, Part 0.1: which way is up -------------------------------------------
+
+def test_the_same_list_makes_two_arrows():
+    assert _tip(OURS, np.array([3, 2, 4])).tolist() == [3, 2, 4]       # [east, away, up]: 4 up
+    assert _tip(ROBLOX, np.array([3, 2, 4])).tolist() == [3, -4, 2]    # y is up, z toward you: 2 up
+    assert repr(which_way_is_up([3, 2, 4])) == (
+        "The list [3, 2, 4] drawn twice: with z up it rises 4, with y up (Roblox) it rises 2.")
+
+
+def test_which_way_is_up_bundle_and_labels():
+    picture = which_way_is_up([3, 2, 4])
+    bundle = picture._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "text/html", "image/png"}
+    figure = figure_json(bundle["text/html"])
+    ours = [a["text"] for a in figure["layout"]["scene"]["annotations"]]
+    roblox = [a["text"] for a in figure["layout"]["scene2"]["annotations"]]
+    assert "<b>z (up)</b>" in ours and "4 up" in ours
+    assert "<b>y (up)</b>" in roblox and "2 up" in roblox
+
+
+def test_which_way_is_up_needs_3_numbers():
+    with pytest.raises(ValueError, match="3 numbers"):
+        which_way_is_up([3, 2])
+
+
+# ---- how the pictures reach the page ----------------------------------------------
+
+def test_the_first_picture_carries_plotly_and_later_ones_reuse_it():
+    first = which_way_is_up().html()
+    second = which_way_is_up().html()
+    assert "(function (define, module, exports) {" in first and len(first) > 1_000_000
+    assert "(function (define, module, exports) {" not in second and len(second) < 100_000
+    # a page without plotly (say, reopened later) fetches it from plotly's website
+    assert "https://cdn.plot.ly/plotly-" in second and "window.Plotly" in second
+
+
+def test_colab_always_fetches_plotly(monkeypatch):
+    monkeypatch.setitem(sys.modules, "google.colab", object())
+    html = which_way_is_up().html()
+    assert "(function (define, module, exports) {" not in html
+    assert "https://cdn.plot.ly/plotly-" in html
+    assert re.search(r'script\.integrity = "sha256-[A-Za-z0-9+/]{43}=";', html)
+
+
+def test_plotly_program_cannot_end_the_script_tag_early():
+    html = which_way_is_up().html(include_program=True)
+    for body in html.split("<script>")[1:]:
+        assert "</script" not in body.rsplit("</script>", 1)[0].lower()
+
+
+def test_without_plotly_the_still_picture_remains(monkeypatch):
+    monkeypatch.setitem(sys.modules, "plotly", None)     # import plotly now fails
+    bundle = which_way_is_up()._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "image/png"}
+
+
+def test_bundle_respects_include():
+    bundle = which_way_is_up()._repr_mimebundle_(include=["image/png"])
+    assert set(bundle) == {"text/plain", "image/png"}
+    assert _figure._plotly_program_sent is False         # no HTML was made, so nothing was sent
+
+
+def test_the_wheel_ships_plot_tool_next_to_vecdraw():
+    pyproject = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text())
+    assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/vecdraw", "src/plot_tool"]
+    assert "src/plot_tool" in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
+    assert any(d.startswith("plotly") for d in pyproject["project"]["dependencies"])

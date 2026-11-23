@@ -6,8 +6,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vecdraw"
-version = "0.4.0"
-description = "A tiny, readable helper for drawing vectors, plus the Angle Explorer, for the Linear Algebra Circle course in admath."
+version = "0.5.0"
+description = "A tiny, readable helper for drawing vectors, plus the Angle Explorer and pictures you can turn (plot_tool), for the Linear Algebra Circle course in admath."
 readme = "README.md"
 authors = [{ name = "CAehi.us" }]
 license = "LicenseRef-Prosperity-3.0.0"
@@ -16,6 +16,8 @@ requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.24",
     "matplotlib>=3.7",
+    # plot_tool's pictures you can turn with the mouse. Colab has plotly already.
+    "plotly>=5.15",
 ]
 
 [project.optional-dependencies]
@@ -23,11 +25,12 @@ dependencies = [
 notebook = ["ipython>=8"]
 dev = ["ipython>=8", "pytest>=8"]
 
+# One wheel, two packages: vecdraw (the library kids read) and plot_tool (ready-made pictures).
 [tool.hatch.build.targets.wheel]
-packages = ["src/vecdraw"]
+packages = ["src/vecdraw", "src/plot_tool"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/vecdraw", "tests", "README.md"]
+include = ["src/vecdraw", "src/plot_tool", "tests", "README.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

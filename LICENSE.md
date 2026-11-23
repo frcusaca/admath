@@ -22,7 +22,7 @@ adaptations under the same license.
 
 ## Software: Prosperity Public License 3.0.0
 
-Everything else (the `vecdraw` library in `python/`, the Angle Explorer in
+Everything else (the `vecdraw` and `plot_tool` libraries in `python/`, the Angle Explorer in
 `explorer/`, the tools, the build configuration and the documentation) is
 licensed under **The Prosperity Public License 3.0.0**:
 [`LICENSES/LicenseRef-Prosperity-3.0.0.md`](LICENSES/LicenseRef-Prosperity-3.0.0.md),
@@ -36,5 +36,11 @@ license, contact CAehi.us.
 
 The Angle Explorer bundles two fonts under the SIL Open Font License 1.1; see
 [`explorer/THIRD_PARTY_NOTICES.md`](explorer/THIRD_PARTY_NOTICES.md).
+
+`plot_tool` uses [plotly](https://plotly.com/python/) (MIT license, Copyright
+Plotly, Inc.) as an installed dependency; none of its code is copied into this
+repository. Executed notebooks and the rendered website carry plotly.js inside
+the output of their first turnable picture, under plotly.js's own header,
+which names its MIT license.
 
 These summaries are not the licenses; the license texts are.

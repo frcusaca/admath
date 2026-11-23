@@ -357,7 +357,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | Path | What it is |
 | --- | --- |
 | `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`04`), `NN_teacher_guide.ipynb` teacher guides (only `00` so far). License CC BY-NC-SA 4.0. |
-| `python/` | The `vecdraw` package (pip-installable; Colab installs it from git). |
+| `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
 | `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept by the todo skill's format: `# Open (next id)` and a prepend-only `# Log`. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
@@ -384,7 +384,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 `.build/`, `_site/`, `_site-teacher/`, `dist/`, `explorer/dist/`, caches.
 
-### `python/` (vecdraw)
+### `python/` (vecdraw and plot_tool)
 
 | Path | What it is |
 | --- | --- |
@@ -394,7 +394,11 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 | `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
 | `src/vecdraw/explore.py` | `explore_angles(*vectors, names=None)`: displays an object whose mimebundle has `text/html` (embedded explorer) and `image/png` (matplotlib fallback for PDF). |
 | `src/vecdraw/static/angle-explorer.iife.js` | **Generated** by `make explorer`; committed so `pip install git+…` needs no Node. `check-static` compares it with a fresh build. |
-| `pyproject.toml`, `LICENSE.md`, `README.md`, `tests/` | Packaging (hatchling), license copy shipped in the wheel (synced), tests. |
+| `src/plot_tool/__init__.py` | `plot_tool`: ready-made pictures you can turn with the mouse (plotly), **not** part of vecdraw (rule 4 is about vecdraw; plot_tool is plain and commented, but not written for kids to change). One module per lesson part that uses a picture, named after it. |
+| `src/plot_tool/_figure.py` | `TurnablePicture`: the value every picture returns. Its mimebundle has `text/html` (plotly, turnable), `image/png` (matplotlib still, for the PDF) and `text/plain` (one sentence). plotly's program (about 5 MB) goes inline into the first picture of a Python session and later pictures reuse it; in Colab it always comes from plotly's CDN. |
+| `src/plot_tool/module0/part1.py` | `which_way_is_up(vector)`: the same list drawn with z up (ours) and y up (Roblox), Part 0.1. |
+| `src/plot_tool/module1/part5.py` | `robot_picture(a, b, charger, c_values, d_values, stop_c, stop_d)`: the searching robot's map and its 3D memory, Part 1.5. |
+| `pyproject.toml`, `LICENSE.md`, `README.md`, `tests/` | Packaging (hatchling; the wheel's `packages` lists both `src/vecdraw` and `src/plot_tool`), license copy shipped in the wheel (synced), tests (`conftest.py` puts this checkout's `src/` first). |
 
 ### `explorer/` (Angle Explorer)
 
@@ -461,10 +465,12 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
   second it hashes the watched files; a changed notebook is executed with
   `tools/stage_site.py --notebook` (the same runner and site rewrites as
   `make stage`) and renamed into the stage, where `quarto preview` re-renders
-  it and reloads the browser. A change under `python/src/vecdraw/` re-executes
+  it and reloads the browser. A change under `python/src/vecdraw/` or `python/src/plot_tool/` re-executes
   every notebook. Never point it at `.build/site/`.
 - **Setup cell in Colab:** `%pip install "vecdraw @ git+<url>@<ref>#subdirectory=python"`.
-  Locally it puts `python/src` on `sys.path` instead. Either way it ends with
+  Locally it puts `python/src` on `sys.path` instead. Either way `plot_tool` comes along
+  (same wheel, same folder); a lesson imports its picture where it uses it,
+  `from plot_tool.module1.part5 import robot_picture`. Either way it ends with
   `%reload_ext vecdraw._predict` (written by `make sync-setup`).
 
 ## Other versions of the lessons (i18n)
@@ -504,6 +510,7 @@ planned, not built yet (scratch list).
 | Edit a lesson | `notebooks/NN_*.ipynb` | `make strip && make check` |
 | Add a module | New `notebooks/NN_name.ipynb` + `NN_teacher_guide.ipynb` (maintainer guide §5) | `make sync-setup && make check` |
 | Change drawing functions | `python/src/vecdraw/__init__.py` (rule 4) | `make test-python` |
+| Add a picture you can turn (3D above all) | `python/src/plot_tool/module<N>/part<P>.py`: a function returning `TurnablePicture` with a plotly figure and a matplotlib still; tests in `python/tests/test_plot_tool.py`; flat 2D pictures stay with vecdraw | `make test-python`, then `make site` and look at the page and the PDF |
 | Change the explorer | `explorer/src/…`; math in `math.ts` with tests | `make explorer`, commit the `python/…/static` copy |
 | Change site layout or footers | `_quarto.yml`, profiles, `*.qmd` | `make site teacher test-site` |
 | New dependency | `python/pyproject.toml` **and** `requirements.txt`, or `explorer/package.json` (exact version) | `make check` |
@@ -543,6 +550,16 @@ planned, not built yet (scratch list).
 - **Kernels use TCP on 127.0.0.1;** IPC fails on paths longer than 108 characters (SECURITY.md SEC-009).
 - **The system TeX Live may be unable to load fonts in LuaLaTeX;** PDFs use TinyTeX in `.tools/`.
 - **The parity e2e test is skipped offline** (the reference page loads Google Fonts).
+- **A git worktree that links the main checkout's `.venv` imports the main checkout's
+  vecdraw** (the editable install is a `.pth` line naming `/…/admath/python/src`).
+  `python/tests/conftest.py` puts the worktree's own `python/src` first; notebooks
+  find it through the setup cell. Any other tool that imports vecdraw or plot_tool
+  from a worktree must do the same.
+- **plotly's 3D markers have no triangles,** and text in a 3D scene trace may not show
+  (a label on a translucent sheet vanished, 2026-11-22). plot_tool draws ▼ and ▲ as
+  text glyphs and writes labels as scene annotations (`layout.scene.annotations`),
+  which always show. A gl3d scene clips its own axis titles: leave room with the
+  camera's `eye` and `center`. Turn off `scrollZoom`, or the page cannot scroll past a 3D picture.
 - **The blank `___` cannot index a NumPy array** (`knight[___]` raises `IndexError`,
   and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
   the slot as a value, `slot = ___`, and put the indexing in a commented "To check"

@@ -27,8 +27,8 @@ copy = [
     "explorer/dist/standalone/angle-explorer.html",
 ]
 
-# The notebooks import vecdraw from python/src: a change there re-executes them all.
-rerun_all = ["python/src/vecdraw/**/*.py", "python/src/vecdraw/static/*"]
+# The notebooks import vecdraw and plot_tool from python/src: a change there re-executes them all.
+rerun_all = ["python/src/vecdraw/**/*.py", "python/src/vecdraw/static/*", "python/src/plot_tool/**/*.py"]
 
 require = { "explorer/dist/standalone/angle-explorer.html" = "run `make explorer` first" }
 
