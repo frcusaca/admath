@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (156)
+# Open (157)
 
 <!--
 How this list is organised:
@@ -252,7 +252,8 @@ How this list is organised:
     - **Your turn:** the leftover trick for $[5, 0]$, then $[-2, 6]$, then a spot of your own; the robot's picture for your charger.
     - Part 1.6 starts from "your copy of the robot"; point it at the leftover trick instead (for $[1, 0]$ no leftover is a whole number of minutes of $\mathbf{a}$; $d = 0.4$, $c = -0.2$ as now). Keep the name "robot": Module 1's Deep End (charger $[107, 64]$) and Module 3 ("let the robot search") use it.
     - Prototype scripts (scratchpad, may be gone): `pairs_one.py`, `pairs_3d.py`, `planes.py`, `memory3d.py`.
-  - [ ] (154) Then look through every module for pictures that a kid would understand better by turning them, and use plotly only there (flat 2D pictures stay with vecdraw). Candidates: Module 2's 3D cell (matplotlib `projection="3d"` today), Module 3's three moves in 3D, Module 4's sheet $x + y + z = 0$, Module 0's Roblox scenes. Roblox's $y$ is up (rule 2), but plotly's 3D puts $z$ up by default: set the camera's up direction (or swap axes on purpose and label them) so $y$ is up.
+  - [ ] (154) Then look through every module for pictures that a kid would understand better by turning them, and use plotly only there (flat 2D pictures stay with vecdraw). Candidates: Module 2's 3D cell (matplotlib `projection="3d"` today), Module 3's three moves in 3D, Module 4's sheet $x + y + z = 0$, Module 0's Roblox scenes. Which way is up: see (156).
+  - [ ] (156) Decided 2026-11-22 (user): **use plotly's convention, z is up**, in the course's own 3D, and say briefly that Roblox is different, with two pictures of 3D vectors, Roblox style and ours. Roblox problems keep Roblox Studio's numbers ($y$ up; Part 0.6, `LookVector`, the Studio notes must agree with Studio). Where: Module 0, where 3D first comes up (Part 0.1's "The Roblox world (3D)"; Part 0.0's table row says "$y$ is up" for Roblox, which stays true). The pictures (prototype `updown.py` in the scratchpad, approved shape): the same list $[3, 2, 4]$ drawn in both worlds, two different arrows: 4 up in ours ($z$ up), 2 up in Roblox ($y$ up, $z$ toward you); a floor of graph paper, the arrow's shadow on the floor and a dashed line straight down, so depth reads; view from azimuth -125. The point for kids: the same numbers make a different arrow; always check which slot is up (Part 0.0's "numbers mean nothing without the agreement about the slots"). Turnable (plotly) with a matplotlib still for the PDF, from the (152) package. AGENTS.md rule 2 and Style updated 2026-11-22. Check Modules 2 to 4's 3D (Module 2's matplotlib 3D cell, Module 3's 3D moves, Module 4's sheet) follow $z$ up.
 
 ## Tooling
 
@@ -378,6 +379,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (156): z is up in our 3D; Roblox keeps y up, said once with two pictures
+*2026-11-22 17:20* new
+
+AGENTS.md rule 2 and Style changed. Lesson work goes with (152).
 
 ## (151)-(155): plotly for pictures you can turn; Part 1.5 redesigned; Parts 1.2, 1.3 fixed
 *2026-11-22 17:15* new, done

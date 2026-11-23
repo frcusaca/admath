@@ -18,7 +18,8 @@ render to a website and PDFs with Quarto.
    Mastery Coin ids (`M <module>.<part>.<n>`, e.g. `M 0.4.9`) only change when the task says so.
 2. **Follow the [Style](#style) section** for notation, fonts, symbols, words,
    colour and hover hints. Vectors are rows; a matrix is a stack of row vectors.
-   In Roblox-style 3D, y is up.
+   In 3D, **z is up** (plotly's and most math books' way, decided 2026-11-22),
+   except in Roblox problems, which keep Roblox Studio's numbers, where y is up (see Style, Fonts).
 3. **Committed notebooks carry no outputs.** Kids predict before they run.
    `make strip` removes outputs; never let Quarto execute `notebooks/` in place.
 4. **`python/src/vecdraw/__init__.py` is read by 10-year-olds.** No decorators,
@@ -85,6 +86,12 @@ convention, add it here in the same commit.
 - In Part 0.2's build-up ("5 apples", `5x`, `cx + dy`), `x` and `y` are *things*,
   so they stay thin; they turn bold when the lesson says they are vectors.
 - Kids writing by hand draw a small arrow over a vector letter instead of bold.
+- Which way is up in 3D (decided 2026-11-22): in the course's own 3D pictures and math,
+  $[x, y, z]$ has **z up**, as in plotly and most math books. Roblox problems keep Roblox
+  Studio's numbers, where **y is up** (Studio must agree with the lesson), and say so
+  ("The slots are $[x, y, z]$, and $y$ is up"). Module 0 says once, with two pictures of
+  the same list $[3, 2, 4]$, that the two worlds put "up" in different slots. A 3D picture
+  of a Roblox scene labels its axes the Roblox way.
 
 ### Symbols
 
