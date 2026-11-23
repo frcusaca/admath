@@ -34,7 +34,8 @@ CHECKED = "#777777"     # gray dots on the map
 INK = "#17242b"         # black-ish: the goal, the start, the square
 SHEET = "#888888"       # the clear sheet at the goal's height
 
-LEGEND = "▼ purple: too low     ▲ yellow: too high     ● green: hit     □ ?: the pair being checked now"
+LEGEND = "▼ purple: too low     ▲ yellow: too high     ● green: hit"
+LEGEND_NOW = "     □ ?: the pair being checked now"
 SLOT_NAMES = ["east", "north"]
 
 
@@ -97,6 +98,13 @@ def _checked(memory):
     if memory["now"] is None:
         return memory["checks"]
     return memory["checks"][:memory["now"]]
+
+
+def _legend(memory):
+    """What the shapes and colours mean (the square only when a pair is being checked)."""
+    if memory["now"] is None:
+        return LEGEND
+    return LEGEND + LEGEND_NOW
 
 
 def _compare(height, goal):
@@ -203,7 +211,7 @@ def _plotly_picture(memory):
         margin={"l": 50, "r": 30, "t": 70, "b": 50},
         scene=east_scene, scene2=north_scene,
     )
-    fig.add_annotation(text=LEGEND, x=0, y=-0.035, xref="paper", yref="paper",
+    fig.add_annotation(text=_legend(memory), x=0, y=-0.035, xref="paper", yref="paper",
                        xanchor="left", showarrow=False, font={"size": 14})
     fig.add_annotation(text="Drag a 3D picture to turn it. Point at a dot or post to read it.",
                        x=1, y=1.065, xref="paper", yref="paper", xanchor="right",
@@ -348,7 +356,7 @@ def _still_picture(fig, memory):
         side = "left" if slot == 0 else "right"
         ax.set_title("Bottom " + side + ": the " + name + " number of each checked trip",
                      fontsize=11, fontweight="bold", loc="left")
-    fig.text(0.03, 0.01, LEGEND, fontsize=11)
+    fig.text(0.03, 0.01, _legend(memory), fontsize=11)
 
 
 # ---- small helpers ----------------------------------------------------------

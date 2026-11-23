@@ -93,3 +93,36 @@ test("the teacher site holds the guides, with the answer key checked", () => {
   const guide = readFileSync(join(teacher, "notebooks/00_teacher_guide.html"), "utf-8");
   expect(guide).toMatch(/All \d+ checks passed\./);
 });
+
+test("plot_tool's pictures turn with the mouse, and plotly.js is on each page once", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  for (const [name, count] of [["00_vectors_and_inner_product", 1], ["01_rover_moves_linear_combinations", 3]] as const) {
+    await page.goto(`/notebooks/${name}.html`);
+    const figures = page.locator(".plot-tool-figure");
+    await expect(figures).toHaveCount(count);
+    // the first picture carries plotly.js; the others reuse it
+    const programs = await page
+      .locator("script")
+      .evaluateAll((scripts) => scripts.filter((s) => (s.textContent ?? "").includes("* plotly.js v")).length);
+    expect(programs).toBe(1);
+    for (let i = 0; i < count; i++) {
+      await expect(figures.nth(i).locator(".main-svg").first()).toBeAttached();
+    }
+  }
+  // Module 1, Part 1.5: drag the robot's left 3D memory; plotly records the new camera
+  const robot = page.locator(".plot-tool-figure").first();
+  await robot.evaluate((el) => el.scrollIntoView({ block: "end" }));   // the 3D pictures are at the bottom
+  await expect(robot.locator("canvas").first()).toBeVisible();
+  const box = (await robot.boundingBox())!;
+  const x = box.x + box.width * 0.25;
+  const y = box.y + box.height * 0.75;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 80, y + 10, { steps: 8 });
+  await page.mouse.up();
+  const eye = await robot.evaluate((el) => (el as unknown as { layout: { scene: { camera?: { eye: object } } } }).layout.scene.camera?.eye);
+  expect(eye).toBeTruthy();
+  expect(eye).not.toEqual({ x: 1.55, y: -2.15, z: 0.85 });
+  expect(errors).toEqual([]);
+});
