@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (160)
+# Open (168)
 
 <!--
 How this list is organised:
@@ -260,6 +260,17 @@ How this list is organised:
   - [ ] (154) Then look through every module for pictures that a kid would understand better by turning them, and use plotly only there (flat 2D pictures stay with vecdraw). Candidates: Module 2's 3D cell (matplotlib `projection="3d"` today), Module 3's three moves in 3D, Module 4's sheet $x + y + z = 0$, Module 0's Roblox scenes. Which way is up: see (156).
   - [ ] (156) Decided 2026-11-22 (user): **use plotly's convention, z is up**, in the course's own 3D, and say briefly that Roblox is different, with two pictures of 3D vectors, Roblox style and ours. Roblox problems keep Roblox Studio's numbers ($y$ up; Part 0.6, `LookVector`, the Studio notes must agree with Studio). Where: Module 0, where 3D first comes up (Part 0.1's "The Roblox world (3D)"; Part 0.0's table row says "$y$ is up" for Roblox, which stays true). The pictures (prototype `updown.py` in the scratchpad, approved shape): the same list $[3, 2, 4]$ drawn in both worlds, two different arrows: 4 up in ours ($z$ up), 2 up in Roblox ($y$ up, $z$ toward you); a floor of graph paper, the arrow's shadow on the floor and a dashed line straight down, so depth reads; view from azimuth -125. The point for kids: the same numbers make a different arrow; always check which slot is up (Part 0.0's "numbers mean nothing without the agreement about the slots"). Turnable (plotly) with a matplotlib still for the PDF, from the (152) package. AGENTS.md rule 2 and Style updated 2026-11-22. Check Modules 2 to 4's 3D (Module 2's matplotlib 3D cell, Module 3's 3D moves, Module 4's sheet) follow $z$ up.
 
+## Linear algebra words
+
+- [ ] (160) Review 2026-11-22: use the real linear algebra words ("It is a linear algebra teaching tool, right? we're trying to teach linear algebra."; "for 5th graders in California, I think it's okay to introduce a few new words ... Our goal is to make it user friendly"). Kid words stay as bridges; the standard term comes in bold, in plain words, where the idea first appears, and is used after that. Full audit with cell ids and suggested sentences: `docs/vocabulary-audit-2026-11-22.md`. Each new term gets an AGENTS.md Words row in the same commit.
+  - [ ] (161) Decide: is a matrix a stack of rows (AGENTS.md rule 2, the ML class's way) or are the moves its columns (`np.column_stack` in M1 Deep 0, M3 Deep 1 and 3, M4; textbooks' $A\mathbf{x} = \mathbf{b}$; what `np.linalg.solve` wants)? Needed before "matrix" and "identity matrix" appear.
+  - [ ] (162) Decide: **dimension**. M0 says "the number of slots", M4 "the number of moves in a basis", and M4's Check yourself asks the dimension of the line $y = 3x$ (1, not 2). Suggested bridge: M0's number of slots is the dimension of the space the vectors live in; M4 extends it to lines and sheets inside that space.
+  - [ ] (163) Name the **triangle inequality** (M 0.3.10 or Deep 7); teacher guide 00 says on purpose "the kids need not hear the name yet". The user's 2026-11-22 "okay to introduce a few new words" suggests yes; confirm.
+  - [ ] (164) High priority: **origin** (M0, for "home"); **coordinates** with respect to a basis (M4's "address") and the **standard basis** $\mathbf{e}_1, \mathbf{e}_2$ (and fix M4's "(1,0)" labels); **trivial / nontrivial** linear combination (M3's "staying parked", "round trip"); **scalar multiple** and **parallel** (M0 Part 0.2, reused M2, M3); **system of linear equations** and **unknowns** (M1 Deep 0, M4); **matrix** (M4, after (161)); say **vector** in the "names for this" cells of M1 to M4.
+  - [ ] (165) Medium: **norm** and **orthogonal** next to length and perpendicular; **commutative**, **associative**, **distributive**; **parallelogram**; **negative** $-\mathbf{x}$; **plane** and $\mathbb{R}^2$; **subspace**; **set of vectors** for M4's "kit"; **row / column vector**; **coefficients**. Low items in the audit (rank in bold, singular, change of basis, cosine, Deep End names) as time allows.
+  - [ ] (166) Identity hooks now: $\mathbf{0}$ as the identity for addition; $1\mathbf{v} = \mathbf{v}$ in the dance move; $\lambda x.\, x$ as the **identity rule** in Part 1.1. The identity matrix with (159).
+  - [ ] (167) A **vocabulary reminder** for each part (user, 2026-11-22, scratch idea): a short box before or after each part listing its new words, so kids know which words to look up if they do not know them. To decide: before the part ("Words in this part") or after it ("Words you met"), or both; plain list or each word with a one-line meaning; a shared glossary at the end of each notebook (ties to (150), the help appendix), with links; whether the parts' word lists are generated from the bold definitions by a tool (one source of truth) and checked by `make check`; how it looks in Colab, on the site and in the PDF. Keep it friendly ("New words? Look them up in the glossary, or ask."), never a test.
+
 ## Tooling
 
 - [x] (147) Review 2026-11-22: a live preview that refreshes when an agent (or anyone) edits a notebook. Today `make preview` stages once (`.build/site/`) and runs `quarto preview` on the staged copy, so edits in `notebooks/` do not reach it until `make stage` runs again; and `make check` stages into the same `.build/site/`, so the two collide (it happened 2026-11-22: a running preview and a `make check` broke each other's build). Plan: `make preview-watch` that stages into its own folder (`.build/preview/`), runs `quarto preview` there, and watches `notebooks/` (and the `.qmd` pages, vecdraw): when a file changes, it re-stages just that notebook (execute it, copy it in), and Quarto's preview reloads the browser. No watcher tool is installed (no entr, watchexec, inotifywait); a small standard-library polling loop (file times every second or two) in `tools/` is enough. Tests; AGENTS.md map and Commands.
@@ -384,6 +395,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (160)-(167): linear algebra words; vocabulary reminders
+*2026-11-22 17:45* new
+
+Vocabulary audit (docs/vocabulary-audit-2026-11-22.md): three decisions (161)-(163), high and medium terms (164), (165), identity hooks (166), a vocabulary reminder per part (167).
 
 ## (157)-(159): scalar, unit vector, zero vector; the word's history later; identity later
 *2026-11-22 17:40* done (157), new (158), (159)
