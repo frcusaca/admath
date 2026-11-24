@@ -477,6 +477,11 @@ How this list is organised:
 
 # Log
 
+## (173): Module 3 says "tool kit"
+*2026-11-24 15:12* updated
+
+User: "the modes of locomotion is like a kit of tools, we can mix and match the tools however we want to get where we want to go" (or similar). Part 3.0 says it once; Parts 3.3, 3.5 and "The names for this" reuse kit and tool. Module 4's part of (173) still open.
+
 ## (173): "tool kit" in Module 3, so Module 4's kit is familiar
 *2026-11-24 15:08* updated
 
