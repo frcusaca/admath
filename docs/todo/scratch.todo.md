@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (174)
+# Open (175)
 
 <!--
 How this list is organised:
@@ -268,6 +268,13 @@ How this list is organised:
   - **Quick-check race** (With a partner.): one calls out an explorer $[x, y, z]$, the other says "supply!" if the third number is the sum of the first two, "on your own!" if not; then swap.
   - **Build it in Roblox** (z vs y up, (156)): a tilted part as the range, beams as explorers.
 - [ ] (173) Module 4 opens from Module 3 (user, 2026-11-24: "the visualization in part 3 can only help part 4 explain basis"; Module 3 introduces the situation, lets kids think and play with redundancy, Module 4 names it). Module 4's first part points back: Module 3, Part 3.4's two modes reached every spot of Flatland, and the thinking question there ("Doesn't look like we can, huh?") gets its answer (exactly one way, the address); Part 3.5's third mode only added ways. Name **basis** there: a supply robot's modes are a basis when they reach every spot and none is redundant. Name the **standard basis** with Part 3.5's simple modes $[1, 0]$, $[0, 1]$ (vocabulary audit items 25, 26). Keep Module 4's word "kit" (14 times; the user asked "what was kit?", audit item 24), but don't let it arrive new (user, 2026-11-24: "use the word 'tool kit' a few times in previous parts? Otherwise it might be like a new dimension they have to acclimate to"): in Module 3 (linear dependence and independence; user, 2026-11-24: "Maybe in linear dependence/independence"), call the supply robot's set of modes its **tool kit** a few times, e.g. Part 3.0 "the supply robot's tool kit of drive modes", Part 3.3 "the repair shop adds a mode to the tool kit, but it adds nothing new", Part 3.5 "a third mode in the tool kit", and "The names for this": a redundant mode is a tool the rest of the kit can already do, so Module 4's "kit of moves" is a familiar word; say **set of vectors** once where kit first means it. Then Module 4's title "A Kit of Moves with Nothing Wasted" can stay. Check what of Module 4 now repeats Module 3. Then Module 3, Part 3.4's thinking question can end "We will come back to this in Module 4, coming right up." (user's leading-sentence idea; needs the AGENTS.md exception above).
+- [ ] (174) Module 5: matrices (user, 2026-11-24, ideas to scratch up before a reboot; "a really good thing to talk about is matrices in part 5"). In order:
+  0. **What a matrix is.** "Matrices are a collection of row vectors written together" (AGENTS.md rule 2: a matrix is a stack of row vectors). "But they can also be seen as column vectors": the same table read down instead of across. Settles most of (161) rows vs columns: rows first, columns as the second reading. Name rows and columns, the shape ($m$ rows by $n$ columns), and an entry by row and column, counting from 1 in math and from 0 in Python (AGENTS.md, Counting).
+  1. **Matrices as data.** A few examples: a table of characters' stats (Module 0's Knight and friends, one row each), feature vectors from the ML class (one row per example, one column per feature), the seven-segment digits (one row per digit). "Quickly searching down one column to count the number of instances with a feature on": a 0/1 matrix, and `np.sum(M[:, j])` counts the rows whose feature $j + 1$ is on (column $j + 1$ in math is Python's `[:, j]`).
+  2. **A matrix whose rows are linearly independent.** Build one from a basis (Module 4), each basis vector a row: a basis matrix. Ties back to Module 3's move kit (the supply moves stacked as rows) and Module 4's basis.
+  3. **Matrix-matrix multiplication, starting with an atypical example** (user: "very atypical ... but it fits our row-major representation"): a row vector, a 1-by-$k$ matrix, multiplied on the right by the basis matrix whose rows are the basis vectors. $[c, d]$ times the matrix with rows $\mathbf{s}_1$, $\mathbf{s}_2$ is $c\mathbf{s}_1 + d\mathbf{s}_2$: the linear combination of the rows, Module 1's trip and Module 4's address turned back into a spot. In NumPy, `np.array([c, d]) @ S` with `S = np.array([s1, s2])`; say why `@`, not `*` (element-wise, Part 0.0). Then stack several weight rows into a matrix: many trips at once, which is the general product, row by row.
+  - To decide first: how matrices are written (AGENTS.md Fonts has no row yet: a bold capital such as $\mathbf{S}$, or a plain capital $S$?), and how the product is written with no raised dot and no times sign (AGENTS.md Symbols): side by side, $\mathbf{x}S$. Most books put vectors in columns and write $S\mathbf{x}$; say once that this course reads rows, so the vector stands on the left.
+  - Related: (159) the special matrix words (identity, zero, square, diagonal, transpose: rows become columns, which is item 0's second reading), (161), (162), vocabulary audit items 19 (row and column vectors) and 21 (matrix).
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
 ## Pictures you can turn with the mouse (plotly)
@@ -476,6 +483,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (174): Module 5, matrices: rows and columns, data, a basis matrix, row vector times matrix
+*2026-11-24 15:35* added
+
+User: Module 5 on matrices (rows first, columns as a second reading; matrices as data, counting down a column; a matrix with independent rows; matrix multiplication starting from a row vector times a basis matrix, which fits the row-major convention). Scratch only; to continue after a reboot.
 
 ## Module 3: robot moves, with a hover hint back to Part 3.0 in each part
 *2026-11-24 15:20* done
