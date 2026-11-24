@@ -299,7 +299,7 @@ How this list is organised:
     - Check each statement against a source before it goes in the guide.
   - Notes for the cell:
     - Gaussian entries (`rng.normal`) give truly uniform directions; uniform entries in $[-1, 1]$ also concentrate (say which one the cell uses).
-    - One call fills a whole shape: `rng.normal(size=(1000, 2, n))` is 1000 pairs of $n$-slot vectors (the course's `rng = np.random.default_rng()`, as in Module 2; `np.random.rand(1000, 2, n)` is the older spelling of the uniform version). Up to 100D, do that, then `np.sum(u * v, axis=1)` and the norms, no loop. At 1,000,000D the same shape is 16 GB (8 bytes a number), too much for Colab: keep the one call per pair, `rng.normal(size=(2, n))`, in a loop over pairs (about 16 MB each, about 1 s for 1000), or use fewer pairs.
+    - One call fills a whole shape: `rng.normal(size=(1000, 2, n))` is 1000 pairs of $n$-slot vectors (the course's `rng = np.random.default_rng()`, as in Module 2; `np.random.rand(1000, 2, n)` is the older spelling of the uniform version). Up to 100D, do that, then `np.sum(u * v, axis=1)` and the norms, no loop. At 1,000,000D the same shape is 16 GB (8 bytes a number), too much for Colab: keep the one call per pair, `rng.normal(size=(2, n))`, in a loop over pairs (about 16 MB each, about 1 s for 1000), or use fewer pairs. Teacher's note (user, 2026-11-24, joking about buying a TPU): no special hardware is needed; the limit at 1,000,000D is memory, not speed (about a billion multiply-adds, a second on a laptop), which is a nice aside on why big ML models do need GPUs and TPUs.
     - Same bins and axis for every histogram so the narrowing shows.
     - Prediction first: "Which picture will be the narrowest?"
     - Labeled prints if 3 or more.
