@@ -217,6 +217,27 @@ def draw_digit(segments, color="#D55E00", numbers=False):
     ax.axis("off")
 
 
+def draw_histogram(numbers, label=None, low=-1, high=1, bars=41, color="#009E73"):
+    """Draw a histogram: how many of the numbers land in each little range.
+
+    The ranges are bars equal steps from low to high, always the same ones.
+    So two histograms drawn with the same low, high and bars can be
+    compared bar by bar, and the one whose bars stay close to the middle
+    is the narrow one. A black line marks 0.
+    """
+    if _got_blank("draw_histogram", [numbers]):
+        return None
+    edges = np.linspace(low, high, bars + 1)    # where each bar starts and ends
+    fig, ax = plt.subplots(figsize=(6, 1.8))
+    ax.hist(np.array(numbers, dtype=float), bins=edges, color=color)
+    ax.set_xlim(low, high)
+    ax.axvline(0, color="black", linewidth=1)   # the line at 0
+    ax.set_ylabel("how many")
+    if label is not None:
+        ax.set_title(label, loc="left", fontsize=12, fontweight="bold")
+    return ax
+
+
 def show():
     """Show the picture."""
     plt.show()

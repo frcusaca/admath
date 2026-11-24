@@ -62,7 +62,7 @@ def test_star_import_still_provides_np_and_plt():
 
 def test_every_old_function_is_still_there():
     for name in ["new_grid", "draw_vector", "draw_path", "draw_point", "draw_dots",
-                 "draw_skewed_grid", "draw_digit", "draw_arrow", "angle_between", "show", "COLORS"]:
+                 "draw_skewed_grid", "draw_digit", "draw_arrow", "draw_histogram", "angle_between", "show", "COLORS"]:
         assert hasattr(vecdraw, name), name
 
 
@@ -98,6 +98,7 @@ def test_the_blank_is_kind_in_every_drawing_function(capsys):
         ("draw_skewed_grid", lambda: vecdraw.draw_skewed_grid(blank, [0, 1])),
         ("angle_between", lambda: vecdraw.angle_between(np.array([blank, 4]), [1, 0])),
         ("draw_digit", lambda: vecdraw.draw_digit([1, 1, blank, 0, 0, 0, 0])),
+        ("draw_histogram", lambda: vecdraw.draw_histogram([blank, blank, blank])),
     ]
     for name, call in calls:
         call()                              # no error
@@ -150,3 +151,15 @@ def test_draw_arrow_answers_a_blank(capsys):
     new_grid(6)
     assert vecdraw.draw_arrow([0, 0], [_blank.BLANK, 3]) is _blank.BLANK
     assert "draw_arrow got a blank" in capsys.readouterr().out
+
+
+def test_draw_histogram_always_uses_the_same_bars():
+    # Part 0.5's random cosines: one histogram per dimension, all with the
+    # same 41 bars from -1 to 1, so their widths can be compared. 41 is odd,
+    # so one bar sits on 0 and a narrow pile there is one bar, not two.
+    ax = vecdraw.draw_histogram([0.001, -0.002, 0.0005, 0.99], label="1000000D")
+    heights = [patch.get_height() for patch in ax.patches]
+    assert len(heights) == 41
+    assert heights[20] == 3 and heights[40] == 1 and sum(heights) == 4
+    assert ax.get_xlim() == (-1, 1)
+    assert ax.get_title(loc="left") == "1000000D"
