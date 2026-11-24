@@ -141,6 +141,7 @@ convention, add it here in the same commit.
 | linearly dependent, linearly independent | a vector in the span of some others is linearly dependent on them; a list of vectors is dependent when one of them lies in the span of the others, and independent when none does. In Module 3's story an explorer **depends on** the supply robot when the supply robot can reach its whole line, and is **independent** otherwise; "linearly" joins in "The names for this" | Module 3, Part 3.0 (story), "The names for this" |
 | redundant | a vector in the span of the others: they can already do its job, as $[2, 1]$ does the job of $[4, 2]$ | Module 3, Part 3.3 |
 | trivial combination, nontrivial combination, round trip | the trivial combination has every weight 0 (staying parked) and always ends at the base; a nontrivial combination that ends at the base is a round trip, and it shows the vectors are dependent | Module 3, "The names for this" |
+| range (of a robot) | everywhere a robot's modes can take it: the same set of spots as their **span**. Say "range, or span" (user, 2026-11-24): "range" is the everyday word, "span" the math word. Later, the range of a matrix (its column space) is the same idea | Module 3, Part 3.0 |
 | base | the robots' home, $[0, 0]$ (or $[0, 0, 0]$). There is only one: the places robots reach are **spots**, never "bases", since Module 4's *basis* sounds the same | Module 3, Part 3.0 |
 
 - A new word is **bold** where it is defined, and explained right there, in
