@@ -477,6 +477,11 @@ How this list is organised:
 
 # Log
 
+## Module 3: robot moves, with a hover hint back to Part 3.0 in each part
+*2026-11-24 15:20* done
+
+User: "mode" became known move (Modules 1 and 2), supply move and exploration move (Module 3), always modified, since move is also a verb; Part 3.0 defines robot move informally with examples; Parts 3.1 to 3.6 each carry a hover hint on their first supply move that points back to it.
+
 ## (173): Module 3 says "tool kit"
 *2026-11-24 15:12* updated
 

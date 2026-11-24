@@ -157,7 +157,7 @@ def _plotly_picture(data):
                                    hoverinfo="text"))
         annotations.append(_label(far, "<b>" + line["name"] + "</b>", line["color"], size=14))
 
-    # The supply robot's two known moves, as arrows from the base.
+    # The supply robot's two supply moves, as arrows from the base.
     for name, mode in [("s<sub>1</sub>", data["s1"]), ("s<sub>2</sub>", data["s2"])]:
         fig.add_trace(go.Scatter3d(x=[0, mode[0]], y=[0, mode[1]], z=[0, mode[2]], mode="lines",
                                    line={"color": INK, "width": 6}, hoverinfo="skip"))
