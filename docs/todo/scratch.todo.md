@@ -303,7 +303,7 @@ How this list is organised:
       - Colab: Runtime, then Change runtime type, GPU (or TPU, for JAX): about a minute. Both libraries are believed to come preinstalled there (verify).
       - PyTorch: `torch.randn((2, n), device="cuda")`, `torch.sum`, `torch.linalg.norm`, `.item()` to bring a number back; about 5 changed lines, 15 to 30 minutes for someone who knows NumPy.
       - JAX: `import jax.numpy as jnp`; random numbers need explicit keys (`jax.random.key`, `jax.random.split`), the one real surprise; `jax.jit` optional; 30 to 60 minutes. The only one of the two that runs on Colab's TPUs.
-      - Memory still limits: a free Colab GPU (T4) has about 16 GB, so the full 1,000,000D array does not fit there either; work in chunks of pairs.
+      - Memory is only a problem for holding every pair at once. One pair is small: two 1,000,000-slot vectors are 16 MB, and even two 100,000,000-slot vectors are 1.6 GB (0.8 GB as float32), which fits in a free Colab runtime (CPU or T4 GPU). So generate pairs in chunks (100 pairs of 1,000,000D is 1.6 GB) and throw each chunk away after its cosines are kept. A bonus **Try it.**: one pair at 100,000,000D, whose cosine comes out around 0.0001.
       - On your own computer: needs an NVIDIA GPU with working drivers (`pip install torch` brings its own CUDA); from minutes to an afternoon, depending on the drivers. Not worth it for this experiment.
     - Same bins and axis for every histogram so the narrowing shows.
     - Prediction first: "Which picture will be the narrowest?"
