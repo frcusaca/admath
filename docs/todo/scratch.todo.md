@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (169)
+# Open (171)
 
 <!--
 How this list is organised:
@@ -242,6 +242,21 @@ How this list is organised:
 - [ ] (158) Later (user, 2026-11-22: "at some point, integrate this history to a going deeper section about the word scalar"): a going-deeper section (Deep End or "Beyond the coins") on where the word comes from, since "human knowledge development" is convoluted. Facts the user gathered (check each against the sources before writing): Latin *scala*, "ladder, flight of stairs", from *scandere*, "to climb"; English borrowed the adjective *scalaris*, "like a ladder", as "scalar" in the 1650s, first for things arranged in steps (botany, architecture); separately *scala* became the Middle English noun "scale" (a ladder, a graduated measuring line), and later the verb "to scale" (climb; resize in proportion); Hamilton coined the math sense in 1846 while building quaternions: the real numbers lie on one "scale of progression" from negative to positive infinity, like rungs, unlike vectors, which have direction; that a scalar "scales" a vector is a happy coincidence, not the origin. Sources: etymonline.com/word/scalar and /word/scalable; oed.com/dictionary/scalar_adj; merriam-webster.com/dictionary/scalar; en.wikipedia.org/wiki/Scalar_(mathematics); en.wikipedia.org/wiki/Classical_Hamiltonian_quaternions. Maybe also the words vector (Latin "carrier"), matrix, tensor.
 - [ ] (159) Special matrix words, when matrices arrive (user, 2026-11-22: "identity vector (when the time comes)", then: "identity matrix I meant among all the other special matrix words"). Define each where its idea first appears, bold and in plain words, and keep using it: **identity matrix** (and the standard basis vectors $\mathbf{e}_1, \mathbf{e}_2, \dots$ as its rows, which Module 4's basis can name early), **zero matrix**, **square matrix**, **diagonal matrix**, **transpose** and **symmetric matrix**, **upper and lower triangular**, **inverse** (and **invertible** / **singular**), **orthogonal matrix**, **permutation matrix**, **scalar matrix**; maybe **rotation**, **reflection** and **projection** matrices for the geometry. Vectors are rows and a matrix is a stack of row vectors (AGENTS.md rule 2): check how each definition reads with that convention.
 
+- [ ] (169) Review 2026-11-24: the user still objects to the exhaustive grid searches ("I continue my objection about exhaustive grid search"; earlier, 2026-11-22: "I'm still kind of sus of all the exhaustive searches"). Remove some; brainstorm with the user first. The search cells (a loop inside a loop with an `if`), as of 2026-11-24:
+  - Module 1: Part 1.5 the robot (kept on purpose, after the leftover trick, (153)); Deep 0 the far charger (101 by 101 pairs); Deep 3 a third move (11 by 11 by 11).
+  - Module 2: Deep 1 "Whole minutes only" and Deep 4 "The number-line cousin" (whole-number reach; listing is part of the idea there). Part 2.0 and Deep 3 loop to draw a span, not to search.
+  - Module 3: Part 3.2 two hunts (a, b and a, k); Part 3.3 three moves; "Your turn: dependent or independent?"; Deep 0 the hidden round trip; Deep 5 the general round-trip hunter.
+  - Module 4: Part 4.0 `count_ways` (six loops).
+  - Ideas: (0) solve, then check: fix one weight (the virus's 1 minute, (170)), get the other two by the leftover trick or elimination (Module 1 Deep 0), and let the computer only check the answer; (1) the parallel test for two modes needs no search: compare the ratios of the entries; (2) read weights off a slanted grid (`draw_skewed_grid`) before any code; (3) after one by hand, `np.linalg.solve` as "what the computer does"; (4) keep at most one search on purpose, as a contrast: count the trips it checks, and show it missing a round trip that needs half a minute.
+- [ ] (170) Idea 2026-11-24 (user): tell Module 3 (dependence, the null space) as a story. **Space Robot** has a few drive modes (vectors, as now). The **Null Virus** corrupts the system; its mean plan is to keep the robot at the base, $\mathbf{0}$. It takes over one mode (later more than one): with modes $\mathbf{a}, \mathbf{b}, \mathbf{c}$, once it holds $\mathbf{c}$, only the virus can drive along $\mathbf{c}$ (any minutes, at any time), and Space Robot drives only along $\mathbf{a}$ and $\mathbf{b}$. The virus wins a play when $x\mathbf{a} + y\mathbf{b} + z\mathbf{c} = \mathbf{0}$ with the robot having moved. Ties to the user's point that a round trip needs three modes (two modes: the virus can only undo a parallel move, which is walking backwards). Brainstorm, to discuss before writing:
+  - The virus can undo a robot trip exactly when the trip lands on $\mathbf{c}$'s line: one weight from one slot, check the other (no search).
+  - With $\mathbf{c} = \mathbf{a} + \mathbf{b}$, the virus's winning plays are $t[1, 1, -1]$: one play, stretched (the null space is a line).
+  - The robot can escape by avoiding $\mathbf{c}$'s line; which mode should the virus take? With $\mathbf{a}, 2\mathbf{a}, \mathbf{b}$, taking $\mathbf{b}$ never wins, yet $2\mathbf{a} - \mathbf{k} = \mathbf{0}$: the robot sends itself home, no virus needed.
+  - In 3D with independent modes the virus never wins: "virus-proof" means independent (answers "Does a round trip always exist?"). On flat paper, three modes always give the virus a win.
+  - Order does not matter (adding is commutative), so "at any time" is fair to say.
+  - Later: the virus takes two modes; how many different winning plays (Deep End: nullity).
+  - Names at the module's end: null space, trivial and nontrivial ((164)).
+
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
 ## Pictures you can turn with the mouse (plotly)
@@ -400,6 +415,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (169), (170): grid searches to remove; the Null Virus story for Module 3
+*2026-11-24 11:20* added
+
+User: still objects to exhaustive grid searches; inventory of the search cells and ideas to replace them. User's story for dependence: Space Robot, and the Null Virus that takes over one mode to keep the robot at the base. To discuss before any lesson change.
 
 ## Tools built for later get unit tests: check_tool, needs_tool
 *2026-11-22 18:00* done
