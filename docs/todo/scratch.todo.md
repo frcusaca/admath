@@ -299,7 +299,7 @@ How this list is organised:
     - Check each statement against a source before it goes in the guide.
   - Notes for the cell:
     - Gaussian entries (`rng.normal`) give truly uniform directions; uniform entries in $[-1, 1]$ also concentrate (say which one the cell uses).
-    - At 1,000,000D, draw one pair at a time in a loop, not all pairs at once: 1000 pairs held together would be about 16 GB; one at a time it is about 1 s of work, fine in Colab.
+    - One call fills a whole shape: `rng.normal(size=(1000, 2, n))` is 1000 pairs of $n$-slot vectors (the course's `rng = np.random.default_rng()`, as in Module 2; `np.random.rand(1000, 2, n)` is the older spelling of the uniform version). Up to 100D, do that, then `np.sum(u * v, axis=1)` and the norms, no loop. At 1,000,000D the same shape is 16 GB (8 bytes a number), too much for Colab: keep the one call per pair, `rng.normal(size=(2, n))`, in a loop over pairs (about 16 MB each, about 1 s for 1000), or use fewer pairs.
     - Same bins and axis for every histogram so the narrowing shows.
     - Prediction first: "Which picture will be the narrowest?"
     - Labeled prints if 3 or more.
