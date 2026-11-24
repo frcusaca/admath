@@ -13,7 +13,7 @@ import pytest
 from plot_tool import _figure
 from plot_tool.module0.part1 import OURS, ROBLOX, _tip, which_way_is_up
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
-from plot_tool.module3.part5 import supply_sheet
+from plot_tool.module3.part5 import supply_range
 
 A = [1, 2]
 B = [3, 1]
@@ -180,14 +180,14 @@ def test_the_wheel_ships_plot_tool_next_to_vecdraw():
     assert any(d.startswith("plotly") for d in pyproject["project"]["dependencies"])
 
 
-# ---- Module 3, Part 3.5: the supply robot's sheet ----------------------------------
+# ---- Module 3, Part 3.5: the supply robot's range ----------------------------------
 
 S1 = [1, 0, 1]
 S2 = [0, 1, 1]
 
 
 def sheet():
-    return supply_sheet(S1, S2, [[1, 2, 3], [1, 1, 0]])
+    return supply_range(S1, S2, [[1, 2, 3], [1, 1, 0]])
 
 
 def test_the_edge_on_view_looks_along_the_sheet_and_is_level():
@@ -213,7 +213,7 @@ def test_sheet_plotly_figure_has_labels_buttons_and_z_up():
     scene = figure["layout"]["scene"]
     labels = [a["text"] for a in scene["annotations"]]
     assert "<b>[1, 2, 3]</b>" in labels and "<b>[1, 1, 0]</b>" in labels
-    assert "base" in labels and "the supply robot's sheet" in labels
+    assert "base" in labels and "the supply robot's range" in labels
     assert "<b>s<sub>1</sub></b>" in labels and "<b>s<sub>2</sub></b>" in labels
     assert scene["camera"]["up"] == {"x": 0, "y": 0, "z": 1}
     buttons = figure["layout"]["updatemenus"][0]["buttons"]
@@ -249,4 +249,4 @@ def test_sheet_uses_no_blue_or_orange():
 )
 def test_sheet_friendly_errors(args, message):
     with pytest.raises(ValueError, match=message):
-        supply_sheet(*args)
+        supply_range(*args)

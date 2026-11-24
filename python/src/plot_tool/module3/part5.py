@@ -1,14 +1,14 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """
-supply_sheet - the supply robot's sheet and the explorers' lines (Module 3, Part 3.5).
+supply_range - the supply robot's range and the explorers' lines (Module 3, Part 3.5).
 
 The supply robot has two modes in 3D, s1 and s2. Driving c minutes of s1 and
 d minutes of s2 reaches c s1 + d s2, and all those spots make a flat, tilted
-sheet through the base. Each explorer drives along one direction e, so it
+sheet through the base (a sheet of range: the range, or span). Each explorer drives along one direction e, so it
 reaches the spots k e: a line through the base.
 
-    supply_sheet([1, 0, 1], [0, 1, 1], [[1, 2, 3], [1, 1, 0]])
+    supply_range([1, 0, 1], [0, 1, 1], [[1, 2, 3], [1, 1, 0]])
 
 - The sheet is see-through, with slanted grid lines at whole minutes of s1 and s2.
 - s1 and s2 are arrows from the base.
@@ -37,7 +37,7 @@ MINUTES = range(-2, 3)  # the whole minutes of s1 and of s2 that the sheet shows
 STRETCH = 3.6           # how far each explorer's stretch goes from the base (biggest slot)
 
 
-def supply_sheet(s1, s2, explorers, names=None):
+def supply_range(s1, s2, explorers, names=None):
     """The sheet that s1 and s2 reach, and a line for each explorer.
 
     s1, s2      the supply robot's two modes, each a vector with 3 numbers, like [1, 0, 1]
@@ -48,7 +48,7 @@ def supply_sheet(s1, s2, explorers, names=None):
     s2 = _three_numbers(s2, "s2")
     across = np.cross(s1, s2)       # sticks straight out of the sheet; [0, 0, 0] if there is no sheet
     if np.allclose(across, 0):
-        raise ValueError("s1 and s2 lie along one line, so together they reach a line, not a sheet. "
+        raise ValueError("s1 and s2 lie along one line, so together they reach a line, not a sheet of range. "
                          "Pick two modes that point in different directions.")
     lines = []
     for n, explorer in enumerate(explorers):
@@ -67,7 +67,7 @@ def supply_sheet(s1, s2, explorers, names=None):
 
     data = {"s1": s1, "s2": s2, "lines": lines, "size": _room_size(s1, s2),
             "edge_on": _edge_on_direction(across)}
-    description = ("A see-through sheet through the base, made of every c s1 + d s2 with s1 = "
+    description = ("A see-through sheet of range through the base, made of every c s1 + d s2 with s1 = "
                    + _vector(s1) + " and s2 = " + _vector(s2) + ", and the line of each explorer: ")
     names_said = []
     for line in lines:
@@ -144,7 +144,7 @@ def _plotly_picture(data):
     fig.add_trace(go.Scatter3d(x=gx, y=gy, z=gz, mode="lines", line={"color": GRID, "width": 2},
                                hoverinfo="skip"))
     corner = _spot(data, low, low)
-    annotations.append(_label(corner, "the supply robot's sheet", INK, size=13))
+    annotations.append(_label(corner, "the supply robot's range", INK, size=13))
 
     # Each explorer: a stretch of its line, through the base.
     for line in data["lines"]:
@@ -191,7 +191,7 @@ def _plotly_picture(data):
             "buttons": [
                 {"label": "Tilted view", "method": "relayout",
                  "args": [{"scene.camera": _camera(TILTED_EYE)}]},
-                {"label": "Edge-on view: look along the sheet", "method": "relayout",
+                {"label": "Edge-on view: look along the range", "method": "relayout",
                  "args": [{"scene.camera": _camera(edge_eye)}]},
             ],
         }],
@@ -225,7 +225,7 @@ def _still_picture(fig, data):
     view = data["edge_on"]
     edge_azimuth = math.degrees(math.atan2(view[1], view[0]))
     panels = [("Tilted view", 22, -120),
-              ("Edge-on: looking along the sheet, it is a line", 0, edge_azimuth)]
+              ("Edge-on: looking along the range, it is a line", 0, edge_azimuth)]
     for n, (title, elevation, azimuth) in enumerate(panels):
         ax = fig.add_subplot(1, 2, n + 1, projection="3d")
         _draw_still_scene(ax, data, edge_on=(n == 1))
@@ -256,9 +256,9 @@ def _draw_still_scene(ax, data, edge_on):
             ax.plot([start[0], end[0]], [start[1], end[1]], [start[2], end[2]], color=GRID, linewidth=0.7)
     corner = _spot(data, low, low)
     if edge_on:
-        ax.text(corner[0], corner[1], corner[2], "  the sheet, edge-on", fontsize=10, color=INK)
+        ax.text(corner[0], corner[1], corner[2], "  the range, edge-on", fontsize=10, color=INK)
     else:
-        ax.text(corner[0], corner[1], corner[2], "  the supply robot's sheet", fontsize=10, color=INK)
+        ax.text(corner[0], corner[1], corner[2], "  the supply robot's range", fontsize=10, color=INK)
 
     # each explorer's stretch, named at its far end
     for line in data["lines"]:

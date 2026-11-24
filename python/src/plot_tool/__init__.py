@@ -9,7 +9,7 @@ Each picture lives in a module named after the place it is used:
 
     plot_tool.module0.part1    which_way_is_up: the same list [3, 2, 4] in two 3D worlds
     plot_tool.module1.part5    robot_picture: what the searching robot has checked so far
-    plot_tool.module3.part5    supply_sheet: the supply robot's sheet and the explorers' lines
+    plot_tool.module3.part5    supply_range: the supply robot's range and the explorers' lines
 
 Every picture comes back as one value. Show it by putting it last in a cell.
 In Jupyter, Colab and on the course website you can turn it with the mouse
