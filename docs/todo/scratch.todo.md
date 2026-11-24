@@ -309,6 +309,34 @@ How this list is organised:
       - JAX: `import jax.numpy as jnp`; random numbers need explicit keys (`jax.random.key`, `jax.random.split`), the one real surprise; `jax.jit` optional; 30 to 60 minutes. The only one of the two that runs on Colab's TPUs.
       - On your own computer: needs an NVIDIA GPU with working drivers (`pip install torch` brings its own CUDA); from minutes to an afternoon, depending on the drivers. Not worth it for this experiment.
     - Same bins and axis for every histogram so the narrowing shows (the prototype's 1,000,000D bar is one thin spike at 0, which is the point).
+    - Decided 2026-11-24 (user): use float32, and put the full solution in the teacher's notes (teacher guide 00, with the theorems and the GPU note; its "Check the key" cell can run it with fewer pairs at 1,000,000D to stay fast). The kid's cell is a skeleton with `___` for the cosine line; the solution, tested in the prototype:
+      ```python
+      import numpy as np
+      import matplotlib.pyplot as plt
+      from tqdm.auto import tqdm
+
+      rng = np.random.default_rng()
+
+      def random_cosines(n, pairs=1000):
+          # A chain of pairs + 1 random vectors: each new one is compared with the one before.
+          cosines = []
+          before = rng.standard_normal(n, dtype=np.float32)
+          for i in tqdm(range(pairs), desc=str(n) + " dimensions"):
+              new = rng.standard_normal(n, dtype=np.float32)
+              cos = np.dot(before, new) / (np.linalg.norm(before) * np.linalg.norm(new))
+              cosines.append(float(cos))
+              before = new
+          return cosines
+
+      dimensions = [2, 3, 10, 100, 1_000_000]
+      fig, axes = plt.subplots(len(dimensions), 1, figsize=(6, 9), sharex=True)
+      for i in range(len(dimensions)):
+          n = dimensions[i]
+          axes[i].hist(random_cosines(n), bins=np.linspace(-1, 1, 81))
+          axes[i].set_ylabel(str(n) + "D")
+      axes[-1].set_xlabel("cosine of the angle")
+      plt.show()
+      ```
     - Prediction first: "Which picture will be the narrowest?"
     - Labeled prints if 3 or more.
   - [ ] (166) Identity hooks now: $\mathbf{0}$ as the identity for addition; $1\mathbf{v} = \mathbf{v}$ in the dance move; $\lambda x.\, x$ as the **identity rule** in Part 1.1. The identity matrix with (159).
