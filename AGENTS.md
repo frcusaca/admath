@@ -137,6 +137,11 @@ convention, add it here in the same commit.
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
 | move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
 | heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the unit vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 8 calls it `go`) | Part 0.1, Part 0.3 |
+| parallel | two vectors that lie along one line through the base: one is a number times the other, $[4, 2] = 2[2, 1]$ | Module 3, Part 3.3 |
+| linearly dependent, linearly independent | a vector in the span of some others is linearly dependent on them; a list of vectors is dependent when one of them lies in the span of the others, and independent when none does. In Module 3's story an explorer **depends on** the supply robot when the supply robot can reach its whole line, and is **independent** otherwise; "linearly" joins in "The names for this" | Module 3, Part 3.0 (story), "The names for this" |
+| redundant | a vector in the span of the others: they can already do its job, as $[2, 1]$ does the job of $[4, 2]$ | Module 3, Part 3.3 |
+| trivial combination, nontrivial combination, round trip | the trivial combination has every weight 0 (staying parked) and always ends at the base; a nontrivial combination that ends at the base is a round trip, and it shows the vectors are dependent | Module 3, "The names for this" |
+| base | the robots' home, $[0, 0]$ (or $[0, 0, 0]$). There is only one: the places robots reach are **spots**, never "bases", since Module 4's *basis* sounds the same | Module 3, Part 3.0 |
 
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
@@ -249,10 +254,10 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   `%%your_turn` cell); the answers live in the teacher guide.
 
 - **Tools built for later.** When a kid builds something in one part that a later part
-  uses (Module 3, Part 3.1's `trip(c, d, e)`), the building cell ends with checks,
-  `check_tool("trip", trip(1, 1, -1), [0, 0])`, a few unit tests with different inputs
+  uses (Module 3, Part 3.3's `supply(c, d)`), the building cell ends with checks,
+  `check_tool("supply", supply(1, 1), [6, 3])`, a few unit tests with different inputs
   (pick ones the skeleton fails), and the text says what the checks are. Each later
-  cell that uses the tool starts with `needs_tool("trip", "Part 3.1")`, so a kid who
+  cell that uses the tool starts with `needs_tool("supply", "Part 3.3")`, so a kid who
   skipped or broke the tool sees a red message right where it matters, saying which
   part to finish (decided 2026-11-22). In a build both only print, since nobody fills
   the skeleton in; a later cell's output in a build can then be wrong, so prefer
@@ -390,7 +395,7 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 | --- | --- |
 | `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `angle_between`, `show`, `COLORS`). |
 | `src/vecdraw/_blank.py` | The blank `___` for exercises: one object (`BLANK`, tested with `is`) that prints "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)"; arithmetic on it stays a blank. `_predict.py` puts it in the notebook as `___`; every drawing function in `__init__.py` answers it with the same reminder instead of an error. |
-| `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.1")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
+| `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.3")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
 | `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
 | `src/vecdraw/explore.py` | `explore_angles(*vectors, names=None)`: displays an object whose mimebundle has `text/html` (embedded explorer) and `image/png` (matplotlib fallback for PDF). |
 | `src/vecdraw/static/angle-explorer.iife.js` | **Generated** by `make explorer`; committed so `pip install git+…` needs no Node. `check-static` compares it with a fresh build. |

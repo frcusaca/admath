@@ -4,12 +4,12 @@
 
 The setup cell puts two helpers in your notebook:
 
-    check_tool("trip", trip(1, 1, -1), [0, 0])
+    check_tool("supply", supply(1, 1), [6, 3])
         At the end of the cell where you build a tool. If the tool gives the
         right answer, it says so and remembers that the tool works. If not,
         it stops with a red error that says what went wrong.
 
-    needs_tool("trip", "Part 3.1")
+    needs_tool("supply", "Part 3.3")
         At the top of a later cell that uses the tool. If the tool has not
         passed its check, the cell stops right there with a red error that
         tells you which part to finish first.
