@@ -13,7 +13,7 @@ import pytest
 from plot_tool import _figure
 from plot_tool.module0.part1 import OURS, ROBLOX, _tip, which_way_is_up
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
-from plot_tool.module3.part5 import supply_range
+from plot_tool.module3.part6 import supply_range
 
 A = [1, 2]
 B = [3, 1]
@@ -180,7 +180,7 @@ def test_the_wheel_ships_plot_tool_next_to_vecdraw():
     assert any(d.startswith("plotly") for d in pyproject["project"]["dependencies"])
 
 
-# ---- Module 3, Part 3.5: the supply robot's range ----------------------------------
+# ---- Module 3, Part 3.6: the supply robot's range ----------------------------------
 
 S1 = [1, 0, 1]
 S2 = [0, 1, 1]

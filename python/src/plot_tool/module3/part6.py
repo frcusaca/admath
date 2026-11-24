@@ -1,7 +1,7 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """
-supply_range - the supply robot's range and the explorers' lines (Module 3, Part 3.5).
+supply_range - the supply robot's range and the explorers' lines (Module 3, Part 3.6).
 
 The supply robot has two modes in 3D, s1 and s2. Driving c minutes of s1 and
 d minutes of s2 reaches c s1 + d s2, and all those spots make a flat, tilted

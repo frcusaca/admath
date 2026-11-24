@@ -470,6 +470,11 @@ How this list is organised:
 
 # Log
 
+## (170): Module 3, a new Part 3.5: a third mode in Flatland
+*2026-11-24 14:20* updated
+
+User: between the two-mode part and 3D, a supplier with three simple modes, [1, 0], [0, 1], [1, 1], reaching one explorer two ways ("oh, duh, yeah that makes sense"): s3 = s1 + s2 is redundant, two ways to a spot give a way home, three modes in Flatland always contain a redundant one. Leave the paper is now Part 3.6 (plot_tool.module3.part6, Check yourself [3, 6, n]).
+
 ## (171): random cosines built in Part 0.5, teacher's notes in JAX
 *2026-11-24 13:30* done
 
