@@ -18,6 +18,8 @@ dependencies = [
     "matplotlib>=3.7",
     # plot_tool's pictures you can turn with the mouse. Colab has plotly already.
     "plotly>=5.15",
+    # Progress bars for long loops in the lessons (Part 0.5's random cosines). Colab has tqdm already.
+    "tqdm>=4.66",
 ]
 
 [project.optional-dependencies]

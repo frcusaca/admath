@@ -43,4 +43,8 @@ repository. Executed notebooks and the rendered website carry plotly.js inside
 the output of their first turnable picture, under plotly.js's own header,
 which names its MIT license.
 
+The lessons use [tqdm](https://github.com/tqdm/tqdm) (MPL 2.0 and MIT
+licenses) as an installed dependency for progress bars; none of its code is
+copied into this repository.
+
 These summaries are not the licenses; the license texts are.
