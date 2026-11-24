@@ -283,6 +283,16 @@ class TestRunNotebooks:
         assert "non-interactive" not in executed
 
 
+    def test_no_progress_bars_or_tqdm_warnings_reach_the_notebook(self, course):
+        code = "from tqdm.auto import tqdm\nfor i in tqdm(range(3), desc='2D'):\n    pass\nprint('done')"
+        write(course, "01_x.ipynb", notebook(("code", code)))
+        out = course / "executed"
+        result = run(course, "run_notebooks.py", "--write", str(out))
+        assert result.returncode == 0, result.stderr
+        outputs = json.loads((out / "01_x.ipynb").read_text())["cells"][0]["outputs"]
+        assert [(o["name"], "".join(o["text"])) for o in outputs] == [("stdout", "done\n")]
+
+
 class TestSyncSetup:
     @staticmethod
     def chapter(title):

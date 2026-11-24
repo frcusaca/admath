@@ -10,7 +10,8 @@ Nothing is ever written back to notebooks/: the committed notebooks keep no
 outputs. (--write is how the site build gets executed notebooks; see stage_site.py.)
 For a teacher guide, the cell under the "Check the key" heading must also
 print "All N checks passed.". The kernel runs with VECDRAW_ALWAYS_RUN=1, so
-%guess_first and %%your_turn cells show their answers (see vecdraw/_predict.py).
+%guess_first and %%your_turn cells show their answers (see vecdraw/_predict.py),
+and with TQDM_DISABLE=1, so tqdm draws no progress bars.
 """
 import os
 import re
@@ -69,6 +70,12 @@ def run(path, write_to=None):
     # has guessed or changed the code. A build has no kid: show every answer, and
     # let a broken exercise fail the run.
     kernel_env["VECDRAW_ALWAYS_RUN"] = "1"
+    # tqdm's progress bars (Part 0.5's long loop) are for a kid who waits; a
+    # built page would only show their last line as error-red text. TQDM_DISABLE
+    # turns every bar off. Without ipywidgets, `tqdm.auto` also warns "IProgress
+    # not found" with this computer's path to tqdm in it; that must not reach a page.
+    kernel_env["TQDM_DISABLE"] = "1"
+    kernel_env["PYTHONWARNINGS"] = "ignore:IProgress not found"
     start = time.time()
     try:
         client.execute(env=kernel_env)

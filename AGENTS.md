@@ -554,6 +554,9 @@ planned, not built yet (scratch list).
   kids' variables. Helper modules that kids should not trip over start with `_`.
 - **A build has no kid to guess.** `run_notebooks.py` sets `VECDRAW_ALWAYS_RUN=1`
   in the kernel, so `%guess_first` and `%%your_turn` cells run and the site shows answers.
+- **A build has no kid to wait either.** tqdm's progress bars write to stderr, and without
+  ipywidgets `tqdm.auto` warns "IProgress not found" with this computer's path to tqdm.
+  `run_notebooks.py` sets `TQDM_DISABLE=1` and filters that warning, so no bar reaches a page.
 - **Kernels use TCP on 127.0.0.1;** IPC fails on paths longer than 108 characters (SECURITY.md SEC-009).
 - **The system TeX Live may be unable to load fonts in LuaLaTeX;** PDFs use TinyTeX in `.tools/`.
 - **The parity e2e test is skipped offline** (the reference page loads Google Fonts).
