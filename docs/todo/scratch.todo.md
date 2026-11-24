@@ -256,6 +256,9 @@ How this list is organised:
   - Order does not matter (adding is commutative), so "at any time" is fair to say.
   - Later: the virus takes two modes; how many different winning plays (Deep End: nullity).
   - Names at the module's end: null space, trivial and nontrivial ((164)).
+  - Decided 2026-11-24 (user), replacing the virus-first telling: **exploration robots** and a **supply robot**. Each explorer drives in its own single direction $\mathbf{e}$ (any minutes $k$, forward or back); the supply robot has its own modes and must reach every spot an explorer can. An explorer **depends on** the supply robot when $\mathbf{e} = x\mathbf{s}_1 + y\mathbf{s}_2$; then $k\mathbf{e} = (kx)\mathbf{s}_1 + (ky)\mathbf{s}_2$, "no matter how far e goes it can be reached" (solve once, then scale). An explorer the supply robot cannot follow is **independent**, literally. Solve, never search. The virus may come later, as what disables a supply mode (redundant: nothing lost).
+  - First section, flat paper (2D), the supply robot's modes in this order: the zero vector (reaches only the base: every explorer is independent); one mode (explorers on its line depend, others do not; one slot gives $k$, the other checks); a second mode parallel to the first (nothing new: redundant, $2\mathbf{s} - \mathbf{p} = \mathbf{0}$, walking backwards); two non-parallel modes (every explorer depends: try to place an independent one, and you cannot). Module 2, Part 2.3 already drew what zero and one mode reach: build on it.
+  - Second section, 3D: two supply modes reach a tilted sheet through the base; explorers in the sheet depend, explorers that pierce it (meeting it only at the base) are independent; solve two slots, check the third. A plotly picture you can turn (`plot_tool.module3`), edge-on for the PDF; numbers like $\mathbf{s}_1 = [1, 0, 1]$, $\mathbf{s}_2 = [0, 1, 1]$ (the sheet: third slot = sum of the first two), $[1, 2, 3]$ on it, $[1, 1, 0]$ off it.
 
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
@@ -415,6 +418,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (170): Module 3 as exploration robots and a supply robot; 2D first, then 3D
+*2026-11-24 11:40* updated
+
+User: explorers each drive one direction; the supply robot must reach them; dependent when reachable, independent literally when not. 2D first (zero vector, one mode, a parallel mode, two non-parallel), then 3D with a turnable sheet. A subagent rewrites Module 3 in a worktree.
 
 ## (169), (170): grid searches to remove; the Null Virus story for Module 3
 *2026-11-24 11:20* added
