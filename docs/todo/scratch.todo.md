@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (172)
+# Open (174)
 
 <!--
 How this list is organised:
@@ -261,6 +261,13 @@ How this list is organised:
   - Second section, 3D: two supply modes reach a tilted sheet through the base; explorers in the sheet depend, explorers that pierce it (meeting it only at the base) are independent; solve two slots, check the third. A plotly picture you can turn (`plot_tool.module3`), edge-on for the PDF; numbers like $\mathbf{s}_1 = [1, 0, 1]$, $\mathbf{s}_2 = [0, 1, 1]$ (the sheet: third slot = sum of the first two), $[1, 2, 3]$ on it, $[1, 1, 0]$ off it.
   - Done 2026-11-24 (commits 999ac09, 9ec35a4, f20388f): Module 3's main path rewritten in six parts: 3.0 Explorers and the supply robot (an explorer's line $k\mathbf{e}$; depends / independent; one slot gives the minutes, the other checks); 3.1 only the zero vector (every explorer is independent of $[0, 0]$; a silly lazy explorer); 3.2 one supply mode (solve once, then scale); 3.3 a parallel second mode (the tool `supply(c, d)` with `check_tool`; $2\mathbf{s}_1 - \mathbf{s}_2 = \mathbf{0}$ is walking backwards; redundant); 3.4 two modes that are not parallel ($\mathbf{s}_2 = [0, 1]$: the first slot gives $c$, the second $d$, no slot left to say no; try to place an independent explorer; three modes on flat paper contain a redundant one); 3.5 leave the paper ($\mathbf{s}_1 = [1, 0, 1]$, $\mathbf{s}_2 = [0, 1, 1]$; `plot_tool.module3.part5.supply_sheet`, tilted and edge-on). "The names for this" gives linearly dependent and independent, redundant, the trivial and nontrivial combination (round trip), and why the list $[0, 0]$, $[1, 2]$ is dependent although $[1, 2]$ is independent of $[0, 0]$. Title now "Can the Supply Robot Follow?"; the file name stays (Colab links). The Deep End is unchanged but for a setup cell (a, b, m, k, is_home). Open for the user: the title; whether the supply tool should be used in more cells (in a build its skeleton gives wrong output, so cells whose output the site shows write $c\mathbf{s}_1 + d\mathbf{s}_2$ out); the virus, if wanted, as what disables a mode; (164)'s trivial / nontrivial and parallel are now named in Module 3.
 
+- [ ] (172) Brainstorm (user, 2026-11-24): Module 3, Part 3.6's **Stand up.** (hold a tilted book as the range, a pencil as an explorer that touches it only at a corner) "doesn't seem tooooo interesting or inspiring". Scratch it and find a better one. Ideas to discuss:
+  - **Flashlight on a page.** A tilted sheet of paper is the range; a flashlight (or laser pointer) held at the corner is an explorer's line. A beam that lies in the range paints a streak along the page; a beam that pierces it makes a single dot, at the base only. Streak or dot: dependent or independent, seen at a glance.
+  - **The floor is the range. Jump!** Everyone stands: the supply robot only has east and north, so its range is the floor. Walk any diagonal: still on the floor, dependent. An explorer whose direction goes up: jump! You left the range; nothing the floor-bound supply robot does gets you there (Silly time).
+  - **Stab the range.** A cardboard sheet with a small hole at the base; kids push straws or skewers through the hole: lying flat on the cardboard, or poking through. A straw that pokes through touches the cardboard only at the hole.
+  - **Quick-check race** (With a partner.): one calls out an explorer $[x, y, z]$, the other says "supply!" if the third number is the sum of the first two, "on your own!" if not; then swap.
+  - **Build it in Roblox** (z vs y up, (156)): a tilted part as the range, beams as explorers.
+- [ ] (173) Module 4 opens from Module 3 (user, 2026-11-24: "the visualization in part 3 can only help part 4 explain basis"; Module 3 introduces the situation, lets kids think and play with redundancy, Module 4 names it). Module 4's first part points back: Module 3, Part 3.4's two modes reached every spot of Flatland, and the thinking question there ("Doesn't look like we can, huh?") gets its answer (exactly one way, the address); Part 3.5's third mode only added ways. Name **basis** there: a supply robot's modes are a basis when they reach every spot and none is redundant. Name the **standard basis** with Part 3.5's simple modes $[1, 0]$, $[0, 1]$ (vocabulary audit items 25, 26). Replace Module 4's kid word "kit of moves" (14 times, audit item 24; the user asked "what was kit?") with the supply robot's modes, and say **set of vectors** once; consider the title "A Kit of Moves with Nothing Wasted". Check what of Module 4 now repeats Module 3.
 - [ ] (150) Review 2026-11-22: an **additional help** appendix: "Click here if this was totally confusing." Where a lesson introduces something many kids will trip on (name vectors, counting from 0 and from 1, element-wise, the inner product's sign, lambdas), a small link goes to a longer, slower explanation in an appendix at the end of the notebook (or a separate help notebook), with more examples and pictures, so the main text stays short. Decide: an appendix in each notebook (works in Colab with an in-page link, like `#run-a-cell` of (61)) or one shared help notebook; the link's wording (friendly, never making a kid feel slow); which spots get one first. Each help entry follows the Style rules and the (79) rule; the teacher guide lists them.
 
 ## Pictures you can turn with the mouse (plotly)
@@ -469,6 +476,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (172), (173): a better Stand up for Part 3.6; Module 4 opens from Module 3
+*2026-11-24 15:05* added
+
+User: the tilted-book Stand up is not inspiring, brainstorm; Module 3's pictures set up Module 4's basis, and a leading sentence like "we will revisit this in Module 4, coming right up" is fine (AGENTS.md's promises rule now allows it for the very next part or module). "Kit" in Module 4 is the set of a robot's modes.
 
 ## (170): Module 3, a new Part 3.5: a third mode in Flatland
 *2026-11-24 14:20* updated

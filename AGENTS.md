@@ -236,6 +236,10 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   uniqueness.
 - No promises a kid has to hold in their head: not "you will see that in a moment",
   "Part 0.2 tells you why", "later" or "next time". Show it right there, or leave it out.
+  One exception (user, 2026-11-24): a short leading sentence may point at the very next
+  part or module when that is where the payoff comes, such as "We will come back to this
+  in Module 4, coming right up", after a question the kid can already play with. The kid
+  needs nothing from it to go on.
 - `check-active` reports reading runs longer than 3 paragraphs in Modules 0 to 2
   (the Deep End is not counted); it only warns for now.
 - **Prints.** A code cell has 1 or 2 prints. With 3 or more, every print starts with
