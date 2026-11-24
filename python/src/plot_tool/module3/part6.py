@@ -3,7 +3,7 @@
 """
 supply_range - the supply robot's range and the explorers' lines (Module 3, Part 3.6).
 
-The supply robot has two modes in 3D, s1 and s2. Driving c minutes of s1 and
+The supply robot has two known moves in 3D, s1 and s2. Driving c minutes of s1 and
 d minutes of s2 reaches c s1 + d s2, and all those spots make a flat, tilted
 sheet through the base (a sheet of range: the range, or span). Each explorer drives along one direction e, so it
 reaches the spots k e: a line through the base.
@@ -27,7 +27,7 @@ import numpy as np
 
 from plot_tool._figure import TurnablePicture
 
-INK = "#17242b"         # black-ish: the base, the supply modes, the axes' names
+INK = "#17242b"         # black-ish: the base, the supply robot's known moves, the axes' names
 SHEET = "#9a9a9a"       # the see-through sheet
 GRID = "#6f6f6f"        # the sheet's grid lines at whole minutes
 # The explorers' colours only tell them apart (no blue or orange: Colour rules).
@@ -40,7 +40,7 @@ STRETCH = 3.6           # how far each explorer's stretch goes from the base (bi
 def supply_range(s1, s2, explorers, names=None):
     """The sheet that s1 and s2 reach, and a line for each explorer.
 
-    s1, s2      the supply robot's two modes, each a vector with 3 numbers, like [1, 0, 1]
+    s1, s2      the supply robot's two known moves, each a vector with 3 numbers, like [1, 0, 1]
     explorers   a list of explorer directions, each with 3 numbers, like [[1, 2, 3], [1, 1, 0]]
     names       optional: a name for each explorer; each is named by its numbers if left out
     """
@@ -49,7 +49,7 @@ def supply_range(s1, s2, explorers, names=None):
     across = np.cross(s1, s2)       # sticks straight out of the sheet; [0, 0, 0] if there is no sheet
     if np.allclose(across, 0):
         raise ValueError("s1 and s2 lie along one line, so together they reach a line, not a sheet of range. "
-                         "Pick two modes that point in different directions.")
+                         "Pick two known moves that point in different directions.")
     lines = []
     for n, explorer in enumerate(explorers):
         e = _three_numbers(explorer, "explorer " + str(n))
@@ -157,7 +157,7 @@ def _plotly_picture(data):
                                    hoverinfo="text"))
         annotations.append(_label(far, "<b>" + line["name"] + "</b>", line["color"], size=14))
 
-    # The supply robot's two modes, as arrows from the base.
+    # The supply robot's two known moves, as arrows from the base.
     for name, mode in [("s<sub>1</sub>", data["s1"]), ("s<sub>2</sub>", data["s2"])]:
         fig.add_trace(go.Scatter3d(x=[0, mode[0]], y=[0, mode[1]], z=[0, mode[2]], mode="lines",
                                    line={"color": INK, "width": 6}, hoverinfo="skip"))
@@ -266,7 +266,7 @@ def _draw_still_scene(ax, data, edge_on):
         ax.plot([-far[0], far[0]], [-far[1], far[1]], [-far[2], far[2]], color=line["color"], linewidth=2.6)
         ax.text(far[0], far[1], far[2], "  " + line["name"], fontsize=11, color=line["color"], fontweight="bold")
 
-    # the supply robot's modes, and the base
+    # the supply robot's known moves, and the base
     for name, mode in [(r"$\mathbf{s}_1$", data["s1"]), (r"$\mathbf{s}_2$", data["s2"])]:
         ax.quiver(0, 0, 0, mode[0], mode[1], mode[2], color=INK, linewidth=1.8, arrow_length_ratio=0.15)
         ax.text(mode[0], mode[1], mode[2], "  " + name, fontsize=12, color=INK)
