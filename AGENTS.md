@@ -322,7 +322,9 @@ The dotted underline shows there is something to hover over. Keep the words
 inside the span exactly as the sentence needs them without the span.
 
 Only this exact shape (`title` first) is recognised: for the website and the
-PDFs, `stage_site.py` turns each hint into a Quarto footnote, which pops up on
+PDFs, `stage_site.py` turns each hint into a Quarto footnote (a hint whose note
+already appeared on the page points back at that footnote's number instead of
+making a copy), which pops up on
 hover on the site and is a real footnote in the PDF. Jupyter and Colab keep the
 hover version. Don't put `"` inside the note.
 

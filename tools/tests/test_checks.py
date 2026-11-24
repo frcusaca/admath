@@ -348,6 +348,22 @@ class TestHintsToFootnotes:
         assert "[^hint3-1]: One & two.\n[^hint3-2]: B" in out
         assert hints_to_footnotes("no hints here", "hint0") == "no hints here"
 
+    def test_a_repeated_note_points_back_at_its_first_footnote(self):
+        # Module 3 repeats one hint in every part; pandoc would copy it as a new
+        # footnote each time (user 2026-11-24: "too many footnotes saying same thing").
+        sys.path.insert(0, str(TOOLS))
+        from stage_site import hints_to_footnotes
+
+        seen = {}
+        first = hints_to_footnotes('A <span title="Same." style="x">move</span>.', "hint1", seen)
+        other = hints_to_footnotes('B <span title="Other." style="x">b</span>.', "hint2", seen)
+        again = hints_to_footnotes('C <span title="Same." style="x">move</span>.', "hint5", seen)
+        assert first.startswith("A move[^hint1-1].") and other.startswith("B b[^hint2-1].")
+        assert seen == {"Same.": 1, "Other.": 2}
+        assert "[^" not in again                                   # no new footnote
+        assert '<a href="#fn1" class="footnote-ref"' in again       # the site: footnote 1, with its popup
+        assert "\\footnotemark[1]" in again                          # the PDF: the same mark
+
 
 class TestStageOne:
     """stage_site.py --notebook: one executed site copy, for the live preview."""

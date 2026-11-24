@@ -44,21 +44,36 @@ RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
 HINT = re.compile(r'<span title="([^"]*)"[^>]*>(.*?)</span>', re.S)
 
 
-def hints_to_footnotes(source, prefix):
+def hints_to_footnotes(source, prefix, seen=None):
     """Turn hover hints into Quarto footnotes: hover popup on the site, a real footnote in the PDF.
 
     Returns the new markdown. Footnote ids are prefix-1, prefix-2, ...; the
     definitions go at the end of the cell.
+
+    seen, if given, maps each note already made on this page to its footnote
+    number (the hints are a page's only footnotes, numbered from 1 in page order).
+    A hint whose note is already there points back at that footnote instead of
+    making a copy (pandoc would number a copy anew, user 2026-11-24: "too many
+    footnotes saying the same thing").
     """
     notes = []
 
     def swap(m):
-        notes.append(html.unescape(m.group(1)))
+        note = html.unescape(m.group(1))
+        if seen is not None and note in seen:
+            number = seen[note]
+            return (f"{m.group(2)}`<sup><a href=\"#fn{number}\" class=\"footnote-ref\" role=\"doc-noteref\">"
+                    f"{number}</a></sup>`{{=html}}`\\footnotemark[{number}]`{{=latex}}")
+        notes.append(note)
+        if seen is not None:
+            seen[note] = len(seen) + 1
         return f"{m.group(2)}[^{prefix}-{len(notes)}]"
 
     body = HINT.sub(swap, source)
-    if not notes:
+    if body == source:
         return source
+    if not notes:
+        return body
     return body.rstrip() + "\n\n" + "\n".join(f"[^{prefix}-{i}]: {n}" for i, n in enumerate(notes, 1)) + "\n"
 
 
@@ -73,9 +88,10 @@ def rewrite_for_site(staged):
                 if cell.get("id") in NAV_IDS:
                     set_text(cell, strip)
     # Hover hints become footnotes (Jupyter and Colab keep the hover version).
+    seen = {}                                   # note -> its footnote number on this page
     for n, cell in enumerate(nb["cells"]):
         if cell["cell_type"] == "markdown":
-            set_text(cell, hints_to_footnotes(text(cell), f"hint{n}"))
+            set_text(cell, hints_to_footnotes(text(cell), f"hint{n}", seen))
     save(staged, nb)
 
 
