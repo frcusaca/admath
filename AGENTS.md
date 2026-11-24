@@ -398,6 +398,7 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 | `src/plot_tool/_figure.py` | `TurnablePicture`: the value every picture returns. Its mimebundle has `text/html` (plotly, turnable), `image/png` (matplotlib still, for the PDF) and `text/plain` (one sentence). plotly's program (about 5 MB) goes inline into the first picture of a Python session and later pictures reuse it; in Colab it always comes from plotly's CDN. |
 | `src/plot_tool/module0/part1.py` | `which_way_is_up(vector)`: the same list drawn with z up (ours) and y up (Roblox), Part 0.1. |
 | `src/plot_tool/module1/part5.py` | `robot_picture(a, b, charger, c_values, d_values, stop_c, stop_d)`: the searching robot's map and its 3D memory, Part 1.5. |
+| `src/plot_tool/module3/part5.py` | `supply_sheet(s1, s2, explorers, names=None)`: the sheet two supply modes reach in 3D (slanted grid at whole minutes) and a stretch of each explorer's line, with a tilted and an edge-on view (buttons); the still shows both, Part 3.5. |
 | `pyproject.toml`, `LICENSE.md`, `README.md`, `tests/` | Packaging (hatchling; the wheel's `packages` lists both `src/vecdraw` and `src/plot_tool`), license copy shipped in the wheel (synced), tests (`conftest.py` puts this checkout's `src/` first). |
 
 ### `explorer/` (Angle Explorer)

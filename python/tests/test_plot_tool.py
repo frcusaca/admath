@@ -13,6 +13,7 @@ import pytest
 from plot_tool import _figure
 from plot_tool.module0.part1 import OURS, ROBLOX, _tip, which_way_is_up
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
+from plot_tool.module3.part5 import supply_sheet
 
 A = [1, 2]
 B = [3, 1]
@@ -177,3 +178,75 @@ def test_the_wheel_ships_plot_tool_next_to_vecdraw():
     assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/vecdraw", "src/plot_tool"]
     assert "src/plot_tool" in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
     assert any(d.startswith("plotly") for d in pyproject["project"]["dependencies"])
+
+
+# ---- Module 3, Part 3.5: the supply robot's sheet ----------------------------------
+
+S1 = [1, 0, 1]
+S2 = [0, 1, 1]
+
+
+def sheet():
+    return supply_sheet(S1, S2, [[1, 2, 3], [1, 1, 0]])
+
+
+def test_the_edge_on_view_looks_along_the_sheet_and_is_level():
+    view = sheet().data["edge_on"]
+    across = np.cross(S1, S2)                       # sticks out of the sheet
+    assert abs(np.dot(view, across)) < 1e-9         # the view lies in the sheet, so the sheet is a line
+    assert abs(view[2]) < 1e-9                      # looking level: z stays up
+    assert view[1] < 0                              # from the front, like the tilted view
+
+
+def test_each_explorer_gets_a_stretch_through_the_base():
+    picture = sheet()
+    lines = picture.data["lines"]
+    assert [line["name"] for line in lines] == ["[1, 2, 3]", "[1, 1, 0]"]
+    for line in lines:
+        far = line["reach"] * line["e"]
+        assert np.isclose(np.max(np.abs(far)), 3.6)
+    assert repr(picture).endswith("and the line of each explorer: [1, 2, 3], [1, 1, 0].")
+
+
+def test_sheet_plotly_figure_has_labels_buttons_and_z_up():
+    figure = figure_json(sheet().html())
+    scene = figure["layout"]["scene"]
+    labels = [a["text"] for a in scene["annotations"]]
+    assert "<b>[1, 2, 3]</b>" in labels and "<b>[1, 1, 0]</b>" in labels
+    assert "base" in labels and "the supply robot's sheet" in labels
+    assert "<b>s<sub>1</sub></b>" in labels and "<b>s<sub>2</sub></b>" in labels
+    assert scene["camera"]["up"] == {"x": 0, "y": 0, "z": 1}
+    buttons = figure["layout"]["updatemenus"][0]["buttons"]
+    edge = buttons[1]["args"][0]["scene.camera"]
+    assert buttons[1]["label"].startswith("Edge-on")
+    assert abs(edge["eye"]["z"]) < 1e-9 and edge["projection"]["type"] == "orthographic"
+    # the sheet's grid lines: 5 whole minutes of s1 and 5 of s2
+    grid = [t for t in figure["data"] if t["type"] == "scatter3d" and t.get("hoverinfo") == "skip"][0]
+    assert grid["x"].count(None) == 10
+
+
+def test_sheet_bundle_has_html_png_and_text():
+    bundle = sheet()._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "text/html", "image/png"}
+    assert base64.b64decode(bundle["image/png"]).startswith(b"\x89PNG")
+
+
+def test_sheet_uses_no_blue_or_orange():
+    html = sheet().html(include_program=False).lower()
+    figure = html.split("var config", 1)[0]
+    for color in ["#0072b2", "#56b4e9", "#e69f00", "#d55e00"]:
+        assert color not in figure
+
+
+@pytest.mark.parametrize(
+    "args, message",
+    [
+        (([1, 0, 1], [2, 0, 2], [[1, 2, 3]]), "lie along one line"),
+        (([1, 0], [0, 1, 1], [[1, 2, 3]]), "s1 must be a vector with 3 numbers"),
+        ((S1, S2, [[0, 0, 0]]), "never leaves the base"),
+        ((S1, S2, []), "explorers is empty"),
+    ],
+)
+def test_sheet_friendly_errors(args, message):
+    with pytest.raises(ValueError, match=message):
+        supply_sheet(*args)
