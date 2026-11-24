@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (171)
+# Open (172)
 
 <!--
 How this list is organised:
@@ -291,6 +291,18 @@ How this list is organised:
   - [ ] (165) Medium: **norm** and **orthogonal** next to length and perpendicular; **commutative**, **associative**, **distributive**; **parallelogram**; **negative** $-\mathbf{x}$; **plane** and $\mathbb{R}^2$; **subspace**; **set of vectors** for M4's "kit"; **row / column vector**; **coefficients**. Low items in the audit (rank in bold, singular, change of basis, cosine, Deep End names) as time allows.
     - Norm and orthogonal (user, 2026-11-22): introduce them, and bring them back again and again, especially **orthogonal** next to **right angle** and perpendicular: kids already have the idea, they need the word to stick. Same for **norm** next to length.
   - [ ] (168) An **orthogonality** sub-part (user, 2026-11-22), probably inside Part 0.4 (the inner product) or Part 0.5 (cosine similarity): orthogonal means the inner product is 0, a right angle. Show several right angles at different places and turned different ways, in 3D, in a plotly picture kids can turn with the mouse ((151), (152)), so they see that a right angle is a right angle wherever it sits and however it is turned, and check each with the inner product. Ideas: include a pair or two that only *look* like a right angle from one side and are not (turn the picture to find out; the inner product decides); pairs that do not start at the same point (move them together first); one pair in Roblox numbers ($y$ up, (156)). With a matplotlib still for the PDF. Active bits: **Check yourself** cells for "orthogonal or not?" with the inner product.
+  - [ ] (171) Later (user, 2026-11-24): a coding experiment in the orthogonality sub-part ((168)): draw many random pairs of vectors, compute the cosine of the angle between each pair (the normalized inner product, Part 0.5), and show a histogram for 2D, 3D, 10D, 100D and 1,000,000D. Ask the kids what it means that the cosines crowd closer and closer to 0 (random directions in many dimensions are almost always nearly orthogonal, close to a right angle). Teacher's note: the relevant theorems, with care:
+    - Concentration of measure: for directions drawn uniformly on the unit sphere in $n$ dimensions, the cosine has mean 0 and variance $1/n$, so its typical size is about $1/\sqrt{n}$.
+    - Its exact density is proportional to $(1 - t^2)^{(n-3)/2}$, and $\sqrt{n}$ times the cosine tends to a standard normal (the Poincaré–Borel lemma, a central-limit-style result).
+    - Nearly orthogonal families: exponentially many vectors in $n$ dimensions can be pairwise nearly orthogonal (the Johnson–Lindenstrauss lemma and its relatives).
+    - The ML link: cosine similarity of embeddings, the "curse of dimensionality".
+    - Check each statement against a source before it goes in the guide.
+  - Notes for the cell:
+    - Gaussian entries (`rng.normal`) give truly uniform directions; uniform entries in $[-1, 1]$ also concentrate (say which one the cell uses).
+    - At 1,000,000D, draw one pair at a time in a loop, not all pairs at once: 1000 pairs held together would be about 16 GB; one at a time it is about 1 s of work, fine in Colab.
+    - Same bins and axis for every histogram so the narrowing shows.
+    - Prediction first: "Which picture will be the narrowest?"
+    - Labeled prints if 3 or more.
   - [ ] (166) Identity hooks now: $\mathbf{0}$ as the identity for addition; $1\mathbf{v} = \mathbf{v}$ in the dance move; $\lambda x.\, x$ as the **identity rule** in Part 1.1. The identity matrix with (159).
   - [ ] (167) A **vocabulary reminder** for each part (user, 2026-11-22, scratch idea): a short box before or after each part listing its new words, so kids know which words to look up if they do not know them. To decide: before the part ("Words in this part") or after it ("Words you met"), or both; plain list or each word with a one-line meaning; a shared glossary at the end of each notebook (ties to (150), the help appendix), with links; whether the parts' word lists are generated from the bold definitions by a tool (one source of truth) and checked by `make check`; how it looks in Colab, on the site and in the PDF. Keep it friendly ("New words? Look them up in the glossary, or ask."), never a test.
 
@@ -418,6 +430,11 @@ How this list is organised:
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (171): random cosines crowd toward 0 in high dimensions
+*2026-11-24 11:42* added
+
+User: a later coding experiment in the orthogonality sub-part, histograms of the cosine between random pairs in 2D, 3D, 10D, 100D, 1,000,000D; ask what it means; the theorems in the teacher's note.
 
 ## (170): Module 3 as exploration robots and a supply robot; 2D first, then 3D
 *2026-11-24 11:40* updated
