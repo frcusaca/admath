@@ -571,6 +571,11 @@ planned, not built yet (scratch list).
   text glyphs and writes labels as scene annotations (`layout.scene.annotations`),
   which always show. A gl3d scene clips its own axis titles: leave room with the
   camera's `eye` and `center`. Turn off `scrollZoom`, or the page cannot scroll past a 3D picture.
+- **Quarto moves any notebook output that holds plotly's program to the top of the page,**
+  as a library (its `isPlotlyLibrary` spots plotly's copyright header). A picture in that
+  same output went above the page title (2026-11-24). plot_tool shows the program as its
+  own output just before the first picture (`_send_program_alone`); a site test checks
+  every picture stays below the title.
 - **The PDF font has no ▼ ▲ ● □:** LuaLaTeX drops them from lesson text without an error
   (seen 2026-11-22). Where a shape carries meaning, say it in words too ("a triangle pointing down ▼").
   Pictures are not affected: matplotlib draws its own glyphs into the PNG.

@@ -250,3 +250,30 @@ def test_sheet_uses_no_blue_or_orange():
 def test_sheet_friendly_errors(args, message):
     with pytest.raises(ValueError, match=message):
         supply_range(*args)
+
+
+# ---- where plotly's program goes -------------------------------------------------
+
+def test_in_a_notebook_the_program_is_its_own_output_before_the_first_picture(monkeypatch):
+    # Quarto moves an output that holds plotly's program to the top of the page; a
+    # picture inside that output went above the title (2026-11-24). So the program
+    # goes out alone, once, and the pictures only draw.
+    import IPython
+    import IPython.display
+
+    shown = []
+    monkeypatch.setattr(IPython, "get_ipython", lambda: object())
+    monkeypatch.setattr(IPython.display, "display", lambda obj, raw=False: shown.append(obj))
+    first = robot(stop_c=1, stop_d=2)._repr_mimebundle_()
+    second = robot(stop_c=0, stop_d=0)._repr_mimebundle_()
+    assert len(shown) == 1 and "* plotly.js v" in shown[0]["text/html"]
+    assert "* plotly.js v" not in first["text/html"] and "plot-tool-figure" in first["text/html"]
+    assert "* plotly.js v" not in second["text/html"]
+
+
+def test_outside_a_notebook_the_first_picture_still_carries_the_program(monkeypatch):
+    import IPython
+
+    monkeypatch.setattr(IPython, "get_ipython", lambda: None)
+    html = robot(stop_c=1, stop_d=2)._repr_mimebundle_()["text/html"]
+    assert "* plotly.js v" in html

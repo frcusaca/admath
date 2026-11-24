@@ -97,11 +97,21 @@ test("the teacher site holds the guides, with the answer key checked", () => {
 test("plot_tool's pictures turn with the mouse, and plotly.js is on each page once", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const [name, count] of [["00_vectors_and_inner_product", 1], ["01_rover_moves_linear_combinations", 3]] as const) {
+  for (const [name, count] of [
+    ["00_vectors_and_inner_product", 1],
+    ["01_rover_moves_linear_combinations", 3],
+    ["03_getting_back_home_dependence", 2],
+  ] as const) {
     await page.goto(`/notebooks/${name}.html`);
     const figures = page.locator(".plot-tool-figure");
     await expect(figures).toHaveCount(count);
-    // the first picture carries plotly.js; the others reuse it
+    // every picture stays in its lesson, below the title (Quarto once moved the first one above it)
+    const aboveTitle = await figures.evaluateAll((els) => {
+      const title = document.querySelector("h1")!;
+      return els.filter((el) => title.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING).length;
+    });
+    expect(aboveTitle).toBe(0);
+    // plotly.js is on the page once (its own output, which Quarto moves up); every picture reuses it
     const programs = await page
       .locator("script")
       .evaluateAll((scripts) => scripts.filter((s) => (s.textContent ?? "").includes("* plotly.js v")).length);
@@ -111,6 +121,7 @@ test("plot_tool's pictures turn with the mouse, and plotly.js is on each page on
     }
   }
   // Module 1, Part 1.5: drag the robot's left 3D memory; plotly records the new camera
+  await page.goto("/notebooks/01_rover_moves_linear_combinations.html");
   const robot = page.locator(".plot-tool-figure").first();
   await robot.evaluate((el) => el.scrollIntoView({ block: "end" }));   // the 3D pictures are at the bottom
   await expect(robot.locator("canvas").first()).toBeVisible();

@@ -16,9 +16,11 @@ vecdraw.explore.explore_angles works the same way.
 Where plotly's JavaScript comes from:
 - In Colab, from plotly's website (each Colab output is its own little page,
   and Colab is always online). This keeps notebooks saved to Drive small.
-- Everywhere else, the first picture in a notebook carries the whole program
-  (about 5 MB) inside its output, and later pictures reuse it. So the course
-  website and a saved notebook work without the internet.
+- Everywhere else, the whole program (about 5 MB) goes into the notebook once,
+  as its own output just before the first picture, and later pictures reuse it.
+  So the course website and a saved notebook work without the internet. (Not
+  inside the picture's own output: Quarto moves an output holding plotly's
+  program to the top of the page, see _send_program_alone.)
 """
 import base64
 import hashlib
@@ -63,7 +65,10 @@ class TurnablePicture:
         if _wanted("image/png", include, exclude):
             bundle["image/png"] = base64.b64encode(self.figure_png()).decode("ascii")
         if _wanted("text/html", include, exclude):
-            html = self.html()
+            include_program = None
+            if self.plotly_figure() is not None and _send_program_alone():
+                include_program = False      # the program went out just before, on its own
+            html = self.html(include_program=include_program)
             if html is not None:
                 bundle["text/html"] = html
         return bundle
@@ -139,6 +144,29 @@ def _wanted(mime, include, exclude):
         return False
     if exclude is not None and mime in exclude:
         return False
+    return True
+
+
+def _send_program_alone():
+    """Show plotly's program as its own output, just before the first picture.
+
+    Quarto (the course website) moves any output that holds plotly's program to
+    the top of the page, as a library. If the picture were in that same output, it
+    would move too, above the title (seen 2026-11-24). Alone, only the program moves.
+    Gives back True if it sent the program now.
+    """
+    global _plotly_program_sent
+    if _in_colab() or _plotly_program_sent:
+        return False
+    try:
+        from IPython import get_ipython
+        from IPython.display import display
+    except ImportError:
+        return False
+    if get_ipython() is None:            # not in a notebook: nothing to show it in
+        return False
+    display({"text/html": "<script>\n" + _plotly_program() + "\n</script>"}, raw=True)
+    _plotly_program_sent = True
     return True
 
 
