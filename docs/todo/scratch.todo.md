@@ -337,6 +337,7 @@ How this list is organised:
       axes[-1].set_xlabel("cosine of the angle")
       plt.show()
       ```
+    - Asked 2026-11-24 (user): "why don't we just use pytorch out of the box ... that way it can leverage TPU/GPU where available." Proposal: the kids' cell stays NumPy (the only library they know; no multi-GB dependency in the course's builds), followed by an optional "the same on a GPU or TPU" cell, run in Colab, which picks whatever is there. Note for that cell: PyTorch uses a GPU with `device = "cuda" if torch.cuda.is_available() else "cpu"`, but **not a TPU** without the extra `torch_xla` package; **JAX** uses a GPU or TPU automatically when Colab has one (random numbers need keys). Both unmeasured here. Waiting for the user to choose the library.
     - Prediction first: "Which picture will be the narrowest?"
     - Labeled prints if 3 or more.
   - [ ] (166) Identity hooks now: $\mathbf{0}$ as the identity for addition; $1\mathbf{v} = \mathbf{v}$ in the dance move; $\lambda x.\, x$ as the **identity rule** in Part 1.1. The identity matrix with (159).
