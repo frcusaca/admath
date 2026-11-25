@@ -124,6 +124,16 @@ when it has been explained once. It is done when kids do it without thinking.
   fresh friendly ones.
 - **Built-in checks.** Where one answer can be reached two ways (both routes to
   the cosine), ask for both, so kids check themselves.
+- **Fresh sets after tutoring; the kid wins by finishing a set alone.** These are
+  small kids who will need review, so many exercise sets become tutorial sessions:
+  when a kid asks for help, they get help and encouragement. But a set someone
+  helped with does not count as the win. There is always another set of fresh
+  exercises of the same kind and difficulty, and we iterate until the kid
+  completes a whole set on their own. In the author's words (2026-11-25):
+  "ultimately, themselves succeeding at an exercise set is how we win ... there
+  should always be a set of fresh exercises after one set is used for tutorial."
+  So every important skill has several parallel sets, or a problem generator
+  (with answers) that makes as many as needed.
 - **Before the next layer.** A unit that builds on a skill makes sure an earlier
   unit gave this practice, and adds it if not, before the new idea arrives.
 

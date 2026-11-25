@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (185)
+# Open (186)
 
 <!--
 How this list is organised:
@@ -48,6 +48,7 @@ Written 2026-11-24 from a check of every open item against `notebooks/`, `python
 15. **Decisions only, nothing to build yet.** (146) close on the user's word (S, inline); (80) part numbers as vectors (if yes, a scripted pass like (142), size L).
 16. **Inner product practice** (added 2026-11-25 after the plan was written; do it before package 10, since Module 5's grid of inner products needs fluency). (182). Changes `notebooks/00_…` (Part 0.4, Part 0.5), teacher guide 00 (answers, a printable worksheet, "Check the key"). Depends on nothing; fits before or with package 6 (the orthogonality sub-part, same parts). A subagent in a worktree. Size M.
 17. **The road after Module 4** (added 2026-11-25). (184): agree on the module list (inner product practice, matrices and the product, special matrices, the inverse, the spaces of a matrix, factoring), then fix the "*This leads to:*" pointers in Modules 0 to 4. Depends on the user; the pointers are an inline pass. Size S, then L per module.
+18. **Problem generators and fresh exercise sets** (added 2026-11-25). (185): decide the package name and the shape of a set with the user, then build generators skill by skill, starting with the inner product (with package 16) and the matrix product (with package 10). A new package in `python/src/`, tests, a cell per skill in the teacher guides and a "Fresh set" cell in the student notebooks. A subagent per skill group. Size M per skill.
 
 ### Decisions for the user
 
@@ -79,8 +80,26 @@ Each is one question; the ids say where the details are.
 23. (80): Are parts numbered as vectors, "Part $= [0, 1, 2]$"?
 24. (146): May (146) be closed (the warm-up is LaTeX; the odd paste is KaTeX's hidden MathML)?
 25. (184): The order after Module 4 (matrices, special matrices, the inverse, the spaces of a matrix, factoring), and how the course names the null space that round trips live in, given row vectors (most books call it the left null space)?
+26. (185): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill?
 
 ## Content
+
+### Exercise sets for every skill
+
+- [ ] (185) **Problem generators that accompany the teacher's manual** (user, 2026-11-25: "Another reason for many exercises is that we're teaching small kids that may need review. So many of these exercises become tutorial sessions, but ultimately, themselves succeeding at an exercise set is how we win ... there should always be a set of fresh exercises after one set is used for tutorial (when the kid seeks help, they're helped and encouraged. but we iterate until a complete set is done.) One strategy is to brainstorm or write problem generators that accompany the teacher's manual... scratch up this idea and let's iterate"). The principle is in COURSE_DESIGN.md ("Fresh sets after tutoring"). Brainstorm, to iterate with the user:
+  - **What a set is.** A short, complete set for one skill (say 6 to 10 problems), climbing the same staircase as the lesson's own set, with an answer key. Sets of one skill are parallel: same kinds, same difficulty, different numbers. A kid works set 0 with help, then set 1, 2, ... alone until one is all right.
+  - **Set numbers as seeds.** Each set has a number (counting from 0, like everything else); the generator turns the number into the same problems every time, so a teacher can say "do set 7", print it, and find its key. Different numbers never repeat a problem.
+  - **Friendly numbers by construction, not by luck.** Generators build problems backwards from clean answers: vectors with whole lengths (integer points on spheres: $[3, 4]$, $[2, 3, 6]$, $[1, 2, 2]$, $[7, 5, 5, 1]$, ...); orthogonal pairs off the axes (from a catalog, or by building one from the other); unit vectors with simple fractions; matrices whose products stay small; pairs that multiply to the 1s-on-the-diagonal matrix (built from integer matrices with determinant $\pm1$, so both have whole numbers); three-matrix products with a planned-looking result; radicals that cancel (the chat's prime-factorization idea). Each generator states the skills its problems need, so no set needs a skill not yet taught.
+  - **Knobs.** Size (2D to 8D; 1-by-2 up to 3-by-3), how many come out 0, negatives or not, fractions or not, radicals or not: one knob per rung of the staircase.
+  - **Where they show up.**
+    - In the teacher guide: a cell per skill that prints set $n$ as a printable sheet (problems on one page, the key on another; LaTeX `bmatrix` for matrices, angle brackets for inner products), and "Check the key" tests a few sets.
+    - In the student notebook: a "Fresh set" cell after each exercise set (a set number to change, the problems, blanks, and Python's check), so a kid in Colab can get set 1, 2, ... on their own.
+    - Maybe a printable PDF of sets 0 to 9 per skill, made by the build (decide: published with the teacher site only, since it carries keys).
+  - **Where the code lives.** A new package next to vecdraw and plot_tool in the same wheel (say `practice` or `problem_tool`), one module per skill named after the part (`practice.module0.part4`, `practice.module5.sectionA`), plain and commented like plot_tool, with tests in `python/tests/`: every set's answers are clean (whole or the planned fractions), sets do not repeat, the staircase order holds, set $n$ is the same every run. Not in vecdraw (rule 4: vecdraw is the drawing library kids read).
+  - **Tracking the win.** A simple record a teacher or kid fills: skill, set number, helped or alone, all right or not. Paper first; maybe a cell later. "Done" for a skill is a set completed alone.
+  - **First skills to cover:** the inner product (Module 0, Part 0.4: (182)), both routes and the angle (Part 0.5), lengths and unit vectors (Part 0.3), linear combinations (Module 1), the matrix product (Module 5: (174) sections A to D), the properties (section F).
+  - To decide with the user: the package name; how a kid picks a fresh set (a number in a cell, or a button); whether keys ever appear in student notebooks (no, so far: Python's check prints the answer only after the kid's own); printable sheets in the teacher site; how many sets per skill to pre-print.
+
 
 ### All modules
 
@@ -758,6 +777,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (185): fresh exercise sets and problem generators; a principle in COURSE_DESIGN.md
+*2026-11-25 09:30* added
+
+User: many exercises because small kids need review; sets used for tutoring are followed by fresh sets until the kid completes one alone; problem generators to accompany the teacher's manual. COURSE_DESIGN.md gets the principle; (185) holds the brainstorm (sets as seeds, friendly numbers by construction, knobs, where they show up, a package, tracking the win). Package 18, decision 26.
 
 ## (174): Module 5 planned: "Introduction to Matrix and Arithmetics"
 *2026-11-25 09:20* updated
