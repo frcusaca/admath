@@ -77,7 +77,11 @@ convention, add it here in the same commit.
 | Its unit vector (length 1) | `\hat{\mathbf{a}}` | bold with a hat |
 | A number (a scalar), a scale factor, time | `c`, `d`, `t` | thin italics |
 | A coordinate or an axis | `x`, `y`, `z`, as in `[x, y]` | thin italics, never bold |
-| A written-out vector or point | `[3, 4]` | plain numbers in square brackets, like Python's `np.array([3, 4])` |
+| A written-out vector or point, Modules 0 to 4 | `[3, 4]` | plain numbers in square brackets with commas, like Python's `np.array([3, 4])` |
+| A written-out row vector, from Module 5 on | `\begin{bmatrix} 3 & 4 \end{bmatrix}` | a 1-row matrix: a grid in tall square brackets, no commas; in code `np.array([[3, 4]])` |
+| A matrix | `A`, `B`, `M` | a plain italic capital, never bold (bold stays for vectors) |
+| A written-out matrix | `\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}` | a grid in tall square brackets; a column vector is a 1-column one |
+| Rows of the left matrix, columns of the right one | `\mathbf{r}_i`, `\mathbf{c}_j` | bold (they are vectors), numbered from 1 |
 | Inner product | `\langle \mathbf{a}, \mathbf{b} \rangle` | angle brackets |
 | Length | `\lVert \mathbf{a} \rVert` | double bars |
 
@@ -86,6 +90,11 @@ convention, add it here in the same commit.
 - In Part 0.2's build-up ("5 apples", `5x`, `cx + dy`), `x` and `y` are *things*,
   so they stay thin; they turn bold when the lesson says they are vectors.
 - Kids writing by hand draw a small arrow over a vector letter instead of bold.
+- Matrices given as numbers are shown as the grid, never only as a letter (user,
+  2026-11-25: "in the material render the matrix, not the letter M"), above all in
+  exercises; a letter is a name for a grid already shown. From Module 5 on, Part 5.0
+  says once, plainly, that the course now writes row vectors as 1-row matrices;
+  Modules 0 to 4 keep their commas.
 - Which way is up in 3D (decided 2026-11-22): in the course's own 3D pictures and math,
   $[x, y, z]$ has **z up**, as in plotly and most math books. Roblox problems keep Roblox
   Studio's numbers, where **y is up** (Studio must agree with the lesson), and say so
@@ -106,7 +115,12 @@ convention, add it here in the same commit.
   where code first scales a vector (`2 * a`).
 - Vectors and points are written with square brackets, like Python: `[3, 4]`,
   never `(3, 4)` (decided 2026-11-20). Parentheses stay for grouping, for
-  multiplying numbers and for function calls.
+  multiplying numbers and for function calls. From Module 5 on, a row vector is
+  written as a 1-row matrix, `\begin{bmatrix} 3 & 4 \end{bmatrix}` (Fonts).
+- The matrix product is written side by side, `AB`, with nothing between, like `5x`;
+  a row vector times a matrix is `\mathbf{v}A`, the vector on the left (most books
+  use columns and write `A\mathbf{x}`). A number times a matrix: `2A`. In code the
+  product is `A @ B`; say so where it first appears, and that `A * B` is element-wise.
 - Lists of slot names are written in square brackets, the same shape as the numbers
   they name: [strength, stealth, armor, magic, luck] next to $[9, 3, 8, 1, 5]$.
   In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
@@ -132,7 +146,13 @@ convention, add it here in the same commit.
 | zero vector | the vector whose every entry is 0, written $\mathbf{0}$; as a move it goes nowhere, as a point it is home. Say "the zero vector" where $[0, 0]$ means that | Part 0.2, after $0[7, 2] = [0, 0]$ |
 | acute, right, obtuse, straight angle | an angle less than $90^\circ$, exactly $90^\circ$, between $90^\circ$ and $180^\circ$, and exactly $180^\circ$. Use the words wherever an inner product's sign or a view angle is read (positive inner product: acute; zero: right; negative: obtuse) | Part 0.4, the sign table |
 | orthogonal | perpendicular: two vectors whose inner product is 0, a right angle. Say both words, again and again (scratch (165)) | Part 0.4, after the sign table |
-| element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling) | Part 0.0, "A new word" |
+| element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling); for matrices, each entry with the entry in the same row and column, as NumPy's `A * B` and `A + B` do | Part 0.0, "A new word"; matrices in Module 5, Part 5.8 |
+| matrix, row, column, shape | a **matrix** is a table of numbers in rows and columns, a stack of row vectors of the same length (rule 2); a **row** goes across, a **column** goes down; its **shape**, said rows first, is "$m$-by-$n$" ("2-by-3"), and kids type it as a list, `[2, 3]` (NumPy writes `(2, 3)`) | Module 5, Part 5.0 |
+| entry of a matrix | named by its row and its column, the row first, both counting from 1: row 2, column 3 is Python's `M[1, 2]`; a whole row is `M[1]`, a whole column `M[:, 2]` | Module 5, Part 5.0 |
+| column vector, 1-row matrix | a **column vector** is a matrix with one column; a row vector written as a matrix is a 1-row matrix (Fonts) | Module 5, Part 5.0 |
+| product (of matrices) | row $i$ of the left matrix and column $j$ of the right one give their inner product, $\langle \mathbf{r}_i, \mathbf{c}_j \rangle$, in row $i$, column $j$; an $m$-by-$k$ times a $k$-by-$n$ is $m$-by-$n$, and other shapes are "incompatible" | Module 5, Parts 5.1 and 5.5 |
+| square, diagonal | a **square** matrix has as many rows as columns; its **diagonal** runs from the top left corner to the bottom right one. Module 5 says "the matrix with 1s on its diagonal" and never yet names it: identity, inverse, triangular, permutation, eigenvector and eigenvalue wait for the special matrices (scratch (159)) | Module 5, Parts 5.4 and 5.6 |
+| associative, distributive, commutative | a rule is **associative** when grouping does not matter, $(AB)C = A(BC)$; **distributive** when a product spreads over a sum, $A(B + C) = AB + AC$; **commutative** when order does not matter, $(3)(4) = (4)(3)$. The matrix product is associative and distributive but not commutative. Each is shown on an example and checked with `@` before it is named | Module 5, Part 5.9 |
 | dimension | the number of slots; not "space" | Part 0.0 |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
 | move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
@@ -191,6 +211,7 @@ where both meet says which is which.
 | Chapters, sections, subsections: modules, parts, Mastery Coins, Deep End problems, the third number of a `%%your_turn` name | **0** | Module 0; Part 0.0, 0.1, …; M 0.1.0, M 0.1.1, …; Deep 0, Deep 1, …; `%%your_turn 0.2.0` |
 | Python (and NumPy) indexing | **0** | `knight[0]` is the first number; the last of 5 is `knight[4]` |
 | Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} \rVert_p$'s $v_1, \dots, v_n$ |
+| Rows and columns of a matrix, in math and in `draw_product(A, B, entry=(i, j))` | **1** | row 1, column 1 is Python's `M[0, 0]`; $\mathbf{r}_1$, $\mathbf{c}_1$; the pictures' watermarks say r1, c1 |
 
 - So entry $i$ is Python's `[i - 1]`, and Python's `[i]` is entry $i + 1$. Say so
   wherever code reaches into a vector that the math names by entries.
@@ -366,7 +387,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 
 | Path | What it is |
 | --- | --- |
-| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`04`), `NN_teacher_guide.ipynb` teacher guides (only `00` so far). License CC BY-NC-SA 4.0. |
+| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), `NN_teacher_guide.ipynb` teacher guides (`00` and `05` so far). License CC BY-NC-SA 4.0. |
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
