@@ -198,7 +198,7 @@ Each is one question; the ids say where the details are.
   - Reconcile with the starter notebooks' "*This leads to:*" pointers (Module 5 change of basis and multiplying matrices, 6 matrices and solving systems, 7 rotations, 8 multiplying matrices, 9 rank and solving systems, 10 the determinant, 12 perpendicular bases and projection, 13 fitting lines to data; nothing names 11): renumber or rewrite them once this order is decided.
   - Done when: an agreed module list (titles, one line each, prerequisites), and the forward pointers in Modules 0 to 4 match it.
 
-- [ ] (174) Module 5: matrices (user, 2026-11-24, ideas to scratch up before a reboot; "a really good thing to talk about is matrices in part 5"). In order:
+- [x] (174) Module 5: matrices (user, 2026-11-24, ideas to scratch up before a reboot; "a really good thing to talk about is matrices in part 5"). In order:
   0. **What a matrix is.** "Matrices are a collection of row vectors written together" (AGENTS.md rule 2: a matrix is a stack of row vectors). "But they can also be seen as column vectors": the same table read down instead of across. Settles most of (161) rows vs columns: rows first, columns as the second reading. Name rows and columns, the shape ($m$ rows by $n$ columns), and an entry by row and column, counting from 1 in math and from 0 in Python (AGENTS.md, Counting).
   1. **Matrices as data.** A few examples: a table of characters' stats (Module 0's Knight and friends, one row each), feature vectors from the ML class (one row per example, one column per feature), the seven-segment digits (one row per digit). "Quickly searching down one column to count the number of instances with a feature on": a 0/1 matrix, and `np.sum(M[:, j])` counts the rows whose feature $j + 1$ is on (column $j + 1$ in math is Python's `[:, j]`).
   2. **A matrix whose rows are linearly independent.** Build one from a basis (Module 4), each basis vector a row: a basis matrix. Ties back to Module 3's move kit (the supply moves stacked as rows) and Module 4's basis.
@@ -779,6 +779,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (174): Module 5 written: "Introduction to Matrix and Arithmetics"
+*2026-11-25 09:46* done
+
+notebooks/05_matrix_arithmetic.ipynb and 05_teacher_guide.ipynb, built in a worktree as planned with the user. A warm-up on the inner product; Part 5.0 the typographic switch (row vectors as 1-row matrices from now on, np.array([[3, 4]])) and matrix, row, column, shape, entry, column vector; Part 5.1 the product as row-with-column inner products, with vecdraw's new draw_matrix and draw_product (watermarks r1, c1, entry-by-entry pictures), A @ B against A * B; Parts 5.2 to 5.5 sections A to D (one row, two rows, square, "incompatible"); Parts 5.6 and 5.7 section E, all unnamed (row times column, column times row, 1s on the diagonal, 0s below or above it, pairs that multiply to 1s on the diagonal, rows a matrix does not turn, repeated, and the three-matrix product that gives the snake); Parts 5.8 and 5.9 section F (a stroll of simple matrix arithmetic, matrix plus a number both ways, associative, distributive, not commutative, shortcut exercises); a short Deep End. 73 Check yourself and four "A few more" generators; the guide's Check the key runs every one. AGENTS.md: Fonts, Symbols, Words and Counting rows for matrices. Not here, as decided: the trips view (step 7) and the special-matrix names ((159)), for the next module ((184)).
 
 ## (182): inner-product practice built in Module 0
 *2026-11-25 09:41* done
