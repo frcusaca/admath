@@ -83,6 +83,44 @@ The rover notebooks (01 to 04) already follow this order at the scale of a
 whole notebook: "Reach the charger" and "Let the computer do the boring part"
 come first, and only then "The name for this" gives the word *linear combination*.
 
+## Important skills are established patiently
+
+In the course author's words (2026-11-25):
+
+> Important skills, in our system, should be patiently established through
+> explanations and exercises.
+
+and, on the inner-product worksheet the author's kids use:
+
+> A systematic and very patient guidance for human child to learn things,
+> sometimes by repetition based on skills they've already mastered
+> (integer/rational/radicals). This was important because now I can teach the
+> child matrix multiplication with the satisfied knowledge that they can do
+> inner product very well.
+
+The problem-first pattern above brings a skill in; this keeps it. A skill that
+later lessons stand on (the inner product under matrix multiplication; length
+and unit vectors under the cosine; linear combinations under span) is not done
+when it has been explained once. It is done when kids do it without thinking.
+
+- **Explain, then practise, a lot.** After the explanation comes a long, gentle
+  staircase of exercises, each a small step from the last: whole numbers first,
+  then negatives, fractions and decimals, then square roots that cancel; small
+  vectors first, then longer ones.
+- **Only skills the kids already own.** Every exercise needs only arithmetic the
+  kids have mastered, so the new skill is the only thing being learned.
+- **Friendly numbers.** Choose numbers so the answers come out clean (whole
+  lengths, answers of 0, 1 and $-1$), and so the exercises keep showing the
+  idea's landmarks (an inner product of 0 is a right angle).
+- **Easy enough to enjoy.** Once the mechanism is learned, the exercises should
+  be easy enough that kids want to do "a few more" for fun. Give enough of them
+  that a kid can do a few, come back, and do a few more: a fixed set, and a cell
+  that makes fresh friendly ones.
+- **Built-in checks.** Where one answer can be reached two ways (both routes to
+  the cosine), ask for both, so kids check themselves.
+- **Before the next layer.** A unit that builds on a skill makes sure an earlier
+  unit gave this practice, and adds it if not, before the new idea arrives.
+
 ## How the pattern fits the existing conventions
 
 - **Predict, then run.** Text before a code cell asks for a prediction
@@ -123,6 +161,8 @@ come first, and only then "The name for this" gives the word *linear combination
       try before the rule.
 - [ ] Even a fifth grader who cannot solve it mostly understands what it asks
       (`AGENTS.md`, "Prose"): a picture, an example or plainer words where needed.
+- [ ] Every skill it stands on was practised to fluency earlier ("Important
+      skills are established patiently"); if not, that practice comes first.
 
 **Student notebook**
 

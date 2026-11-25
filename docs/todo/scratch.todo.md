@@ -114,7 +114,8 @@ Each is one question; the ids say where the details are.
   - Conventions: $\langle \mathbf{a}, \mathbf{b} \rangle$, $\lVert \mathbf{a} \rVert$, $\hat{\mathbf{a}}$, square brackets, no raised dot or times sign, products as $(3)(4)$; lists and ids from 0 (the worksheet counts from 1); Check yourself cells with `Check_Yourself = [...]`, blanks, labeled prints; answers in teacher guide 00 (`TEMPLATE_ANSWERS` / `EXERCISE_ANSWERS`).
   - Done when: Part 0.4 has the practice round and the generator, Part 0.5 the both-routes table, teacher guide 00 the answers and the worksheet, all checked by "Check the key"; `make check` passes.
 
-- [ ] (183) A course-wide principle to write down in `docs/COURSE_DESIGN.md` (user, 2026-11-25, from (182)): **patient, systematic practice before the next layer.** Before a lesson builds on a skill (the inner product under matrix multiplication), kids practise that skill until it is automatic, with a staircase of easy problems built only on arithmetic they already own (integers, then rationals, then radicals that cancel), numbers chosen so answers come out clean, and enough of them that a kid can do "a few more" for fun. A module that builds on a skill checks that the earlier module gave this practice. Ask the user before changing COURSE_DESIGN.md's wording.
+- [x] (183) A course-wide principle to write down in `docs/COURSE_DESIGN.md` (user, 2026-11-25, from (182)): **patient, systematic practice before the next layer.** Before a lesson builds on a skill (the inner product under matrix multiplication), kids practise that skill until it is automatic, with a staircase of easy problems built only on arithmetic they already own (integers, then rationals, then radicals that cancel), numbers chosen so answers come out clean, and enough of them that a kid can do "a few more" for fun. A module that builds on a skill checks that the earlier module gave this practice. Ask the user before changing COURSE_DESIGN.md's wording.
+  - Done 2026-11-25: the user: "Important skills, in our system, should be patiently established through explanations and exercises." COURSE_DESIGN.md has a section "Important skills are established patiently" and a checklist line.
 
 #### Part 0.4 and Part 0.5: orthogonality and random cosines
 
@@ -712,6 +713,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (183): COURSE_DESIGN.md: important skills are established patiently
+*2026-11-25 09:00* done
+
+User: "Important skills, in our system, should be patiently established through explanations and exercises." A section with the author's words and what it means for exercises (a staircase, only owned arithmetic, friendly numbers, easy enough to enjoy, built-in checks, before the next layer), and a checklist line.
 
 ## (182), (183): why the inner-product practice; a principle for COURSE_DESIGN.md
 *2026-11-25 08:55* updated
