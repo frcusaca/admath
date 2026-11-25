@@ -62,7 +62,8 @@ def test_star_import_still_provides_np_and_plt():
 
 def test_every_old_function_is_still_there():
     for name in ["new_grid", "draw_vector", "draw_path", "draw_point", "draw_dots",
-                 "draw_skewed_grid", "draw_digit", "draw_arrow", "draw_histogram", "angle_between", "show", "COLORS"]:
+                 "draw_skewed_grid", "draw_digit", "draw_arrow", "draw_histogram", "draw_matrix", "draw_product",
+                 "angle_between", "show", "COLORS"]:
         assert hasattr(vecdraw, name), name
 
 
@@ -99,6 +100,9 @@ def test_the_blank_is_kind_in_every_drawing_function(capsys):
         ("angle_between", lambda: vecdraw.angle_between(np.array([blank, 4]), [1, 0])),
         ("draw_digit", lambda: vecdraw.draw_digit([1, 1, blank, 0, 0, 0, 0])),
         ("draw_histogram", lambda: vecdraw.draw_histogram([blank, blank, blank])),
+        ("draw_matrix", lambda: vecdraw.draw_matrix([[1, blank], [3, 4]])),
+        ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[blank], [4]])),
+        ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], entry=(1, blank))),
     ]
     for name, call in calls:
         call()                              # no error
@@ -163,3 +167,75 @@ def test_draw_histogram_always_uses_the_same_bars():
     assert heights[20] == 3 and heights[40] == 1 and sum(heights) == 4
     assert ax.get_xlim() == (-1, 1)
     assert ax.get_title(loc="left") == "1000000D"
+
+
+def texts_of(ax):
+    shown = []
+    for t in ax.texts:
+        shown.append(t.get_text())
+    return shown
+
+
+def test_draw_matrix_writes_every_entry_and_names_rows_or_columns():
+    # Module 5's watermarks: faint r1, r2 behind the rows, or c1, c2, c3 behind the columns.
+    ax = vecdraw.draw_matrix([[1, 3, 5], [2, 0.5, -1]], rows=True)
+    shown = texts_of(ax)
+    assert shown[:2] == ["r1", "r2"]
+    assert shown[2:] == ["1", "3", "5", "2", "0.5", "-1"]     # whole numbers without ".0"
+    assert ax.texts[0].get_alpha() < 0.5                       # faint
+    plt.close("all")
+    ax = vecdraw.draw_matrix([[1, 3, 5], [2, 0.5, -1]], columns=True)
+    assert texts_of(ax)[:3] == ["c1", "c2", "c3"]
+
+
+def test_draw_matrix_reads_a_vector_as_one_row():
+    ax = vecdraw.draw_matrix([3, 4], rows=True)
+    assert texts_of(ax) == ["r1", "3", "4"]
+
+
+def test_draw_product_names_each_box_by_its_row_and_column():
+    ax = vecdraw.draw_product([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+    shown = texts_of(ax)
+    assert "r1" in shown and "r2" in shown and "c1" in shown and "c2" in shown
+    names = []
+    for text in shown:
+        if "langle" in text:
+            names.append(text)
+    assert names == [r"$\langle \mathbf{r}_1, \mathbf{c}_1 \rangle$", r"$\langle \mathbf{r}_1, \mathbf{c}_2 \rangle$",
+                     r"$\langle \mathbf{r}_2, \mathbf{c}_1 \rangle$", r"$\langle \mathbf{r}_2, \mathbf{c}_2 \rangle$"]
+    assert "19" not in shown
+
+
+def test_draw_product_fills_the_answer_up_to_an_entry_and_shows_the_work():
+    # entry=(1, 2) counts from 1: row 1 of A, column 2 of B, the box in row 1, column 2
+    ax = vecdraw.draw_product([[1, 2], [3, 4]], [[5, 6], [7, 8]], entry=(1, 2))
+    shown = texts_of(ax)
+    assert "19" in shown and "22" in shown and "43" not in shown and "50" not in shown
+    assert shown[-1].startswith("row 1, column 2:")
+    assert shown[-1].endswith("= (1)(6) + (2)(8) = 22")
+    assert len(ax.patches) == 3                                # row 1, column 2 and the box they fill
+
+
+def test_draw_product_numbers_shows_the_whole_answer():
+    ax = vecdraw.draw_product([[2, 1, 0], [1, 3, -1]], [[1, 2], [0, 1], [4, 5]], numbers=True)
+    shown = texts_of(ax)
+    for number in ["2", "5", "-3", "0"]:                       # the answer [[2, 5], [-3, 0]]
+        assert number in shown
+    assert len(ax.patches) == 0
+
+
+def test_draw_product_says_kindly_when_the_matrices_do_not_fit(capsys):
+    assert vecdraw.draw_product([[1, 2, 3]], [[1, 2], [3, 4]]) is None
+    out = capsys.readouterr().out
+    assert "length 3" in out and "length 2" in out and "do not fit" in out
+    assert vecdraw.draw_product([[1, 2]], [[1], [2]], entry=(2, 1)) is None
+    assert "no entry" in capsys.readouterr().out
+
+
+def test_matrix_pictures_save_as_png_for_the_pdf():
+    import io
+
+    vecdraw.draw_product([[1, 2], [3, 4]], [[5, 6], [7, 8]], entry=(2, 2))
+    picture = io.BytesIO()
+    plt.savefig(picture, format="png")
+    assert picture.getvalue()[:8] == b"\x89PNG\r\n\x1a\n"

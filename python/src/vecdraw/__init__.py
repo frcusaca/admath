@@ -238,6 +238,185 @@ def draw_histogram(numbers, label=None, low=-1, high=1, bars=41, color="#009E73"
     return ax
 
 
+def _number_text(x):
+    """Write a number for a matrix picture: 3 as "3", 0.5 as "0.5", 1/3 as "0.33"."""
+    x = float(x)
+    if x == round(x):
+        return str(int(round(x)))           # a whole number: no ".0"
+    return str(round(x, 2))                 # two decimal places is plenty
+
+
+def _as_grid(M):
+    """Make M a grid of numbers with rows and columns. A plain list [3, 4] is one row."""
+    M = np.array(M, dtype=float)
+    if M.ndim == 1:
+        M = M.reshape(1, len(M))            # a vector is a matrix with one row
+    return M
+
+
+def _draw_brackets(ax, left, top, rows, columns):
+    """Draw square brackets around a grid of boxes, one box per entry."""
+    right = left + columns
+    bottom = top - rows
+    lip = 0.18                              # how far the ends of a bracket reach in
+    # the left bracket: [
+    ax.plot([left + lip, left, left, left + lip], [top, top, bottom, bottom],
+            color="black", linewidth=2)
+    # the right bracket: ]
+    ax.plot([right - lip, right, right, right - lip], [top, top, bottom, bottom],
+            color="black", linewidth=2)
+
+
+def _draw_watermarks(ax, M, left, top, rows=False, columns=False):
+    """Write big, faint names behind a matrix: r1, r2, ... on the rows, c1, c2, ... on the columns."""
+    if rows:
+        for i in range(M.shape[0]):
+            # row i + 1, because rows count from 1 in math (Python's row 0 is r1)
+            ax.text(left + M.shape[1] / 2, top - i - 0.5, "r" + str(i + 1),
+                    fontsize=28, color="#888888", alpha=0.3,
+                    ha="center", va="center", zorder=1)
+    if columns:
+        for j in range(M.shape[1]):
+            ax.text(left + j + 0.5, top - M.shape[0] / 2, "c" + str(j + 1),
+                    fontsize=28, color="#888888", alpha=0.3,
+                    ha="center", va="center", zorder=1)
+
+
+def _draw_entries(ax, M, left, top):
+    """Write each entry of M in the middle of its box."""
+    for i in range(M.shape[0]):
+        for j in range(M.shape[1]):
+            ax.text(left + j + 0.5, top - i - 0.5, _number_text(M[i, j]),
+                    fontsize=18, ha="center", va="center", zorder=3)
+
+
+def _new_matrix_paper(width, height):
+    """Start a blank sheet (no graph paper) that is width boxes wide and height boxes high."""
+    fig, ax = plt.subplots(figsize=(0.8 * width, 0.8 * height))
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    return ax
+
+
+def draw_matrix(M, rows=False, columns=False):
+    """Draw the matrix M as a grid of numbers in square brackets.
+
+    With rows=True, each row gets a big, faint name behind it: r1, r2, ...
+    With columns=True, each column gets one: c1, c2, ...
+    Rows and columns count from 1, as in math.
+    """
+    if _got_blank("draw_matrix", [M]):
+        return None
+    M = _as_grid(M)
+    height = M.shape[0] + 1                 # half a box of room above and below
+    width = M.shape[1] + 1
+    ax = _new_matrix_paper(width, height)
+    left = 0.5
+    top = height - 0.5
+    _draw_watermarks(ax, M, left, top, rows=rows, columns=columns)
+    _draw_entries(ax, M, left, top)
+    _draw_brackets(ax, left, top, M.shape[0], M.shape[1])
+    return ax
+
+
+def draw_product(A, B, entry=None, numbers=False):
+    """Draw the product of the matrices A and B: A, then B, then = and the answer.
+
+    A's rows are named r1, r2, ... and B's columns c1, c2, ..., in big
+    faint letters. Each box of the answer says which row meets which column.
+
+    entry=(i, j) picks out row i of A, column j of B and the box they fill,
+    counting from 1 as in math. Boxes up to that one show their numbers.
+    numbers=True shows every number of the answer.
+    """
+    if _got_blank("draw_product", [A, B, entry]):
+        return None
+    A = _as_grid(A)
+    B = _as_grid(B)
+    # Row i of A meets column j of B in an inner product, so they need the same length.
+    if A.shape[1] != B.shape[0]:
+        print("draw_product: the rows of A have length", A.shape[1], "but the columns of B have length",
+              B.shape[0], "so they do not fit, and there is no product.")
+        return None
+    answer = A @ B
+    rows = A.shape[0]
+    columns = B.shape[1]
+
+    # Where everything goes, from left to right: A, a gap, B, an = sign, the answer.
+    height = max(A.shape[0], B.shape[0]) + 1
+    if entry is not None:
+        height = height + 0.5               # room under the picture for the work
+    a_left = 0.5
+    b_left = a_left + A.shape[1] + 0.8
+    equals_at = b_left + B.shape[1] + 0.6
+    answer_left = equals_at + 0.6
+    width = answer_left + columns * 1.8 + 0.5          # the answer's boxes are wider
+    ax = _new_matrix_paper(width, height)
+    top = height - 0.5
+
+    # Which box comes in which order: row by row, like reading a page.
+    if entry is not None:
+        i, j = entry
+        if i < 1 or i > rows or j < 1 or j > columns:
+            print("draw_product: the answer has", rows, "rows and", columns,
+                  "columns, counting from 1, so there is no entry", entry)
+            plt.close(ax.figure)
+            return None
+        done = (i - 1) * columns + j        # how many boxes are filled in so far
+        # light up row i of A, column j of B
+        ax.add_patch(plt.Rectangle((a_left, top - i), A.shape[1], 1, color="#F0E442", alpha=0.6, zorder=0))
+        ax.add_patch(plt.Rectangle((b_left + j - 1, top - B.shape[0]), 1, B.shape[0],
+                                   color="#F0E442", alpha=0.6, zorder=0))
+    elif numbers:
+        done = rows * columns               # every box shows its number
+    else:
+        done = 0                            # every box shows which row meets which column
+
+    # The two matrices, A named by rows and B by columns.
+    _draw_watermarks(ax, A, a_left, top, rows=True)
+    _draw_entries(ax, A, a_left, top)
+    _draw_brackets(ax, a_left, top, A.shape[0], A.shape[1])
+    _draw_watermarks(ax, B, b_left, top, columns=True)
+    _draw_entries(ax, B, b_left, top)
+    _draw_brackets(ax, b_left, top, B.shape[0], B.shape[1])
+    ax.text(equals_at, top - rows / 2, "=", fontsize=20, ha="center", va="center")
+
+    # The answer: box by box, a number or the names of the row and column it needs.
+    count = 0
+    for r in range(rows):
+        for c in range(columns):
+            count = count + 1
+            middle_x = answer_left + c * 1.8 + 0.9
+            middle_y = top - r - 0.5
+            if entry is not None and (r + 1, c + 1) == (i, j):
+                # the box we are filling right now
+                ax.add_patch(plt.Rectangle((answer_left + c * 1.8, top - r - 1), 1.8, 1,
+                                           color="#F0E442", alpha=0.6, zorder=0))
+            if count <= done:
+                ax.text(middle_x, middle_y, _number_text(answer[r, c]),
+                        fontsize=18, ha="center", va="center", zorder=3)
+            else:
+                # rows and columns count from 1: Python's row 0 is r1
+                name = r"$\langle \mathbf{r}_" + str(r + 1) + r", \mathbf{c}_" + str(c + 1) + r" \rangle$"
+                ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
+                        ha="center", va="center", zorder=3)
+    _draw_brackets(ax, answer_left, top, rows, columns * 1.8)
+
+    # Under the picture, the work for the box we are filling: <r_i, c_j> = (..)(..) + ...
+    if entry is not None:
+        work = r"$\langle \mathbf{r}_" + str(i) + r", \mathbf{c}_" + str(j) + r" \rangle$ = "
+        for k in range(A.shape[1]):
+            if k > 0:
+                work = work + " + "
+            work = work + "(" + _number_text(A[i - 1, k]) + ")(" + _number_text(B[k, j - 1]) + ")"
+        work = work + " = " + _number_text(answer[i - 1, j - 1])
+        ax.text(0.5, 0.35, "row " + str(i) + ", column " + str(j) + ":   " + work,
+                fontsize=12, ha="left", va="center")
+    return ax
+
+
 def show():
     """Show the picture."""
     plt.show()
