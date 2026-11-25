@@ -107,15 +107,21 @@ when it has been explained once. It is done when kids do it without thinking.
   staircase of exercises, each a small step from the last: whole numbers first,
   then negatives, fractions and decimals, then square roots that cancel; small
   vectors first, then longer ones.
-- **Only skills the kids already own.** Every exercise needs only arithmetic the
-  kids have mastered, so the new skill is the only thing being learned.
-- **Friendly numbers.** Choose numbers so the answers come out clean (whole
-  lengths, answers of 0, 1 and $-1$), and so the exercises keep showing the
-  idea's landmarks (an inner product of 0 is a right angle).
-- **Easy enough to enjoy.** Once the mechanism is learned, the exercises should
-  be easy enough that kids want to do "a few more" for fun. Give enough of them
-  that a kid can do a few, come back, and do a few more: a fixed set, and a cell
-  that makes fresh friendly ones.
+- **Build on firm skills.** The exercises are easy because the kids have
+  already mastered what they stand on: integer arithmetic, fractions and
+  reducing them, and keeping a square root as a radical ($\sqrt{2}$, $5\sqrt{2}$)
+  until it cancels instead of rounding it. The new skill is the only thing being
+  learned; the old ones carry it. In the author's words (2026-11-25): "we
+  establish firm skills, and then build the next one on top of them."
+- **Numbers that let those skills shine.** Choose numbers so the work stays in
+  the kids' arithmetic and the answers come out clean (whole lengths, fractions
+  that reduce, radicals that cancel, answers of 0, 1 and $-1$), and so the
+  exercises keep showing the idea's landmarks (an inner product of 0 is a right
+  angle).
+- **Easy enough to enjoy.** With firm skills underneath, kids want to do "a few
+  more" for fun once the mechanism is learned. Give enough of them that a kid
+  can do a few, come back, and do a few more: a fixed set, and a cell that makes
+  fresh friendly ones.
 - **Built-in checks.** Where one answer can be reached two ways (both routes to
   the cosine), ask for both, so kids check themselves.
 - **Before the next layer.** A unit that builds on a skill makes sure an earlier
