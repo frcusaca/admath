@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (183)
+# Open (184)
 
 <!--
 How this list is organised:
@@ -104,6 +104,7 @@ Each is one question; the ids say where the details are.
 - [ ] (182) More inner-product exercises, from the worksheet the user's kids have been using (user, 2026-11-25: "now that we have an understanding of the importance of familiarity with inner product, let's revisit the inner product section and put in more exercises ... a kid would do a few of these until they become familiar"). Sources, internal only (never cited, linked or quoted in course material; ideas and number choices may be reused, wording and notation rewritten in the course's): `inputs/2026/11/25/An Inner Product Worksheet.pdf` and `Inner Product Chat.txt`.
   - The worksheet: a reference page, then one 5-task template applied to each of 24 pairs (#11, #12 crossed out): the lengths, the unit vectors, the raw inner product, the inner product of the unit vectors, and the raw one divided by both lengths (two routes that must agree; each unit vector must have length 1). 2D up to 8D, small integers, a few with $\sqrt3$. The pairs are chosen so every length is whole or cancels: of 22 live problems, 11 give exactly 0 (right angles off the axes, such as $[12, 15, 16]$ and $[20, 0, -15]$, $[7, 5, 5, 1]$, $[3, 1, 1, 1, 1, 1, 1, 1]$ and $[1, -3, -1, -1, -1, 1, 1, 1]$), 4 give 1, 3 give $-1$, the rest 0.5, 0.96, $-0.192$, $8/9$. The chat's decisions (user's words): "easy inner product before and after normalization exercise, hopefully integers"; "is there a round number version in 3D?", "3 or higher dimensions"; "The child can do prime factorization", so "some examples can be kept with square roots and factors in the intermediate steps to end up whole numbers at the end"; lengths with only 2s and 5s give clean decimals; round late.
   - What the course has now: Part 0.4's coins M 0.4.0 to M 0.4.4 are about five plain inner products by hand, nothing by hand beyond 3D, one right angle (in 2D), no Check yourself, no Beyond the coins; Part 0.5 has both routes once ([3, 4] and [8, 6], M 0.5.5) and the random cosines.
+  - **Why** (user, 2026-11-25): "'do a few more' means these are easy that younger kids, once learned mechanism, are eager to complete for fun... What I wanted to illustrate is a systematic and very patient guidance for human child to learn things, sometimes by repetition based on skills they've already mastered (integer/rational/radicals). This was important because now I can teach the child matrix multiplication with the satisfied knowledge that they can do inner product very well." So the practice is not a test and not filler: a long, gentle staircase of problems a kid can already do with the arithmetic they own (whole numbers first, then fractions and decimals, then square roots that cancel), done for the fun of getting them right, until the inner product is automatic; only then does Module 5 build on it. Consequences for the build: enough problems (the worksheet has 22, the kids do "a few" at a time and come back), each step a small one from the last, numbers chosen so the answers come out clean (the worksheet's whole lengths), never a problem that needs a skill not yet taught, and the generator should make the same kind of friendly problems, not random messy ones.
   - Proposal (subagent's read, 2026-11-25; to discuss):
     0. **Part 0.4, a practice round on the main path** (Module 5's matrix grid needs fluency): about 8 fixed pairs, raw inner product only, as Check yourself $[0, 4, 0]$ to $[0, 4, 7]$ with typed answers printed next to `np.dot`; harder in order (2D, with negatives, 3D, 4D, 6D, 8D); about half of them 0, off the axes; one pair both ways round ($\langle \mathbf{a}, \mathbf{b} \rangle = \langle \mathbf{b}, \mathbf{a} \rangle$).
     1. **A generator for "a few more until familiar"** (a **Try it.**): two random vectors of 3 or 4 entries from `rng.integers(-5, 6, size=k)`, the kid's answer in a blank, printed next to `np.dot`; "run it until you get 5 right in a row". Plain lesson code, not vecdraw; no `input()` (it would hang builds).
@@ -112,6 +113,8 @@ Each is one question; the ids say where the details are.
     4. **The bridge to Module 5 ((174))**: the last Check yourself of the practice round fills a 2-by-2 grid with $\langle \mathbf{r}_i, \mathbf{c}_j \rangle$ (3 entries each), without the word matrix; Module 5's first exercise is the same grid, named.
   - Conventions: $\langle \mathbf{a}, \mathbf{b} \rangle$, $\lVert \mathbf{a} \rVert$, $\hat{\mathbf{a}}$, square brackets, no raised dot or times sign, products as $(3)(4)$; lists and ids from 0 (the worksheet counts from 1); Check yourself cells with `Check_Yourself = [...]`, blanks, labeled prints; answers in teacher guide 00 (`TEMPLATE_ANSWERS` / `EXERCISE_ANSWERS`).
   - Done when: Part 0.4 has the practice round and the generator, Part 0.5 the both-routes table, teacher guide 00 the answers and the worksheet, all checked by "Check the key"; `make check` passes.
+
+- [ ] (183) A course-wide principle to write down in `docs/COURSE_DESIGN.md` (user, 2026-11-25, from (182)): **patient, systematic practice before the next layer.** Before a lesson builds on a skill (the inner product under matrix multiplication), kids practise that skill until it is automatic, with a staircase of easy problems built only on arithmetic they already own (integers, then rationals, then radicals that cancel), numbers chosen so answers come out clean, and enough of them that a kid can do "a few more" for fun. A module that builds on a skill checks that the earlier module gave this practice. Ask the user before changing COURSE_DESIGN.md's wording.
 
 #### Part 0.4 and Part 0.5: orthogonality and random cosines
 
@@ -709,6 +712,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (182), (183): why the inner-product practice; a principle for COURSE_DESIGN.md
+*2026-11-25 08:55* updated
+
+User: the practice is patient, systematic guidance, repetition on skills already mastered (integers, rationals, radicals), easy enough to do for fun, so matrix multiplication can rest on a well-learned inner product. Recorded in (182); (183) proposes writing it into COURSE_DESIGN.md.
 
 ## (182): more inner-product exercises, from the kids' worksheet
 *2026-11-25 08:50* added
