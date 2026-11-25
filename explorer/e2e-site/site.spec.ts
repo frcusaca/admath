@@ -95,6 +95,7 @@ test("the teacher site holds the guides, with the answer key checked", () => {
 });
 
 test("plot_tool's pictures turn with the mouse, and plotly.js is on each page once", async ({ page }) => {
+  test.setTimeout(90_000);   // three pages of about 5 MB each (Modules 0, 1, 3); 30 s was not enough (2026-11-25)
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const [name, count] of [
