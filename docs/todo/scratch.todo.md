@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (182)
+# Open (183)
 
 <!--
 How this list is organised:
@@ -46,6 +46,7 @@ Written 2026-11-24 from a check of every open item against `notebooks/`, `python
 13. **Tooling questions.** (180). Changes the Makefile (a `preview` alias), maybe a notice file for the site; posting the Quarto request is the user's (rule 6). Depends on the decisions. Inline. Size S.
 14. **Translations.** (82) to (98), (91), following `notebook-i18n/docs/execution-plan.md`: phase 0 (decisions D-1 to D-20, spikes), then phase 1 (the generic tool, 1A, can start any time; course wiring, 1B; review UI, 1C). Translating (90) waits for packages 1 to 6, so the English stops moving. Changes `notebook-i18n/`, new `i18n/` and `notebooks-<lang>/` folders, the Makefile, `tools/copyright.py`, `tools/check_gitignore.py`, AGENTS.md. One subagent per phase or sub-phase. Size L (weeks).
 15. **Decisions only, nothing to build yet.** (146) close on the user's word (S, inline); (80) part numbers as vectors (if yes, a scripted pass like (142), size L).
+16. **Inner product practice** (added 2026-11-24 after the plan was written; do it before package 10, since Module 5's grid of inner products needs fluency). (182). Changes `notebooks/00_…` (Part 0.4, Part 0.5), teacher guide 00 (answers, a printable worksheet, "Check the key"). Depends on nothing; fits before or with package 6 (the orthogonality sub-part, same parts). A subagent in a worktree. Size M.
 
 ### Decisions for the user
 
@@ -97,6 +98,20 @@ Each is one question; the ids say where the details are.
 
 - [ ] (158) Later (user, 2026-11-22: "at some point, integrate this history to a going deeper section about the word scalar"): a going-deeper section (Deep End or "Beyond the coins") on where the word comes from, since "human knowledge development" is convoluted. Facts the user gathered (check each against the sources before writing): Latin *scala*, "ladder, flight of stairs", from *scandere*, "to climb"; English borrowed the adjective *scalaris*, "like a ladder", as "scalar" in the 1650s, first for things arranged in steps (botany, architecture); separately *scala* became the Middle English noun "scale" (a ladder, a graduated measuring line), and later the verb "to scale" (climb; resize in proportion); Hamilton coined the math sense in 1846 while building quaternions: the real numbers lie on one "scale of progression" from negative to positive infinity, like rungs, unlike vectors, which have direction; that a scalar "scales" a vector is a happy coincidence, not the origin. Sources: etymonline.com/word/scalar and /word/scalable; oed.com/dictionary/scalar_adj; merriam-webster.com/dictionary/scalar; en.wikipedia.org/wiki/Scalar_(mathematics); en.wikipedia.org/wiki/Classical_Hamiltonian_quaternions. Maybe also the words vector (Latin "carrier"), matrix, tensor.
   - Status 2026-11-24 (checked against the repository): Part 0.2 already tells the short version (cell `b64088aa`: *scala*, a ladder; Hamilton, 1846; commit 7868c7c). Remaining: the going-deeper section, as `### Beyond the coins: where the word scalar comes from` after Part 0.2's coins (or a Deep End problem: decision), each fact checked against the sources above and cited in teacher guide 00's Part 0.2 notes, with one active bit (a **With a partner.** or a **Check yourself $[0, 2, n]$.** cell, numbered after Part 0.2's other ids) and its answer in the guide's "Check the key" if it is typed. Done when: the section exists, the guide lists the sources, `make check` passes.
+
+#### Part 0.4 and Part 0.5: inner product practice
+
+- [ ] (182) More inner-product exercises, from the worksheet the user's kids have been using (user, 2026-11-25: "now that we have an understanding of the importance of familiarity with inner product, let's revisit the inner product section and put in more exercises ... a kid would do a few of these until they become familiar"). Sources, internal only (never cited, linked or quoted in course material; ideas and number choices may be reused, wording and notation rewritten in the course's): `inputs/2026/11/25/An Inner Product Worksheet.pdf` and `Inner Product Chat.txt`.
+  - The worksheet: a reference page, then one 5-task template applied to each of 24 pairs (#11, #12 crossed out): the lengths, the unit vectors, the raw inner product, the inner product of the unit vectors, and the raw one divided by both lengths (two routes that must agree; each unit vector must have length 1). 2D up to 8D, small integers, a few with $\sqrt3$. The pairs are chosen so every length is whole or cancels: of 22 live problems, 11 give exactly 0 (right angles off the axes, such as $[12, 15, 16]$ and $[20, 0, -15]$, $[7, 5, 5, 1]$, $[3, 1, 1, 1, 1, 1, 1, 1]$ and $[1, -3, -1, -1, -1, 1, 1, 1]$), 4 give 1, 3 give $-1$, the rest 0.5, 0.96, $-0.192$, $8/9$. The chat's decisions (user's words): "easy inner product before and after normalization exercise, hopefully integers"; "is there a round number version in 3D?", "3 or higher dimensions"; "The child can do prime factorization", so "some examples can be kept with square roots and factors in the intermediate steps to end up whole numbers at the end"; lengths with only 2s and 5s give clean decimals; round late.
+  - What the course has now: Part 0.4's coins M 0.4.0 to M 0.4.4 are about five plain inner products by hand, nothing by hand beyond 3D, one right angle (in 2D), no Check yourself, no Beyond the coins; Part 0.5 has both routes once ([3, 4] and [8, 6], M 0.5.5) and the random cosines.
+  - Proposal (subagent's read, 2026-11-25; to discuss):
+    0. **Part 0.4, a practice round on the main path** (Module 5's matrix grid needs fluency): about 8 fixed pairs, raw inner product only, as Check yourself $[0, 4, 0]$ to $[0, 4, 7]$ with typed answers printed next to `np.dot`; harder in order (2D, with negatives, 3D, 4D, 6D, 8D); about half of them 0, off the axes; one pair both ways round ($\langle \mathbf{a}, \mathbf{b} \rangle = \langle \mathbf{b}, \mathbf{a} \rangle$).
+    1. **A generator for "a few more until familiar"** (a **Try it.**): two random vectors of 3 or 4 entries from `rng.integers(-5, 6, size=k)`, the kid's answer in a blank, printed next to `np.dot`; "run it until you get 5 right in a row". Plain lesson code, not vecdraw; no `input()` (it would hang builds).
+    2. **Part 0.5, Beyond the coins: both routes, step by step**: the worksheet's 5-task template on 4 to 6 round-number pairs, a table to fill (lengths, unit vectors, raw, route A, route B), its self-checks as questions (is $\lVert \hat{\mathbf{a}} \rVert = 1$? do the routes agree?). Pairs such as $[3, 4]$ and $[8, 6]$; $[3, 0, 4]$ and $[12, -16, -15]$; $[7, 5, 5, 1]$ and $[1, 5, 5, 7]$; the square-root and prime-factorization pairs for a gold coin or the Deep End.
+    3. **Teacher guide 00: a printable worksheet** with more pairs and their answers, checked in "Check the key".
+    4. **The bridge to Module 5 ((174))**: the last Check yourself of the practice round fills a 2-by-2 grid with $\langle \mathbf{r}_i, \mathbf{c}_j \rangle$ (3 entries each), without the word matrix; Module 5's first exercise is the same grid, named.
+  - Conventions: $\langle \mathbf{a}, \mathbf{b} \rangle$, $\lVert \mathbf{a} \rVert$, $\hat{\mathbf{a}}$, square brackets, no raised dot or times sign, products as $(3)(4)$; lists and ids from 0 (the worksheet counts from 1); Check yourself cells with `Check_Yourself = [...]`, blanks, labeled prints; answers in teacher guide 00 (`TEMPLATE_ANSWERS` / `EXERCISE_ANSWERS`).
+  - Done when: Part 0.4 has the practice round and the generator, Part 0.5 the both-routes table, teacher guide 00 the answers and the worksheet, all checked by "Check the key"; `make check` passes.
 
 #### Part 0.4 and Part 0.5: orthogonality and random cosines
 
@@ -694,6 +709,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (182): more inner-product exercises, from the kids' worksheet
+*2026-11-25 08:50* added
+
+User: revisit the inner product section with more exercises, from the worksheet in inputs/2026/11/25 and the chat that made it; kids do a few until familiar. Proposal: a practice round in Part 0.4 (Check yourself, 2D to 8D, many right angles off the axes), a random generator, both routes step by step in Part 0.5, a printable worksheet in teacher guide 00, a 2-by-2 grid bridging to Module 5. Work package 16.
 
 ## Reorganized: every open item checked, ordered, and planned for implementation
 *2026-11-24 15:50* changed
