@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (184)
+# Open (185)
 
 <!--
 How this list is organised:
@@ -47,6 +47,7 @@ Written 2026-11-24 from a check of every open item against `notebooks/`, `python
 14. **Translations.** (82) to (98), (91), following `notebook-i18n/docs/execution-plan.md`: phase 0 (decisions D-1 to D-20, spikes), then phase 1 (the generic tool, 1A, can start any time; course wiring, 1B; review UI, 1C). Translating (90) waits for packages 1 to 6, so the English stops moving. Changes `notebook-i18n/`, new `i18n/` and `notebooks-<lang>/` folders, the Makefile, `tools/copyright.py`, `tools/check_gitignore.py`, AGENTS.md. One subagent per phase or sub-phase. Size L (weeks).
 15. **Decisions only, nothing to build yet.** (146) close on the user's word (S, inline); (80) part numbers as vectors (if yes, a scripted pass like (142), size L).
 16. **Inner product practice** (added 2026-11-25 after the plan was written; do it before package 10, since Module 5's grid of inner products needs fluency). (182). Changes `notebooks/00_…` (Part 0.4, Part 0.5), teacher guide 00 (answers, a printable worksheet, "Check the key"). Depends on nothing; fits before or with package 6 (the orthogonality sub-part, same parts). A subagent in a worktree. Size M.
+17. **The road after Module 4** (added 2026-11-25). (184): agree on the module list (inner product practice, matrices and the product, special matrices, the spaces of a matrix, factoring), then fix the "*This leads to:*" pointers in Modules 0 to 4. Depends on the user; the pointers are an inline pass. Size S, then L per module.
 
 ### Decisions for the user
 
@@ -77,6 +78,7 @@ Each is one question; the ids say where the details are.
 22. (82) to (98): The i18n phase-0 decisions in `notebook-i18n/docs/execution-plan.md`, first D-1 (PO or YAML, (85)), D-2 (package name, (83)), D-5 (language tags and folders, (84), (92)), D-7 (scope, (89)) and D-11 (brain-rot terms and glossary, (86), (87)).
 23. (80): Are parts numbered as vectors, "Part $= [0, 1, 2]$"?
 24. (146): May (146) be closed (the warm-up is LaTeX; the odd paste is KaTeX's hidden MathML)?
+25. (184): The order after Module 4 (matrices, special matrices, the spaces of a matrix, factoring), and how the course names the null space that round trips live in, given row vectors (most books call it the left null space)?
 
 ## Content
 
@@ -162,6 +164,15 @@ Each is one question; the ids say where the details are.
   - Done when: Module 4's first part opens from Module 3, basis and standard basis are bold where defined with AGENTS.md Words rows, the title stays "A Kit of Moves with Nothing Wasted" (or the user changes it), (176)'s Module 4 part is done, `make check` passes.
 
 ### Module 5
+
+- [ ] (184) The road after Module 4 (user, 2026-11-25: "We shall continue these efforts to guide them into later sections... inner product, matrix multiplication, special matrix, then factoring. (somewhere along the way clarify column/row-space and null spaces...)"). Each layer is practised to fluency before the next one stands on it (COURSE_DESIGN.md, "Important skills are established patiently"). A draft order, to discuss:
+  0. **The inner product, practised** ((182), Module 0, before anything below).
+  1. **Matrices and matrix multiplication** ((174), Module 5): rows, columns, matrices as data; the product as a grid of row-column inner products first, then as trips (a row of weights times a matrix of supply moves).
+  2. **Special matrices** ((159)): identity, zero, square, diagonal, transpose (rows become columns), symmetric, triangular, permutation, inverse and invertible or singular, maybe rotation, reflection, projection.
+  3. **The spaces of a matrix**, somewhere along the way: the **row space** (the span of the rows: the supply robot's range, Module 3), the **column space**, the **null space** (the weights that bring the robot home: Module 3's round trips, the Null Virus idea of (170)), and rank (Module 3's Deep 1 direction counter). Watch the convention: with rows (our convention), a round trip $[c, d]S = \mathbf{0}$ puts $[c, d]$ in what most books call the **left** null space of $S$ (the null space of its transpose), because books multiply $S\mathbf{x}$ with columns. Decide how the course names it, and say once how it matches the books.
+  4. **Factoring** matrices: elimination as a factorization (LU), then orthogonal ones (QR, projection), later maybe eigenvectors and the SVD.
+  - Reconcile with the starter notebooks' "*This leads to:*" pointers (Module 5 change of basis and multiplying matrices, 6 matrices and solving systems, 7 rotations, 8 multiplying matrices, 9 rank and solving systems, 10 the determinant, 12 perpendicular bases and projection, 13 fitting lines to data; nothing names 11): renumber or rewrite them once this order is decided.
+  - Done when: an agreed module list (titles, one line each, prerequisites), and the forward pointers in Modules 0 to 4 match it.
 
 - [ ] (174) Module 5: matrices (user, 2026-11-24, ideas to scratch up before a reboot; "a really good thing to talk about is matrices in part 5"). In order:
   0. **What a matrix is.** "Matrices are a collection of row vectors written together" (AGENTS.md rule 2: a matrix is a stack of row vectors). "But they can also be seen as column vectors": the same table read down instead of across. Settles most of (161) rows vs columns: rows first, columns as the second reading. Name rows and columns, the shape ($m$ rows by $n$ columns), and an entry by row and column, counting from 1 in math and from 0 in Python (AGENTS.md, Counting).
@@ -714,6 +725,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (184): the road after Module 4
+*2026-11-25 09:05* added
+
+User: guide kids on through the inner product, matrix multiplication, special matrices, then factoring, clarifying row, column and null spaces along the way. A draft order, the row-vector caveat (round trips live in what books call the left null space), and reconciling the starter notebooks' module pointers. Package 17, decision 25.
 
 ## (183): COURSE_DESIGN.md: important skills are established patiently
 *2026-11-25 09:00* done
