@@ -16,6 +16,7 @@ test("no teacher guide is published with the student site", () => {
   const files = htmlFiles(site).map((f) => f.slice(site.length));
   expect(files.some((f) => /teacher/i.test(f))).toBe(false);
   expect(existsSync(join(site, "notebooks/00_teacher_guide.pdf"))).toBe(false);
+  expect(existsSync(join(site, "notebooks/05_teacher_guide.pdf"))).toBe(false);
 });
 
 test("nothing from docs/, inputs/, notebook-i18n/ or notebook-live-preview/ (plans, design notes, todo lists, notes) is published on either site", () => {
@@ -44,10 +45,14 @@ test("math is typeset with KaTeX and none of it fails", async ({ page }) => {
   await expect(page.locator(".katex").first()).toBeVisible();
   expect(await page.locator(".katex").count()).toBeGreaterThan(100);
   expect(await page.locator(".katex-error").count()).toBe(0);
+  // Module 5 writes matrices as grids (bmatrix)
+  await page.goto("/notebooks/05_matrix_arithmetic.html");
+  expect(await page.locator(".katex").count()).toBeGreaterThan(100);
+  expect(await page.locator(".katex-error").count()).toBe(0);
 });
 
 test("every notebook page links its PDF", async ({ page }) => {
-  for (const name of ["00_vectors_and_inner_product", "04_basis_and_dimension"]) {
+  for (const name of ["00_vectors_and_inner_product", "04_basis_and_dimension", "05_matrix_arithmetic"]) {
     await page.goto(`/notebooks/${name}.html`);
     const pdf = page.locator(`a[href$="${name}.pdf"]`).first();
     await expect(pdf).toHaveCount(1);
@@ -78,7 +83,7 @@ test("a hover hint becomes a footnote that pops up on hover", async ({ page }) =
 });
 
 test("lesson pages show their figures, not a matplotlib warning", async ({ page }) => {
-  for (const name of ["00_vectors_and_inner_product", "02_span_everywhere_the_rover_can_reach"]) {
+  for (const name of ["00_vectors_and_inner_product", "02_span_everywhere_the_rover_can_reach", "05_matrix_arithmetic"]) {
     await page.goto(`/notebooks/${name}.html`);
     expect(await page.locator(".cell-output-display img").count()).toBeGreaterThan(0);
     await expect(page.locator("body")).not.toContainText("non-interactive");
@@ -88,10 +93,12 @@ test("lesson pages show their figures, not a matplotlib warning", async ({ page 
 test("the teacher site holds the guides, with the answer key checked", () => {
   const teacher = resolve(import.meta.dirname, "../../_site-teacher");
   const files = htmlFiles(teacher).map((f) => f.slice(teacher.length));
-  expect(files).toContain("/notebooks/00_teacher_guide.html");
-  expect(files.some((f) => /00_vectors_and_inner_product/.test(f))).toBe(false);
-  const guide = readFileSync(join(teacher, "notebooks/00_teacher_guide.html"), "utf-8");
-  expect(guide).toMatch(/All \d+ checks passed\./);
+  expect(files.some((f) => /00_vectors_and_inner_product|05_matrix_arithmetic/.test(f))).toBe(false);
+  for (const name of ["00_teacher_guide", "05_teacher_guide"]) {
+    expect(files).toContain(`/notebooks/${name}.html`);
+    const guide = readFileSync(join(teacher, `notebooks/${name}.html`), "utf-8");
+    expect(guide).toMatch(/All \d+ checks passed\./);
+  }
 });
 
 test("plot_tool's pictures turn with the mouse, and plotly.js is on each page once", async ({ page }) => {
