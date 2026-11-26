@@ -126,6 +126,13 @@ convention, add it here in the same commit.
   In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
   The same goes for code comments that name slots: `# [x, y, z] in studs. y is up.`, `# [red, green, blue]`
   (not for a comment that describes one move, such as `# 3 steps east, 4 steps north`).
+- **Row $i$ and column $j$ of a matrix** (decided 2026-11-26): in math, $M_{i\cdot}$ is
+  row $i$ and $M_{\cdot j}$ is column $j$ of $M$, with a centered dot in the place that
+  runs over everything ("every column", "every row"); in code, `M[i - 1, :]` and
+  `M[:, j - 1]`, with a colon. The centered dot here is a placeholder in a subscript,
+  never multiplication: it is the one allowed use of `\cdot` outside the exception
+  below, and `check-latex` must accept exactly this shape (`_{i\cdot}`, `_{\cdot j}`)
+  and nothing else. Don't show MATLAB's `A(:, j)`; Python's form covers it.
 - One exception, on purpose: Part 0.4's note "Another name, and other symbols"
   shows $\mathbf{u} \cdot \mathbf{v}$ and $3 \times 4$ to say what other books do.
   Its cell starts with `<!-- check-latex: product signs shown on purpose -->`,
@@ -174,8 +181,11 @@ convention, add it here in the same commit.
   course follows, and says how mathematicians and programmers write and use it.
   The introducing section then gives drawings, formulas and more words so the idea
   sinks in. After that section the name is a known word, used in the conventional
-  way, which keeps the mathematics clear. Kid words may stay as bridges, never
-  instead of the name.
+  way, which keeps the mathematics clear. Kid words and picture words are free in
+  problem setups, stories and titles; when the lesson talks math (reasoning,
+  rules, solutions) it uses the math words. Moving from everyday or impressionistic
+  words to a mathematical model is often the hard part, so lessons keep both and
+  show the move from one to the other.
 - Counting: see "Counting from 0, counting from 1" below. It matters.
 - Lambdas: Module 1, Part 1.1 writes rules as $\lambda x.\, 2x$ and in Python as
   `double = lambda x: 2 * x`, next to the `def` version. Naming a lambda is on purpose
@@ -267,8 +277,9 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   uniqueness.
 - **Silent exercises** (user, 2026-11-26). An exercise may foreshadow an idea that a
   later lesson names (a decomposition, rows that depend on each other, a special
-  matrix): it shows the thing and says nothing about it, no name and no hint of what
-  is coming ("silent about the decomposition to come"). Exercises are the only place
+  matrix): it shows the idea and may ask the kid to derive, compute or discover
+  things about it; it does everything but name it or formally define it ("silent
+  about the decomposition to come"). Exercises are the only place
   where the course stays silent on purpose; everywhere else it names things
   (Words, "Official names, then plain use"). The teacher guide marks each silent
   exercise and says what it foreshadows.

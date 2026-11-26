@@ -136,7 +136,8 @@ when it has been explained once. It is done when kids do it without thinking.
   (with answers) that makes as many as needed.
 - **Silent exercises foreshadow.** Exercises can show what a later layer will
   name (the three matrices that multiply to a planned-looking one; rows that are
-  sums of other rows) without a word about it. They are the only silent places in
+  sums of other rows), and ask kids to derive, compute or discover things about
+  it, without naming it or defining it formally. They are the only silent places in
   the course (`AGENTS.md`, "Doing"); the teacher guide says what each foreshadows.
 - **Before the next layer.** A unit that builds on a skill makes sure an earlier
   unit gave this practice, and adds it if not, before the new idea arrives.

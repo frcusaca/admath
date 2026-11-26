@@ -203,7 +203,7 @@ Each is one question; the ids say where the details are.
     - (7) "turn" means "stays on the line": say "rows that stay on their line" (and "rows that come back unchanged" for $\mathbf{v}M = \mathbf{v}$).
     - (8) official names: now an AGENTS.md rule, "Official names, then plain use"; the phrase is "distributes **over** matrix addition" ("distributes into" is for parentheses).
     - (10) no Part 5.10; instead several **silent exercises** with rows that depend on each other (a row that is the sum or a multiple of others), unnamed. "Silent exercises" is now an AGENTS.md rule and a COURSE_DESIGN.md bullet; the teacher guide marks each one and says what it foreshadows (also Part 5.7's three-matrix product).
-    - (3) introduce $M_{i,}$ and $M_{,j}$ for row $i$ and column $j$ of $M$; NumPy's `M[i - 1, :]` and `M[:, j - 1]` reinforce it ("look, this is useful, they even programmed it"); a highlighted-matrix picture for it, even if redundant. Watermarks still spell out "row i", "column j". Open: whether $M_{i,}$ / $M_{,j}$ replace $\mathbf{r}_i$ / $\mathbf{c}_j$ in the product rule, and which other notations to mention (a centered dot $M_{\cdot j}$, common in older books and statistics; a colon $M_{:,j}$, from MATLAB and NumPy).
+    - (3) introduce $M_{i,}$ and $M_{,j}$ for row $i$ and column $j$ of $M$; NumPy's `M[i - 1, :]` and `M[:, j - 1]` reinforce it ("look, this is useful, they even programmed it"); a highlighted-matrix picture for it, even if redundant. Watermarks still spell out "row i", "column j". Then decided (user, 2026-11-26): the notation is the **centered dot in LaTeX**, $M_{i\cdot}$ and $M_{\cdot j}$, and the **colon in code**, `M[i - 1, :]`, `M[:, j - 1]` ("ultra clear"; Golub and Van Loan's colon is a computer book's keyboard habit); don't show MATLAB's `A(:, j)`. AGENTS.md Symbols has the rule; when building, teach `check-latex` to accept exactly `_{i\cdot}` / `_{\cdot j}` (with a test) and keep failing on any other `\cdot`. Proposed, not yet confirmed: keep $\mathbf{r}_i = A_{i\cdot}$ and $\mathbf{c}_j = B_{\cdot j}$ as short names, state the product rule once as $\langle A_{i\cdot}, B_{\cdot j} \rangle$, then use $\langle \mathbf{r}_i, \mathbf{c}_j \rangle$.
   - Also: the full `make check` passed on jia after Module 5 was merged (2026-11-25, 7 min).
 
 - [ ] (184) The road after Module 4 (user, 2026-11-25: "We shall continue these efforts to guide them into later sections... inner product, matrix multiplication, special matrix, then factoring. (somewhere along the way clarify column/row-space and null spaces...)"). Each layer is practised to fluency before the next one stands on it (COURSE_DESIGN.md, "Important skills are established patiently"). A draft order, to discuss:
@@ -799,6 +799,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (186): row and column notation; kid words in setups, math words in reasoning
+*2026-11-26 06:50* updated
+
+User: $M_{i\cdot}$, $M_{\cdot j}$ in LaTeX and `M[:, j]` in code (no MATLAB form); kid words free in setups and titles, math words when reasoning, showing the move between them; silent exercises may ask kids to derive, compute and discover, everything but name or define. AGENTS.md and COURSE_DESIGN.md updated.
 
 ## (186): decisions on the Module 5 review; official names and silent exercises become rules
 *2026-11-26 06:45* updated
