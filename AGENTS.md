@@ -157,7 +157,7 @@ convention, add it here in the same commit.
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
 | move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
 | robot move: known move, supply move, exploration move; kit | a vector a robot rides, for any minutes, forward or back, so it can take the robot anywhere along its line through the base. Always with a word in front, never a bare "move" and never "mode" (user, 2026-11-24), because *to move* is also the verb: the rover of Modules 1 and 2 has **known moves** $\mathbf{a}$, $\mathbf{b}$; in Module 3 the supply robot has **supply moves** $\mathbf{s}_1, \mathbf{s}_2$ and each explorer one **exploration move** $\mathbf{e}$; "robot move" is the general name (defined in Module 3, Part 3.0, informally, with examples). A robot's moves are its **tool kit** (Module 3, Parts 3.0 to 3.5: mix and match the tools), which Part 3.5 renames its **move kit** (user, 2026-11-24), so Module 4's "Kit of Moves" is obvious | Module 1, Part 1.0 (known move); Module 3, Part 3.0 (robot move, supply move, exploration move, kit) |
-| prodigy, genius, math user (math minor), math major | the four grades of exercises and exercise sets, **easiest to hardest** in that order (user, 2026-11-25); "math minor" is another name for "math user". Named after people in math's history: a **prodigy** understands early (the easiest problems, quick once the idea is seen); a **genius** thinks for a long time (problems that need sustained attention and knowledge); a **math user** applies math, modelling situations with the tools learned, also in other subjects such as statistics; a **math major** specialises and advances the field (the hardest problems). How they map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End is not decided yet (scratch (185)) | not yet in a lesson |
+| prodigy, genius, math user (math minor), math major | the four grades of exercises and exercise sets, **easiest to hardest** in that order (user, 2026-11-25); "math minor" is another name for "math user". Named after people in math's history: a **prodigy** understands early (the easiest problems, quick once the idea is seen); a **genius** brings depth and determination (problems that need sustained attention and knowledge); a **math user** has systematic mastery of the tools and applies them, modelling situations, also in other subjects such as statistics; a **math major** specialises, advances the field, and needs creativity (the hardest problems). How they map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End is not decided yet (scratch (185)) | not yet in a lesson |
 | heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the unit vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 8 calls it `go`) | Part 0.1, Part 0.3 |
 | parallel | two vectors that lie along one line through the base: one is a number times the other, $[4, 2] = 2[2, 1]$ | Module 3, Part 3.3 |
 | linearly dependent, linearly independent | a vector in the span of some others is linearly dependent on them; a list of vectors is dependent when one of them lies in the span of the others, and independent when none does. In Module 3's story an explorer **depends on** the supply robot when the supply robot can reach its whole line, and is **independent** otherwise; "linearly" joins in "The names for this" | Module 3, Part 3.0 (story), "The names for this" |
@@ -168,6 +168,14 @@ convention, add it here in the same commit.
 
 - A new word is **bold** where it is defined, and explained right there, in
   plain words. Hyphenated words get one sentence on what kind of word they are.
+- **Official names, then plain use** (user, 2026-11-26). When a lesson introduces a
+  concept or an operation, it uses the official name ("matrix multiplication
+  distributes over matrix addition", not only a kid word), sets the convention the
+  course follows, and says how mathematicians and programmers write and use it.
+  The introducing section then gives drawings, formulas and more words so the idea
+  sinks in. After that section the name is a known word, used in the conventional
+  way, which keeps the mathematics clear. Kid words may stay as bridges, never
+  instead of the name.
 - Counting: see "Counting from 0, counting from 1" below. It matters.
 - Lambdas: Module 1, Part 1.1 writes rules as $\lambda x.\, 2x$ and in Python as
   `double = lambda x: 2 * x`, next to the `def` version. Naming a lambda is on purpose
@@ -257,6 +265,13 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   "Check yourself" questions use the same ids, numbered with the part they check, in
   one sequence per part. `check-your-turn` enforces label, first line, order and
   uniqueness.
+- **Silent exercises** (user, 2026-11-26). An exercise may foreshadow an idea that a
+  later lesson names (a decomposition, rows that depend on each other, a special
+  matrix): it shows the thing and says nothing about it, no name and no hint of what
+  is coming ("silent about the decomposition to come"). Exercises are the only place
+  where the course stays silent on purpose; everywhere else it names things
+  (Words, "Official names, then plain use"). The teacher guide marks each silent
+  exercise and says what it foreshadows.
 - No promises a kid has to hold in their head: not "you will see that in a moment",
   "Part 0.2 tells you why", "later" or "next time". Show it right there, or leave it out.
 - `check-active` reports reading runs longer than 3 paragraphs in Modules 0 to 2
