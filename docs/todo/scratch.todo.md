@@ -28,6 +28,17 @@ How this list is organised:
 
 Written 2026-11-24 from a check of every open item against `notebooks/`, `python/`, `tools/`, AGENTS.md and `git log`. The packages go in this order; packages that touch different notebooks can run side by side, each in its own worktree (they meet only in AGENTS.md's Words table, so merge those rows by hand). A package starts once the decisions it names are made; a part of it that needs none can start at once.
 
+### Pass of 2026-11-26: the convention sweep, in chunks
+
+Since the plan was written the user settled: (161) rows first, columns as a second reading (decision 0); (174) plain capitals and $\mathbf{v}A$ (decision 1, as built); (178) "nontrivial" also for a supply move that is not the zero vector (decision 8); (184) the order after Module 4 (decision 25, its null-space naming still open); Module 5's review (186); and four conventions that every module must now follow (AGENTS.md): **official names, then plain use** (kid words in setups and titles, math words in reasoning and solutions, showing the move between them); **silent exercises** (foreshadow by showing, computing, discovering; never naming; the teacher guide marks them); **row and column notation** $M_{i\cdot}$, $M_{\cdot j}$ (Module 5 on); **robot moves** (known, supply, exploration; never "mode"). The sweep runs as one subagent per notebook, each in its own worktree, each owning its files, each working part by part with a commit per part (the chunks), each leaving the scratch list to the main session and putting AGENTS.md Words rows in a separate commit:
+
+- **S0. Module 0** (`00_…`, teacher guide 00): official-names pass part by part (0.0 to 0.6, Deep End), the vocabulary audit's Module 0 items that the rule settles (origin, scalar multiple, norm, row and column vector, commutative / associative / distributive / parallelogram / negative where the idea appears), silent exercises marked in the guide, and (182)'s review leftovers (M 0.5.10 states the square-root rule it uses). Not: (163), (162), (168), which wait for decisions.
+- **S1. Module 1** (`01_…`): official names part by part ((164), (176) "your moves", (165) coefficients), (110) its long reading runs, silent exercises listed for a future guide. Not: (169), (145) warm-ups.
+- **S2. Module 2** (`02_…`, `tools/check_active.py` if Module 2 joins `STRICT_PRINTS`): official names ((164) scalar multiple, "vector", (165) plane), (122) active bits and labeled prints. Not: (176) "flat sheet", (154), (169).
+- **S3. Module 3** (`03_…`, vecdraw and plot_tool comments): package 0's fixes ((177) "mode" in comments, (178) parts 0 to 2 with the nontrivial-vector Words row), official names. Not: (172), (179), (169).
+- **S4. Module 4** (`04_…`): (173) the opening from Module 3, Parts 3.4 and 3.5 (exactly one way, the address; a third supply move only adds ways), **basis** and **standard basis** named there, "kit of moves" read as the move kit, (164) coordinates and the "(1,0)" labels, official names. Keeps the rover and its known moves (decision 4's story question stays open; flagged). Not: (162), (169), (176) "flat sheet" / "home".
+- **S5. Module 5** (`05_…`, teacher guide 05, `tools/stage_site.py`, `tools/check_latex.mjs` and tests, vecdraw's `draw_matrix` / `draw_product`): all of (186), the "Remember..." box (a Style rule in AGENTS.md, the site and PDF version by `stage_site.py`), `check-latex` accepting exactly `_{i\cdot}` / `_{\cdot j}`, silent exercises with dependent rows, the guide marking every silent exercise.
+
 ### Work packages
 
 0. **Small fixes, no decision needed.** (177) "mode" in vecdraw's and plot_tool's comments and docstrings; (178) parts (0) and (1), Module 3's misplaced Check yourself question and its stale cell ids. Changes `python/src/vecdraw/__init__.py` (a comment only), `python/tests/test_drawing.py`, `python/src/plot_tool/module1/part5.py`, `python/src/plot_tool/module3/part6.py`, `notebooks/03_getting_back_home_dependence.ipynb` (cells `check-3-4-1-text`, `check-3-4-1`, `check-3-5-1-text`, `check-3-5-1`). Depends on nothing. Inline. Size S.
@@ -799,6 +810,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Plan pass: the convention sweep in six chunks, S0 to S5
+*2026-11-26 07:00* planned
+
+User: pass through the scratch list, break the convention updates into smaller chunks, and start subagents. Decisions 0, 1, 8 and 25 (order) are now made; S0 to S5 (one per notebook, part by part) run in worktrees; decisions still open are left out of each and flagged.
 
 ## (186): row and column notation; kid words in setups, math words in reasoning
 *2026-11-26 06:50* updated
