@@ -34,7 +34,7 @@ from sync_setup import NAV_IDS, chapter_neighbours, nav_html
 STAGE = ROOT / ".build" / "site"
 
 # Everything the Quarto project needs, relative to the repo root.
-FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "course.toml"]
+FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "course.toml", "site.css"]
 GLOBS = ["*.qmd"]
 TREES = {"tools": ["tests", "__pycache__"]}
 RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
@@ -95,9 +95,34 @@ def remember_to_callouts(source):
     "Remember...", and its body is the box's words after that label.
     """
     def swap(m):
-        return '\n\n::: {.callout-important title="Remember..."}\n' + m.group(1) + "\n:::\n\n"
+        return '\n\n::: {.callout-important .remember title="Remember..."}\n' + m.group(1) + "\n:::\n\n"
 
     body = REMEMBER.sub(swap, source)
+    if body == source:
+        return source
+    return body.strip("\n") + "\n"
+
+
+# Big math in a notebook (AGENTS.md, Style, "Big math"):
+#   <div class="big-math" style="font-size: 300%; text-align: center">
+#
+#   $M_{2\cdot} \qquad M_{\cdot 3}$
+#
+#   </div>
+BIG_MATH = re.compile(r'\n*<div class="big-math"[^>]*>\s*(.*?)\s*</div>\n*', re.S)
+
+
+def big_math_to_divs(source):
+    """Turn big-math boxes into Quarto divs with the class big-math (site.css makes them large).
+
+    Jupyter and Colab show the styled <div>; on the site, math inside raw HTML
+    would not be typeset, so the box becomes a fenced div. The PDF shows the math
+    at its normal size (LaTeX's size commands are not allowed inside math).
+    """
+    def swap(m):
+        return "\n\n::: {.big-math}\n" + m.group(1) + "\n:::\n\n"
+
+    body = BIG_MATH.sub(swap, source)
     if body == source:
         return source
     return body.strip("\n") + "\n"
@@ -118,7 +143,7 @@ def rewrite_for_site(staged):
     seen = {}                                   # note -> its footnote number on this page
     for n, cell in enumerate(nb["cells"]):
         if cell["cell_type"] == "markdown":
-            set_text(cell, hints_to_footnotes(remember_to_callouts(text(cell)), f"hint{n}", seen))
+            set_text(cell, hints_to_footnotes(big_math_to_divs(remember_to_callouts(text(cell))), f"hint{n}", seen))
     save(staged, nb)
 
 

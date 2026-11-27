@@ -371,6 +371,17 @@ class TestHintsToFootnotes:
         assert "\\footnotemark[1]" in again                          # the PDF: the same mark
 
 
+class TestBigMath:
+    def test_a_big_math_box_becomes_a_fenced_div(self):
+        sys.path.insert(0, str(TOOLS))
+        from stage_site import big_math_to_divs
+
+        box = '<div class="big-math" style="font-size: 300%; text-align: center">\n\n$M_{2\\cdot}$\n\n</div>'
+        out = big_math_to_divs("Look.\n\n" + box + "\n\nSee?")
+        assert "::: {.big-math}\n$M_{2\\cdot}$\n:::" in out and "<div" not in out
+        assert big_math_to_divs("plain") == "plain"
+
+
 class TestRememberToCallouts:
     BOX = ('<div class="remember" style="background-color: #FF69B4; color: #3B3B00">\n\n'
            "**Remember...** In math $m_{1,1}$, in Python `M[0, 0]`.\n\n</div>")
@@ -380,7 +391,7 @@ class TestRememberToCallouts:
         from stage_site import remember_to_callouts
 
         out = remember_to_callouts("Before.\n\n" + self.BOX + "\n\nAfter.")
-        assert '::: {.callout-important title="Remember..."}\nIn math $m_{1,1}$, in Python `M[0, 0]`.\n:::' in out
+        assert '::: {.callout-important .remember title="Remember..."}\nIn math $m_{1,1}$, in Python `M[0, 0]`.\n:::' in out
         assert "<div" not in out and "</div>" not in out and "**Remember...**" not in out
         assert out.startswith("Before.\n\n::: ") and out.endswith(":::\n\nAfter.\n")
         assert remember_to_callouts("no box here") == "no box here"
@@ -395,7 +406,7 @@ class TestRememberToCallouts:
         result = run(course, "stage_site.py", "--notebook", str(source), "--into", str(tmp_path / "out"))
         assert result.returncode == 0, result.stderr
         staged = json.loads((tmp_path / "out" / "01_y.ipynb").read_text())
-        assert "".join(staged["cells"][2]["source"]).startswith('::: {.callout-important title="Remember..."}')
+        assert "".join(staged["cells"][2]["source"]).startswith('::: {.callout-important .remember title="Remember..."}')
         assert "".join(json.loads(source.read_text())["cells"][2]["source"]) == self.BOX   # source untouched
 
 

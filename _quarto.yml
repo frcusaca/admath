@@ -34,6 +34,7 @@ format:
     theme:
       light: cosmo
       dark: darkly
+    css: site.css                # "Remember..." boxes in hot pink, big math (AGENTS.md, Style)
     html-math-method: katex      # the same engine tools/check_latex.mjs checks with
     # Quarto rewrites raw HTML <table> markup, even inside the <script> that
     # explore_angles embeds, which breaks the explorer. Markdown tables are unaffected.

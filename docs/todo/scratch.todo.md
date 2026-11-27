@@ -254,7 +254,7 @@ Each is one question; the ids say where the details are.
   - **More, 2026-11-27 (user):**
     - `np.matmul` then `@`: "Let's introduce np.matmul but then also teach the '@' symbol, and use @ symbol. it is easier to read." So item 3's demo builds the product from inner products, shows it equals `np.matmul(A, B)`, then says `A @ B` is the same thing written shorter, and the module uses `@` from then on (replaces "skip @ for now").
     - Two examples the user made up and tried with a kid, to add as exercises (silent ones: compute, notice, never name): $\begin{bmatrix} 1 & -2 \\ -1 & 2 \end{bmatrix}$ times a compatible matrix: the second row is the negative of the first, so the second row of the product is the negative of the first ("he was quite pleased of the time savings"); and a **selection matrix** with rows like $\begin{bmatrix} 1 & 0 & 0 & 0 & 1 & 0 \end{bmatrix}$: a big inner product becomes picking out a few entries and adding them ("second, third entry calculation got really fast"). Both fit Part 5.6 or 5.7's gallery, or the silent dependent-row exercises of item 10.
-  - **The centered dot, shown big** (user, 2026-11-27): where Part 5.1 introduces $M_{i\cdot}$ and $M_{\cdot j}$, also show the two expressions large: two pictures of significant size, or the LaTeX at about 3 times the font size in a centered block ($\Huge$ or `\scaleto`-free: KaTeX supports `\Huge`; check it renders on the site and in the PDF), so kids see that the dot sits in the vertical middle of the line, not on the baseline like a full stop.
+  - [x] Done 2026-11-27: **The centered dot, shown big** (user, 2026-11-27): where Part 5.1 introduces $M_{i\cdot}$ and $M_{\cdot j}$, also show the two expressions large: two pictures of significant size, or the LaTeX at about 3 times the font size in a centered block ($\Huge$ or `\scaleto`-free: KaTeX supports `\Huge`; check it renders on the site and in the PDF), so kids see that the dot sits in the vertical middle of the line, not on the baseline like a full stop.
   - Also: the full `make check` passed on jia after Module 5 was merged (2026-11-25, 7 min).
 
 - [ ] (184) The road after Module 4 (user, 2026-11-25: "We shall continue these efforts to guide them into later sections... inner product, matrix multiplication, special matrix, then factoring. (somewhere along the way clarify column/row-space and null spaces...)"). Each layer is practised to fluency before the next one stands on it (COURSE_DESIGN.md, "Important skills are established patiently"). A draft order, to discuss:
@@ -851,6 +851,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (186): the centered dot shown big; "Remember..." boxes pink on the site
+*2026-11-27 11:15* done
+
+Part 5.1 shows $M_{2\cdot}$ and $M_{\cdot 3}$ at 3 times the size in a centered block (a `big-math` box; the site via `site.css`, the PDF at normal size); the site's "Remember..." callouts are hot pink with dark olive text (`site.css`). Full make check passed after merging S0 to S5 and the Stand up / Talk about it / plane sweep.
 
 ## Decisions: real numbers later, R^2, Stand up only early, no "Talk about it", "flat sheet, or a plane"
 *2026-11-27 10:40* decided

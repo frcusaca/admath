@@ -396,6 +396,23 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
 - Accessibility (Section 508, WCAG) is a big open TO-DO; see the README. Don't
   call the course accessible or 508 compliant. New work should not make it harder.
 
+### Big math
+
+To show a formula large, so kids can see a detail (the centered dot of $M_{2\cdot}$
+sits halfway up the small 2), put it alone in a centered box:
+
+```html
+<div class="big-math" style="font-size: 300%; text-align: center">
+
+$M_{2\cdot} \qquad M_{\cdot 3}$
+
+</div>
+```
+
+Jupyter and Colab show the styled `<div>`; `stage_site.py` turns it into a Quarto div
+with the class `big-math`, which `site.css` makes large on the site. The PDF shows the
+formula at its normal size (LaTeX's size commands are not allowed inside math).
+
 ### Hover hints
 
 A hint is extra help, never the only place something is said: touch screens
@@ -494,6 +511,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `requirements-dev.txt` | `requirements.txt` plus test and notebook tools (installed by `make setup`). |
 | `.nvmrc` | Recommended Node version (26). |
 | `.gitignore` | Curated; tested by `tools/check_gitignore.py`. No end-of-line comments. |
+| `site.css` | The site's styles for lesson boxes: "Remember..." callouts in hot pink and big math (`.big-math`); `stage_site.py` gives the notebooks' styled `<div>`s these classes. |
 | `README.md` | For anyone opening the repo: what it is, quick start, requirements, licenses. |
 | `maintainer.readme.md` | The human maintainer's manual: add, change, build, deploy, troubleshoot. |
 | `SECURITY.md` | Security record: every finding (SEC-NNN) and how we monitor. |

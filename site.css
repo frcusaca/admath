@@ -1,0 +1,25 @@
+/* Copyright © 2026-present CAehi.us */
+/* SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 */
+/* Site styles for lesson boxes (AGENTS.md, Style). tools/stage_site.py turns the
+   notebooks' styled <div>s into Quarto divs with these classes. */
+
+/* "Remember..." boxes: dark olive on hot pink, as in the notebooks (user, 2026-11-26).
+   Contrast 4.38, a little under WCAG's 4.5 for small text (AGENTS.md says so). */
+.callout.remember {
+  background-color: #FF69B4 !important;
+  color: #3B3B00 !important;
+  border-color: #3B3B00 !important;
+}
+.callout.remember .callout-header,
+.callout.remember .callout-title-container {
+  background-color: #FF69B4 !important;
+  color: #3B3B00 !important;
+}
+
+/* Big math: a centered block about 3 times the normal size, so kids can see
+   details such as the centered dot in M_{2.} sitting halfway up the letters. */
+.big-math {
+  font-size: 300%;
+  text-align: center;
+  margin: 0.5em 0;
+}
