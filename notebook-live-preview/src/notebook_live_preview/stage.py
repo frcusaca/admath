@@ -17,7 +17,7 @@ import sys
 import time
 from pathlib import Path
 
-from .changes import KINDS, empty_snapshot, staged_path
+from .changes import SNAPSHOT_KEYS, empty_snapshot, listing_mark, staged_path
 
 EXECUTE_SCRIPT = Path(__file__).with_name("execute.py")
 NOTE_ID = "live-preview-note"
@@ -100,7 +100,7 @@ class Stage:
         work.mkdir(parents=True, exist_ok=True)
         stage.mkdir(parents=True, exist_ok=True)
         state = read_notebook(self.state_file) or {}   # (any JSON file reads the same way)
-        if state.get("fingerprint") == self.config.fingerprint() and set(state.get("snapshot", {})) == set(KINDS):
+        if state.get("fingerprint") == self.config.fingerprint() and set(state.get("snapshot", {})) == set(SNAPSHOT_KEYS):
             self.built = state["snapshot"]
         else:
             self.clear()
@@ -158,6 +158,27 @@ class Stage:
         self.built["notebooks"].pop(rel, None)
         self.log(f"removed  {rel}")
 
+    def refresh(self, rel, why, mark):
+        """Stage a page again, with `mark` (changes.listing_mark) as its last line.
+
+        For a page whose own source did not change but whose content is made
+        from the stage, such as a table of the notebooks. A touch is not
+        enough: `quarto preview` renders a page again only if its content
+        differs from what it rendered last (design.md, experiment F).
+        """
+        source = self.config.root / rel
+        try:
+            data = source.read_bytes()
+        except FileNotFoundError:
+            return                      # removed meanwhile; the next scan removes it
+        if data and not data.endswith(b"\n"):
+            data += b"\n"
+        prepared = self.scratch() / Path(rel).name
+        prepared.write_bytes(data + mark.encode() + b"\n")
+        shutil.copymode(source, prepared)
+        self.install(rel, prepared)
+        self.log(f"refreshed {rel}  ({why})")
+
     def placeholder(self, rel):
         """Stage the unexecuted source with a note, if nothing is staged for it yet.
 
@@ -198,8 +219,9 @@ class Stage:
     def apply(self, actions, snapshot, finished=True):
         """Carry out the actions; record the snapshot they came from.
 
-        The `rerun_all` files are recorded only when `finished`: a plan that
-        stops halfway (Ctrl-C) re-executes every notebook on the next start.
+        The `rerun_all` files and the titles are recorded only when `finished`:
+        a plan that stops halfway (Ctrl-C) re-executes every notebook, or
+        refreshes the listing pages and the neighbours, on the next start.
         """
         for action in actions:
             if action.do == "copy":
@@ -209,9 +231,12 @@ class Stage:
             elif action.do == "execute":
                 self.log(f"execute  {action.path}  ({action.why})")
                 self.execute(action.path, snapshot["notebooks"][action.path])
+            elif action.do == "refresh":
+                self.refresh(action.path, action.why, listing_mark(snapshot["titles"]))
             self.save()
         if finished:
             self.built["rerun_all"] = dict(snapshot["rerun_all"])
+            self.built["titles"] = dict(snapshot["titles"])
             self.save()
 
 

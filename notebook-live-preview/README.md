@@ -45,6 +45,8 @@ live-preview: starting preview in .../.build/preview
 live-preview: execute  notebooks/01_rover.ipynb  (changed)
 live-preview: executed notebooks/01_rover.ipynb  (4.4 s)
 live-preview: FAILED   notebooks/03_home.ipynb  (exit code 1, 2.5 s); staged with a note
+live-preview: execute  notebooks/04_basis.ipynb  (next to notebooks/05_matrix.ipynb)
+live-preview: refreshed index.qmd  (new notebooks/05_matrix.ipynb)
 ```
 
 A failed notebook is staged with a note under its title, showing the end of
@@ -62,6 +64,8 @@ Paths and globs are relative to `root`; `root` is relative to the file.
 | `skip` | globs never watched | `[]` |
 | `copy` | globs of files staged as they are (pages, `_quarto.yml`, ...) | `[]` |
 | `rerun_all` | globs whose change re-executes every notebook (a library they import) | `[]` |
+| `listing_pages` | globs of copied pages that list the notebooks (a table of contents built when the page renders): refreshed (staged again after the executions, with a comment line `<!-- notebook-live-preview: listing ... -->` at the end, so a Markdown-like page only) when a notebook is added, removed or renamed, or its title (the first line of its first markdown cell) changes | `[]` |
+| `restage_neighbours` | `true`: on such a change, also re-execute each notebook whose previous or next notebook (in path order), or that one's title, changed, for "previous / next" links the executor writes | `false` |
 | `execute` | the command that executes one notebook: placeholders `{python}`, `{source}`, `{out_dir}`, `{name}`, `{root}`, `{stage}`; it must write `{out_dir}/{name}` and exit 0 | the built-in executor |
 | `kernel_unset`, `kernel_set` | environment for the built-in executor's kernel | `[]`, `{}` |
 | `require` | `{ "path" = "hint" }`: files that must exist before staging | `{}` |

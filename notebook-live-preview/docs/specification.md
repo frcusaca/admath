@@ -63,10 +63,27 @@ is allowed. Each requirement says where it is met: a module, a test, or
 - **R-PLAN-2** A `rerun_all` change (added, removed or changed) executes every
   notebook once, even if several things changed. (v1)
 - **R-PLAN-3** Quick actions (copies, removals) come before executions;
-  executions run one at a time in path order. (v1)
+  executions run one at a time in path order; refreshes (R-PLAN-5) come last. (v1)
 - **R-PLAN-4** The stage remembers what it was built from (`state.json`), so
   a restart only redoes what changed meanwhile. A changed configuration
-  starts the stage over, keeping Quarto's cache `.quarto/`. (v1)
+  starts the stage over, keeping Quarto's cache `.quarto/`. The listing is
+  recorded only when a plan finishes, so an interrupted one refreshes the
+  listing pages and neighbours on the next start. (v1;
+  `test_an_interrupted_listing_change_is_redone_on_the_next_start`)
+- **R-PLAN-5** The *listing* is which notebooks there are, in path order,
+  and their titles (the first non-blank line of each one's first markdown
+  cell). When it changes (a notebook added, removed or renamed, or a title
+  changed), the configured `listing_pages` are staged again after the plan's
+  executions, with an HTML comment naming the listing as their last line, so
+  that their content changes and a page that lists the notebooks when it
+  renders shows the new list (a touch is not enough: `design.md`, experiment F). Added 2026-11-27: the course's index page kept
+  showing Modules 0 to 4 after Module 5 appeared. (`changes.plan`,
+  `test_an_added_notebook_refreshes_the_listing_and_its_neighbour`,
+  `test_a_new_notebook_while_watching_refreshes_the_listing_page`)
+- **R-PLAN-6** With `restage_neighbours`, the same change also re-executes
+  each notebook whose previous or next notebook, or that one's title, is not
+  what it was, since its previous / next links name them. (`changes.stale_neighbours`,
+  `test_stale_neighbours`)
 
 ## 5. Executing
 
@@ -99,8 +116,9 @@ is allowed. Each requirement says where it is met: a module, a test, or
   configured and command-line arguments, in its own process group. (v1)
 - **R-PREV-2** It relies on `quarto preview` to re-render a replaced file
   and reload the browser (`design.md`, experiment C). (v1)
-- **R-PREV-3** Files staged before the preview starts watching are touched
-  again once it does, since Quarto misses them (`design.md`, experiment E). (v1)
+- **R-PREV-3** Files staged or refreshed before the preview starts watching
+  are touched again once it does, since Quarto misses them (`design.md`,
+  experiment E). (v1)
 - **R-PREV-4** Ctrl-C, SIGTERM and SIGHUP stop the tool and the preview
   server; if the preview exits, the tool exits with its code. (v1)
 

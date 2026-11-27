@@ -10,7 +10,9 @@ The loop, once a second (`poll`):
 2. if the scan differs from the last one, wait one more poll (an editor or
    an agent may still be writing);
 3. otherwise compare it with what the stage was built from, and carry out
-   the plan: copy files, execute changed notebooks, remove deleted ones.
+   the plan: copy files, execute changed notebooks, remove deleted ones, and
+   when the list of notebooks or a title changed, refresh the pages that list
+   them (`listing_pages`) and re-execute the neighbours (`restage_neighbours`).
 Quarto's preview notices each replaced file, re-renders it and reloads the
 browser (design.md, experiment C). It does not notice files replaced while
 its first render runs, before it starts watching (design.md, experiment E):
@@ -84,6 +86,10 @@ def start_preview(config, extra):
     return process, ready
 
 
+def plan_for(config, stage, snapshot):
+    return plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+
+
 def touch_missed(stage, ready, started):
     """Once quarto watches, touch what was staged before, so it renders those again."""
     if stage.recent is None:
@@ -151,7 +157,7 @@ def main(argv=None):
     stage.open()
     scanner = Scanner(config)
     snapshot = scanner.scan()
-    actions = plan(stage.built, snapshot)
+    actions = plan_for(config, stage, snapshot)
     log(f"stage {config.stage}: {summary(actions)}")
 
     if args.once:
@@ -163,11 +169,13 @@ def main(argv=None):
     try:
         # Start the preview at once: quick actions first, and the source with a
         # "still being executed" note for each notebook that has no staged copy yet.
-        quick = [a for a in actions if a.do != "execute"]
-        slow = [a for a in actions if a.do == "execute"]
+        # Refreshes come after the executions: the pages they render read the stage.
+        quick = [a for a in actions if a.do in ("copy", "remove")]
+        slow = [a for a in actions if a.do not in ("copy", "remove")]
         stage.apply(quick, snapshot, finished=not slow)
         for action in slow:
-            stage.placeholder(action.path)
+            if action.do == "execute":
+                stage.placeholder(action.path)
         stage.recent = []                # what quarto may miss while it starts
         process, ready = start_preview(config, args.extra)
         started = time.time()
@@ -182,7 +190,7 @@ def main(argv=None):
             if current != previous:
                 previous = current      # still changing? look again next time
                 continue
-            actions = plan(stage.built, current)
+            actions = plan_for(config, stage, current)
             if actions:
                 log(summary(actions))
                 stage.apply(actions, current)

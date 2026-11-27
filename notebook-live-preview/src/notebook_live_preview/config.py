@@ -10,6 +10,11 @@ watched files (globs relative to the root):
     rerun_all   not staged; a change re-executes every notebook (a library
                 the notebooks import, for example)
 
+Two keys deal with the *listing* (which notebooks there are, and their
+titles): `listing_pages`, copied pages that list the notebooks and are
+refreshed when it changes, and `restage_neighbours`, which re-executes the
+notebooks next to a change (for previous / next links).
+
 A `[variant.NAME]` table overrides top-level keys when `--variant NAME` is
 given (for example a second Quarto profile with its own stage folder).
 See ../../README.md for every key.
@@ -33,6 +38,8 @@ KEYS = {
     "copy": (list, []),
     "rerun_all": (list, []),
     "skip": (list, []),
+    "listing_pages": (list, []),
+    "restage_neighbours": (bool, False),
     "require": (dict, {}),
     "execute": (list, []),
     "kernel_unset": (list, []),
@@ -51,6 +58,8 @@ class Config:
     copy: list = field(default_factory=list)
     rerun_all: list = field(default_factory=list)
     skip: list = field(default_factory=list)
+    listing_pages: list = field(default_factory=list)
+    restage_neighbours: bool = False
     require: dict = field(default_factory=dict)
     execute: list = field(default_factory=list)
     kernel_unset: list = field(default_factory=list)

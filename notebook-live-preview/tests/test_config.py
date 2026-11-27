@@ -41,6 +41,15 @@ def test_unknown_key_and_wrong_type(tmp_path):
         from_table({**BASE, "notebooks": []}, tmp_path)
 
 
+def test_listing_keys(tmp_path):
+    config = from_table(dict(BASE), tmp_path)
+    assert config.listing_pages == [] and config.restage_neighbours is False
+    config = from_table({**BASE, "listing_pages": ["index.qmd"], "restage_neighbours": True}, tmp_path)
+    assert config.listing_pages == ["index.qmd"] and config.restage_neighbours is True
+    with pytest.raises(ConfigError, match="bool"):
+        from_table({**BASE, "restage_neighbours": "yes"}, tmp_path)
+
+
 def test_poll_accepts_whole_numbers(tmp_path):
     assert from_table({**BASE, "poll": 2}, tmp_path).poll == 2.0
 

@@ -70,3 +70,35 @@ def test_watch_execute_and_stop(project):
     finally:
         if process.poll() is None:
             process.kill()
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX shell and signals")
+def test_a_new_notebook_while_watching_refreshes_the_listing_page(project):
+    """The bug of 2026-11-25: a new notebook appeared, but the index page kept the old list."""
+    fake = project / "fake_quarto.sh"
+    fake.write_text(FAKE_QUARTO)
+    fake.chmod(0o755)
+    with open(project / "live.toml", "a") as f:
+        f.write('quarto = "./fake_quarto.sh"\nlisting_pages = ["page.qmd"]\nrestage_neighbours = true\n')
+    env = {**os.environ, "PYTHONPATH": str(SRC)}
+    process = subprocess.Popen(
+        [sys.executable, "-m", "notebook_live_preview", "--config", str(project / "live.toml")],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env=env,
+    )
+    lines = queue.Queue()
+    threading.Thread(target=lambda: [lines.put(line) for line in process.stdout], daemon=True).start()
+    try:
+        wait_for(lines, "touched")
+        page = project / ".build" / "preview" / "page.qmd"
+        os.utime(page, ns=(1, 1))
+        write_notebook(project / "notebooks" / "c.ipynb", notebook("# C"))
+        seen = "".join(wait_for(lines, "refreshed page.qmd"))
+        assert "execute  notebooks/b.ipynb  (next to notebooks/c.ipynb)" in seen
+        assert seen.index("executed notebooks/c.ipynb") < seen.index("refreshed page.qmd")
+        assert "notebooks/a.ipynb" not in seen
+        assert page.stat().st_mtime_ns > 1
+        process.send_signal(signal.SIGTERM)
+        assert process.wait(timeout=20) == 130
+    finally:
+        if process.poll() is None:
+            process.kill()

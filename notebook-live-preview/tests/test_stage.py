@@ -2,25 +2,32 @@
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """Staging: copying, executing with a stand-in executor, notes, state (R-STAGE-*, R-EXEC-*)."""
 import json
+import os
 import sys
 
 import pytest
 
 from conftest import notebook, write_notebook
-from notebook_live_preview.changes import Scanner, plan
+from notebook_live_preview.changes import Scanner, listing_mark, plan
 from notebook_live_preview.cli import is_ready_line, main, summary
 from notebook_live_preview.config import load
 from notebook_live_preview.stage import NOTE_ID, Stage, add_note, command_for, default_execute
 
 
-def build(project):
+def build(project, log=None):
     """Open the stage and bring it up to date, as `--once` does."""
     config = load(project / "live.toml")
-    stage = Stage(config, log=lambda m: None)
+    stage = Stage(config, log=log or (lambda m: None))
     stage.open()
     snapshot = Scanner(config).scan()
-    stage.apply(plan(stage.built, snapshot), snapshot)
+    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours), snapshot)
     return config, stage
+
+
+def listing(project):
+    """Make page.qmd a listing page and re-execute neighbours."""
+    with open(project / "live.toml", "a") as f:
+        f.write('listing_pages = ["page.qmd"]\nrestage_neighbours = true\n')
 
 
 def staged(config, rel):
@@ -154,3 +161,65 @@ def test_install_is_atomic_rename(project):
     stage.apply(plan(stage.built, snapshot), snapshot)
     assert target.stat().st_ino != before
     assert staged(config, "notebooks/a.ipynb")["cells"][0]["source"] == ["# A2"]
+
+
+def test_a_new_notebook_refreshes_the_listing_page_and_reexecutes_its_neighbour(project):
+    listing(project)
+    config, stage = build(project)
+    page = config.stage / "page.qmd"
+    os.utime(page, ns=(1, 1))
+    write_notebook(project / "notebooks" / "c.ipynb", notebook("# C"))
+    snapshot = Scanner(config).scan()
+    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+    assert [(a.do, a.path) for a in actions] == [
+        ("execute", "notebooks/b.ipynb"), ("execute", "notebooks/c.ipynb"), ("refresh", "page.qmd")]
+    stage.recent = []
+    stage.apply(actions, snapshot)
+    # new content (quarto preview ignores a touch on a page it rendered before): the source plus a mark
+    source = (project / "page.qmd").read_text()
+    first = page.read_text()
+    assert first == source + listing_mark(snapshot["titles"]) + "\n"
+    assert stage.recent[-1] == page                           # touched again if quarto was not watching yet
+    assert stage.built["titles"]["notebooks/c.ipynb"] == "# C"
+    assert plan(stage.built, Scanner(config).scan(), config.listing_pages, True) == []
+    # a new title: the mark changes and replaces the old one
+    write_notebook(project / "notebooks" / "c.ipynb", notebook("# C, renamed"))
+    snapshot = Scanner(config).scan()
+    stage.apply(plan(stage.built, snapshot, config.listing_pages, True), snapshot)
+    assert page.read_text() == source + listing_mark(snapshot["titles"]) + "\n" != first
+
+
+def test_an_interrupted_listing_change_is_redone_on_the_next_start(project):
+    listing(project)
+    config, stage = build(project)
+    write_notebook(project / "notebooks" / "c.ipynb", notebook("# C"))
+    snapshot = Scanner(config).scan()
+    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+    stage.apply(actions[1:2], snapshot, finished=False)      # c executed, then Ctrl-C
+    again = Stage(config, log=lambda m: None)
+    again.open()
+    redo = plan(again.built, Scanner(config).scan(), config.listing_pages, config.restage_neighbours)
+    assert [(a.do, a.path) for a in redo] == [("execute", "notebooks/b.ipynb"), ("refresh", "page.qmd")]
+
+
+def test_a_removed_notebook_refreshes_the_listing_page(project):
+    listing(project)
+    config, stage = build(project)
+    (project / "notebooks" / "b.ipynb").unlink()
+    messages = []
+    stage.log = messages.append
+    snapshot = Scanner(config).scan()
+    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours), snapshot)
+    assert messages[0] == "removed  notebooks/b.ipynb"
+    assert messages[-1] == "refreshed page.qmd  (removed notebooks/b.ipynb)"
+    assert "notebooks/b.ipynb" not in stage.built["titles"]
+
+
+def test_an_old_state_without_titles_starts_over(project):
+    config, _ = build(project)
+    state = json.loads((config.work / "state.json").read_text())
+    del state["snapshot"]["titles"]
+    (config.work / "state.json").write_text(json.dumps(state))
+    stage = Stage(config, log=lambda m: None)
+    stage.open()
+    assert stage.built["notebooks"] == {}

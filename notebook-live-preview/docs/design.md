@@ -70,6 +70,25 @@ touching the file did. Hence R-PREV-3: the tool reads the preview's output,
 and once that line appears it touches every file it staged since starting
 the preview.
 
+### F. Found while building: a touch re-renders a page only once
+
+The first version refreshed a listing page by touching it, as experiment C
+suggested. It worked once and then never again (2026-11-27). Quarto's
+watcher (`watchProject` in `quarto.js`) re-renders a changed input only if
+the md5 of its content differs from what the watcher itself rendered last; a
+page that only the first full render rendered has no entry yet, so its first
+touch works (experiment C, and the touch of experiment E), and every later
+touch is ignored. Worse, the server then saw the page as out of date on each
+request, tried to render it on demand, and served an empty "Quarto Render
+Error" page. Hence a refresh writes new content: the source plus a comment
+line naming the listing.
+
+The same reading showed that the watcher only watches the inputs the
+project had when the preview started. A new notebook is therefore not
+rendered when it is staged, but on demand, when its page is first requested
+(the server refreshes the project for an unknown page). A removed input makes
+Quarto reload its project configuration by itself.
+
 ## 2. Design
 
 ```
@@ -92,14 +111,41 @@ python/src/** ──────┘   (rerun_all: execute all)       into <stage
 
 ### Data
 
-- **Snapshot**: `{"notebooks": {rel: sha256}, "copy": {...}, "rerun_all": {...}}`.
+- **Snapshot**: `{"notebooks": {rel: sha256}, "copy": {...}, "rerun_all": {...},
+  "titles": {rel: title}}`. A notebook's title is the first non-blank line of
+  its first markdown cell, read only when its hash is new. `titles` is the
+  *listing*: which notebooks there are, in path order, and what they are called.
 - **State** (`<stage>.work/state.json`): the configuration fingerprint and the
   snapshot the stage was built from. Updated after every action, so an
   interrupted run loses at most the action in progress. `rerun_all` hashes are
   recorded only when a whole plan finished, so an interrupted "execute all"
-  is redone.
+  is redone; so are the titles, so an interrupted listing change is redone.
 - **Plan**: a list of `Action(do, path, why)`: copies and removals first, then
-  executions in path order, each notebook once.
+  executions in path order, each notebook once, then refreshes.
+
+### When the listing changes
+
+Some pages are built from the list of notebooks, not from their own source:
+this course's `index.qmd` lists the staged notebooks and their titles when it
+renders, and each notebook's `<<`/`>>` strip names its neighbours and their
+titles. Neither source changes when a notebook is added, so before
+2026-11-27 the index kept showing Modules 0 to 4 after Module 5 appeared,
+until the preview was restarted. Now, when the old and new `titles` differ:
+
+- each staged copy of a copied file matching `listing_pages` gets a
+  `refresh` action, after the executions (the page reads the stage when it
+  renders, so the new notebook must be staged first). A refresh stages the
+  source again with `<!-- notebook-live-preview: listing <hash> -->` as its
+  last line, the hash naming the listing, so its content is new and `quarto
+  preview` renders it again (experiment F; a touch is not enough). A refresh
+  before the preview watches is touched again once it does (experiment E),
+  which works there because the watcher has not rendered that page yet;
+- with `restage_neighbours`, each notebook whose (previous, its title, next,
+  its title) in path order differs is executed again: on an addition the one
+  or two notebooks around it, on a removal or rename both sides, on a new
+  title the two around the retitled one. The executor writes the strip, so
+  executing is the generic way to refresh it; a rewrite-only command would
+  be faster (execution plan, 2.4).
 
 ### The loop
 
@@ -144,8 +190,13 @@ hints to footnotes), through one shared function, `rewrite_for_site`.
 
 ### Known limits
 
-- The `<<`/`>>` strip of a notebook names its neighbours' titles. A changed
-  title updates the neighbours' strips only when they are executed again.
+- A neighbour whose `<<`/`>>` strip is stale is executed again in full
+  (4 to 10 s each), not just rewritten.
+- A new notebook's page is rendered when it is first requested, not when it
+  is staged (experiment F), and Quarto's sidebar (`contents: auto`), built
+  from the inputs it had at the start, may not list it until a restart.
+- A listing page must be a text page where an HTML comment at the end is
+  invisible (Markdown, `.qmd`).
 - A notebook being executed is not interrupted when it changes again (R-EXEC-5).
 - A failed notebook's note-carrying copy skips the course's site rewrites
   (it is the source plus a note), so its `<<`/`>>` links point at Colab.
@@ -163,3 +214,14 @@ websocket got `reload/notebooks/01_...html` 9 s after the save, and the page
 showed the new title. A `raise ValueError` in Module 3: `FAILED ... staged
 with a note`, and the page showed the note and the error. SIGTERM to the tool
 stopped Quarto. `git status` showed no change to any notebook.
+
+2026-11-27, in a worktree, `make preview-watch ARGS="--port 4999 --no-browser"`
+with `listing_pages = ["index.qmd"]` and `restage_neighbours = true`. Adding a
+dummy `notebooks/06_dummy_live_preview.ipynb` while it watched: Module 5
+executed again ("next to ..."), the dummy executed, then "refreshed
+index.qmd"; Quarto's watcher rendered the index, which then listed Module 6;
+Module 5's page linked `>>` to it, and the dummy's page rendered when first
+requested. Retitling the dummy updated the index and Module 5's `>>` title;
+removing it took it off both. The first try touched the index instead, and
+showed experiment F. The dummy was removed; `git status` showed no notebook
+changed.
