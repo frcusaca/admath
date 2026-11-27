@@ -221,11 +221,12 @@ convention, add it here in the same commit.
   grabber and a handle that brings back context across several sittings ("Today:
   eigenvectors"), above all when the idea takes several sections; or build the idea
   first and close with "Those vectors, then, are called linearly independent."
-  After its introduction, a big word is used when the lesson needs accuracy and
-  precision, or
-  as a chance to review it ("recall: scalar multiplication distributes over matrix
-  addition"); elsewhere plain words are fine, since big words everywhere feel
-  pompous (user, 2026-11-27).
+  After its introduction, a big word is used when the lesson needs accuracy,
+  precision and specificity, or as a chance to review it ("recall: scalar
+  multiplication distributes over matrix addition"); elsewhere plain words are fine,
+  since big words everywhere feel pompous (user, 2026-11-27). In natural languages
+  words mostly get longer to cover more complex concepts: the long word earns its
+  place where the concept needs that coverage.
   Kid words and picture words are free in
   problem setups, stories and titles; when the lesson talks math (reasoning,
   rules, solutions) it uses the math words. Moving from everyday or impressionistic
