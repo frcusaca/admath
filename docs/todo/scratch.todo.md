@@ -24,6 +24,14 @@ How this list is organised:
 - New items, moves and ticks get an entry at the top of the Log.
 -->
 
+## Main threads
+
+Three named threads (user, 2026-11-27: "named main threads which are to continue developing the LA course, ingest problem catalog to create a classical LA style problem catalogs, and finally the large project to create a growing project for FOE"); AGENTS.md, "Main threads", describes them. Every item and package belongs to one:
+
+- **Course**: work packages 0 to 17 (the modules, words, doing, teacher guides, Module 5 and after, Colab, tooling, translations); the convention sweep S0 to S5; most items under "Content", "Style", "Tooling", "Fixes".
+- **Catalog**: work packages 18 and 19; items (185) (fresh sets, generators, the grades) and (187) (the exercise catalog, with (187.9) the user's catalog research first); research in `docs/research/`.
+- **FOE**: work package 20; item (188), the Fountain of Exercises.
+
 ## Implementation plan
 
 Written 2026-11-24 from a check of every open item against `notebooks/`, `python/`, `tools/`, AGENTS.md and `git log`. The packages go in this order; packages that touch different notebooks can run side by side, each in its own worktree (they meet only in AGENTS.md's Words table, so merge those rows by hand). A package starts once the decisions it names are made; a part of it that needs none can start at once.
@@ -840,6 +848,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## Three main threads: Course, Catalog, FOE
+*2026-11-27 10:30* added
+
+User: name the main threads: keep developing the course; ingest problem collections into classical linear-algebra problem catalogs; and the growing Fountain of Exercises. AGENTS.md gets a "Main threads" section; the scratch list maps packages and items to them.
 
 ## (187), (188): the exercise catalog and the Fountain of Exercises
 *2026-11-27 10:20* added
