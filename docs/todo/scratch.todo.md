@@ -29,7 +29,6 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 
 - **Decision 0, rest** ((161)): rows first is settled. Do Modules 1, 3 and 4 keep `np.column_stack` for solving (Module 1 Deep 0, Module 3 Deep 1 to 3, Module 4), with one sentence in AGENTS.md rule 2, or do those cells stack rows and solve with the transpose?
 - **Decision 2** ((162)): Is "dimension" bridged as "Module 0's number of slots is the dimension of the space the vectors live in; Module 4 extends it to lines and sheets inside that space"?
-- **Decision 3** ((163)): Do kids hear the name "triangle inequality" in Module 0, and where (M 0.3.10, Deep 3 or Deep 7)?
 - **Decision 4** ((173)): After its new Part 4.0, does Module 4 keep the rover with known moves or switch to Module 3's supply robot, and may Part 3.4 end "We will come back to this in Module 4, coming right up." (an exception to AGENTS.md's "No promises")?
 - **Decision 5** ((172)): Which Stand up replaces the tilted book in Part 3.6: flashlight on a page, the floor and jump, straws through cardboard, the quick-check race, a Roblox build, or another? (AGENTS.md since 2026-11-27 still allows a Stand up in Module 3's 3D pictures; dropping it for a With a partner or a Check yourself is also possible.)
 - **Decision 6** ((179)): Keep Module 3's title "Can the Supply Robot Follow?" and its file name `03_getting_back_home_dependence.ipynb` (renaming breaks Colab links already shared)?
@@ -418,6 +417,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Decision 3: name the triangle inequality, come back to it later
+*2026-11-27 16:10* decided
+
+User: "unimportant. we can name it and talk about it again later." So (163): Module 0 may name the triangle inequality where it fits (my suggestion was Deep 7) and a later module returns to it; low priority.
 
 ## Big words: when accuracy needs them, or to review them
 *2026-11-27 16:05* decided
