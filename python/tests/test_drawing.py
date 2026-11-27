@@ -101,6 +101,7 @@ def test_the_blank_is_kind_in_every_drawing_function(capsys):
         ("draw_digit", lambda: vecdraw.draw_digit([1, 1, blank, 0, 0, 0, 0])),
         ("draw_histogram", lambda: vecdraw.draw_histogram([blank, blank, blank])),
         ("draw_matrix", lambda: vecdraw.draw_matrix([[1, blank], [3, 4]])),
+        ("draw_matrix", lambda: vecdraw.draw_matrix([[1, 2], [3, 4]], row=blank)),
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[blank], [4]])),
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], entry=(1, blank))),
     ]
@@ -177,26 +178,49 @@ def texts_of(ax):
 
 
 def test_draw_matrix_writes_every_entry_and_names_rows_or_columns():
-    # Module 5's watermarks: faint r1, r2 behind the rows, or c1, c2, c3 behind the columns.
+    # Module 5: "row 1", "row 2" to the left, each row in a thin box;
+    # or "column 1", "column 2", "column 3" slanted above, each column in a thin box.
     ax = vecdraw.draw_matrix([[1, 3, 5], [2, 0.5, -1]], rows=True)
     shown = texts_of(ax)
-    assert shown[:2] == ["r1", "r2"]
+    assert shown[:2] == ["row 1", "row 2"]
     assert shown[2:] == ["1", "3", "5", "2", "0.5", "-1"]     # whole numbers without ".0"
-    assert ax.texts[0].get_alpha() < 0.5                       # faint
+    assert len(ax.patches) == 2                                # a thin box around each row
     plt.close("all")
     ax = vecdraw.draw_matrix([[1, 3, 5], [2, 0.5, -1]], columns=True)
-    assert texts_of(ax)[:3] == ["c1", "c2", "c3"]
+    assert texts_of(ax)[:3] == ["column 1", "column 2", "column 3"]
+    assert ax.texts[0].get_rotation() == 45                    # slanted, so the long names fit
+    assert len(ax.patches) == 3
 
 
 def test_draw_matrix_reads_a_vector_as_one_row():
     ax = vecdraw.draw_matrix([3, 4], rows=True)
-    assert texts_of(ax) == ["r1", "3", "4"]
+    assert texts_of(ax) == ["row 1", "3", "4"]
+
+
+def test_draw_matrix_picks_out_one_row_and_one_column_with_their_math_names():
+    # row=2, column=3 count from 1: Python's M[1, :] and M[:, 2]
+    ax = vecdraw.draw_matrix([[9, 3, 8], [4, 9, 3], [2, 5, 1]], row=2, column=3)
+    shown = texts_of(ax)
+    assert "row 2" in shown and "row 1" not in shown
+    assert "column 3" in shown and "column 1" not in shown
+    assert r"$M_{2\cdot}$" in shown and r"$M_{\cdot 3}$" in shown
+    assert len(ax.patches) == 2                                # the yellow row and the yellow column
+    plt.close("all")
+    ax = vecdraw.draw_matrix([[1, 2], [3, 4]], column=1, name="A")
+    assert r"$A_{\cdot 1}$" in texts_of(ax)
+
+
+def test_draw_matrix_says_kindly_when_there_is_no_such_row_or_column(capsys):
+    assert vecdraw.draw_matrix([[1, 2], [3, 4]], row=3) is None
+    assert "no row 3" in capsys.readouterr().out
+    assert vecdraw.draw_matrix([[1, 2], [3, 4]], column=0) is None
+    assert "no column 0" in capsys.readouterr().out
 
 
 def test_draw_product_names_each_box_by_its_row_and_column():
     ax = vecdraw.draw_product([[1, 2], [3, 4]], [[5, 6], [7, 8]])
     shown = texts_of(ax)
-    assert "r1" in shown and "r2" in shown and "c1" in shown and "c2" in shown
+    assert "row 1" in shown and "row 2" in shown and "column 1" in shown and "column 2" in shown
     names = []
     for text in shown:
         if "langle" in text:
@@ -213,7 +237,8 @@ def test_draw_product_fills_the_answer_up_to_an_entry_and_shows_the_work():
     assert "19" in shown and "22" in shown and "43" not in shown and "50" not in shown
     assert shown[-1].startswith("row 1, column 2:")
     assert shown[-1].endswith("= (1)(6) + (2)(8) = 22")
-    assert len(ax.patches) == 3                                # row 1, column 2 and the box they fill
+    assert len(ax.patches) == 2 + 2 + 3                        # thin boxes on A's rows and B's columns,
+                                                               # and yellow on row 1, column 2 and their box
 
 
 def test_draw_product_numbers_shows_the_whole_answer():
@@ -221,7 +246,7 @@ def test_draw_product_numbers_shows_the_whole_answer():
     shown = texts_of(ax)
     for number in ["2", "5", "-3", "0"]:                       # the answer [[2, 5], [-3, 0]]
         assert number in shown
-    assert len(ax.patches) == 0
+    assert len(ax.patches) == 2 + 2                            # only the thin boxes: nothing is yellow
 
 
 def test_draw_product_says_kindly_when_the_matrices_do_not_fit(capsys):

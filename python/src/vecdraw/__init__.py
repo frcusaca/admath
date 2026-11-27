@@ -267,19 +267,50 @@ def _draw_brackets(ax, left, top, rows, columns):
             color="black", linewidth=2)
 
 
-def _draw_watermarks(ax, M, left, top, rows=False, columns=False):
-    """Write big, faint names behind a matrix: r1, r2, ... on the rows, c1, c2, ... on the columns."""
-    if rows:
-        for i in range(M.shape[0]):
-            # row i + 1, because rows count from 1 in math (Python's row 0 is r1)
-            ax.text(left + M.shape[1] / 2, top - i - 0.5, "r" + str(i + 1),
-                    fontsize=28, color="#888888", alpha=0.3,
-                    ha="center", va="center", zorder=1)
-    if columns:
-        for j in range(M.shape[1]):
-            ax.text(left + j + 0.5, top - M.shape[0] / 2, "c" + str(j + 1),
-                    fontsize=28, color="#888888", alpha=0.3,
-                    ha="center", va="center", zorder=1)
+_ROW_ROOM = 1.4        # room to the left of a matrix for "row 1", "row 2", ...
+_COLUMN_ROOM = 1.2     # room above a matrix for the slanted "column 1", "column 2", ...
+_YELLOW = "#F0E442"    # the color that lights up a row, a column, or a box being filled
+
+
+def _draw_row_names(ax, M, left, top, which=None):
+    """Write "row 1", "row 2", ... to the left of a matrix, with a thin box around each row.
+
+    which=i names only row i (counting from 1) and draws no box.
+    """
+    for i in range(M.shape[0]):
+        # row i + 1, because rows count from 1 in math (Python's row 0 is row 1)
+        if which is None or which == i + 1:
+            ax.text(left - 0.25, top - i - 0.5, "row " + str(i + 1),
+                    fontsize=13, color="#444444", ha="right", va="center")
+        if which is None:
+            ax.add_patch(plt.Rectangle((left + 0.08, top - i - 0.92), M.shape[1] - 0.16, 0.84,
+                                       fill=False, edgecolor="#777777", linewidth=1, zorder=2))
+
+
+def _draw_column_names(ax, M, left, top, which=None):
+    """Write "column 1", "column 2", ... slanted above a matrix, with a thin box around each column.
+
+    which=j names only column j (counting from 1) and draws no box.
+    """
+    for j in range(M.shape[1]):
+        if which is None or which == j + 1:
+            ax.text(left + j + 0.35, top + 0.15, "column " + str(j + 1),
+                    fontsize=13, color="#444444", rotation=45,
+                    ha="left", va="bottom", rotation_mode="anchor")
+        if which is None:
+            ax.add_patch(plt.Rectangle((left + j + 0.08, top - M.shape[0] + 0.08), 0.84, M.shape[0] - 0.16,
+                                       fill=False, edgecolor="#777777", linewidth=1, zorder=2))
+
+
+def _light_up_row(ax, M, left, top, i):
+    """Color row i of a matrix yellow (counting from 1)."""
+    ax.add_patch(plt.Rectangle((left, top - i), M.shape[1], 1, color=_YELLOW, alpha=0.6, zorder=0))
+
+
+def _light_up_column(ax, M, left, top, j):
+    """Color column j of a matrix yellow (counting from 1)."""
+    ax.add_patch(plt.Rectangle((left + j - 1, top - M.shape[0]), 1, M.shape[0],
+                               color=_YELLOW, alpha=0.6, zorder=0))
 
 
 def _draw_entries(ax, M, left, top):
@@ -300,22 +331,65 @@ def _new_matrix_paper(width, height):
     return ax
 
 
-def draw_matrix(M, rows=False, columns=False):
+def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
     """Draw the matrix M as a grid of numbers in square brackets.
 
-    With rows=True, each row gets a big, faint name behind it: r1, r2, ...
-    With columns=True, each column gets one: c1, c2, ...
-    Rows and columns count from 1, as in math.
+    With rows=True, each row gets a thin box and its name on the left: row 1, row 2, ...
+    With columns=True, each column gets a thin box and its name above: column 1, column 2, ...
+    row=i lights up row i in yellow, and writes its math name next to it: M with "i dot" below.
+    column=j lights up column j, and writes its math name under it: M with "dot j" below.
+    name is the letter in those math names. Rows and columns count from 1, as in math.
     """
-    if _got_blank("draw_matrix", [M]):
+    if _got_blank("draw_matrix", [M, row, column]):
         return None
     M = _as_grid(M)
-    height = M.shape[0] + 1                 # half a box of room above and below
-    width = M.shape[1] + 1
+    if row is not None and (row < 1 or row > M.shape[0]):
+        print("draw_matrix: the matrix has", M.shape[0], "rows, counting from 1, so there is no row", row)
+        return None
+    if column is not None and (column < 1 or column > M.shape[1]):
+        print("draw_matrix: the matrix has", M.shape[1], "columns, counting from 1, so there is no column", column)
+        return None
+
+    # Room around the grid: on the left for row names, above for column names.
+    room_left = 0
+    if rows or row is not None:
+        room_left = _ROW_ROOM
+    room_above = 0
+    room_right = 0
+    if columns or column is not None:
+        room_above = _COLUMN_ROOM
+        room_right = 1                      # the last slanted name reaches past the grid
+    if row is not None:
+        room_right = 1.2                    # room for the row's math name
+    room_below = 0
+    if column is not None:
+        room_below = 0.6                    # room for the column's math name
+    height = M.shape[0] + 1 + room_above + room_below
+    width = M.shape[1] + 1 + room_left + room_right
     ax = _new_matrix_paper(width, height)
-    left = 0.5
-    top = height - 0.5
-    _draw_watermarks(ax, M, left, top, rows=rows, columns=columns)
+    left = 0.5 + room_left
+    top = height - 0.5 - room_above
+
+    # The names of the rows and the columns.
+    if rows:
+        _draw_row_names(ax, M, left, top)
+    elif row is not None:
+        _draw_row_names(ax, M, left, top, which=row)
+    if columns:
+        _draw_column_names(ax, M, left, top)
+    elif column is not None:
+        _draw_column_names(ax, M, left, top, which=column)
+
+    # The row and the column we picked out, with their math names.
+    if row is not None:
+        _light_up_row(ax, M, left, top, row)
+        ax.text(left + M.shape[1] + 0.3, top - row + 0.5, "$" + name + "_{" + str(row) + r"\cdot}$",
+                fontsize=16, ha="left", va="center")
+    if column is not None:
+        _light_up_column(ax, M, left, top, column)
+        ax.text(left + column - 0.5, top - M.shape[0] - 0.35, "$" + name + r"_{\cdot " + str(column) + "}$",
+                fontsize=16, ha="center", va="top")
+
     _draw_entries(ax, M, left, top)
     _draw_brackets(ax, left, top, M.shape[0], M.shape[1])
     return ax
@@ -324,8 +398,9 @@ def draw_matrix(M, rows=False, columns=False):
 def draw_product(A, B, entry=None, numbers=False):
     """Draw the product of the matrices A and B: A, then B, then = and the answer.
 
-    A's rows are named r1, r2, ... and B's columns c1, c2, ..., in big
-    faint letters. Each box of the answer says which row meets which column.
+    A's rows are named row 1, row 2, ... on the left, and B's columns column 1,
+    column 2, ... above. Each box of the answer says which row meets which
+    column, in math: row i of A is A with "i dot" below, column j of B is B with "dot j" below.
 
     entry=(i, j) picks out row i of A, column j of B and the box they fill,
     counting from 1 as in math. Boxes up to that one show their numbers.
@@ -343,18 +418,19 @@ def draw_product(A, B, entry=None, numbers=False):
     answer = A @ B
     rows = A.shape[0]
     columns = B.shape[1]
+    box = 2.2                               # the answer's boxes are wider, to hold their names
 
-    # Where everything goes, from left to right: A, a gap, B, an = sign, the answer.
-    height = max(A.shape[0], B.shape[0]) + 1
+    # Where everything goes, from left to right: row names, A, a gap, B, an = sign, the answer.
+    height = max(A.shape[0], B.shape[0]) + 1 + _COLUMN_ROOM
     if entry is not None:
         height = height + 0.5               # room under the picture for the work
-    a_left = 0.5
+    a_left = 0.5 + _ROW_ROOM
     b_left = a_left + A.shape[1] + 0.8
     equals_at = b_left + B.shape[1] + 0.6
     answer_left = equals_at + 0.6
-    width = answer_left + columns * 1.8 + 0.5          # the answer's boxes are wider
+    width = answer_left + columns * box + 0.5
     ax = _new_matrix_paper(width, height)
-    top = height - 0.5
+    top = height - 0.5 - _COLUMN_ROOM
 
     # Which box comes in which order: row by row, like reading a page.
     if entry is not None:
@@ -366,19 +442,18 @@ def draw_product(A, B, entry=None, numbers=False):
             return None
         done = (i - 1) * columns + j        # how many boxes are filled in so far
         # light up row i of A, column j of B
-        ax.add_patch(plt.Rectangle((a_left, top - i), A.shape[1], 1, color="#F0E442", alpha=0.6, zorder=0))
-        ax.add_patch(plt.Rectangle((b_left + j - 1, top - B.shape[0]), 1, B.shape[0],
-                                   color="#F0E442", alpha=0.6, zorder=0))
+        _light_up_row(ax, A, a_left, top, i)
+        _light_up_column(ax, B, b_left, top, j)
     elif numbers:
         done = rows * columns               # every box shows its number
     else:
         done = 0                            # every box shows which row meets which column
 
     # The two matrices, A named by rows and B by columns.
-    _draw_watermarks(ax, A, a_left, top, rows=True)
+    _draw_row_names(ax, A, a_left, top)
     _draw_entries(ax, A, a_left, top)
     _draw_brackets(ax, a_left, top, A.shape[0], A.shape[1])
-    _draw_watermarks(ax, B, b_left, top, columns=True)
+    _draw_column_names(ax, B, b_left, top)
     _draw_entries(ax, B, b_left, top)
     _draw_brackets(ax, b_left, top, B.shape[0], B.shape[1])
     ax.text(equals_at, top - rows / 2, "=", fontsize=20, ha="center", va="center")
@@ -388,21 +463,21 @@ def draw_product(A, B, entry=None, numbers=False):
     for r in range(rows):
         for c in range(columns):
             count = count + 1
-            middle_x = answer_left + c * 1.8 + 0.9
+            middle_x = answer_left + c * box + box / 2
             middle_y = top - r - 0.5
             if entry is not None and (r + 1, c + 1) == (i, j):
                 # the box we are filling right now
-                ax.add_patch(plt.Rectangle((answer_left + c * 1.8, top - r - 1), 1.8, 1,
-                                           color="#F0E442", alpha=0.6, zorder=0))
+                ax.add_patch(plt.Rectangle((answer_left + c * box, top - r - 1), box, 1,
+                                           color=_YELLOW, alpha=0.6, zorder=0))
             if count <= done:
                 ax.text(middle_x, middle_y, _number_text(answer[r, c]),
                         fontsize=18, ha="center", va="center", zorder=3)
             else:
-                # rows and columns count from 1: Python's row 0 is r1
+                # rows and columns count from 1: Python's row 0 is row 1
                 name = r"$\langle \mathbf{r}_" + str(r + 1) + r", \mathbf{c}_" + str(c + 1) + r" \rangle$"
                 ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
                         ha="center", va="center", zorder=3)
-    _draw_brackets(ax, answer_left, top, rows, columns * 1.8)
+    _draw_brackets(ax, answer_left, top, rows, columns * box)
 
     # Under the picture, the work for the box we are filling: <r_i, c_j> = (..)(..) + ...
     if entry is not None:
