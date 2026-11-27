@@ -221,7 +221,8 @@ convention, add it here in the same commit.
   grabber and a handle that brings back context across several sittings ("Today:
   eigenvectors"), above all when the idea takes several sections; or build the idea
   first and close with "Those vectors, then, are called linearly independent."
-  After its introduction, a big word is used when the lesson needs to be accurate, or
+  After its introduction, a big word is used when the lesson needs accuracy and
+  precision, or
   as a chance to review it ("recall: scalar multiplication distributes over matrix
   addition"); elsewhere plain words are fine, since big words everywhere feel
   pompous (user, 2026-11-27).
