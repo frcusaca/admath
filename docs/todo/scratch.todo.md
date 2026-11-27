@@ -38,17 +38,15 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 - **Decision 10** ((181)): Should `draw_histogram` stay in vecdraw or move to plot_tool, and should the five random-cosine histograms share one height?
 - **Decision 11** ((169)): Which grid searches stay: Module 1 Deep 0 and Deep 3, Module 2 Deep 1 and Deep 4, Module 3 Deep 0 and Deep 5, Module 4's `count_ways`?
 - **Decision 14** ((110), (123)): When does `check-active --strict` fail in `make check` for Modules 0 to 2, and are Modules 3 and later checked (say, at 5 paragraphs)?
-- **Decision 15** ((168)): Does the orthogonality sub-part go in Part 0.4 or Part 0.5, and does the random-cosines experiment move into it?
 - **Decision 16** ((154)): Which 3D pictures become turnable (Module 2 Deep 2, Module 4 Deep 3), and how is a Deep End picture's plot_tool module named (`module2/deep2.py`)?
 - **Decision 17** ((158)): Does the history of "scalar" go in a Beyond the coins section of Part 0.2 or in a Deep End problem?
 - **Decision 18** ((150), (167)): One help appendix per notebook or a shared help notebook, and a vocabulary box before or after each part (made by a tool or by hand)?
-- **Decision 19** ((175)): Do Modules 1 to 4 get Mastery Coins like Module 0, or Check yourself cells only?
 - **Decision 20** ((148)): The nine questions of `docs/colab-work-and-save.md`, section 8: `#copy=true` links, lesson wording, a borrowed-copy check, private Colab interfaces, `%save_my_work`, where the code lives, a teacher routine, running the manual test, JupyterLite.
 - **Decision 21** ((180)): Make `make preview` an alias of `preview-watch`; post the drafted Quarto request; keep the names `notebook-live-preview` and `plot_tool`; ship plotly.js's license text next to the site pages?
 - **Decision 22** ((82) to (98)): The i18n phase-0 decisions in `notebook-i18n/docs/execution-plan.md`, first D-1 (PO or YAML, (85)), D-2 (package name, (83)), D-5 (language tags and folders, (84), (92)), D-7 (scope, (89)) and D-11 (brain-rot terms and glossary, (86), (87)).
 - **Decision 23** ((80)): Are parts numbered as vectors, "Part $= [0, 1, 2]$"?
 - **Decision 24** ((146)): May (146) be closed (the warm-up is LaTeX; the odd paste is KaTeX's hidden MathML)?
-- **Decision 25, rest** ((184)): the order after Module 4 is settled. How does the course name the null space that round trips live in, given row vectors (most books call it the left null space)?
+- **Decision 30** ((184)): The new order after Module 5 is linear solve, Gaussian elimination, orthogonality, subspaces (four fundamental subspaces, the left null space), factorization. Where do the special matrices ((159)) and the inverse go in it?
 - **Decision 26** ((185)): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill? And how do the grades (their order and meanings are settled) map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End?
 - **Decision 27** ((187)): The shallow hierarchy (the user will show it), the problem record's file format and folder, and whether the catalog (without solutions) is published.
 - **Decision 28** ((188)): The scheduling algorithm (Leitner, SM-2, FSRS), where a kid's record lives (privacy), the package name (`foe`), and what a teacher sees.
@@ -420,6 +418,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Decisions 15, 19, 25; the road after Module 5 reordered
+*2026-11-27 16:00* decided
+
+User: (25) round trips live in the **left null space**, the conventional name; but spaces wait for their own section: subspaces and the **four fundamental subspaces** get a section (a module) of their own. (19) **Mastery Coins in every module**, but hold on: the user is about to import a large collection of reference problems to build from ((187.4), (187.9)), so coins for Modules 1 onward wait for it. (15) the random-cosines experiment belongs in the **Deep End**, after cosine similarity is defined and its values have an intuition (the user wrote "near 0 is almost same direction"; near 1 is almost the same direction and near 0 is nearly orthogonal: check the wording with the user); **orthogonality gets its own section soon**. Order of the modules after Module 5 (user): **linear solve, Gaussian elimination, orthogonality** ("maybe let's just define orthogonality here and spend the time showing perpendicular in 2D/3D plots"), **subspaces** (with the four fundamental subspaces), **factorization**. This replaces (184)'s draft order; where the special matrices and the inverse go in it is to ask.
 
 ## (145): every typed question has a Check yourself id, Modules 0 to 4
 *2026-11-27 12:20* done
