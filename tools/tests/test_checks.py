@@ -371,6 +371,34 @@ class TestHintsToFootnotes:
         assert "\\footnotemark[1]" in again                          # the PDF: the same mark
 
 
+class TestRememberToCallouts:
+    BOX = ('<div class="remember" style="background-color: #FF69B4; color: #3B3B00">\n\n'
+           "**Remember...** In math $m_{1,1}$, in Python `M[0, 0]`.\n\n</div>")
+
+    def test_a_box_becomes_a_callout_titled_remember(self):
+        sys.path.insert(0, str(TOOLS))
+        from stage_site import remember_to_callouts
+
+        out = remember_to_callouts("Before.\n\n" + self.BOX + "\n\nAfter.")
+        assert '::: {.callout-important title="Remember..."}\nIn math $m_{1,1}$, in Python `M[0, 0]`.\n:::' in out
+        assert "<div" not in out and "</div>" not in out and "**Remember...**" not in out
+        assert out.startswith("Before.\n\n::: ") and out.endswith(":::\n\nAfter.\n")
+        assert remember_to_callouts("no box here") == "no box here"
+        other = '<div style="color: red">\n\n**Remember...** not a box\n\n</div>'
+        assert remember_to_callouts(other) == other           # only class="remember" is a box
+
+    def test_the_staged_copy_gets_the_callout(self, course, tmp_path):
+        nb = TestStageOne.lesson(1)
+        nb["cells"][2]["source"] = self.BOX
+        write(course, "01_y.ipynb", nb)
+        source = course / "notebooks" / "01_y.ipynb"
+        result = run(course, "stage_site.py", "--notebook", str(source), "--into", str(tmp_path / "out"))
+        assert result.returncode == 0, result.stderr
+        staged = json.loads((tmp_path / "out" / "01_y.ipynb").read_text())
+        assert "".join(staged["cells"][2]["source"]).startswith('::: {.callout-important title="Remember..."}')
+        assert "".join(json.loads(source.read_text())["cells"][2]["source"]) == self.BOX   # source untouched
+
+
 class TestStageOne:
     """stage_site.py --notebook: one executed site copy, for the live preview."""
 

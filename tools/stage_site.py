@@ -11,8 +11,9 @@ project into .build/site/, executes every notebook there with
 run_notebooks.py (which fails on any cell error, and checks each teacher
 guide's answer key), and `make site` / `make teacher` render that copy.
 
-Two rewrites happen in the copy only: the << / >> links point at the site's
-pages instead of Colab, and hover hints (<span title="...">) become footnotes.
+Three rewrites happen in the copy only: the << / >> links point at the site's
+pages instead of Colab, hover hints (<span title="...">) become footnotes, and
+"Remember..." boxes (<div class="remember">) become Quarto callouts.
 
     python tools/stage_site.py --notebook SRC --into DIR
 
@@ -77,6 +78,31 @@ def hints_to_footnotes(source, prefix, seen=None):
     return body.rstrip() + "\n\n" + "\n".join(f"[^{prefix}-{i}]: {n}" for i, n in enumerate(notes, 1)) + "\n"
 
 
+# A "Remember..." box in a notebook (AGENTS.md, Style, "Remember... boxes"):
+#   <div class="remember" style="...">
+#
+#   **Remember...** the words
+#
+#   </div>
+REMEMBER = re.compile(r'\n*<div class="remember"[^>]*>\s*\*\*Remember\.\.\.\*\*\s*(.*?)\s*</div>\n*', re.S)
+
+
+def remember_to_callouts(source):
+    """Turn "Remember..." boxes into Quarto callouts: a box on the site and a framed box in the PDF.
+
+    Jupyter and Colab show the styled <div>; the PDF would drop it (raw HTML),
+    and the site would lose its markdown inside. The callout's title is
+    "Remember...", and its body is the box's words after that label.
+    """
+    def swap(m):
+        return '\n\n::: {.callout-important title="Remember..."}\n' + m.group(1) + "\n:::\n\n"
+
+    body = REMEMBER.sub(swap, source)
+    if body == source:
+        return source
+    return body.strip("\n") + "\n"
+
+
 def rewrite_for_site(staged):
     """The site-only rewrites of one executed notebook copy (never of a source)."""
     nb = load(staged)
@@ -87,11 +113,12 @@ def rewrite_for_site(staged):
             for cell in nb["cells"]:
                 if cell.get("id") in NAV_IDS:
                     set_text(cell, strip)
-    # Hover hints become footnotes (Jupyter and Colab keep the hover version).
+    # "Remember..." boxes become callouts, and hover hints footnotes
+    # (Jupyter and Colab keep the styled box and the hover version).
     seen = {}                                   # note -> its footnote number on this page
     for n, cell in enumerate(nb["cells"]):
         if cell["cell_type"] == "markdown":
-            set_text(cell, hints_to_footnotes(text(cell), f"hint{n}", seen))
+            set_text(cell, hints_to_footnotes(remember_to_callouts(text(cell)), f"hint{n}", seen))
     save(staged, nb)
 
 
