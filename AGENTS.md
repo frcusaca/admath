@@ -182,7 +182,7 @@ convention, add it here in the same commit.
 | square, diagonal | a **square** matrix has as many rows as columns; its **diagonal** runs from the top left corner to the bottom right one. Module 5 says "the matrix with 1s on its diagonal" and never yet names it: identity, inverse, triangular, permutation, eigenvector and eigenvalue wait for the special matrices (scratch (159)) | Module 5, Parts 5.4 and 5.6 |
 | associative, distributive, commutative | a rule is **associative** when grouping does not matter, $(AB)C = A(BC)$; **distributive** when a product spreads over a sum, $A(B + C) = AB + AC$; **commutative** when order does not matter, $(3)(4) = (4)(3)$. Vector addition is commutative and associative, and scalar multiplication distributes over vector addition, $c(\mathbf{a} + \mathbf{b}) = c\mathbf{a} + c\mathbf{b}$; each comes with its number version ($3 + 4 = 4 + 3$). The matrix product is associative and distributive but not commutative. Each is shown on an example (for matrices, checked with `@`) before it is named | Part 0.2 for vectors (the order picture, "Many routes, one place", the distributive rule before the $2(\mathbf{a} + \mathbf{b})$ cell and in M 0.2.9); Module 5, Part 5.9 for matrices |
 | dimension | the number of slots; not "space" | Part 0.0 |
-| plane | the graph paper made endless in every direction: every spot $[x, y]$, written $\mathbb{R}^2$ ("R two": $\mathbb{R}$ for the real numbers, 2 for the number of slots). "Flat sheet" and "flat paper" still appear for it and for a plane in 3D (scratch (176)) | Module 2, "The name for this" |
+| plane | the graph paper made endless in every direction: every spot $[x, y]$, written $\mathbb{R}^2$ ("R two": $\mathbb{R}$ for the real numbers, 2 for the number of slots). "Flat sheet, or a plane" for a while where the idea is new (user, 2026-11-27), then just "plane"; older text that says "flat sheet" or "flat paper" alone is updated to that, in 2D and for a plane in 3D (scratch (176), decided) | Module 2, "The name for this" |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
 | move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
 | robot move: known move, supply move, exploration move; kit | a vector a robot rides, for any minutes, forward or back, so it can take the robot anywhere along its line through the base. Always with a word in front, never a bare "move" and never "mode" (user, 2026-11-24), because *to move* is also the verb: the rover of Modules 1 and 2 has **known moves** $\mathbf{a}$, $\mathbf{b}$; in Module 3 the supply robot has **supply moves** $\mathbf{s}_1, \mathbf{s}_2$ and each explorer one **exploration move** $\mathbf{e}$; "robot move" is the general name (defined in Module 3, Part 3.0, informally, with examples). A robot's moves are its **tool kit** (Module 3, Parts 3.0 to 3.5: mix and match the tools), which Part 3.5 renames its **move kit** (user, 2026-11-24), so Module 4's "Kit of Moves" is obvious | Module 1, Part 1.0 (known move); Module 3, Part 3.0 (robot move, supply move, exploration move, kit) |
@@ -291,7 +291,11 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   can count them: **Try it.** (a code cell of 1 to 3 lines, often `%guess_first`),
   **On paper.** (draw, sort, circle, fill in), **Stand up.** (move or point with your
   body), **With a partner.** (a quick game), **Silly time.** (a funny twist on the
-  same idea). "**Your turn.**" and the Mastery Coins count too. The label is an
+  same idea). **Stand up.** is for the first sections only, where moving the body
+  builds intuition for vectors, above all in 3D; once the concepts are established
+  (after Module 0, and the 3D pictures of Module 3), stop using it (user,
+  2026-11-27). No "Talk about it." either: use **With a partner.** or a Check
+  yourself cell instead. "**Your turn.**" and the Mastery Coins count too. The label is an
   invitation, not an order (Prose).
 - **Check yourself $[m, p, n]$.** (decided 2026-11-22): a question whose answer a kid
   writes down and a teacher may check gets an id, a vector counting from 0 like

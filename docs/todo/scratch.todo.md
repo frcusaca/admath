@@ -851,6 +851,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
+## Decisions: real numbers later, R^2, Stand up only early, no "Talk about it", "flat sheet, or a plane"
+*2026-11-27 10:40* decided
+
+User: harder problems need not be whole numbers; $\mathbb{R}^2$ is fine; Stand up only in the first sections where moving builds 3D intuition, then stop; no "Talk about it."; "flat sheet, or a plane" for a while, then just "plane" (decides (176)'s sheet question). AGENTS.md "Doing" and the plane row, COURSE_DESIGN.md updated; a sweep of Modules 1 to 4 runs in a worktree, S5 told for Module 5.
+
 ## Three main threads: LA course, Problem Catalog, FOE
 *2026-11-27 10:30* added
 

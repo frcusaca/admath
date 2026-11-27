@@ -118,6 +118,11 @@ when it has been explained once. It is done when kids do it without thinking.
   that reduce, radicals that cancel, answers of 0, 1 and $-1$), and so the
   exercises keep showing the idea's landmarks (an inner product of 0 is a right
   angle).
+- **Whole numbers are for learning a skill, not a rule for everything.** As
+  problems get harder (later rungs, applications, the notebooks' computations),
+  any real numbers are fine (user, 2026-11-27: "No need to constrain to integers
+  as we get to harder problems"); kids work in $\mathbb{R}^2$, $\mathbb{R}^3$, and
+  let the computer carry the decimals.
 - **Easy enough to enjoy.** With firm skills underneath, kids want to do "a few
   more" for fun once the mechanism is learned. Give enough of them that a kid
   can do a few, come back, and do a few more: a fixed set, and a cell that makes
