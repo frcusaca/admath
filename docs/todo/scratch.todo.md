@@ -422,6 +422,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
+## Decisions on S0 to S5's questions: names, Deep End, slot and entry, identity, 0 degrees
+*2026-11-27 12:00* decided
+
+User: the Deep End need not be silent, its "This leads to" lines point to future sections without introducing the concept (decision 29 settled); where a name comes is a prose choice, announced first as an attention grabber and a handle across sittings, or at the end of the build-up (COURSE_DESIGN.md and AGENTS.md updated); "slot" moves to "entry" gradually, both said once ("the first slot, or entry 1"), Module 3 does so; missing Check yourself ids: fix them (subagent); M 0.2.10 fine; names inside coins fine, link to the section when in doubt; "identity" needs a whole section that introduces it, in Module 0 or with the inverse, so Module 0 no longer names the additive identity; no word for 0 degrees ("same direction" stays).
+
 ## Restructured: "# Current" for what is live, "# Log" for all history
 *2026-11-27 11:40* changed
 

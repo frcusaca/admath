@@ -79,9 +79,14 @@ Not every unit needs all nine steps at full size. A coin-sized problem may do
 steps 3 to 7 in a few lines. But the order should hold: the need comes before
 the rule.
 
-The rover notebooks (01 to 04) already follow this order at the scale of a
-whole notebook: "Reach the charger" and "Let the computer do the boring part"
-come first, and only then "The name for this" gives the word *linear combination*.
+The rover notebooks (01 to 04) follow this order at the scale of a whole
+notebook: "Reach the charger" and "Let the computer do the boring part" come
+first. The need comes before the rule; the *name* can come wherever it teaches
+best (user, 2026-11-27): announced first, as an attention grabber and a handle
+that brings context back across sittings ("Today: eigenvectors", like the named
+main threads of this project), or at the end of the build-up ("Those vectors,
+then, are called linearly independent"). Module 1 now names *linear combination*
+on the first trip and gathers the names again in "The names for this".
 
 ## Important skills are established patiently
 

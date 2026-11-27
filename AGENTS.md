@@ -163,12 +163,12 @@ convention, add it here in the same commit.
 | --- | --- | --- |
 | slot | one position in a vector; the everyday word, used in the introduction (Part 0.0) and wherever relaxed talk is enough | Part 0.0 |
 | element | the number in a slot; the math word | Part 0.0 |
-| entry, entry $i$ | a position in a vector named by its number, counted from the front **starting at 1**: the first number in a vector is entry 1, so "entry 5 of $\mathbf{v}$" is its fifth number. Entry 1 is Python's `[0]`; say so where code reaches into a vector. Subscripts count the same way: $v_1$ is entry 1. Memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." The course moves from "slot" toward "entry" | Part 0.0, "Position names: reaching into vectors" |
+| entry, entry $i$ | a position in a vector named by its number, counted from the front **starting at 1**: the first number in a vector is entry 1, so "entry 5 of $\mathbf{v}$" is its fifth number. Entry 1 is Python's `[0]`; say so where code reaches into a vector. Subscripts count the same way: $v_1$ is entry 1. Memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." The course moves from "slot" toward "entry", gradually: say both once where a module first leans on slots ("the first slot, or entry 1 of the vector"), then use "entry" more and more (user, 2026-11-27) | Part 0.0, "Position names: reaching into vectors" |
 | -component, -coordinate | the precise, formal name for one entry by what it means: the **x-coordinate** (also **x-component**) of $[x, y]$; the **strength-component** of the Knight vector $\mathbf{k}$. Relaxed talk, "the strength of Knight $\mathbf{k}$", means the same thing | Part 0.0, "Position names: reaching into vectors" |
 | scalar, scalar multiplication | a scalar is a single number, the kind that scales a vector (as opposed to a vector, a list of numbers); multiplying a vector by a scalar, $2\mathbf{a}$ or `2 * a`, is scalar multiplication. Use the words where a lesson scales a vector or names weights | Part 0.2, the Scaling paragraph |
 | scalar multiple | $c\mathbf{a}$, a scalar times $\mathbf{a}$ ($2\mathbf{a}$, $-1\mathbf{a}$, $0\mathbf{a}$); drawn from the origin it lies along the same line as $\mathbf{a}$, which Module 3 calls **parallel** | Part 0.2, right after the scaling picture; practised again with the broken rover, Module 2, Part 2.2 |
 | negative, additive inverse | $-\mathbf{x}$, read "negative x": every entry with its sign flipped, the same move backwards; also called the **additive inverse** of $\mathbf{x}$, because $\mathbf{x} + (-\mathbf{x}) = \mathbf{0}$. In reasoning say "the negative", not "the opposite" | Part 0.2, "A few more, typed out the same way", then after a Try it |
-| identity (for adding), additive identity | the zero vector, because $\mathbf{a} + \mathbf{0} = \mathbf{a}$, as 0 is for numbers ($7 + 0 = 7$). The dance move says $1\mathbf{v} = \mathbf{v}$ without a name. The identity matrix is not named yet (square, diagonal) | Part 0.2, the zero-vector paragraph |
+| identity (not yet) | the zero vector changes nothing when added, $\mathbf{a} + \mathbf{0} = \mathbf{a}$, and Module 0 says so without a name. "Identity" gets a whole section of its own that introduces the name, in Module 0 or, more formally, with the inverse (user, 2026-11-27; scratch (184), (159)); until then no lesson names it | not yet |
 | parallelogram | a shape with four sides in which opposite sides point the same way and are just as long; the trips $\mathbf{a}$ then $\mathbf{b}$ and $\mathbf{b}$ then $\mathbf{a}$ run along its sides and meet at $\mathbf{a} + \mathbf{b}$ (the kids' "slanted box") | Part 0.2, under the order picture |
 | length, norm | $\lVert \mathbf{a} \rVert$, read "the length of a" or "the norm of a": square, add, square root. **Norm** is the math word (NumPy's `np.linalg.norm`, Roblox's `Magnitude`); say it again next to length, as with orthogonal and perpendicular (scratch (165)). The $L_p$ norms are its family | Part 0.3 |
 | unit vector, normalize | a vector of length 1, written $\hat{\mathbf{a}}$ ("a hat"); dividing a vector by its length to get one is normalizing it. Say "unit vector", not "length-1 vector" or "hat version" | Part 0.3 |
@@ -216,7 +216,12 @@ convention, add it here in the same commit.
   course follows, and says how mathematicians and programmers write and use it.
   The introducing section then gives drawings, formulas and more words so the idea
   sinks in. After that section the name is a known word, used in the conventional
-  way, which keeps the mathematics clear. Kid words and picture words are free in
+  way, which keeps the mathematics clear. Where the name comes is a prose choice,
+  whatever teaches best (user, 2026-11-27): announce it first, as an attention
+  grabber and a handle that brings back context across several sittings ("Today:
+  eigenvectors"), above all when the idea takes several sections; or build the idea
+  first and close with "Those vectors, then, are called linearly independent."
+  Kid words and picture words are free in
   problem setups, stories and titles; when the lesson talks math (reasoning,
   rules, solutions) it uses the math words. Moving from everyday or impressionistic
   words to a mathematical model is often the hard part, so lessons keep both and
@@ -321,7 +326,10 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   about the decomposition to come"). Exercises are the only place
   where the course stays silent on purpose; everywhere else it names things
   (Words, "Official names, then plain use"). The teacher guide marks each silent
-  exercise and says what it foreshadows.
+  exercise and says what it foreshadows. The Deep End need not be silent: its
+  "*This leads to: ...*" lines point to the future section by name, without
+  introducing the concept there (user, 2026-11-27). A name inside a coin is fine;
+  when in doubt, link to the section that defines it.
 - No promises a kid has to hold in their head: not "you will see that in a moment",
   "Part 0.2 tells you why", "later" or "next time". Show it right there, or leave it out.
 - `check-active` reports reading runs longer than 3 paragraphs in Modules 0 to 2
