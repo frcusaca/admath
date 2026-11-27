@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Open (187)
+# Open (189)
 
 <!--
 How this list is organised:
@@ -60,6 +60,8 @@ Since the plan was written the user settled: (161) rows first, columns as a seco
 16. **Inner product practice** (added 2026-11-25 after the plan was written; do it before package 10, since Module 5's grid of inner products needs fluency). (182). Changes `notebooks/00_…` (Part 0.4, Part 0.5), teacher guide 00 (answers, a printable worksheet, "Check the key"). Depends on nothing; fits before or with package 6 (the orthogonality sub-part, same parts). A subagent in a worktree. Size M.
 17. **The road after Module 4** (added 2026-11-25). (184): agree on the module list (inner product practice, matrices and the product, special matrices, the inverse, the spaces of a matrix, factoring), then fix the "*This leads to:*" pointers in Modules 0 to 4. Depends on the user; the pointers are an inline pass. Size S, then L per module.
 18. **Problem generators and fresh exercise sets** (added 2026-11-25). (185): decide the package name and the shape of a set with the user, then build generators skill by skill, starting with the inner product (with package 16) and the matrix product (with package 10). A new package in `python/src/`, tests, a cell per skill in the teacher guides and a "Fresh set" cell in the student notebooks. A subagent per skill group. Size M per skill.
+19. **The exercise catalog** (added 2026-11-27). (187): the hierarchy (from the user), the problem record, the skill list, harvesting the lessons, importing the user's collection, documenting the generator algorithms, grading, rendering, checks. Generators of (185) become catalog generators. Subagents per subtask once (187.0) and (187.1) are settled. Size L.
+20. **The Fountain of Exercises, foe** (added 2026-11-27). (188): spaced repetition from the catalog first, a private learner record, a notebook interface, then backing off to smaller problems and personalising. After package 19's records exist. Size L.
 
 ### Decisions for the user
 
@@ -92,8 +94,32 @@ Each is one question; the ids say where the details are.
 24. (146): May (146) be closed (the warm-up is LaTeX; the odd paste is KaTeX's hidden MathML)?
 25. (184): The order after Module 4 (matrices, special matrices, the inverse, the spaces of a matrix, factoring), and how the course names the null space that round trips live in, given row vectors (most books call it the left null space)?
 26. (185): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill?
+27. (187): The shallow hierarchy (the user will show it), the problem record's file format and folder, and whether the catalog (without solutions) is published.
+28. (188): The scheduling algorithm (Leitner, SM-2, FSRS), where a kid's record lives (privacy), the package name (`foe`), and what a teacher sees.
 
 ## Content
+
+### The exercise catalog and the Fountain of Exercises
+
+- [ ] (187) **The exercise catalog** (user, 2026-11-27: "instrument spaced repetition. The rough plan is to generate a large catalog of problems (based on what we have now, as well as a separate extensive collection of problems and solutions). The problems are cataloged from easy to hard/complex in a shallow hierarchy ... (something like theoretic group, then when LA is used in optimization, fluid dynamics, statistics.., what tools, organization, process, etc.) ... start a large project (with sub tasks) to initiate the exercise catalog. In it talk about documenting algorithms for generating problems."). Research behind it: `inputs/2026/11/27/`, catalogued in `docs/research/2026-11-27-terse-texts-and-how-children-learn.md`. Builds on (185) (fresh sets, generators, grades) and COURSE_DESIGN.md ("Important skills are established patiently", "Fresh sets after tutoring", "Silent exercises"). Subtasks:
+  - [ ] (187.0) **The shallow hierarchy.** The user will show the taxonomy "soon": something like theory groups, then where linear algebra is used (optimization, fluid dynamics, statistics, machine learning, graphics, ...), then tools, organization and process. Within each node, problems run easy to hard and carry a grade (prodigy, genius, math user, math major). Write it down in one file once the user gives it.
+  - [ ] (187.1) **The problem record.** One schema for every problem: a stable id (counting from 0, never reused, like the scratch ids); the statement (course notation, AGENTS.md Style); the solution and the answer; the skills it needs (prerequisites, by skill id) and the skill it practises; its place in the hierarchy; its grade; whether it is fixed or made by a generator (with the generator's name and parameters); smaller **scaffold problems** that lead up to it (for (188)'s backing off); whether it is silent (foreshadows without naming); its source and license (rule 10: credit, permissive only unless the user agrees); where it is used in the lessons (notebook and cell id). A file format to decide (YAML or JSON per node, or one per problem), in a new top-level folder, internal or published to decide (solutions must not reach student material).
+  - [ ] (187.2) **The skill list.** The skills problems name as prerequisites and targets, from the lessons as built (the inner product, length and unit vectors, linear combinations, span, dependence, basis, the matrix product, ...), each with the lesson that teaches it; the skill graph is what keeps a problem from needing a skill not yet taught.
+  - [ ] (187.3) **Harvest what we have.** Every exercise in the notebooks today (Mastery Coins, Check yourself cells, Your turns, Beyond the coins, Deep End problems, teacher guide 00's paper worksheet), turned into catalog records that point back to their cells; the answers from the teacher guides' keys.
+  - [ ] (187.4) **The separate extensive collection.** The user's collection of problems and solutions: import it (format, cleaning, notation into the course's, licensing per source), place each problem in the hierarchy and grade it.
+  - [ ] (187.5) **Document the algorithms that generate problems.** For each generator, a written algorithm before (or with) its code: what it builds, how it builds problems backwards from clean answers, its parameters (the knobs of (185)), what it guarantees (whole numbers, no repeats, the staircase), and why (a short argument). First ones: vectors with whole lengths (integer points on spheres, Pythagorean triples and quadruples); orthogonal integer pairs off the axes; unit vectors with simple fractions; inner products in 2D to 8D with a chosen share of zeros; matrix products with small entries; pairs that multiply to the matrix with 1s on its diagonal (integer matrices with determinant $\pm1$ from elementary steps); three-matrix products with a planned-looking result (from rows a matrix keeps on their line); radicals that cancel (prime factorization); dependent rows (silent). Where they live: a document per generator next to its code, tested.
+  - [ ] (187.6) **Grading and calibration.** How a problem's grade and its place on the staircase are set at first (by hand, by the skills it needs, by size), and how kids' results later correct them ((188) collects the data).
+  - [ ] (187.7) **Rendering.** From a record to a notebook exercise (a Check yourself cell with blanks and Python's check), a printable sheet with a separate key (LaTeX), and the form (188) shows.
+  - [ ] (187.8) **Checks.** A tool in `tools/` with tests, run by `make check`: ids unique and stable, every solution verified by code where possible, skills and prerequisites exist, the hierarchy is complete, no answer key leaks into student material, sources and licenses present.
+
+- [ ] (188) **The Fountain of Exercises, "foe"** (user, 2026-11-27: "start a new scratch task to implement the 'Fountain of Exercises' (foe! how apropos). This is to start as spaced repetition recommending problems from catalogs, and it will eventually evolve into more personalized exercises assignment that can back off and give inspiring smaller exercises to help student solve a larger problem."). Depends on (187)'s records and skills. Stages:
+  - [ ] (188.0) **Spaced repetition first.** Recommend problems from the catalog: due reviews of skills already learned, mixed (interleaved) with new problems whose prerequisites are mastered. Choose and document a scheduling algorithm (Leitner boxes, SM-2, or FSRS; weigh them against the research catalogue) and its parameters for 10-year-olds; a skill is "won" when a fresh set is done alone ((185), COURSE_DESIGN.md).
+  - [ ] (188.1) **The learner's record.** What is kept per kid: problem id, date, right or not, helped or alone, time taken maybe. **Privacy first**: these are children; keep the record on the family's own machine or Drive, never in an outside service, no names needed (a nickname or a number), and say so plainly; check COPPA-style rules before anything leaves the device (AGENTS.md rule 6 for anything published).
+  - [ ] (188.2) **Where it runs.** A Python package in the wheel (name: `foe`?) with a notebook interface (`foe.next()` shows a problem with blanks and a check; `foe.done()` records it), usable in Colab and locally; maybe a teacher view of a kid's progress. Tests.
+  - [ ] (188.3) **Backing off.** When a kid is stuck on a larger problem, offer smaller, inspiring problems that lead up to it (the catalog's scaffold links, (187.1)), then come back to the larger one.
+  - [ ] (188.4) **Personalising.** Later: pick problems by the kid's history (weak skills, pace, interests such as games or Roblox), and the grade ladder (prodigy to math major).
+  - [ ] (188.5) **Measuring.** Whether it helps: retention after days and weeks, sets completed alone; feeds (187.6)'s calibration.
+  - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 ### Exercise sets for every skill
 
@@ -813,6 +839,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 - [x] (26) Teacher guide 00 says "the answer key for all 70 Mastery Coins" in its opening paragraph, but its "What changed" list says "There are now 71 coins", and the student notebook has 71. Make the opening say 71.
 
 # Log
+
+## (187), (188): the exercise catalog and the Fountain of Exercises
+*2026-11-27 10:20* added
+
+User: instrument spaced repetition; a large catalog of problems (from the lessons and a separate collection), easy to hard in a shallow hierarchy, with documented algorithms for generating problems; and "foe", the Fountain of Exercises, spaced repetition first, later personalised and backing off to smaller inspiring problems. Research from inputs/2026/11/27 catalogued in docs/research/. Packages 19 and 20, decisions 27 and 28.
 
 ## Plan pass: the convention sweep in six chunks, S0 to S5
 *2026-11-26 07:00* planned
