@@ -571,7 +571,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks. | – |
 | `run_notebooks.py` | Execute notebooks; teacher guides must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
 | `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
-| `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant. | `preview-watch`, `preview-watch-teacher` |
+| `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbours`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
@@ -612,7 +612,11 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
   `tools/stage_site.py --notebook` (the same runner and site rewrites as
   `make stage`) and renamed into the stage, where `quarto preview` re-renders
   it and reloads the browser. A change under `python/src/vecdraw/` or `python/src/plot_tool/` re-executes
-  every notebook. Never point it at `.build/site/`.
+  every notebook. When a notebook is added, removed or renamed, or its title
+  (the first line of its first cell) changes, it re-executes the notebooks next
+  to it (their `<<`/`>>` strips name it) and then stages `index.qmd` again, with
+  a comment line naming the list at its end, since its table lists the staged
+  notebooks when it renders. Never point it at `.build/site/`.
 - **Setup cell in Colab:** `%pip install "vecdraw @ git+<url>@<ref>#subdirectory=python"`.
   Locally it puts `python/src` on `sys.path` instead. Either way `plot_tool` comes along
   (same wheel, same folder); a lesson imports its picture where it uses it,
@@ -673,6 +677,11 @@ planned, not built yet (scratch list).
   it prints "Watching files for changes"; fetching the page does not help,
   touching the file does. `notebook-live-preview` touches what it staged once
   that line appears (design.md, experiment E).
+- **`quarto preview` re-renders a page only if its content changed since the
+  watcher last rendered it:** a touch works once, then never again, and the server
+  then serves an empty "Quarto Render Error" page. A new input is not watched at
+  all; its page is rendered when first requested. So the live preview refreshes
+  `index.qmd` by writing new content (design.md, experiment F; 2026-11-27).
 - **`MPLBACKEND=Agg` must not reach notebook kernels.** The Makefile exports it
   (no plot windows for tests and tools), but a kernel that inherits it never
   turns on the inline backend: `plt.show()` warns "FigureCanvasAgg is

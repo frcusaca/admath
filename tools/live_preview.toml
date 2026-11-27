@@ -28,6 +28,13 @@ copy = [
     "explorer/dist/standalone/angle-explorer.html",
 ]
 
+# index.qmd builds its table of notebooks (titles, links) from the staged
+# notebooks when it renders: refresh it when a notebook is added, removed,
+# renamed or retitled. Each notebook's << >> strip names its neighbours and
+# their titles (stage_site.py writes it): re-execute the neighbours then too.
+listing_pages = ["index.qmd"]
+restage_neighbours = true
+
 # The notebooks import vecdraw and plot_tool from python/src: a change there re-executes them all.
 rerun_all = ["python/src/vecdraw/**/*.py", "python/src/vecdraw/static/*", "python/src/plot_tool/**/*.py"]
 
@@ -39,4 +46,6 @@ quarto = ".tools/quarto/bin/quarto"
 stage = ".build/preview-teacher"
 notebooks = ["notebooks/*teacher*.ipynb"]
 skip = []
+listing_pages = []              # teacher.qmd lists no notebooks
+restage_neighbours = false      # the teacher guides have no << >> strip
 preview_args = ["--profile", "teacher"]
