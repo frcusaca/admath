@@ -10,6 +10,7 @@
 // Also rejects the raised dot and the times cross (\\cdot, \\times, ·, ×) in
 // math and text: this course writes products as (3)(4), 2a or 2(3, 4), because
 // both symbols get new meanings later (dot and cross products). See AGENTS.md.
+// The only \\cdot allowed is the row and column placeholder, M_{i\\cdot} and M_{\\cdot j}.
 // One exception, on purpose: a markdown cell whose first line is SHOWN_ON_PURPOSE
 // may show the signs (Module 0's note on how other books write the inner product).
 // Exit status 1 if anything is wrong.
@@ -41,6 +42,10 @@ if (args.length === 0) {
 let total = 0;
 let bad = 0;
 const NO_PRODUCT_SIGNS = /\\(cdot|times|cdotp|ast)(?![A-Za-z])|[×·∙⋅]/;
+// The one other use of \cdot: a placeholder in a subscript for row i and column j
+// of a matrix, M_{i\cdot} and M_{\cdot j}, where i and j are a letter or a number
+// (AGENTS.md, Symbols). Exactly these two shapes, in math only, are allowed.
+const ROW_OR_COLUMN = /_\{\s*(?:[A-Za-z]|\d+)\s*\\cdot\s*\}|_\{\s*\\cdot\s*(?:[A-Za-z]|\d+)\s*\}/g;
 const SHOWN_ON_PURPOSE = "<!-- check-latex: product signs shown on purpose -->";
 let shown = 0;
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -73,7 +78,8 @@ for (const f of args) {
     // except in a cell marked as showing them on purpose
     const onPurpose = src.split("\n")[0].trim() === SHOWN_ON_PURPOSE;
     if (onPurpose) shown++;
-    for (const piece of [t, ...store.filter((s) => s.k !== "code").map((s) => s.v)]) {
+    const math = store.filter((s) => s.k !== "code").map((s) => s.v.replace(ROW_OR_COLUMN, "_{}"));
+    for (const piece of [t, ...math]) {
       const hit = onPurpose ? null : piece.match(NO_PRODUCT_SIGNS);
       if (hit) {
         bad++;

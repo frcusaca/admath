@@ -464,6 +464,35 @@ class TestLatex:
         assert result.returncode == 0, result.stdout
 
 
+    def test_row_and_column_subscripts_may_use_cdot_and_nothing_else(self, course):
+        # AGENTS.md, Symbols: M_{i\cdot} is row i, M_{\cdot j} column j; i and j a letter or a number.
+        write(course, "05_x.ipynb", notebook((
+            "markdown",
+            "Row $M_{i\\cdot}$, column $M_{\\cdot j}$, row $A_{2\\cdot}$, column $B_{\\cdot 3}$, "
+            "column $B_{\\cdot 12}$ and $\\langle A_{i\\cdot}, B_{\\cdot j} \\rangle$.\n\n"
+            "$$AB = \\begin{bmatrix} \\langle A_{1\\cdot}, B_{\\cdot 1} \\rangle \\end{bmatrix}$$",
+        )))
+        result = subprocess.run(
+            ["node", str(ROOT / "tools" / "check_latex.mjs"), str(course / "notebooks" / "05_x.ipynb")],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        assert result.returncode == 0, result.stdout
+        still_wrong = [
+            "$a \\cdot b$",                     # multiplication
+            "$M_{ij\\cdot}$",                   # two letters
+            "$M_{i \\cdot j}$",                 # a dot between, not a placeholder
+            "$M_{\\cdot}$",                     # no row or column number
+            "$M_{i\\cdot} \\cdot 2$",           # a good subscript next to a bad dot
+            "M_{i\\cdot} outside math",         # only inside math
+        ]
+        write(course, "05_x.ipynb", notebook(*[("markdown", bad) for bad in still_wrong]))
+        result = subprocess.run(
+            ["node", str(ROOT / "tools" / "check_latex.mjs"), str(course / "notebooks" / "05_x.ipynb")],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        assert result.returncode == 1
+        assert result.stdout.count("PRODUCT SIGN") == len(still_wrong), result.stdout
+
     def test_a_marked_cell_may_show_product_signs_and_only_that_cell(self, course):
         marker = "<!-- check-latex: product signs shown on purpose -->"
         write(course, "01_x.ipynb", notebook(
