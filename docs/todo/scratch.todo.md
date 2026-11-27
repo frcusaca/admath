@@ -419,6 +419,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
+## Big words: when accuracy needs them, or to review them
+*2026-11-27 16:05* decided
+
+User (answering decision 17): "use the word scalar when needed, sometimes rhetorical reminder, 'recall scalar distributes into parenthesized matrix addition'. It feels pompous to use big words. So the thing here is to get pompous when we need to be accurate or we encounter an opportunity to review a big word." In AGENTS.md's "Official names, then plain use". Decision 17's own question (where the history of the word "scalar" goes) stays open.
+
 ## Decisions 15, 19, 25; the road after Module 5 reordered
 *2026-11-27 16:00* decided
 
