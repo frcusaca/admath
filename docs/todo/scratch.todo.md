@@ -418,6 +418,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
+## Answers to A1 to A9 (the module questions)
+*2026-11-27 16:15* decided
+
+User: A1 yes (picture-checked Check yourself cells are fine); A2 rename Module 3's "third-mode-" cell ids; A3 add Python's answer to [3, 5, 1]; A4 `M[0, 0]` yes; A5 "m-by-k times k-by-n" yes; A6 keep the c(M + N) example; A7 "Names should match when talking about the same thing": `draw_product` pictures take the matrices' names; A8 the Words entries stand "as long as it is literally correct" (the "stays on its line" row now says a row that is not the zero vector, under a square matrix, and allows shrinking to 0); A9 ok. To do after the teacher-guide agents land (they touch Modules 3 and 5): A2, A3 (Module 3, and guide 03), A7 (vecdraw `draw_product`, Module 5, guide 05).
+
 ## Decision 3: name the triangle inequality, come back to it later
 *2026-11-27 16:10* decided
 
