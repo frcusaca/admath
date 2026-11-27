@@ -37,7 +37,6 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 - **Decision 9, rest** ((176), (173)): "flat sheet, or a plane" is settled. Does Module 4 say "home" or "base" (it says "home" with the rover; goes with decision 4)?
 - **Decision 10** ((181)): Should `draw_histogram` stay in vecdraw or move to plot_tool, and should the five random-cosine histograms share one height?
 - **Decision 11** ((169)): Which grid searches stay: Module 1 Deep 0 and Deep 3, Module 2 Deep 1 and Deep 4, Module 3 Deep 0 and Deep 5, Module 4's `count_ways`?
-- **Decision 13** ((145)): Do the warm-ups of Modules 1 to 4 get Check yourself ids (with which part number), or stay plain lists?
 - **Decision 14** ((110), (123)): When does `check-active --strict` fail in `make check` for Modules 0 to 2, and are Modules 3 and later checked (say, at 5 paragraphs)?
 - **Decision 15** ((168)): Does the orthogonality sub-part go in Part 0.4 or Part 0.5, and does the random-cosines experiment move into it?
 - **Decision 16** ((154)): Which 3D pictures become turnable (Module 2 Deep 2, Module 4 Deep 3), and how is a Deep End picture's plot_tool module named (`module2/deep2.py`)?
@@ -53,7 +52,6 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 - **Decision 26** ((185)): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill? And how do the grades (their order and meanings are settled) map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End?
 - **Decision 27** ((187)): The shallow hierarchy (the user will show it), the problem record's file format and folder, and whether the catalog (without solutions) is published.
 - **Decision 28** ((188)): The scheduling algorithm (Leitner, SM-2, FSRS), where a kid's record lives (privacy), the package name (`foe`), and what a teacher sees.
-- **Decision 29** ((175), new 2026-11-27): A Deep End problem's "*This leads to:*" line names what it foreshadows (Module 4's Deep 0 and Deep 1), against "Silent exercises": keep the line (COURSE_DESIGN.md asks for it), or make it silent?
 
 ## Open items, by thread
 
