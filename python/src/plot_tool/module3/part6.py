@@ -158,11 +158,11 @@ def _plotly_picture(data):
         annotations.append(_label(far, "<b>" + line["name"] + "</b>", line["color"], size=14))
 
     # The supply robot's two supply moves, as arrows from the base.
-    for name, mode in [("s<sub>1</sub>", data["s1"]), ("s<sub>2</sub>", data["s2"])]:
-        fig.add_trace(go.Scatter3d(x=[0, mode[0]], y=[0, mode[1]], z=[0, mode[2]], mode="lines",
+    for name, move in [("s<sub>1</sub>", data["s1"]), ("s<sub>2</sub>", data["s2"])]:
+        fig.add_trace(go.Scatter3d(x=[0, move[0]], y=[0, move[1]], z=[0, move[2]], mode="lines",
                                    line={"color": INK, "width": 6}, hoverinfo="skip"))
-        fig.add_trace(_arrowhead(mode, INK))
-        annotations.append(_label(mode, "<b>" + name + "</b>", INK, size=15))
+        fig.add_trace(_arrowhead(move, INK))
+        annotations.append(_label(move, "<b>" + name + "</b>", INK, size=15))
 
     # The base, home of every robot.
     fig.add_trace(go.Scatter3d(x=[0], y=[0], z=[0], mode="markers",
@@ -267,9 +267,9 @@ def _draw_still_scene(ax, data, edge_on):
         ax.text(far[0], far[1], far[2], "  " + line["name"], fontsize=11, color=line["color"], fontweight="bold")
 
     # the supply robot's supply moves, and the base
-    for name, mode in [(r"$\mathbf{s}_1$", data["s1"]), (r"$\mathbf{s}_2$", data["s2"])]:
-        ax.quiver(0, 0, 0, mode[0], mode[1], mode[2], color=INK, linewidth=1.8, arrow_length_ratio=0.15)
-        ax.text(mode[0], mode[1], mode[2], "  " + name, fontsize=12, color=INK)
+    for name, move in [(r"$\mathbf{s}_1$", data["s1"]), (r"$\mathbf{s}_2$", data["s2"])]:
+        ax.quiver(0, 0, 0, move[0], move[1], move[2], color=INK, linewidth=1.8, arrow_length_ratio=0.15)
+        ax.text(move[0], move[1], move[2], "  " + name, fontsize=12, color=INK)
     ax.scatter([0], [0], [0], color=INK, s=30, depthshade=False)
     ax.text(0, 0, 0, "  base", fontsize=10, color=INK)
 

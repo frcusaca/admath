@@ -33,7 +33,7 @@ def test_draw_path_ends_at_sum():
 
 
 def test_draw_path_does_not_name_a_leg_of_length_zero():
-    # Module 1 starts with 0 minutes of each mode: no arrows, so no names
+    # Module 1 starts with 0 minutes of each known move: no arrows, so no names
     # (they used to pile up on one spot, and only "b part" could be read).
     new_grid(8)
     end = draw_path([[0, 0], [0, 0], [1, 2]], labels=["a part", "b part", "c part"])

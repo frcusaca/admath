@@ -3,7 +3,7 @@
 """
 robot_picture - what the searching robot of Module 1, Part 1.5 has checked so far.
 
-The robot tries every pair of minutes: c minutes of mode a and d minutes of mode b.
+The robot tries every pair of minutes: c minutes of known move a and d minutes of known move b.
 Its loop goes through c_values, and for each c through every d in d_values.
 For each pair it works out where the trip c a + d b ends and compares that
 with the charger. The picture stops just as the robot reaches one pair:
@@ -42,10 +42,10 @@ SLOT_NAMES = ["east", "north"]
 def robot_picture(a, b, charger, c_values, d_values, stop_c=None, stop_d=None):
     """The robot's map and memory, just as it reaches the pair c = stop_c, d = stop_d.
 
-    a, b         the two drive modes, each a vector with 2 numbers, like [1, 2]
+    a, b         the two known moves, each a vector with 2 numbers, like [1, 2]
     charger      the goal, a vector with 2 numbers, like [7, 4]
-    c_values     the minutes of mode a the robot tries, like range(-2, 4)
-    d_values     the minutes of mode b the robot tries, like range(-2, 4)
+    c_values     the minutes of known move a the robot tries, like range(-2, 4)
+    d_values     the minutes of known move b the robot tries, like range(-2, 4)
     stop_c, stop_d   the pair being checked now; leave both out to see every pair checked
     """
     a = _two_numbers(a, "a")
