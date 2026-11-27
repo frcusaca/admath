@@ -240,6 +240,12 @@ class TestActive:
         assert "cell c2 has 3 prints, 1 without a label" in result.stdout + result.stderr
         assert "c0" not in result.stdout + result.stderr and "c1 has" not in result.stdout + result.stderr
 
+    def test_unlabeled_prints_fail_in_module_2(self, course):
+        write(course, "02_lesson.ipynb", notebook(("code", "print(1)\nprint(2)\nprint(3)")))
+        result = run(course, "check_active.py")
+        assert result.returncode == 1
+        assert "cell c0 has 3 prints, 3 without a label" in result.stderr
+
 
 class TestClean:
     def test_fails_on_outputs_and_fix_removes_them(self, course):
