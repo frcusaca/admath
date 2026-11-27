@@ -95,7 +95,8 @@ convention, add it here in the same commit.
 | A written-out row vector, from Module 5 on | `\begin{bmatrix} 3 & 4 \end{bmatrix}` | a 1-row matrix: a grid in tall square brackets, no commas; in code `np.array([[3, 4]])` |
 | A matrix | `A`, `B`, `M` | a plain italic capital, never bold (bold stays for vectors) |
 | A written-out matrix | `\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}` | a grid in tall square brackets; a column vector is a 1-column one |
-| Rows of the left matrix, columns of the right one | `\mathbf{r}_i`, `\mathbf{c}_j` | bold (they are vectors), numbered from 1 |
+| An entry of a matrix $M$ | `m_{i,j}` | a thin small letter with the row and the column below it, row first, counting from 1: the upper left entry is `m_{1,1}`, Python's `M[0, 0]` |
+| Row $i$ and column $j$ of a matrix (Module 5 on) | `M_{i\cdot}`, `M_{\cdot j}` | the matrix's letter with a centered dot below it where "every column" or "every row" goes (Symbols); the entry in row $i$, column $j$ of $AB$ is `\langle A_{i\cdot}, B_{\cdot j} \rangle`, written so every time: no short names such as $\mathbf{r}_i$, $\mathbf{c}_j$ (user, 2026-11-26) |
 | Inner product | `\langle \mathbf{a}, \mathbf{b} \rangle` | angle brackets |
 | Length | `\lVert \mathbf{a} \rVert` | double bars |
 
@@ -134,7 +135,9 @@ convention, add it here in the same commit.
 - The matrix product is written side by side, `AB`, with nothing between, like `5x`;
   a row vector times a matrix is `\mathbf{v}A`, the vector on the left (most books
   use columns and write `A\mathbf{x}`). A number times a matrix: `2A`. In code the
-  product is `A @ B`; say so where it first appears, and that `A * B` is element-wise.
+  product is first `np.matmul(A, B)`, built from inner products where it first appears
+  (Part 5.1), and then `A @ B`, the same thing written shorter, which the course uses from
+  then on (user, 2026-11-27); say that `A * B` is element-wise.
 - Lists of slot names are written in square brackets, the same shape as the numbers
   they name: [strength, stealth, armor, magic, luck] next to $[9, 3, 8, 1, 5]$.
   In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
@@ -176,11 +179,12 @@ convention, add it here in the same commit.
 | orthogonal | perpendicular: two vectors whose inner product is 0, a right angle. Say both words, again and again (scratch (165)) | Part 0.4, after the sign table |
 | element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling); for matrices, each entry with the entry in the same row and column, as NumPy's `A * B` and `A + B` do | Part 0.0, "A new word"; matrices in Module 5, Part 5.8 |
 | matrix, row, column, shape | a **matrix** is a table of numbers in rows and columns, a stack of row vectors of the same length (rule 2); a **row** goes across, a **column** goes down; its **shape**, said rows first, is "$m$-by-$n$" ("2-by-3"), and kids type it as a list, `[2, 3]` (NumPy writes `(2, 3)`) | Module 5, Part 5.0 |
-| entry of a matrix | named by its row and its column, the row first, both counting from 1: row 2, column 3 is Python's `M[1, 2]`; a whole row is `M[1]`, a whole column `M[:, 2]` | Module 5, Part 5.0 |
+| entry of a matrix | named by its row and its column, the row first, both counting from 1: row 2, column 3 is $m_{2,3}$ in math and Python's `M[1, 2]`; a whole row is $M_{2\cdot}$, `M[1, :]`, a whole column $M_{\cdot 3}$, `M[:, 2]` (Symbols) | Module 5, Part 5.0 (entries, in a "Remember..." box), Part 5.1 (rows and columns, in another) |
 | column vector, 1-row matrix | a **column vector** is a matrix with one column; a row vector written as a matrix is a 1-row matrix (Fonts) | Module 5, Part 5.0 |
-| product (of matrices) | row $i$ of the left matrix and column $j$ of the right one give their inner product, $\langle \mathbf{r}_i, \mathbf{c}_j \rangle$, in row $i$, column $j$; an $m$-by-$k$ times a $k$-by-$n$ is $m$-by-$n$, and other shapes are "incompatible" | Module 5, Parts 5.1 and 5.5 |
+| product (of matrices), compatible | row $i$ of the left matrix and column $j$ of the right one give their inner product, $\langle A_{i\cdot}, B_{\cdot j} \rangle$, in row $i$, column $j$ of $AB$ (always written so, no short names); in code `np.matmul(A, B)`, then `A @ B` (Symbols); an $m$-by-$k$ times a $k$-by-$n$ is $m$-by-$n$, the shapes written above the matrices and the answer's above the pair, always with "by"; shapes that fit are **compatible**, other shapes "incompatible" | Module 5, Parts 5.1 and 5.5 |
 | square, diagonal | a **square** matrix has as many rows as columns; its **diagonal** runs from the top left corner to the bottom right one. Module 5 says "the matrix with 1s on its diagonal" and never yet names it: identity, inverse, triangular, permutation, eigenvector and eigenvalue wait for the special matrices (scratch (159)) | Module 5, Parts 5.4 and 5.6 |
-| associative, distributive, commutative | a rule is **associative** when grouping does not matter, $(AB)C = A(BC)$; **distributive** when a product spreads over a sum, $A(B + C) = AB + AC$; **commutative** when order does not matter, $(3)(4) = (4)(3)$. Vector addition is commutative and associative, and scalar multiplication distributes over vector addition, $c(\mathbf{a} + \mathbf{b}) = c\mathbf{a} + c\mathbf{b}$; each comes with its number version ($3 + 4 = 4 + 3$). The matrix product is associative and distributive but not commutative. Each is shown on an example (for matrices, checked with `@`) before it is named | Part 0.2 for vectors (the order picture, "Many routes, one place", the distributive rule before the $2(\mathbf{a} + \mathbf{b})$ cell and in M 0.2.9); Module 5, Part 5.9 for matrices |
+| associative, distributive, commutative | a rule is **associative** when grouping does not matter, $(AB)C = A(BC)$; **distributive** when a product spreads over a sum, $A(B + C) = AB + AC$; **commutative** when order does not matter, $(3)(4) = (4)(3)$. Vector addition is commutative and associative, and scalar multiplication distributes over vector addition, $c(\mathbf{a} + \mathbf{b}) = c\mathbf{a} + c\mathbf{b}$; each comes with its number version ($3 + 4 = 4 + 3$). For matrices each is shown on an example and checked with `@` before it is named, and then said in its official sentence (Official names, then plain use): "matrix multiplication is associative", "matrix multiplication distributes over matrix addition" ("over", never "into"), "scalar multiplication distributes over matrix addition", $c(M + N) = cM + cN$, "matrix addition is commutative", "matrix multiplication is not commutative". Part 5.9 ends with a table of every rule, in words and in symbols | Part 0.2 for vectors (the order picture, "Many routes, one place", the distributive rule before the $2(\mathbf{a} + \mathbf{b})$ cell and in M 0.2.9); Module 5, Part 5.9 for matrices |
+| stays on its line, comes back unchanged | a row $\mathbf{v}$ **stays on its line** under a matrix $M$ when $\mathbf{v}M$ is a number times $\mathbf{v}$ (on the same line through $\mathbf{0}$, maybe flipped, stretched or shrunk); it **comes back unchanged** when $\mathbf{v}M = \mathbf{v}$. Never "a row the matrix does not turn" (user, 2026-11-26). The eigenvector idea, unnamed until the special matrices | Module 5, Part 5.7 |
 | dimension | the number of slots; not "space" | Part 0.0 |
 | plane | the graph paper made endless in every direction: every spot $[x, y]$, written $\mathbb{R}^2$ ("R two": $\mathbb{R}$ for the real numbers, 2 for the number of slots). "Flat sheet, or a plane" for a while where the idea is new (user, 2026-11-27), then just "plane"; older text that says "flat sheet" or "flat paper" alone is updated to that, in 2D and for a plane in 3D (scratch (176), decided) | Module 2, "The name for this" |
 | inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
@@ -260,7 +264,7 @@ where both meet says which is which.
 | Chapters, sections, subsections: modules, parts, Mastery Coins, Deep End problems, the third number of a `%%your_turn` name | **0** | Module 0; Part 0.0, 0.1, …; M 0.1.0, M 0.1.1, …; Deep 0, Deep 1, …; `%%your_turn 0.2.0` |
 | Python (and NumPy) indexing | **0** | `knight[0]` is the first number; the last of 5 is `knight[4]` |
 | Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} \rVert_p$'s $v_1, \dots, v_n$ |
-| Rows and columns of a matrix, in math and in `draw_product(A, B, entry=(i, j))` | **1** | row 1, column 1 is Python's `M[0, 0]`; $\mathbf{r}_1$, $\mathbf{c}_1$; the pictures' watermarks say r1, c1 |
+| Rows and columns of a matrix, in math and in `draw_product(A, B, entry=(i, j))` | **1** | row 1, column 1 is Python's `M[0, 0]`; $m_{1,1}$; $A_{1\cdot}$, $B_{\cdot 1}$; the pictures say "row 1", "column 1" |
 
 - So entry $i$ is Python's `[i - 1]`, and Python's `[i]` is entry $i + 1$. Say so
   wherever code reaches into a vector that the math names by entries.
@@ -411,6 +415,29 @@ making a copy), which pops up on
 hover on the site and is a real footnote in the PDF. Jupyter and Colab keep the
 hover version. Don't put `"` inside the note.
 
+### "Remember..." boxes
+
+A "Remember..." box holds one fact that kids must not lose, said in a sentence or two,
+with its math and its Python side by side (decided 2026-11-26; Module 5 has the first
+two: $m_{1,1}$ is `M[0, 0]`; $M_{i\cdot}$ is `M[i - 1, :]` and $M_{\cdot j}$ is `M[:, j - 1]`).
+It is loud on purpose: dark olive text, #3B3B00, on hot pink, #FF69B4 (the user's colours;
+contrast 4.38, a little under WCAG's 4.5 for small text, so keep the words short and never
+let the box be the only place a fact is said). It is a styled `<div>` in a markdown cell,
+with blank lines around its words so Jupyter reads them as markdown:
+
+```html
+<div class="remember" style="background-color: #FF69B4; color: #3B3B00; padding: 0.5em 1em; border-radius: 0.5em">
+
+**Remember...** In math, the upper left entry of $M$ is $m_{1,1}$. In Python it is `M[0, 0]`.
+
+</div>
+```
+
+Only this shape (`class="remember"` first, the words starting with `**Remember...**`) is
+recognised: for the website and the PDFs, `stage_site.py` turns each box into a Quarto
+callout titled "Remember..." (the PDF would drop the raw HTML). Jupyter keeps the styled
+box; Colab is untested (it may drop `style`, leaving plain text, which still reads).
+
 ## Commands
 
 `make` lists every target. The ones you need most:
@@ -480,7 +507,7 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 
 | Path | What it is |
 | --- | --- |
-| `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `draw_histogram`, `draw_matrix`, `draw_product`, `angle_between`, `show`, `COLORS`). `draw_matrix` and `draw_product` draw matrices as grids of numbers in brackets, with faint watermarks r1, r2, ... on rows and c1, c2, ... on columns; `draw_product(A, B, entry=(i, j))` lights up row i, column j and the box they fill, counting from 1 (Module 5). |
+| `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `draw_histogram`, `draw_matrix`, `draw_product`, `angle_between`, `show`, `COLORS`). `draw_matrix` and `draw_product` draw matrices as grids of numbers in brackets, each row in a thin box named "row 1", "row 2", ... on its left and each column in one named "column 1", ... slanted above it; `draw_matrix(M, row=i, column=j)` lights up row i and column j in yellow with their math names $M_{i\cdot}$, $M_{\cdot j}$; `draw_product(A, B, entry=(i, j))` lights up row i, column j and the box they fill, counting from 1, and names each box $\langle A_{i\cdot}, B_{\cdot j} \rangle$ (Module 5). |
 | `src/vecdraw/_blank.py` | The blank `___` for exercises: one object (`BLANK`, tested with `is`) that prints "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)"; arithmetic on it stays a blank. `_predict.py` puts it in the notebook as `___`; every drawing function in `__init__.py` answers it with the same reminder instead of an error. |
 | `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.3")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
 | `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
@@ -517,13 +544,13 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | --- | --- | --- |
 | `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks. | – |
 | `run_notebooks.py` | Execute notebooks; teacher guides must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
-| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages and turn hover hints into footnotes. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
+| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
 | `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant. | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
 | `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules). | `check-active` |
-| `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict). | `check-latex` |
+| `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`. | `check-latex` |
 | `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`). | `sync-setup`, `check-setup` |
 | `copyright.py` | Copyright + SPDX license line in every file; syncs license copies with `course.toml`. | `copyright`, `check-copyright` |
 | `check_gitignore.py` | Junk is ignored, source is not, nothing committed is ignored. | `check-gitignore` |
