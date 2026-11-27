@@ -28,8 +28,8 @@ How this list is organised:
 
 Three named threads (user, 2026-11-27: "named main threads which are to continue developing the LA course, ingest problem catalog to create a classical LA style problem catalogs, and finally the large project to create a growing project for FOE"); AGENTS.md, "Main threads", describes them. Every item and package belongs to one:
 
-- **Course**: work packages 0 to 17 (the modules, words, doing, teacher guides, Module 5 and after, Colab, tooling, translations); the convention sweep S0 to S5; most items under "Content", "Style", "Tooling", "Fixes".
-- **Catalog**: work packages 18 and 19; items (185) (fresh sets, generators, the grades) and (187) (the exercise catalog, with (187.9) the user's catalog research first); research in `docs/research/`.
+- **LA course**: work packages 0 to 17 (the modules, words, doing, teacher guides, Module 5 and after, Colab, tooling, translations); the convention sweep S0 to S5; most items under "Content", "Style", "Tooling", "Fixes".
+- **Problem Catalog**: work packages 18 and 19; items (185) (fresh sets, generators, the grades) and (187) (the exercise catalog, with (187.9) the user's catalog research first); research in `docs/research/`.
 - **FOE**: work package 20; item (188), the Fountain of Exercises.
 
 ## Implementation plan
@@ -849,7 +849,7 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
-## Three main threads: Course, Catalog, FOE
+## Three main threads: LA course, Problem Catalog, FOE
 *2026-11-27 10:30* added
 
 User: name the main threads: keep developing the course; ingest problem collections into classical linear-algebra problem catalogs; and the growing Fountain of Exercises. AGENTS.md gets a "Main threads" section; the scratch list maps packages and items to them.

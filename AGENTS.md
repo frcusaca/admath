@@ -19,11 +19,11 @@ task, scratch item and commit belongs to one of them; say which when it is not o
 
 | Thread | What it is | Where it lives | Plan |
 | --- | --- | --- | --- |
-| **Course** | Keep developing the linear algebra course: the modules, their teacher guides, the conventions in this file, `vecdraw`, `plot_tool`, the site and the tools that build it | `notebooks/`, `python/`, `explorer/`, `tools/`, the site pages | `docs/todo/scratch.todo.md`, thread "Course" |
-| **Catalog** | Ingest problem collections and research to build classical linear-algebra problem catalogs: problems with solutions, graded easy to hard (prodigy, genius, math user, math major) in a shallow hierarchy, with documented algorithms that generate fresh problems | to be decided (scratch (187)); research in `docs/research/` | scratch, thread "Catalog" ((185), (187)) |
+| **LA course** | Keep developing the linear algebra course: the modules, their teacher guides, the conventions in this file, `vecdraw`, `plot_tool`, the site and the tools that build it | `notebooks/`, `python/`, `explorer/`, `tools/`, the site pages | `docs/todo/scratch.todo.md`, thread "LA course" |
+| **Problem Catalog** | Ingest problem collections and research to build classical linear-algebra problem catalogs: problems with solutions, graded easy to hard (prodigy, genius, math user, math major) in a shallow hierarchy, with documented algorithms that generate fresh problems | to be decided (scratch (187)); research in `docs/research/` | scratch, thread "Problem Catalog" ((185), (187)) |
 | **FOE** | The Fountain of Exercises: a growing project that recommends problems from the catalogs with spaced repetition, later personalised, backing off to smaller inspiring problems when a kid is stuck | to be decided (scratch (188)) | scratch, thread "FOE" ((188)) |
 
-The Course thread uses the catalogs for its exercises and fresh sets; FOE draws on
+The LA course thread uses the catalogs for its exercises and fresh sets; FOE draws on
 the catalogs and on what the Course teaches. Kids' data in FOE stays private (scratch (188.1)).
 
 ## Rules that never bend
