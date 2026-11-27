@@ -225,8 +225,9 @@ def test_draw_product_names_each_box_by_its_row_and_column():
     for text in shown:
         if "langle" in text:
             names.append(text)
-    assert names == [r"$\langle \mathbf{r}_1, \mathbf{c}_1 \rangle$", r"$\langle \mathbf{r}_1, \mathbf{c}_2 \rangle$",
-                     r"$\langle \mathbf{r}_2, \mathbf{c}_1 \rangle$", r"$\langle \mathbf{r}_2, \mathbf{c}_2 \rangle$"]
+    # in math, row i of A is A_{i.} and column j of B is B_{.j} (AGENTS.md, Symbols)
+    assert names == [r"$\langle A_{1\cdot}, B_{\cdot 1} \rangle$", r"$\langle A_{1\cdot}, B_{\cdot 2} \rangle$",
+                     r"$\langle A_{2\cdot}, B_{\cdot 1} \rangle$", r"$\langle A_{2\cdot}, B_{\cdot 2} \rangle$"]
     assert "19" not in shown
 
 
@@ -236,6 +237,7 @@ def test_draw_product_fills_the_answer_up_to_an_entry_and_shows_the_work():
     shown = texts_of(ax)
     assert "19" in shown and "22" in shown and "43" not in shown and "50" not in shown
     assert shown[-1].startswith("row 1, column 2:")
+    assert r"$\langle A_{1\cdot}, B_{\cdot 2} \rangle$" in shown[-1]
     assert shown[-1].endswith("= (1)(6) + (2)(8) = 22")
     assert len(ax.patches) == 2 + 2 + 3                        # thin boxes on A's rows and B's columns,
                                                                # and yellow on row 1, column 2 and their box

@@ -400,7 +400,8 @@ def draw_product(A, B, entry=None, numbers=False):
 
     A's rows are named row 1, row 2, ... on the left, and B's columns column 1,
     column 2, ... above. Each box of the answer says which row meets which
-    column, in math: row i of A is A with "i dot" below, column j of B is B with "dot j" below.
+    column, in math: row i of A is A with "i dot" below it, and column j of B
+    is B with "dot j" below it; their inner product fills row i, column j.
 
     entry=(i, j) picks out row i of A, column j of B and the box they fill,
     counting from 1 as in math. Boxes up to that one show their numbers.
@@ -474,14 +475,14 @@ def draw_product(A, B, entry=None, numbers=False):
                         fontsize=18, ha="center", va="center", zorder=3)
             else:
                 # rows and columns count from 1: Python's row 0 is row 1
-                name = r"$\langle \mathbf{r}_" + str(r + 1) + r", \mathbf{c}_" + str(c + 1) + r" \rangle$"
+                name = r"$\langle A_{" + str(r + 1) + r"\cdot}, B_{\cdot " + str(c + 1) + r"} \rangle$"
                 ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
                         ha="center", va="center", zorder=3)
     _draw_brackets(ax, answer_left, top, rows, columns * box)
 
-    # Under the picture, the work for the box we are filling: <r_i, c_j> = (..)(..) + ...
+    # Under the picture, the work for the box we are filling: <A_i., B_.j> = (..)(..) + ...
     if entry is not None:
-        work = r"$\langle \mathbf{r}_" + str(i) + r", \mathbf{c}_" + str(j) + r" \rangle$ = "
+        work = r"$\langle A_{" + str(i) + r"\cdot}, B_{\cdot " + str(j) + r"} \rangle$ = "
         for k in range(A.shape[1]):
             if k > 0:
                 work = work + " + "
