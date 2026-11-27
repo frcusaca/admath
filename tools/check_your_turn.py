@@ -20,9 +20,10 @@ In each student notebook:
 - "Check yourself" ids (AGENTS.md, "Doing"): a paragraph that starts with
   **Check yourself $[m, p, n]$.** is followed by a code cell whose first line
   is Check_Yourself = [m, p, n], the same id. m is the notebook's module; inside
-  a "Part m.p" section, p is that part; in each part the n's count from 0, in
-  order; no id is used twice; and no cell has a Check_Yourself line without
-  its label.
+  a "Part m.p" section, p is that part; in the warm-up (a "## Warm-up" section,
+  before Part m.0) p is 0, so the warm-up's ids open Part m.0's sequence; in
+  each part the n's count from 0, in order; no id is used twice; and no cell
+  has a Check_Yourself line without its label.
 """
 import ast
 import re
@@ -37,6 +38,7 @@ EXERCISE_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b|\*\*Try it\
 CHECK_LABEL = re.compile(r"^\*\*Check yourself \$\[(\d+), (\d+), (\d+)\]\$\.\*\*", re.MULTILINE)
 CHECK_LINE = re.compile(r"^Check_Yourself = \[(\d+), (\d+), (\d+)\]")
 PART_HEADING = re.compile(r"^#+ Part (\d+)\.(\d+)\b")
+WARM_UP_HEADING = re.compile(r"^## Warm-up\b")
 
 
 def python_only(code):
@@ -80,6 +82,7 @@ def check_ids(path, module, cells):
     """The "Check yourself" ids: labels, the code lines under them, their order."""
     problems = []
     part = None                 # the "Part m.p" section we are in, if any
+    where = None                # how a problem names that section
     next_n = {}                 # part -> the n its next "Check yourself" should have
     seen = set()
     labeled_cells = set()       # positions of the code cells that follow a label
@@ -91,6 +94,10 @@ def check_ids(path, module, cells):
             heading = PART_HEADING.match(line)
             if heading:
                 part = int(heading.group(2))
+                where = f"sits in Part {module}.{part}"
+            elif WARM_UP_HEADING.match(line):
+                part = 0        # the warm-up comes first in Part m.0's sequence
+                where = f"sits in the warm-up, which opens Part {module}.0"
             elif line.startswith("## "):
                 part = None     # "The name for this", "Check yourself", the Deep End: no part
         for label in CHECK_LABEL.finditer(source):
@@ -107,7 +114,7 @@ def check_ids(path, module, cells):
             if m != module:
                 problems.append(f"{path.name}: Check yourself {name} belongs in Module {m}, not Module {module}")
             if part is not None and p != part:
-                problems.append(f"{path.name}: Check yourself {name} sits in Part {module}.{part}; its id needs {part} in the middle")
+                problems.append(f"{path.name}: Check yourself {name} {where}; its id needs {part} in the middle")
             want = next_n.get(p, 0)
             if n != want and name not in seen:
                 problems.append(f"{path.name}: Check yourself {name} should be [{m}, {p}, {want}]: "

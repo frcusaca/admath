@@ -193,7 +193,22 @@ class TestYourTurn:
         result = run(course, "check_your_turn.py")
         assert result.returncode == 0, result.stderr
 
+    def test_the_warm_up_opens_part_0s_check_yourself_ids(self, course):
+        write(course, "03_lesson.ipynb", notebook(
+            ("markdown", "## Warm-up: same skills, new numbers\n\n**Check yourself $[3, 0, 0]$.** What is 2 + 2?"),
+            ("code", "Check_Yourself = [3, 0, 0]\nmy_answer = ___"),
+            ("markdown", "## Part 3.0: Zero\n\n**Check yourself $[3, 0, 1]$.** And 3 + 3?"),
+            ("code", "Check_Yourself = [3, 0, 1]\nmy_answer = ___"),
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 0, result.stderr
+
     @pytest.mark.parametrize("cells, message", [
+        ((("markdown", "## Warm-up: same skills\n\n**Check yourself $[3, 1, 0]$.** Q?"), ("code", "Check_Yourself = [3, 1, 0]")),
+         "sits in the warm-up, which opens Part 3.0; its id needs 0 in the middle"),
+        ((("markdown", "## Warm-up: same skills\n\n**Check yourself $[3, 0, 0]$.** Q?"), ("code", "Check_Yourself = [3, 0, 0]"),
+          ("markdown", "## Part 3.0: Zero\n\n**Check yourself $[3, 0, 0]$.** Q?"), ("code", "Check_Yourself = [3, 0, 0]")),
+         "is used twice"),
         ((("markdown", "## Part 3.1: One\n\n**Check yourself $[3, 1, 0]$.** Q?"), ("code", "Check_Yourself = [3, 1, 1]")),
          "needs a code cell right after it that starts with Check_Yourself = [3, 1, 0]"),
         ((("markdown", "## Part 3.1: One\n\n**Check yourself $[3, 1, 1]$.** Q?"), ("code", "Check_Yourself = [3, 1, 1]")),

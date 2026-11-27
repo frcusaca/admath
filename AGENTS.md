@@ -317,7 +317,10 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   answer can be typed (user, 2026-11-22: being active mostly means producing answers
   in cells); keep **On paper.** for drawing, sorting and circling. The end-of-module
   "Check yourself" questions use the same ids, numbered with the part they check, in
-  one sequence per part. `check-your-turn` enforces label, first line, order and
+  one sequence per part. A module's warm-up ("## Warm-up", before Part $m$.0) opens
+  Part $m$.0's sequence: its questions take part number 0 and come first, and Part
+  $m$.0's own ids follow them (Module 1's warm-up is $[1, 0, 0]$, Part 1.0's first
+  question $[1, 0, 1]$). `check-your-turn` enforces label, first line, order and
   uniqueness.
 - **Silent exercises** (user, 2026-11-26). An exercise may foreshadow an idea that a
   later lesson names (a decomposition, rows that depend on each other, a special
