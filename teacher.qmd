@@ -7,8 +7,10 @@ toc: false
 ---
 
 The adult's companion to each module: what it teaches and why, teaching
-notes, and the answers to every Mastery Coin, Check yourself question and
-exercise.
+notes, the answers to every Check yourself question and exercise, the
+silent exercises and what each foreshadows, and the Deep End. Where a
+module has Mastery Coins (so far only Module 0), its guide also holds the
+answer key for every coin.
 **Do not share these with the kids.**
 
 Each guide ends with a "Check the key" cell that recomputes every number in
