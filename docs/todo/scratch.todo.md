@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 189)
+# Current (next id 191)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -125,6 +125,8 @@ Structure and fixes:
 
 - (185) Problem generators and fresh exercise sets; the grades prodigy, genius, math user, math major. Brainstorm, grades settled; waits on decision 26.
 - (187) The exercise catalog: (187.9) the user's research first, then (187.0) the hierarchy, (187.1) the record, (187.2) skills, (187.3) harvesting, (187.4) the user's collection, (187.5) generator algorithms, (187.6) grading, (187.7) rendering, (187.8) checks. Waits on the research and decision 27.
+- (189) The 2026-11-28 problem collection: copyright notices, the CAehi.us Property License for all of `inputs/`, the LaTeX build checked. Background agent running.
+- (190) Brainstorm: what the 2026-11-28 collection suggests for each module, built and coming. Ideas only, integrated slowly; waits on the user.
 
 ### FOE
 
@@ -405,6 +407,28 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
   - [ ] (187.7) **Rendering.** From a record to a notebook exercise (a Check yourself cell with blanks and Python's check), a printable sheet with a separate key (LaTeX), and the form (188) shows.
   - [ ] (187.8) **Checks.** A tool in `tools/` with tests, run by `make check`: ids unique and stable, every solution verified by code where possible, skills and prerequisites exist, the hierarchy is complete, no answer key leaks into student material, sources and licenses present.
 
+#### The 2026-11-28 problem collection
+
+- [ ] (189) **Rights, notices and the build of the 2026-11-28 collection** (user, 2026-11-28: "First catalog the files and inject our copyright on all pages, make sure to render the latex ... to be sure it is right"). Catalogue: `docs/research/2026-11-28-linear-algebra-problem-collection.md` (draft; sections 3 and 4 are worked out with the user). License (user, 2026-11-28): "I want to retain all rights for commercial and educational use. But scientists may use it to do research and cite it properly"; "That input was produced using a lot of token credits. I'd like to reserve commercial rights, also limit use by educational institutions except for research"; "let's call it CAehi.us Property License and apply to all inputs. The course work itself we can maintain prosperity 3.0 license for now, but frequently remind me that the more input we use, the more money we're giving away for free. frequently ask me about profit motive and how we're satisfying it. All input shall set the new CAehius Property License that maximally forbid other people from making money or preventing me from making money from this." So: `LICENSES/LicenseRef-CAehi-Property-1.0.md` (all rights reserved; no commercial use, no teaching use, no AI training, no derivatives, no competing, no claims against CAehi.us; non-commercial research with citation only; third-party problems stay their authors'), `tools/copyright.py` gives it to every file in `inputs/` (`%` comments in `.tex`; a folder `COPYRIGHT.md` for `.tsv` and `.pdf`), a footer on every PDF page, the PDFs rebuilt; every LaTeX document compiled and its problems reported, mechanical fixes only. Done by a background agent in a worktree.
+  - Open: a license is not secrecy. Pushing `jia` to the public repository publishes the inputs (rule 6). Ask the user: keep `inputs/2026/11/28/` out of the public repository (a private repository, or rewrite the unpushed commit 39c5ada), or push with the license. Also: have a lawyer read the license.
+- [ ] (190) **Brainstorm: what the collection suggests for the modules** (user, 2026-11-28: "we want to be able to talk about future problems, give hints at, for example markov chains... the availability of compute really makes a lot of subjects very accessible even for little kids ... they can just write the program for it"; "probably don't rush into shallow integration. We can add problems to our problems gradually as we figure out what works and what doesn't"; "Let's not rush too much into integrating the problems. I expect it to be progressive. At best, brainstorm what to include for existing and forthcoming parts."). Ideas only, our own problems at a 5th grader's size; the collection's numbers are references (chapters 1 to 3 only, see Scope). Kinds: **P** a pointer or preview ("This leads to", a teacher note), **C** a compute-first experiment, **X** an exercise idea for a set or the Deep End.
+  - **Scope, 2026-11-29** (user: "the main problem is the CAheius Matrix Problem collection still needs human inspection, we haven't read over the thousands of pages yet. But I am pretty confident the basic Linear Algebra chapters are fine (chapters 1-3). We can talk about those chapters and avoid mentioning other chapters for now"). References below are the book's own numbers (chapter.part.section.problem), chapters 1 to 3 only; an idea without a number is our own (a classical idea), not drawn from the collection.
+  - Module 0 (vectors, length, inner product): C, **darts for pi**: random points in a square, count those with length less than 1 (the user's example; our own). X, a shopping bill or a recipe's cost as an inner product of amounts and prices (our own). X, the average as an inner product with $[\frac{1}{3}, \frac{1}{3}, \frac{1}{3}]$ (1.3.2.5, mean, median and the centroid). P, likes and taste vectors: cosine similarity is how recommenders compare people (with the random cosines, Deep End; our own).
+  - Module 1 (linear combinations, solving for weights): X, mixing two juices or paints to hit a target mix (our own). X, Lights Out on a tiny board: pressing buttons adds vectors where 1 + 1 = 0 (our own; Deep End). P, the rover's weights are a system of equations: Module 6.
+  - Module 2 (span): X, which colours two or three lights can make, and what a colour-blind eye sees: a 2D span inside 3D colour (our own, next to Deep 3's light mixing). X, which spots a chess knight's moves can reach (span with whole-number weights; a pointer only; our own).
+  - Module 3 (dependence, round trips): X, **loops of cables are round trips**: a set of links is independent exactly when it has no loop (1.1.2.20, cables without loops); the Null Virus story fits. X, is one food redundant (1.1.2.13): one meal's nutrients a combination of the others.
+  - Module 4 (basis, coordinates): X, two tile grids in a game (square and slanted): the same spot has two addresses (our own). P, polynomials are vectors too (1.1.2.8, a shifted basis; Deep End).
+  - Module 5 (the product): X, **Markov chains in rows**: a weather or board-game row of chances times a matrix, again and again; probabilists write rows too, so our convention is theirs (3.1.1.14, migration matrices). C, run it 1,000 steps and watch the row settle. X, counting routes: entries of $A^2$ for a small road map count two-step trips (our own). X, rotating a game sprite with a 2-by-2 matrix (1.1.4.12, 1.1.4.3) and with three shears (1.1.4.13, a pointer). X, a secret code: multiply letters by a matrix (our own; decoding waits for the inverse). C, repeated multiplication finds the direction that "stays on its line" (power iteration, a silent exercise; our own).
+  - Module 6 (solving $\mathbf{w}A = \mathbf{b}$): X, **traffic around a block** (1.1.1.31, 1.1.3.8): cars in equal cars out at each corner. X, **tomography in miniature** (1.3.2.19): find hidden pixel numbers from their row and column sums, sometimes one answer, sometimes many. X, zero, one or infinitely many solutions, never two (1.1.1.1). X, a magic square's missing numbers (1.1.2.27).
+  - Module 7 (Gaussian elimination): C, time elimination on bigger and bigger systems and see the cost grow like $n^3$ (our own). X, solve Lights Out by elimination (our own). P, LU is elimination written down (2.1.1).
+  - Module 8 (the inverse): X, decode the secret message (our own). X, turn the sprite back: the inverse of a rotation (1.1.4.12).
+  - Module 9 (orthogonality): X, **shadows**: a shape's shadow is a projection, straight down or slanted (1.3.1.15). C, the best line through noisy points (least squares) by trying and by projecting (1.3.2). P, music as sums of waves (Fourier as projection, 1.3.1.19).
+  - Module 10 (subspaces): X, the space of magic squares and its dimension (3.1.1.37). X, the four subspaces of small matrices, with pictures (1.1.3). P, an error-correcting code whose valid words form a null space (our own).
+  - Module 11 (factorization): P, LU (2.1.1), QR by Gram-Schmidt (2.1.2), the spectral theorem (2.2.2); C, compress a picture with the SVD and watch it come back (2.2.3).
+  - Across modules: chapters 1 to 3 follow the order after Module 5 (1.1.1 elimination at stages 1 to 3, 1.1.3 subspaces at 3 to 6, 1.3.1 orthogonality at 3 to 6, then the factorizations of chapter 2); eigenvalues (1.2.2, 2.2) come late, so decide where eigenvectors get their own module (question 4 of the next-sections list).
+  - Profit (the user's standing request): the ideas above are classical and public; the collection's own value (its selection, organization, stage tags, solutions) stays in its private repository and is used only as an internal map.
+  - Next: the user picks what to try first; each pick becomes a small item in its module's package.
+
 ### FOE
 
 - [ ] (188) **The Fountain of Exercises, "foe"** (user, 2026-11-27: "start a new scratch task to implement the 'Fountain of Exercises' (foe! how apropos). This is to start as spaced repetition recommending problems from catalogs, and it will eventually evolve into more personalized exercises assignment that can back off and give inspiring smaller exercises to help student solve a larger problem."). Depends on (187)'s records and skills. Stages:
@@ -417,6 +441,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (189), (190): the 2026-11-28 collection catalogued; its own license; a brainstorm by module
+*2026-11-28* new (189), (190); (187.9) begun
+
+The user's problem collection (thousands of pages of exercises) catalogued in `docs/research/2026-11-28-linear-algebra-problem-collection.md`. All inputs get the new CAehi.us Property License (189); the course keeps Prosperity 3.0 and CC BY-NC-SA 4.0 for now, with frequent reminders about the profit motive. Integration is progressive: (190) is a brainstorm only.
 
 ## The subspace section: left and right null spaces in detail
 *2026-11-27 16:20* added
