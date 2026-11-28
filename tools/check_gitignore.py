@@ -79,7 +79,7 @@ def main():
     for path, rule in ignored(SOURCE).items():
         if rule is not None:
             problems.append(f"ignored, but it is source: {path}  (rule {rule})")
-    for path in git("ls-files", "-ci", "--exclude-standard").stdout.split():
+    for path in filter(None, git("ls-files", "-z", "-ci", "--exclude-standard").stdout.split("\0")):
         problems.append(f"committed, but matches an ignore rule: {path}")
     if problems:
         for p in problems:

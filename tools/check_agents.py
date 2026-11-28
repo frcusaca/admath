@@ -30,8 +30,9 @@ def mentioned(text):
 
 
 def top_level():
-    files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-    return sorted({f.split("/")[0] for f in files})
+    # -z: a name with a space (inputs/.../Inner Product Chat.txt) must not fall apart into words
+    files = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\0")
+    return sorted({f.split("/")[0] for f in files if f})
 
 
 def tool_scripts():

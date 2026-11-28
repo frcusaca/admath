@@ -21,6 +21,17 @@ def test_the_real_agents_md_is_complete():
         assert target in names, target
 
 
+def test_top_level_names_with_spaces_stay_whole(tmp_path, monkeypatch):
+    import subprocess
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    (tmp_path / "inputs").mkdir()
+    (tmp_path / "inputs" / "Inner Product Chat.txt").write_text("hi\n")
+    (tmp_path / "My Notes.md").write_text("hi\n")
+    subprocess.run(["git", "add", "."], cwd=tmp_path, check=True)
+    monkeypatch.setattr(ca, "ROOT", tmp_path)
+    assert ca.top_level() == ["My Notes.md", "inputs"]
+
+
 def test_a_missing_target_is_caught(monkeypatch):
     monkeypatch.setattr(ca, "make_targets", lambda: ["brand-new-target"])
     monkeypatch.setattr(ca, "top_level", lambda: [])
