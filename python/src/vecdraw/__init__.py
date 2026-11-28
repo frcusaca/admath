@@ -321,6 +321,18 @@ def _draw_entries(ax, M, left, top):
                     fontsize=18, ha="center", va="center", zorder=3)
 
 
+def _math_name(name):
+    """Get a matrix's name ready for a math label.
+
+    A one-letter name, such as M, stays as it is: math writes it slanted.
+    A longer name from the code, such as row or party, is written upright, as one word.
+    """
+    if len(name) == 1:
+        return name
+    name = name.replace("_", r"\_")        # in math, _ would mean "write the rest below"
+    return r"\mathrm{" + name + "}"
+
+
 def _new_matrix_paper(width, height):
     """Start a blank sheet (no graph paper) that is width boxes wide and height boxes high."""
     fig, ax = plt.subplots(figsize=(0.8 * width, 0.8 * height))
@@ -338,9 +350,10 @@ def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
     With columns=True, each column gets a thin box and its name above: column 1, column 2, ...
     row=i lights up row i in yellow, and writes its math name next to it: M with "i dot" below.
     column=j lights up column j, and writes its math name under it: M with "dot j" below.
-    name is the letter in those math names. Rows and columns count from 1, as in math.
+    name is the matrix's name in those math names; give it the name the lesson uses.
+    Rows and columns count from 1, as in math.
     """
-    if _got_blank("draw_matrix", [M, row, column]):
+    if _got_blank("draw_matrix", [M, row, column, name]):
         return None
     M = _as_grid(M)
     if row is not None and (row < 1 or row > M.shape[0]):
@@ -360,7 +373,7 @@ def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
         room_above = _COLUMN_ROOM
         room_right = 1                      # the last slanted name reaches past the grid
     if row is not None:
-        room_right = 1.2                    # room for the row's math name
+        room_right = 1.2 + 0.3 * (len(name) - 1)    # room for the row's math name
     room_below = 0
     if column is not None:
         room_below = 0.6                    # room for the column's math name
@@ -381,13 +394,14 @@ def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
         _draw_column_names(ax, M, left, top, which=column)
 
     # The row and the column we picked out, with their math names.
+    math_name = _math_name(name)
     if row is not None:
         _light_up_row(ax, M, left, top, row)
-        ax.text(left + M.shape[1] + 0.3, top - row + 0.5, "$" + name + "_{" + str(row) + r"\cdot}$",
+        ax.text(left + M.shape[1] + 0.3, top - row + 0.5, "$" + math_name + "_{" + str(row) + r"\cdot}$",
                 fontsize=16, ha="left", va="center")
     if column is not None:
         _light_up_column(ax, M, left, top, column)
-        ax.text(left + column - 0.5, top - M.shape[0] - 0.35, "$" + name + r"_{\cdot " + str(column) + "}$",
+        ax.text(left + column - 0.5, top - M.shape[0] - 0.35, "$" + math_name + r"_{\cdot " + str(column) + "}$",
                 fontsize=16, ha="center", va="top")
 
     _draw_entries(ax, M, left, top)
@@ -395,7 +409,7 @@ def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
     return ax
 
 
-def draw_product(A, B, entry=None, numbers=False):
+def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
     """Draw the product of the matrices A and B: A, then B, then = and the answer.
 
     A's rows are named row 1, row 2, ... on the left, and B's columns column 1,
@@ -406,20 +420,29 @@ def draw_product(A, B, entry=None, numbers=False):
     entry=(i, j) picks out row i of A, column j of B and the box they fill,
     counting from 1 as in math. Boxes up to that one show their numbers.
     numbers=True shows every number of the answer.
+    names=("row", "M") gives the two matrices the names the lesson uses;
+    without it, they are called A and B.
     """
-    if _got_blank("draw_product", [A, B, entry]):
+    if _got_blank("draw_product", [A, B, entry, names]):
         return None
     A = _as_grid(A)
     B = _as_grid(B)
+    left_name = names[0]                    # the name of the left matrix: A, unless we say
+    right_name = names[1]                   # the name of the right matrix: B, unless we say
+    left_math = _math_name(left_name)       # the same names, ready for math labels
+    right_math = _math_name(right_name)
     # Row i of A meets column j of B in an inner product, so they need the same length.
     if A.shape[1] != B.shape[0]:
-        print("draw_product: the rows of A have length", A.shape[1], "but the columns of B have length",
-              B.shape[0], "so they do not fit, and there is no product.")
+        print("draw_product: the rows of", left_name, "have length", A.shape[1],
+              "but the columns of", right_name, "have length", B.shape[0],
+              "so they do not fit, and there is no product.")
         return None
     answer = A @ B
     rows = A.shape[0]
     columns = B.shape[1]
     box = 2.2                               # the answer's boxes are wider, to hold their names
+    # longer names need wider boxes: a little more room for every letter past the first
+    box = box + 0.25 * (len(left_name) - 1) + 0.25 * (len(right_name) - 1)
 
     # Where everything goes, from left to right: row names, A, a gap, B, an = sign, the answer.
     height = max(A.shape[0], B.shape[0]) + 1 + _COLUMN_ROOM
@@ -475,14 +498,16 @@ def draw_product(A, B, entry=None, numbers=False):
                         fontsize=18, ha="center", va="center", zorder=3)
             else:
                 # rows and columns count from 1: Python's row 0 is row 1
-                name = r"$\langle A_{" + str(r + 1) + r"\cdot}, B_{\cdot " + str(c + 1) + r"} \rangle$"
+                name = (r"$\langle " + left_math + "_{" + str(r + 1) + r"\cdot}, "
+                        + right_math + r"_{\cdot " + str(c + 1) + r"} \rangle$")
                 ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
                         ha="center", va="center", zorder=3)
     _draw_brackets(ax, answer_left, top, rows, columns * box)
 
     # Under the picture, the work for the box we are filling: <A_i., B_.j> = (..)(..) + ...
     if entry is not None:
-        work = r"$\langle A_{" + str(i) + r"\cdot}, B_{\cdot " + str(j) + r"} \rangle$ = "
+        work = (r"$\langle " + left_math + "_{" + str(i) + r"\cdot}, "
+                + right_math + r"_{\cdot " + str(j) + r"} \rangle$ = ")
         for k in range(A.shape[1]):
             if k > 0:
                 work = work + " + "

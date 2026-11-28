@@ -104,6 +104,8 @@ def test_the_blank_is_kind_in_every_drawing_function(capsys):
         ("draw_matrix", lambda: vecdraw.draw_matrix([[1, 2], [3, 4]], row=blank)),
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[blank], [4]])),
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], entry=(1, blank))),
+        ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], names=(blank, "M"))),
+        ("draw_matrix", lambda: vecdraw.draw_matrix([[1, 2], [3, 4]], row=1, name=blank)),
     ]
     for name, call in calls:
         call()                              # no error
@@ -210,6 +212,16 @@ def test_draw_matrix_picks_out_one_row_and_one_column_with_their_math_names():
     assert r"$A_{\cdot 1}$" in texts_of(ax)
 
 
+def test_draw_matrix_writes_a_longer_name_upright():
+    # A7: the picture says the name the lesson uses; a word such as party is upright, like a word
+    ax = vecdraw.draw_matrix([[1, 2], [3, 4]], row=1, column=2, name="party")
+    shown = texts_of(ax)
+    assert r"$\mathrm{party}_{1\cdot}$" in shown and r"$\mathrm{party}_{\cdot 2}$" in shown
+    plt.close("all")
+    ax = vecdraw.draw_matrix([[1, 2], [3, 4]], row=1, name="my_M")
+    assert r"$\mathrm{my\_M}_{1\cdot}$" in texts_of(ax)       # the _ is a letter, not "write below"
+
+
 def test_draw_matrix_says_kindly_when_there_is_no_such_row_or_column(capsys):
     assert vecdraw.draw_matrix([[1, 2], [3, 4]], row=3) is None
     assert "no row 3" in capsys.readouterr().out
@@ -251,10 +263,33 @@ def test_draw_product_numbers_shows_the_whole_answer():
     assert len(ax.patches) == 2 + 2                            # only the thin boxes: nothing is yellow
 
 
+def test_draw_product_uses_the_names_it_is_given():
+    # A7, "Names should match when talking about the same thing": the lesson's names, not A and B
+    ax = vecdraw.draw_product([[1, 2, 3]], [[1, 0], [2, 1], [-1, 3]], entry=(1, 2), names=("row", "M"))
+    shown = texts_of(ax)
+    assert r"$\langle \mathrm{row}_{1\cdot}, M_{\cdot 2} \rangle$" in shown[-1]
+    assert shown[-1].endswith("= (1)(0) + (2)(1) + (3)(3) = 11")
+    for text in shown:
+        assert "A_" not in text and "B_" not in text
+    plt.close("all")
+    ax = vecdraw.draw_product([[1, 2], [3, 4]], [[5, 6], [7, 8]], names=("P", "Q"))
+    assert r"$\langle P_{2\cdot}, Q_{\cdot 1} \rangle$" in texts_of(ax)
+
+
+def test_draw_product_makes_room_for_longer_names():
+    short = vecdraw.draw_product([[1, 2]], [[3], [4]])
+    long = vecdraw.draw_product([[1, 2]], [[3], [4]], names=("row", "party"))
+    assert long.get_xlim()[1] > short.get_xlim()[1]
+
+
 def test_draw_product_says_kindly_when_the_matrices_do_not_fit(capsys):
     assert vecdraw.draw_product([[1, 2, 3]], [[1, 2], [3, 4]]) is None
     out = capsys.readouterr().out
     assert "length 3" in out and "length 2" in out and "do not fit" in out
+    assert "rows of A" in out and "columns of B" in out
+    assert vecdraw.draw_product([[1, 2, 3]], [[1, 2], [3, 4]], names=("row", "M")) is None
+    out = capsys.readouterr().out
+    assert "rows of row" in out and "columns of M" in out
     assert vecdraw.draw_product([[1, 2]], [[1], [2]], entry=(2, 1)) is None
     assert "no entry" in capsys.readouterr().out
 
