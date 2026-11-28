@@ -509,7 +509,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 
 | Path | What it is |
 | --- | --- |
-| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), `NN_teacher_guide.ipynb` teacher guides (`00`, `01`, `02` and `05` so far). License CC BY-NC-SA 4.0. |
+| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), `NN_teacher_guide.ipynb` teacher guides (`00` to `03` and `05` so far). License CC BY-NC-SA 4.0. |
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |

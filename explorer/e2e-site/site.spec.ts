@@ -18,6 +18,7 @@ test("no teacher guide is published with the student site", () => {
   expect(existsSync(join(site, "notebooks/00_teacher_guide.pdf"))).toBe(false);
   expect(existsSync(join(site, "notebooks/02_teacher_guide.pdf"))).toBe(false);
   expect(existsSync(join(site, "notebooks/01_teacher_guide.pdf"))).toBe(false);
+  expect(existsSync(join(site, "notebooks/03_teacher_guide.pdf"))).toBe(false);
   expect(existsSync(join(site, "notebooks/05_teacher_guide.pdf"))).toBe(false);
 });
 
@@ -95,8 +96,8 @@ test("lesson pages show their figures, not a matplotlib warning", async ({ page 
 test("the teacher site holds the guides, with the answer key checked", () => {
   const teacher = resolve(import.meta.dirname, "../../_site-teacher");
   const files = htmlFiles(teacher).map((f) => f.slice(teacher.length));
-  expect(files.some((f) => /00_vectors_and_inner_product|01_rover_moves_linear_combinations|02_span_everywhere|05_matrix_arithmetic/.test(f))).toBe(false);
-  for (const name of ["00_teacher_guide", "01_teacher_guide", "02_teacher_guide", "05_teacher_guide"]) {
+  expect(files.some((f) => /00_vectors_and_inner_product|01_rover_moves_linear_combinations|02_span_everywhere|03_getting_back_home_dependence|05_matrix_arithmetic/.test(f))).toBe(false);
+  for (const name of ["00_teacher_guide", "01_teacher_guide", "02_teacher_guide", "03_teacher_guide", "05_teacher_guide"]) {
     expect(files).toContain(`/notebooks/${name}.html`);
     const guide = readFileSync(join(teacher, `notebooks/${name}.html`), "utf-8");
     expect(guide).toMatch(/All \d+ checks passed\./);
