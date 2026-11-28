@@ -261,6 +261,14 @@ class TestActive:
         assert result.returncode == 1
         assert "cell c0 has 3 prints, 3 without a label" in result.stderr
 
+    def test_prints_are_checked_beyond_the_reading_modules(self, course):
+        write(course, "03_lesson.ipynb", notebook(("code", "print(1)\nprint(2)\nprint(3)")))
+        write(course, "04_lesson.ipynb", notebook(("code", "print(1)\nprint(2)\nprint(3)")))
+        result = run(course, "check_active.py")
+        assert result.returncode == 1
+        assert "03_lesson.ipynb: cell c0 has 3 prints, 3 without a label" in result.stderr
+        assert "warning: 04_lesson.ipynb: cell c0 has 3 prints" in result.stdout
+
 
 class TestClean:
     def test_fails_on_outputs_and_fix_removes_them(self, course):

@@ -5,14 +5,14 @@
     python tools/check_active.py            report (only print labels can fail)
     python tools/check_active.py --strict   also fail on long reading runs
 
-In the student notebooks of Modules 0 to 2 (AGENTS.md, "Doing"):
-- Reading runs. A run is the paragraphs in a row with nothing to do: no code
+In the student notebooks (AGENTS.md, "Doing"):
+- Reading runs, in Modules 0 to 2. A run is the paragraphs in a row with nothing to do: no code
   cell, no "Your turn", no Mastery Coin and no active label (**Try it.**,
   **On paper.**, **Stand up.**, **With a partner.**, **Silly time.**,
   **Check yourself [m, p, n].**). Runs
   longer than 3 paragraphs are reported, longest first. The Deep End is not
   counted (it is optional reading). For now this only warns, unless --strict.
-- Labeled prints. A code cell with 3 or more print(...) calls must start every
+- Labeled prints, in every module. A code cell with 3 or more print(...) calls must start every
   one of them with a string label, like print("3 * 5 is", 3 * 5). This fails in
   the modules listed in STRICT_PRINTS, and warns in the others.
 """
@@ -23,7 +23,7 @@ import sys
 from nbutil import fail, load, module_number, student_notebooks, text
 
 MODULES = {0, 1, 2}           # the modules with an active bit every few paragraphs
-STRICT_PRINTS = {0, 1, 2, 5}     # the modules whose prints must already be labeled (add each as it is done)
+STRICT_PRINTS = {0, 1, 2, 3, 5}  # the modules whose prints must already be labeled (add each as it is done)
 LONGEST = 3                   # the most paragraphs in a row with nothing to do
 LABELS = ["**Try it.**", "**On paper.**", "**Stand up.**", "**With a partner.**", "**Silly time.**",
           "**Check yourself "]
@@ -122,10 +122,10 @@ def main():
     problems = []
     for path in student_notebooks():
         module = module_number(path)
-        if module not in MODULES:
-            continue
         cells = load(path)["cells"]
-        long_runs = sorted((run for run in reading_runs(cells) if run[0] > LONGEST), reverse=True)
+        long_runs = []
+        if module in MODULES:
+            long_runs = sorted((run for run in reading_runs(cells) if run[0] > LONGEST), reverse=True)
         if long_runs:
             shown = ", ".join(f"{n} at {cell}" for n, cell in long_runs[:8])
             message = f"{path.name}: {len(long_runs)} reading runs longer than {LONGEST} paragraphs ({shown})"
@@ -146,7 +146,7 @@ def main():
                     print("warning:", message)
     if problems:
         fail(problems)
-    print("active: checked Modules", ", ".join(str(m) for m in sorted(MODULES)))
+    print("active: reading runs in Modules", ", ".join(str(m) for m in sorted(MODULES)) + "; prints in every module")
 
 
 if __name__ == "__main__":
