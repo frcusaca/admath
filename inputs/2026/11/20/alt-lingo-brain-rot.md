@@ -1,5 +1,5 @@
 <!-- Copyright © 2026-present CAehi.us -->
-<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->
 # **Brain-Rot & Aura: A Gen-Alpha Linguistic Companion for Linear Algebra Storytelling**
 
 *A descriptive guide and idea palette for humans and AI collaborators exploring modern Gen-Alpha slang and its linguistic mechanics for an interactive 5th–9th grade linear algebra adventure.*

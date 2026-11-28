@@ -1,5 +1,5 @@
 <!-- Copyright © 2026-present CAehi.us -->
-<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->
 # Terse "Classical" Math Texts and How Children Learn: What Cognitive Research Says, and What to Do This Summer
 
 The research supports half of the classical style and argues against the other half. The effortful parts help learning: making students generate steps, retrieve facts from memory, explain gaps to themselves, and mix up their practice. Those effects are robust and measurable. Hidden definitions, unsignposted gaps and unguided struggle do not help novices. They mostly add extraneous load, and they reward readers who already know enough to fill the holes. No study has tested "the classical terse textbook" as a whole. The verdict comes from combining lab-tested cognitive principles with a smaller body of mathematics-education research on how people read texts and proofs. Most of that second body of research was done with undergraduates and mathematicians, not children.
