@@ -418,6 +418,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
 
 # Log
 
+## The subspace section: left and right null spaces in detail
+*2026-11-27 16:20* added
+
+User: "Left and right null space should be discussed in detail in the subspace section. If it gets its own section, it is easy to develop intuition. Left null space are vectors that multiply on the left: they have the same shape as column vectors and are orthogonal to the columns of a matrix. Right null space is ... some pictures, easy to understand when we get there." Check with the course's rows: $\mathbf{v}A = \mathbf{0}$ means $\langle \mathbf{v}, A_{\cdot j} \rangle = 0$ for every column $j$, so $\mathbf{v}$ has as many entries as a column of $A$ and is orthogonal to every column (Module 3's round trips live here); the right null space, $A\mathbf{x} = \mathbf{0}$ with $\mathbf{x}$ a column vector, is orthogonal to every row. Both with pictures (plot_tool, 3D) in the subspaces module (decision 30's order: after orthogonality), next to the row space and the column space.
+
 ## Answers to A1 to A9 (the module questions)
 *2026-11-27 16:15* decided
 
