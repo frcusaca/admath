@@ -135,6 +135,8 @@ Copyright © 2026-present CAehi.us. See [`LICENSE.md`](LICENSE.md).
   Share and adapt for noncommercial purposes, with credit, under the same license.
 - **Software** (`vecdraw`, the Angle Explorer, tools): [Prosperity Public License 3.0.0](https://prosperitylicense.com/versions/3.0.0).
   Free for noncommercial use, including by schools; a 30-day trial for commercial use.
+- **Research inputs** (`inputs/`): [CAehi.us Property License 1.0](LICENSES/LicenseRef-CAehi-Property-1.0.md).
+  All rights reserved, except non-commercial research with citation; quoted problems stay their authors'.
 
 Every file names its license (`make check-copyright`). The bundled fonts are
 credited in [`explorer/THIRD_PARTY_NOTICES.md`](explorer/THIRD_PARTY_NOTICES.md).

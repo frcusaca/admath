@@ -4,7 +4,7 @@
 
 Copyright © 2026-present CAehi.us.
 
-This repository holds two kinds of work under two licenses. Every file names
+This repository holds three kinds of work under three licenses. Every file names
 its license in an `SPDX-License-Identifier` line near the top (notebooks: in
 their metadata and last cell; `package.json`: in its `license` field).
 
@@ -31,6 +31,18 @@ licensed under **The Prosperity Public License 3.0.0**:
 In short: free for noncommercial use, including by any educational institution
 or charity, and a thirty-day trial for commercial use. For a commercial
 license, contact CAehi.us.
+
+## Research inputs: CAehi.us Property License 1.0
+
+Everything under `inputs/`, the user's research inputs (notes, the linear
+algebra problem collections with their solutions, tables, scripts and PDFs), is
+licensed under the **CAehi.us Property License 1.0**:
+[`LICENSES/LicenseRef-CAehi-Property-1.0.md`](LICENSES/LicenseRef-CAehi-Property-1.0.md).
+
+In short: all rights reserved, except non-commercial scientific research,
+with citation; no teaching, commercial or AI-training use without a written
+license from CAehi.us. Problems quoted or adapted from other sources remain
+their authors'; each is credited in its source line, and their own terms apply.
 
 ## Third-party material
 

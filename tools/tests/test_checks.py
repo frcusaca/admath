@@ -636,7 +636,7 @@ class TestCopyright:
         notice = (day / "COPYRIGHT.md").read_text().splitlines()
         assert notice[:2] == [
             "<!-- Copyright © 2026-present CAehi.us -->",
-            "<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->",
+            "<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->",
         ]
         assert not (day / "research" / "COPYRIGHT.md").exists()
 
@@ -653,13 +653,13 @@ class TestCopyright:
         assert result.returncode == 1 and "its folder notice inputs/2026/11/28/research/COPYRIGHT.md" in result.stderr
         assert run(repo, "copyright.py", "--fix").returncode == 0
         assert run(repo, "copyright.py").returncode == 0
-        assert "SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0" in (day / "research" / "COPYRIGHT.md").read_text()
+        assert "SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0" in (day / "research" / "COPYRIGHT.md").read_text()
 
     def test_a_folder_notice_outside_the_day_folder_does_not_count(self, repo):
         (repo / "inputs" / "2026" / "11" / "28").mkdir(parents=True)
         (repo / "inputs" / "2026" / "11" / "28" / "a.tsv").write_text("x\ty\n")
         (repo / "inputs" / "COPYRIGHT.md").write_text(
-            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->\n"
+            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->\n"
         )
         result = run(repo, "copyright.py")
         assert result.returncode == 1 and "inputs/2026/11/28/a.tsv: cannot hold a comment" in result.stderr
@@ -675,25 +675,37 @@ class TestCopyright:
         assert result.returncode == 1
         assert "docs/a.tsv: no copyright rule" in result.stderr and "b.pdf: no copyright rule" in result.stderr
 
-    def test_inputs_get_the_inputs_license(self, repo):
-        (repo / "inputs" / "2026" / "11" / "27").mkdir(parents=True)
-        (repo / "inputs" / "2026" / "11" / "27" / "notes.md").write_text("# Notes\n")
-        (repo / "inputs" / "2026" / "11" / "27" / "chat.txt").write_text("User: hi\n")
+    def test_inputs_get_the_property_license(self, repo):
+        day = repo / "inputs" / "2026" / "11" / "27"
+        day.mkdir(parents=True)
+        (day / "notes.md").write_text("# Notes\n")
+        (day / "chat.txt").write_text("User: hi\n")
         run(repo, "copyright.py", "--fix")
-        assert (repo / "inputs" / "2026" / "11" / "27" / "notes.md").read_text().splitlines()[1] == (
-            "<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->"
-        )
-        assert (repo / "inputs" / "2026" / "11" / "27" / "chat.txt").read_text().splitlines() == [
+        assert (day / "notes.md").read_text().splitlines()[1] == "<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->"
+        assert (day / "chat.txt").read_text().splitlines() == [
             "# Copyright © 2026-present CAehi.us",
-            "# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0",
+            "# SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0",
             "User: hi",
         ]
-        # the choice lives in one place, so switching it is one line
-        source = (repo / "tools" / "copyright.py").read_text()
-        assert source.count("INPUTS_LICENSE = ") == 1
-        (repo / "tools" / "copyright.py").write_text(source.replace("INPUTS_LICENSE = CODE", "INPUTS_LICENSE = CONTENT"))
+        assert run(repo, "copyright.py").returncode == 0
+
+    def test_an_input_with_the_prosperity_line_fails(self, repo):
+        day = repo / "inputs" / "2026" / "11" / "28"
+        day.mkdir(parents=True)
+        (day / "book.tex").write_text(
+            "% Copyright © 2026-present CAehi.us\n% SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0\n\\relax\n"
+        )
+        (day / "COPYRIGHT.md").write_text(
+            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->\n"
+        )
+        (day / "a.tsv").write_text("x\ty\n")
         result = run(repo, "copyright.py")
-        assert result.returncode == 1 and "license is LicenseRef-Prosperity-3.0.0, should be CC-BY-NC-SA-4.0" in result.stderr
+        assert result.returncode == 1
+        assert "book.tex: license is LicenseRef-Prosperity-3.0.0, should be LicenseRef-CAehi-Property-1.0" in result.stderr
+        assert "a.tsv: its folder notice inputs/2026/11/28/COPYRIGHT.md: license is LicenseRef-Prosperity-3.0.0" in result.stderr
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert run(repo, "copyright.py").returncode == 0
+        assert (day / "book.tex").read_text().splitlines()[1] == "% SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0"
 
     def test_names_with_spaces_and_accents_are_checked(self, repo):
         (repo / "An Inner Product Chat.txt").write_text("hi\n")

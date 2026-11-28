@@ -5,10 +5,10 @@
     python tools/copyright.py           report problems (exit 1)
     python tools/copyright.py --fix     add or correct notices, sync license copies
 
-Two licenses (see LICENSE.md):
-  CC-BY-NC-SA-4.0              course content: notebooks/ and the site pages (*.qmd)
-  LicenseRef-Prosperity-3.0.0  everything else: code, tools, configuration, docs,
-                               and (for now) the user's inputs/ (INPUTS_LICENSE)
+Three licenses (see LICENSE.md):
+  CC-BY-NC-SA-4.0                course content: notebooks/ and the site pages (*.qmd)
+  LicenseRef-CAehi-Property-1.0  the user's research inputs: everything under inputs/
+  LicenseRef-Prosperity-3.0.0    everything else: code, tools, configuration, docs
 
 Each file gets two comment lines near the top, in its own comment syntax:
     Copyright © 2026-present CAehi.us
@@ -54,6 +54,7 @@ HOLDER = "CAehi.us"
 NOTICE = f"Copyright © 2026-present {HOLDER}"
 CONTENT = "CC-BY-NC-SA-4.0"
 CODE = "LicenseRef-Prosperity-3.0.0"
+PROPERTY = "LicenseRef-CAehi-Property-1.0"
 CONTENT_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 FOOTER_CELL = f"<small>{NOTICE}. Licensed under [CC BY-NC-SA 4.0]({CONTENT_URL}).</small>"
 HEADER_LINE = f"<small>{NOTICE}. This whole notebook, text, code and pictures, is licensed under [CC BY-NC-SA 4.0]({CONTENT_URL}).</small>"
@@ -82,16 +83,11 @@ def repo_files():
     return sorted({f for f in out if f and (ROOT / f).is_file()})
 
 
-# The license of the user's notes and research inputs (inputs/), in this one place.
-# They follow the rule for "everything else" until the user decides otherwise;
-# to put them under the content license, set this to CONTENT.
-INPUTS_LICENSE = CODE
-
-
 def license_for(rel):
-    """Course content is CC BY-NC-SA 4.0; inputs/ get INPUTS_LICENSE; everything else is Prosperity 3.0.0."""
-    if rel.startswith("inputs/"):
-        return INPUTS_LICENSE
+    """inputs/ is the CAehi.us Property License; course content is CC BY-NC-SA 4.0;
+    everything else is Prosperity 3.0.0."""
+    if rel.startswith("inputs/"):   # the user's research inputs (decided 2026-11-28)
+        return PROPERTY
     if rel.startswith("notebooks/") or rel.endswith(".qmd"):
         return CONTENT
     return CODE
@@ -167,10 +163,11 @@ def folder_notice_text(license_id):
     """The whole COPYRIGHT.md that --fix writes."""
     return "".join(comment_lines("md", license_id)) + (
         "# Copyright\n\n"
-        f"{NOTICE}. SPDX-License-Identifier: {license_id}.\n\n"
-        "This notice covers the files in this folder, and in every folder below it,\n"
-        "that cannot hold a comment of their own: tables (.tsv) and documents (.pdf).\n"
-        "Every other file carries the notice in its own first lines.\n"
+        "The copyright notice and the license named in the two comment lines at the\n"
+        "top of this file cover the files in this folder, and in every folder below\n"
+        "it, that cannot hold a comment of their own: tables (.tsv) and documents\n"
+        "(.pdf). Every other file carries the notice in its own first lines. The\n"
+        "license texts are in LICENSES/ at the top of the repository.\n"
     )
 
 
