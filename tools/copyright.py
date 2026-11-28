@@ -76,10 +76,10 @@ SPDX_LINE = re.compile(r"SPDX-License-Identifier:\s*(\S+)")
 
 def repo_files():
     out = subprocess.run(
-        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
         cwd=ROOT, capture_output=True, text=True, check=True,
-    ).stdout.split()
-    return sorted({f for f in out if (ROOT / f).is_file()})
+    ).stdout.split("\0")   # -z: names with spaces or accents come through whole and unquoted
+    return sorted({f for f in out if f and (ROOT / f).is_file()})
 
 
 # The license of the user's notes and research inputs (inputs/), in this one place.

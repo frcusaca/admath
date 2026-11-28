@@ -695,6 +695,16 @@ class TestCopyright:
         result = run(repo, "copyright.py")
         assert result.returncode == 1 and "license is LicenseRef-Prosperity-3.0.0, should be CC-BY-NC-SA-4.0" in result.stderr
 
+    def test_names_with_spaces_and_accents_are_checked(self, repo):
+        (repo / "An Inner Product Chat.txt").write_text("hi\n")
+        (repo / "café notes.md").write_text("# Notes\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1
+        assert "An Inner Product Chat.txt: no copyright notice" in result.stderr
+        assert "café notes.md: no copyright notice" in result.stderr
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert (repo / "An Inner Product Chat.txt").read_text().startswith("# Copyright ©")
+
     def test_unknown_file_kinds_are_not_silently_skipped(self, repo):
         (repo / "data.csv").write_text("a,b\n")
         result = run(repo, "copyright.py")
