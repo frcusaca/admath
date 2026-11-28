@@ -7,7 +7,8 @@
 
 Two licenses (see LICENSE.md):
   CC-BY-NC-SA-4.0              course content: notebooks/ and the site pages (*.qmd)
-  LicenseRef-Prosperity-3.0.0  everything else: code, tools, configuration, docs
+  LicenseRef-Prosperity-3.0.0  everything else: code, tools, configuration, docs,
+                               and (for now) the user's inputs/ (INPUTS_LICENSE)
 
 Each file gets two comment lines near the top, in its own comment syntax:
     Copyright © 2026-present CAehi.us
@@ -16,7 +17,16 @@ Each file gets two comment lines near the top, in its own comment syntax:
   // ...           TypeScript, JavaScript, tsconfig (JSON with comments)
   /* ... */       CSS
   <!-- ... -->    HTML (after the doctype), Markdown
+  % ...           LaTeX (.tex), at the very top
   YAML comment    .qmd front matter
+Files that cannot hold a comment, tables (.tsv: a comment line would break the
+header row that scripts read) and documents (.pdf, binary), are allowed only
+under inputs/YYYY/MM/DD/. Each is covered by a folder-level notice, as REUSE
+does with its .license sidecars but one per folder: a COPYRIGHT.md (itself a
+Markdown file with the two comment lines) in the file's own folder or in a
+parent folder, up to and including its inputs/YYYY/MM/DD/ folder. The nearest
+COPYRIGHT.md counts, and it must name the license the file itself would get.
+--fix writes inputs/YYYY/MM/DD/COPYRIGHT.md when no notice covers the file.
 Notebooks get "copyright" and "license" in their metadata, a small line at the
 end of their first cell (the title) covering the whole notebook, and a small
 last cell, so the notice shows in Jupyter, Colab, on the site and in the PDFs.
@@ -55,6 +65,10 @@ EXEMPT_NAMES = {"package-lock.json", ".nvmrc"}
 EXEMPT_DIRS = ("LICENSES/",)
 GENERATED = {"python/src/vecdraw/static/angle-explorer.iife.js", "python/LICENSE.md"}
 
+COVERED = {".tsv", ".pdf"}   # covered by a folder's COPYRIGHT.md (see above)
+FOLDER_NOTICE = "COPYRIGHT.md"
+INPUTS_DAY = re.compile(r"^inputs/\d{4}/\d{2}/\d{2}/")
+
 HASH = {".py", ".sh", ".yml", ".yaml", ".toml", ".txt", ".gitignore"}
 SLASH = {".ts", ".mjs", ".js", ".cjs"}
 SPDX_LINE = re.compile(r"SPDX-License-Identifier:\s*(\S+)")
@@ -68,8 +82,16 @@ def repo_files():
     return sorted({f for f in out if (ROOT / f).is_file()})
 
 
+# The license of the user's notes and research inputs (inputs/), in this one place.
+# They follow the rule for "everything else" until the user decides otherwise;
+# to put them under the content license, set this to CONTENT.
+INPUTS_LICENSE = CODE
+
+
 def license_for(rel):
-    """Course content is CC BY-NC-SA 4.0; everything else is Prosperity 3.0.0."""
+    """Course content is CC BY-NC-SA 4.0; inputs/ get INPUTS_LICENSE; everything else is Prosperity 3.0.0."""
+    if rel.startswith("inputs/"):
+        return INPUTS_LICENSE
     if rel.startswith("notebooks/") or rel.endswith(".qmd"):
         return CONTENT
     return CODE
@@ -92,7 +114,10 @@ def kind(rel):
         return "hash"
     if p.suffix in SLASH:
         return "slash"
-    return {".css": "css", ".html": "html", ".md": "md", ".qmd": "qmd", ".ipynb": "notebook"}.get(p.suffix, "unknown")
+    if p.suffix in COVERED and INPUTS_DAY.match(rel):
+        return "covered"
+    return {".css": "css", ".html": "html", ".md": "md", ".qmd": "qmd", ".tex": "tex",
+            ".ipynb": "notebook"}.get(p.suffix, "unknown")
 
 
 def comment_lines(k, license_id):
@@ -105,7 +130,48 @@ def comment_lines(k, license_id):
         return [f"/* {x} */\n" for x in lines]
     if k in ("html", "md"):
         return [f"<!-- {x} -->\n" for x in lines]
+    if k == "tex":
+        return [f"% {x}\n" for x in lines]
     raise ValueError(k)
+
+
+def folder_notices(rel):
+    """Where a COPYRIGHT.md may cover rel: its own folder first, then each parent
+    up to its inputs/YYYY/MM/DD/ folder."""
+    day = INPUTS_DAY.match(rel).group(0).rstrip("/")
+    folder = Path(rel).parent
+    found = []
+    while True:
+        found.append((folder / FOLDER_NOTICE).as_posix())
+        if folder.as_posix() == day:
+            return found
+        folder = folder.parent
+
+
+def covered_problem(rel):
+    """None if the nearest COPYRIGHT.md covers rel with the right license, else what is wrong."""
+    want = license_for(rel)
+    for notice in folder_notices(rel):
+        if not (ROOT / notice).is_file():
+            continue
+        wrong = problem(notice, "md")
+        if wrong:
+            return f"its folder notice {notice}: {wrong}"
+        if license_for(notice) != want:
+            return f"its folder notice {notice} has {license_for(notice)}, but this file needs {want}"
+        return None
+    return f"cannot hold a comment, and no {FOLDER_NOTICE} in its folder or above it (up to inputs/YYYY/MM/DD/) covers it"
+
+
+def folder_notice_text(license_id):
+    """The whole COPYRIGHT.md that --fix writes."""
+    return "".join(comment_lines("md", license_id)) + (
+        "# Copyright\n\n"
+        f"{NOTICE}. SPDX-License-Identifier: {license_id}.\n\n"
+        "This notice covers the files in this folder, and in every folder below it,\n"
+        "that cannot hold a comment of their own: tables (.tsv) and documents (.pdf).\n"
+        "Every other file carries the notice in its own first lines.\n"
+    )
 
 
 def problem(rel, k):
@@ -194,14 +260,31 @@ def fix(rel, k):
         at = 1
     elif k == "html" and lines and lines[0].lower().startswith("<!doctype"):
         at = 1
+    elif k == "tex":
+        at = 0
     elif k == "qmd":
         if not lines or lines[0].strip() != "---":
             raise SystemExit(f"{rel}: a .qmd page needs YAML front matter to hold the notice")
         at = 1
-    elif k not in ("hash", "slash", "css", "html", "md"):
+    elif k not in ("hash", "slash", "css", "html", "md", "tex"):
         raise SystemExit(f"{rel}: no rule for this kind of file; add one to tools/copyright.py")
     lines[at:at] = new
     path.write_text("".join(lines), encoding="utf-8")
+
+
+def fix_covered(rel):
+    """Give rel a folder notice: correct the nearest COPYRIGHT.md, or write one
+    in its inputs/YYYY/MM/DD/ folder."""
+    existing = [n for n in folder_notices(rel) if (ROOT / n).is_file()]
+    if not existing:
+        target = folder_notices(rel)[-1]
+        (ROOT / target).write_text(folder_notice_text(license_for(target)), encoding="utf-8")
+    else:
+        target = existing[0]
+        if license_for(target) != license_for(rel):
+            raise SystemExit(f"{rel}: {target} needs another license; give the file a {FOLDER_NOTICE} of its own")
+        fix(target, "md")
+    print(f"fixed: {rel} (covered by {target})")
 
 
 def prosperity_text():
@@ -244,6 +327,13 @@ def main():
                 head = (ROOT / rel).read_text(encoding="utf-8")[:300]
                 if NOTICE not in head or CODE not in head:
                     problems.append(f"{rel}: built without the notice; rebuild it (make explorer)")
+            continue
+        if k == "covered":
+            wrong = covered_problem(rel)
+            if wrong is not None and fixing:
+                fix_covered(rel)
+            elif wrong is not None:
+                problems.append(f"{rel}: {wrong} (run `make copyright`)")
             continue
         wrong = problem(rel, k)
         if wrong is None:

@@ -606,6 +606,95 @@ class TestCopyright:
         run(repo, "copyright.py", "--fix")
         assert before == {p: p.read_bytes() for p in repo.rglob("*") if p.is_file() and ".git" not in p.parts}
 
+    def test_tex_gets_percent_comments_at_the_very_top(self, repo):
+        (repo / "a.tex").write_text("\\documentclass{article}\n\\begin{document}x\\end{document}\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1 and "a.tex: no copyright notice comment" in result.stderr
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert (repo / "a.tex").read_text().splitlines() == [
+            "% Copyright © 2026-present CAehi.us",
+            "% SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0",
+            "\\documentclass{article}",
+            "\\begin{document}x\\end{document}",
+        ]
+        assert run(repo, "copyright.py").returncode == 0
+
+    def test_tables_and_pdfs_in_inputs_are_covered_by_a_folder_notice(self, repo):
+        day = repo / "inputs" / "2026" / "11" / "28"
+        (day / "research").mkdir(parents=True)
+        table = "label\ttitle\n1.1\tA problem\n"
+        (day / "research" / "SOURCES.tsv").write_text(table)
+        (day / "book.pdf").write_bytes(b"%PDF-1.5\n\xff\xfe binary\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1
+        assert result.stderr.count("cannot hold a comment, and no COPYRIGHT.md") == 2
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert run(repo, "copyright.py").returncode == 0
+        # the table and the PDF are untouched; one notice for the day's folder covers both
+        assert (day / "research" / "SOURCES.tsv").read_text() == table
+        assert (day / "book.pdf").read_bytes() == b"%PDF-1.5\n\xff\xfe binary\n"
+        notice = (day / "COPYRIGHT.md").read_text().splitlines()
+        assert notice[:2] == [
+            "<!-- Copyright © 2026-present CAehi.us -->",
+            "<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->",
+        ]
+        assert not (day / "research" / "COPYRIGHT.md").exists()
+
+    def test_the_nearest_folder_notice_counts_and_must_be_right(self, repo):
+        day = repo / "inputs" / "2026" / "11" / "28"
+        (day / "research").mkdir(parents=True)
+        (day / "research" / "a.tsv").write_text("x\ty\n")
+        run(repo, "copyright.py", "--fix")
+        # a wrong notice nearer the table hides the good one above it
+        (day / "research" / "COPYRIGHT.md").write_text(
+            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: MIT -->\n"
+        )
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1 and "its folder notice inputs/2026/11/28/research/COPYRIGHT.md" in result.stderr
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert run(repo, "copyright.py").returncode == 0
+        assert "SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0" in (day / "research" / "COPYRIGHT.md").read_text()
+
+    def test_a_folder_notice_outside_the_day_folder_does_not_count(self, repo):
+        (repo / "inputs" / "2026" / "11" / "28").mkdir(parents=True)
+        (repo / "inputs" / "2026" / "11" / "28" / "a.tsv").write_text("x\ty\n")
+        (repo / "inputs" / "COPYRIGHT.md").write_text(
+            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->\n"
+        )
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1 and "inputs/2026/11/28/a.tsv: cannot hold a comment" in result.stderr
+
+    def test_tables_and_pdfs_outside_inputs_have_no_rule(self, repo):
+        (repo / "docs").mkdir()
+        (repo / "docs" / "a.tsv").write_text("x\ty\n")
+        (repo / "docs" / "COPYRIGHT.md").write_text(
+            "<!-- Copyright © 2026-present CAehi.us -->\n<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->\n"
+        )
+        (repo / "b.pdf").write_bytes(b"%PDF-1.5\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1
+        assert "docs/a.tsv: no copyright rule" in result.stderr and "b.pdf: no copyright rule" in result.stderr
+
+    def test_inputs_get_the_inputs_license(self, repo):
+        (repo / "inputs" / "2026" / "11" / "27").mkdir(parents=True)
+        (repo / "inputs" / "2026" / "11" / "27" / "notes.md").write_text("# Notes\n")
+        (repo / "inputs" / "2026" / "11" / "27" / "chat.txt").write_text("User: hi\n")
+        run(repo, "copyright.py", "--fix")
+        assert (repo / "inputs" / "2026" / "11" / "27" / "notes.md").read_text().splitlines()[1] == (
+            "<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->"
+        )
+        assert (repo / "inputs" / "2026" / "11" / "27" / "chat.txt").read_text().splitlines() == [
+            "# Copyright © 2026-present CAehi.us",
+            "# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0",
+            "User: hi",
+        ]
+        # the choice lives in one place, so switching it is one line
+        source = (repo / "tools" / "copyright.py").read_text()
+        assert source.count("INPUTS_LICENSE = ") == 1
+        (repo / "tools" / "copyright.py").write_text(source.replace("INPUTS_LICENSE = CODE", "INPUTS_LICENSE = CONTENT"))
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1 and "license is LicenseRef-Prosperity-3.0.0, should be CC-BY-NC-SA-4.0" in result.stderr
+
     def test_unknown_file_kinds_are_not_silently_skipped(self, repo):
         (repo / "data.csv").write_text("a,b\n")
         result = run(repo, "copyright.py")
