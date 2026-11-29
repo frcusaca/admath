@@ -7,6 +7,15 @@ A catalogue of one research input, written by a subagent (Claude Opus 5.5) on
 and problem generators (scratch (185), package 18). Internal, like everything in
 `docs/`: never link it from, copy it into or quote it in student or teacher material.
 
+> **⚠ Superseded for numbers and reliability (2026-11-29).** The source's author sent an
+> Annotated Evidence Edition of this report, with a study ledger, evidence tiers A to E
+> and corrections, and two primers on statistics and study design
+> (`inputs/2026/11/29/`). Use `docs/research/2026-11-29-annotated-evidence-and-primers.md`
+> for every number and every judgment of how strong a finding is; it keeps the finding
+> numbers F0 to F45 below. This catalogue stays as the record of the original report and
+> its 69 links. Findings whose number or claim changed carry a "⚠ Updated 2026-11-29"
+> line below; the old text is left as it was.
+
 Numbering counts from 0, as everywhere in the course. Findings are F0, F1, ...;
 the source's own reference numbers are written [1] to [69], as in the source.
 
@@ -58,11 +67,18 @@ says nothing about strength, the entry says so.
   helps only a student who persists and monitors their own understanding. Success
   stories of mathematicians who learned from terse books are survivorship evidence.
   *Strength:* the document's synthesis of F13, F15 and F29; no single study.
+  ⚠ Updated 2026-11-29: weakened. Prior knowledge rests on aptitude-by-treatment
+  experiments and a narrative review (L7, L8, tier C); motivation is mostly inferred from
+  qualitative studies (L14, tier D); survivorship is a validity threat, not a finding.
 
 ### Retrieval practice (the testing effect)
 
 - **F3. Practice testing beats not testing,** g = 0.61, across educational levels
   (Adesope, Trevisan and Sundararajan 2017). *Strength:* meta-analysis.
+  ⚠ Updated 2026-11-29: corrected. 0.61 is a fixed-effect mean over mixed comparisons
+  despite I² = 81% (random effects 0.70); the number for testing versus rereading is
+  **g = 0.51**; versus filler or nothing 0.93; fail-safe N was the only bias check
+  (L3, tier B).
 - **F4. IES 2007 ratings on quizzing:** "use quizzes to re-expose students to
   information" is **strong**; "use pre-questions to introduce a topic" is low;
   "teach delayed judgments of learning" and "use tests and quizzes to identify
@@ -98,6 +114,11 @@ intervals", with Anki or index cards (section 2).
   *Strength:* meta-analysis. (The within/between figures are attached to source
   [21], a 2023 meta-analysis of *text* generation by Schindler and Richter, so which
   paper they come from is unclear.)
+  ⚠ Updated 2026-11-29: corrected. The 0.50 and 0.28 are Bertsch et al. 2007's own (full
+  text), so the doubt above is settled; the pooled 0.40 mixes two designs, and the
+  classroom-relevant figure is the between-subjects **0.28** (Glass-type d, Hunter–Schmidt
+  bare-bones, no bias analysis). Schindler and Richter 2023 (texts): 0.41, 0.28 after
+  trim-and-fill (L2, tier B/C).
 - **F9. Desirable difficulties (Bjork):** spacing, interleaving, testing and
   generation slow apparent progress but improve long-term retention and transfer,
   **but only if the learner can respond to the difficulty successfully.** A gap the
@@ -118,12 +139,19 @@ intervals", with Anki or index cards (section 2).
   students moved their attention around the proof more without reading longer; a
   15-minute in-lecture version gave lasting gains. The document calls it "the single
   most actionable finding". *Strength:* experiments with undergraduates.
+  ⚠ Updated 2026-11-29: corrected. "Lasting" is a 20-day delayed test in Experiment 3,
+  where d fell from 0.41 to 0.35; that experiment assigned students by ID parity, not
+  formal randomization; the lab Experiment 1 gave 0.95. Plan around **d of about 0.4**
+  (L11, tier C).
 - **F12. Prompts attached to worked examples can backfire.** In Barbieri et al.'s
   (2023) math meta-analysis, adding self-explanation prompts to worked examples
   *reduced* their benefit, which conflicts in detail with F10. The document's
   resolution: prompts work when learners know enough to answer them well, another
   reason to check answers. *Strength:* a moderator result inside a meta-analysis;
   the resolution is the author's.
+  ⚠ Updated 2026-11-29: weakened. A between-study moderator, not a within-study
+  experiment: an association across studies (L10, tier B for the meta-analysis). The
+  edition still advises prompts on text claims and proofs, and clean worked examples at first.
 
 ### Worked examples, fading and expertise reversal
 
@@ -142,6 +170,9 @@ intervals", with Anki or index cards (section 2).
   high-knowledge reader's tool." The classical style is a *filter* that strong readers
   survive, not a teacher of the strategies that let them survive. *Strength:* the
   document calls it "the most direct cognitive evidence about the terse book question".
+  ⚠ Updated 2026-11-29: weakened. Two aptitude-by-treatment experiments with junior-high
+  students reading *biology*, small cells, later partly qualified (Ozuru, Dempsey and
+  McNamara 2009): tier C for math texts (L7).
 
 ### Definitions: split attention and signaling
 
@@ -153,11 +184,19 @@ intervals", with Anki or index cards (section 2).
   is high in element interactivity; a definition on page 14 needed on page 61 is
   split attention across time. *Strength:* meta-analysis. (The overall 0.85 being
   larger than both subgroup figures looks internally odd; check Ginns before quoting.)
+  ⚠ Updated 2026-11-29: corrected. d = 0.85 (CI 0.68 to 1.02) is confirmed through a
+  secondary citation (Beege et al. 2019); the 0.78 versus 0.28 split could not be verified
+  and is **unconfirmed** (L5, tier B/C).
 - **F18. Signaling the structure of material helps,** g = 0.53 for retention and
   0.33 for transfer, 103 studies and 12,201 participants, and prior knowledge did
   *not* moderate it: it helps novices and experts alike (Schneider, Beege, Nebel and
   Rey 2018). Boxed definitions, glossaries and indexes are signaling. *Strength:*
   meta-analysis.
+  ⚠ Updated 2026-11-29: corrected. Both prior-knowledge groups benefited, high-knowledge
+  learners numerically more (retention 0.67 versus 0.42); the effect was **not significant
+  at primary-school level (about 0.2) or for math materials**. So boxed, findable
+  definitions rest on contiguity, search cost and retrieval, not on signaling data for
+  young math learners (L6, tier B for adults, C for our use).
 - **F19. Concept image versus concept definition** (Tall and Vinner 1981): students
   reason from the examples and pictures they have built up, which often conflict with
   the formal definition, so "just state the definition" fails; pair each definition
@@ -173,6 +212,11 @@ intervals", with Anki or index cards (section 2).
   teachers reported interleaved assignments took longer, a hallmark of a desirable
   difficulty (Rohrer, Dedrick, Hartwig and Cheung 2020). *Strength:* RCT; the
   document's best evidence at the children's ages.
+  ⚠ Updated 2026-11-29: strengthened, CI widened. A preregistered cluster RCT, randomized
+  within teacher, WWC "meets standards without reservations": **tier A**, the only one.
+  d = 0.83 stands, but the reported CI [0.68, 0.97] ignores clustering; the edition's
+  adjustment gives about [0.64, 1.01]. The test was author-made; time on task was not
+  measured, so the longer interleaved sheets are also a possible confound (L1).
 - **F22. Interleaved practice is scarce in math textbooks;** blocked practice
   dominates US textbooks (Rohrer, Dedrick and Hartwig 2020). *Strength:* textbook
   analysis.
@@ -184,11 +228,18 @@ intervals", with Anki or index cards (section 2).
   studies faithful to productive-failure design; a publication-bias-corrected g = 0.87
   "rests on strong statistical assumptions and should be treated cautiously" (Sinha
   and Kapur 2021). *Strength:* meta-analysis, with the caution stated.
+  ⚠ Updated 2026-11-29: corrected. The 0.36 is for **conceptual-knowledge and transfer
+  outcomes**, not all outcomes; about half the 166 comparisons are quasi-experimental; the
+  "corrected" 0.87 is larger than the uncorrected estimate, which is unusual, and its
+  method was not verified (L9, tier B/C).
 - **F24. In grades 2 to 5 the effect is slightly negative,** g = -0.09, favoring
   instruction first; "that matters directly for a 10-year-old". *Strength:* a
   moderator in the same meta-analysis, cited through two commercial blogs ([10],
   [28]); a Chinese abstract listing found on 2026-11-27 agrees that grades 2 to 5
   favored instruction first.
+  ⚠ Updated 2026-11-29: weakened. Still checked only through abstracts and summaries, and
+  reported without a CI; a between-study moderator, confounded with topic and design, so
+  weak evidence in either direction (L9, tier B/C).
 - **F25. Productive failure always ends with instruction that builds on the
   students' attempts.** The gap is never left open. *Strength:* part of the design.
 - **F26. The math wars reconcile fairly cleanly.** Kirschner, Sweller and Clark (2006)
@@ -274,6 +325,11 @@ intervals", with Anki or index cards (section 2).
   2014). IBL is "carefully sequenced problems plus intense social feedback", not terse
   text plus solitude. *Strength:* largely self-reported or quasi-experimental; some
   sections were honors sections; a 2022 review criticizes self-reported gains.
+  ⚠ Updated 2026-11-29: corrected. The "0.3 to 0.4" is the Colorado team's summary; the
+  paper's own numbers for low achievers in an intro-to-proof course are a later
+  required-course GPA of **2.41 versus 1.95** (about 0.46 points). The gender result is
+  on self-reported gains (IBL effect 0.24 to 0.31; non-IBL gap 0.40 to 0.46) (L17 tier
+  C/D, L18 tier C).
 - **F38. Active learning in STEM:** failure rates 21.8% versus 33.8% under lecturing
   (odds ratio 1.95), exam scores up 0.47 SD, 225 studies (Freeman et al. 2014, *PNAS*).
   *Strength:* meta-analysis.
@@ -545,6 +601,11 @@ Books and materials recommended, not research: Beast Academy, AoPS *Prealgebra*,
 
 ## 4. Relevance to this course
 
+⚠ Updated 2026-11-29: how the support for each item below moved (signaling no longer
+backs findable definitions for young math learners; interleaving is now tier A; generation,
+productive failure and the grades 2 to 5 caution are weaker) is in the 2026-11-29
+catalogue, section 4, "What changes for the course".
+
 ### (a) An exercise catalog, graded easy to hard, in a shallow hierarchy
 
 (Topic groups, then where linear algebra is used, then tools and process.)
@@ -659,6 +720,10 @@ math major**, easiest to hardest:
   instruction around them.
 
 ## 5. Tensions and open questions
+
+⚠ Updated 2026-11-29: each tension below is revisited in the 2026-11-29 catalogue,
+section 4, "The 2026-11-27 tensions, revisited" (0 softer, 1 stronger, 2 and 3 weaker
+evidence, 5 unchanged, 9 answered by the tiers, 10 improved for nine papers).
 
 0. **Problems first versus grades 2 to 5.** The course's direction is "a problem the
    kids care about, then the question, then the slow way, then the rule"
