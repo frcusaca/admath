@@ -39,8 +39,7 @@ Anyone may read, copy, run and analyse the Material for **non-commercial
 scientific research**, including research done at a school or university, as long
 as all of these hold:
 
-0. every publication that uses it cites it, for example: *CAehi.us, "Linear
-   Algebra Problems by Topic" (2026), version <commit or date>, <URL>*;
+0. every publication that uses it cites it, for example: *CAehi.us, "The CAheius Matrix Problems" (2026), version <commit or date>, <URL>*;
 1. only results, findings and short quotations (a few problems at most) are
    published, never the Material itself or a substantial part of it;
 2. no copy is used for teaching or for profit (section 1), and the research

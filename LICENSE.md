@@ -34,8 +34,8 @@ license, contact CAehi.us.
 
 ## Research inputs: CAehi.us Property License 1.0
 
-Everything under `inputs/`, the user's research inputs (notes, the linear
-algebra problem collections with their solutions, tables, scripts and PDFs), is
+Everything under `inputs/`, the user's research inputs (notes, research,
+tables, scripts and PDFs), is
 licensed under the **CAehi.us Property License 1.0**:
 [`LICENSES/LicenseRef-CAehi-Property-1.0.md`](LICENSES/LicenseRef-CAehi-Property-1.0.md).
 
