@@ -117,7 +117,7 @@ Translations (i18n), all following `notebook-i18n/docs/execution-plan.md`, nothi
 - (91) Anchors to the same spot in another version (phase 4).
 
 Worksheets:
-- (191) Worksheets, a workbench next to each module (`part_N_worksheets.ipynb`). Design written; part 0 being built; iterating with the user.
+- (191) Worksheets, a workbench next to each module (`part_N_worksheets.ipynb`). Tooling and `check-worksheets` done (191.0); part 0 and its key written (191.1), waiting for the user's review before parts 1 to 5.
 
 Structure and fixes:
 - (175) Teacher guides for Modules 1 to 4. Silent exercises listed; waits on decisions 19 and 29, and on each module's package.
@@ -310,6 +310,7 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
 - [ ] (191) **Worksheets** (user, 2026-12-05: "this is where we separate a 'teaching/learning' environment of the book from a 'working/exploring' environment of a worksheet"). One `notebooks/part_N_worksheets.ipynb` per module, sections mirroring the book's Parts and sub-sections, a Review from part 1 on, problems all new, rough stars (`*`, `**`), answers in `part_N_worksheets_teacher_key.ipynb`, ideas from The CAheius Matrix Problems chapters 1 to 3 where they fit (mostly the starred problems early on). Design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`.
   - Steps: (191.0) tooling and `check-worksheets`; (191.1) part 0 and its key, reviewed by the user; (191.2) parts 1 to 5.
   - Done when: six worksheet notebooks and keys exist, every key passes, `make check` passes, the user has reviewed each.
+  - Status 2026-12-05: (191.0) done: the tools know `part_N_worksheets` and their keys (sites, Colab zip, live preview, index.qmd), and `check-worksheets` enforces the design's 5.3. (191.1) written: `part_0_worksheets.ipynb`, 134 problems in 27 sections (32 starred), 6 ideas from The CAheius Matrix Problems (1.3.1.1, 1.3.1.9 twice, 1.3.1.10, 1.3.1.16, 1.3.1.25), with its key (450 checks). Waiting for the user's review; what they change becomes the pattern for parts 1 to 5.
 
 #### Tooling
 
@@ -450,6 +451,11 @@ Nothing open. Notation, symbols and colour rules are in AGENTS.md; finished styl
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (191): worksheets for Module 0 written, with their tools and check
+*2026-12-05* changed
+
+The worksheets design's steps 0 and 1: every tool learns about `part_N_worksheets.ipynb` and its `_teacher_key`, `check-worksheets` keeps them in shape, and `part_0_worksheets.ipynb` holds 134 new problems for Module 0, its key checking every answer. Waiting for the user's review.
 
 ## Research: the Annotated Evidence Edition and two primers catalogued; references updated
 *2026-11-29 01:50* added
