@@ -15,12 +15,13 @@ In the student notebooks (AGENTS.md, "Doing"):
 - Labeled prints, in every module. A code cell with 3 or more print(...) calls must start every
   one of them with a string label, like print("3 * 5 is", 3 * 5). This fails in
   the modules listed in STRICT_PRINTS, and warns in the others.
+In the worksheets (part_N_worksheets.ipynb) only the labeled prints are checked, and they always fail.
 """
 import ast
 import re
 import sys
 
-from nbutil import fail, load, module_number, student_notebooks, text
+from nbutil import fail, load, module_number, student_notebooks, text, worksheet_notebooks
 
 MODULES = {0, 1, 2}           # the modules with an active bit every few paragraphs
 STRICT_PRINTS = {0, 1, 2, 3, 5}  # the modules whose prints must already be labeled (add each as it is done)
@@ -120,11 +121,12 @@ def unlabeled_prints(code):
 def main():
     strict = "--strict" in sys.argv[1:]
     problems = []
-    for path in student_notebooks():
+    worksheets = worksheet_notebooks()
+    for path in student_notebooks() + worksheets:
         module = module_number(path)
         cells = load(path)["cells"]
         long_runs = []
-        if module in MODULES:
+        if module in MODULES and path not in worksheets:
             long_runs = sorted((run for run in reading_runs(cells) if run[0] > LONGEST), reverse=True)
         if long_runs:
             shown = ", ".join(f"{n} at {cell}" for n, cell in long_runs[:8])
@@ -140,13 +142,13 @@ def main():
             if prints >= 3 and unlabeled:
                 message = (f"{path.name}: cell {cell.get('id')} has {prints} prints, {unlabeled} without a label; "
                            "label each one, like print(\"3 * 5 is\", 3 * 5), or split the cell")
-                if module in STRICT_PRINTS:
+                if module in STRICT_PRINTS or path in worksheets:
                     problems.append(message)
                 else:
                     print("warning:", message)
     if problems:
         fail(problems)
-    print("active: reading runs in Modules", ", ".join(str(m) for m in sorted(MODULES)) + "; prints in every module")
+    print("active: reading runs in Modules", ", ".join(str(m) for m in sorted(MODULES)) + "; prints in every module and worksheet")
 
 
 if __name__ == "__main__":

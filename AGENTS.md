@@ -487,7 +487,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
 | `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Quarto arguments: `ARGS="--port 4444 --no-browser"`. |
 | `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` (re-run after an edit; collides with a running `make check`). |
-| `make colab` | Zip the student notebooks into `dist/colab/`. |
+| `make colab` | Zip the student notebooks and the worksheets into `dist/colab/`. |
 | `make sync-setup` | Write `course.toml` into every setup cell, the chapter navigation and the Prosperity license. |
 | `make strip` | Remove notebook outputs (and fix `---` rules Quarto misreads). |
 | `make copyright` | Add or correct copyright and license lines in every file. |
@@ -510,7 +510,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 
 | Path | What it is |
 | --- | --- |
-| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`). License CC BY-NC-SA 4.0. |
+| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), the modules, also called **the book**; `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`); `part_N_worksheets.ipynb`, practice problems for Module N (Style, "Worksheets"), and `part_N_worksheets_teacher_key.ipynb`, its answer key (teacher site only). License CC BY-NC-SA 4.0. |
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
@@ -521,9 +521,9 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
 | `Makefile` | The single entry point. |
 | `_quarto.yml` | Shared Quarto settings; **holds no file lists** (profiles append to lists). |
-| `_quarto-student.yml` | Default profile `student`: student site → `_site/`, never teacher guides. |
-| `_quarto-teacher.yml` | Profile `teacher`: teacher guides → `_site-teacher/`. |
-| `index.qmd`, `angle-explorer.qmd`, `teacher.qmd` | Site pages (CC BY-NC-SA 4.0). `index.qmd` builds the notebook table and Colab links from `course.toml`. |
+| `_quarto-student.yml` | Default profile `student`: student site → `_site/`, the modules and the worksheets, never teacher guides or worksheet keys (`!notebooks/*teacher*.ipynb`). |
+| `_quarto-teacher.yml` | Profile `teacher`: teacher guides and worksheet keys → `_site-teacher/`. |
+| `index.qmd`, `angle-explorer.qmd`, `teacher.qmd` | Site pages (CC BY-NC-SA 4.0). `index.qmd` builds the notebook table and Colab links from `course.toml`, with each module's worksheets in the last column. |
 | `package.json`, `package-lock.json` | npm workspace root (`explorer` + KaTeX/markdown-it for the LaTeX check). |
 | `requirements.txt` | Python libraries to run the notebooks (kept equal to `python/pyproject.toml` by a test). |
 | `requirements-dev.txt` | `requirements.txt` plus test and notebook tools (installed by `make setup`). |
@@ -578,21 +578,21 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 
 | Script | What it does | Make target |
 | --- | --- | --- |
-| `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks. | – |
-| `run_notebooks.py` | Execute notebooks; teacher guides must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
-| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
+| `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks, the worksheets (`worksheet_notebooks()`) and their keys (`worksheet_keys()`); `all_notebooks()` is all of them. | – |
+| `run_notebooks.py` | Execute notebooks; teacher guides and worksheet keys must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
+| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` (and a worksheet's link back to its book) at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
 | `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbours`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
-| `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules). | `check-active` |
+| `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules and in every worksheet). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`. | `check-latex` |
-| `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`). | `sync-setup`, `check-setup` |
+| `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`); a worksheet gets the same setup cells and one link, back to its book. | `sync-setup`, `check-setup` |
 | `copyright.py` | Copyright + SPDX license line in every file, in its comment syntax (`.tex` too); `.tsv` and `.pdf` files, allowed only under `inputs/YYYY/MM/DD/`, are covered by the nearest `COPYRIGHT.md` up to that folder (`--fix` writes it); `inputs/` gets `LicenseRef-CAehi-Property-1.0` (`PROPERTY`); syncs license copies with `course.toml`. | `copyright`, `check-copyright` |
 | `check_gitignore.py` | Junk is ignored, source is not, nothing committed is ignored. | `check-gitignore` |
 | `check_security.py` | `npm audit` + `pip-audit` advisories must all be tracked in `SECURITY.md`. | `check-security` |
 | `check_agents.py` | This file mentions every top-level entry, tool script and `make` target. | `check-agents` |
-| `bundle_colab.py` | Student notebooks → `dist/colab/admath-notebooks.zip`. | `colab` |
+| `bundle_colab.py` | Student notebooks and worksheets (never keys) → `dist/colab/admath-notebooks.zip`. | `colab` |
 | `install_quarto.sh`, `install_tinytex.sh` | Pinned Quarto and TinyTeX into `.tools/`. | `setup-quarto` |
 | `tests/` | pytest for the tools: every check must fail when it should. | `test-tools` |
 

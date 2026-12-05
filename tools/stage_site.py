@@ -11,8 +11,8 @@ project into .build/site/, executes every notebook there with
 run_notebooks.py (which fails on any cell error, and checks each teacher
 guide's answer key), and `make site` / `make teacher` render that copy.
 
-Three rewrites happen in the copy only: the << / >> links point at the site's
-pages instead of Colab, hover hints (<span title="...">) become footnotes, and
+Three rewrites happen in the copy only: the << / >> links (and a worksheet's
+link back to its book) point at the site's pages instead of Colab, hover hints (<span title="...">) become footnotes, and
 "Remember..." boxes (<div class="remember">) become Quarto callouts.
 
     python tools/stage_site.py --notebook SRC --into DIR
@@ -28,8 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from nbutil import NOTEBOOKS, ROOT, load, save, set_text, text
-from sync_setup import NAV_IDS, chapter_neighbours, nav_html
+from nbutil import NOTEBOOKS, ROOT, load, save, set_text, text, worksheet_notebooks
+from sync_setup import NAV_IDS, book_of, chapter_neighbours, nav_html, worksheet_nav_html
 
 STAGE = ROOT / ".build" / "site"
 
@@ -132,12 +132,17 @@ def rewrite_for_site(staged):
     """The site-only rewrites of one executed notebook copy (never of a source)."""
     nb = load(staged)
     # On the website, << and >> go to the neighbouring pages instead of Colab.
+    strip = None
     for path, prev, nxt in chapter_neighbours():
         if path.name == staged.name:
             strip = nav_html(prev, nxt, link=lambda q: q.with_suffix(".html").name)
-            for cell in nb["cells"]:
-                if cell.get("id") in NAV_IDS:
-                    set_text(cell, strip)
+    for path in worksheet_notebooks():          # a worksheet's one link goes back to its book's page
+        if path.name == staged.name:
+            strip = worksheet_nav_html(book_of(path), link=lambda q: q.with_suffix(".html").name)
+    if strip is not None:
+        for cell in nb["cells"]:
+            if cell.get("id") in NAV_IDS:
+                set_text(cell, strip)
     # "Remember..." boxes become callouts, and hover hints footnotes
     # (Jupyter and Colab keep the styled box and the hover version).
     seen = {}                                   # note -> its footnote number on this page

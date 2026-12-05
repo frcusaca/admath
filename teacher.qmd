@@ -15,3 +15,7 @@ answer key for every coin.
 
 Each guide ends with a "Check the key" cell that recomputes every number in
 its answer key; it ran when this site was built.
+
+The worksheets next to a module (practice problems for the kids, on the
+student site) have their own answer keys here, one per module, each with the
+same "Check the key" cell.

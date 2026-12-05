@@ -17,12 +17,16 @@ second cell (after the title) and again just before the copyright footer.
 Cell ids "nav-top" and "nav-bottom" mark them. Links open in a new tab.
 In the notebooks they point at "Open in Colab"; stage_site.py rewrites them to
 the website's .html pages (the PDF leaves the strip out: it is raw HTML).
+
+The worksheets (part_N_worksheets.ipynb) get the same setup cells, and a strip
+with one link only: back to their book, the module notebook they practise
+("<< The book: Module N"). Their answer keys get neither.
 """
 import html
 import sys
 from pathlib import Path
 
-from nbutil import course_config, fail, load, save, set_text, student_notebooks, text
+from nbutil import course_config, fail, load, module_number, save, set_text, student_notebooks, text, worksheet_module, worksheet_notebooks
 
 SETUP_MARKDOWN = (
     "**Setup.** The next cell gets the drawing library, `vecdraw`. "
@@ -94,6 +98,27 @@ def nav_html(prev, nxt, link):
     return "<p>" + " &emsp;&emsp; ".join(parts) + "</p>"
 
 
+def book_of(worksheet):
+    """The module notebook (the book) that a worksheet practises, or None."""
+    for path in student_notebooks():
+        if module_number(path) == worksheet_module(worksheet):
+            return path
+    return None
+
+
+def worksheet_nav_html(book, link):
+    """A worksheet's strip: one link, back to its book. link(path) gives the href."""
+    if book is None:
+        return "<p></p>"
+    short, full = chapter_title(book)
+    arrow = f'<b style="color:{NAV_COLORS["prev"]}">&lt;&lt;</b>'
+    return (
+        f'<p><a href="{html.escape(link(book))}" target="_blank" rel="noopener" '
+        f'title="The book for these worksheets: {html.escape(full)} (opens in a new tab)">'
+        f"{arrow} The book: {html.escape(short)}</a></p>"
+    )
+
+
 def chapter_neighbours():
     """[(path, previous path or None, next path or None)] for the student notebooks, in order."""
     paths = student_notebooks()
@@ -132,9 +157,12 @@ def main():
     code = SETUP_CODE.format(url=repo["url"], ref=repo["ref"])
     problems = []
     neighbours = {p: (a, b) for p, a, b in chapter_neighbours()}
-    for path in student_notebooks():
+    for path in student_notebooks() + worksheet_notebooks():
         nb = load(path)
-        strip = nav_html(*neighbours[path], link=lambda q: colab_link(q, repo))
+        if path in neighbours:
+            strip = nav_html(*neighbours[path], link=lambda q: colab_link(q, repo))
+        else:
+            strip = worksheet_nav_html(book_of(path), link=lambda q: colab_link(q, repo))
         if place_nav(nb, strip):
             if check:
                 problems.append(f"{path.name}: chapter navigation is out of date (run `make sync-setup`)")
@@ -161,7 +189,8 @@ def main():
     if problems:
         fail(problems)
     if check:
-        print(f"setup cells and chapter navigation: {len(student_notebooks())} notebooks in sync with course.toml")
+        count = len(student_notebooks()) + len(worksheet_notebooks())
+        print(f"setup cells and chapter navigation: {count} notebooks in sync with course.toml")
 
 
 if __name__ == "__main__":

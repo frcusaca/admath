@@ -47,8 +47,25 @@ def teacher_notebooks():
     return sorted(p for p in NOTEBOOKS.glob("[0-9]*_*.ipynb") if is_teacher(p))
 
 
+def worksheet_notebooks():
+    """The worksheets, one per module: part_N_worksheets.ipynb (never a key)."""
+    return sorted((p for p in NOTEBOOKS.glob("part_*_worksheets.ipynb") if not is_teacher(p)), key=worksheet_module)
+
+
+def worksheet_keys():
+    """The worksheets' answer keys: part_N_worksheets_teacher_key.ipynb."""
+    return sorted(NOTEBOOKS.glob("part_*_worksheets_teacher_key.ipynb"), key=worksheet_module)
+
+
+def worksheet_module(path):
+    """'part_3_worksheets.ipynb' (or its key) -> 3. None if the name is not a worksheet's."""
+    m = re.match(r"part_(\d+)_worksheets", Path(path).name)
+    return int(m.group(1)) if m else None
+
+
 def all_notebooks():
-    return sorted(NOTEBOOKS.glob("[0-9]*_*.ipynb"))
+    """Every notebook: the lessons and teacher guides, then the worksheets and their keys."""
+    return sorted(NOTEBOOKS.glob("[0-9]*_*.ipynb")) + worksheet_notebooks() + worksheet_keys()
 
 
 def course_config():

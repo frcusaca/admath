@@ -21,7 +21,7 @@ export QUARTO_PYTHON := $(PY)
 export PATH := $(if $(TEXBIN),$(TEXBIN):)$(PATH)
 export MPLBACKEND := Agg
 
-NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb)
+NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_worksheets*.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
@@ -165,7 +165,7 @@ preview-watch: ## Live student preview: re-executes a notebook when it changes (
 preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
 	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
-colab: ## Bundle the student notebooks for Colab into dist/colab/
+colab: ## Bundle the student notebooks and worksheets for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py
 
 # ---- maintenance -------------------------------------------------------------

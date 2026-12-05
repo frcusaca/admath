@@ -19,26 +19,37 @@ import sys, tomllib
 from pathlib import Path
 
 sys.path.insert(0, "tools")
-from nbutil import student_notebooks, load, text, NOTEBOOKS
+from nbutil import student_notebooks, worksheet_notebooks, worksheet_module, module_number, load, text, NOTEBOOKS
 
 repo = tomllib.loads(Path("course.toml").read_text())["repository"]
 url, ref = repo["url"].rstrip("/"), repo["ref"]
 github = url.startswith("https://github.com/") and "CHANGE-ME" not in url
 
-print("| Notebook | Read | Run in Colab |")
-print("| --- | --- | --- |")
-for path in student_notebooks():
-    first = text(load(path)["cells"][0]).splitlines()[0].lstrip("# ").strip()
+def links(path):
+    """The web page of a notebook, and its Colab link."""
     page = path.relative_to(Path.cwd()).with_suffix(".html").as_posix()
     if github:
         colab = f"https://colab.research.google.com/github/{url.removeprefix('https://github.com/')}/blob/{ref}/notebooks/{path.name}"
         run = f"[Open in Colab]({colab})"
     else:
         run = "*after the repository is published*"
-    print(f"| {first} | [web page]({page}) | {run} |")
+    return page, run
+
+
+worksheets = {worksheet_module(path): path for path in worksheet_notebooks()}
+print("| Notebook | Read | Run in Colab | Worksheets |")
+print("| --- | --- | --- | --- |")
+for path in student_notebooks():
+    first = text(load(path)["cells"][0]).splitlines()[0].lstrip("# ").strip()
+    page, run = links(path)
+    practice = ""
+    if module_number(path) in worksheets:
+        sheet_page, sheet_run = links(worksheets[module_number(path)])
+        practice = f"[web page]({sheet_page}), {sheet_run}"
+    print(f"| {first} | [web page]({page}) | {run} | {practice} |")
 ```
 
-Each notebook page also links a PDF version.
+Each notebook page also links a PDF version. Next to a module, its **worksheets** hold practice problems: new problems on what that module teaches, to do on paper or in a little code.
 
 **Why start at 0?** Two reasons. Zero is where everyone starts. And computers count from 0, too: in Python, the first item in a list is `my_list[0]`.
 
