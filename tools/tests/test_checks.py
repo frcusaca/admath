@@ -782,7 +782,8 @@ def sheet_key(ids, sections=None):
     """A key: the worksheet's sections, one table with a row per id, and Check the key."""
     if sections is None:
         sections = "## Part 2.0: First\n\n### A sub-section\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n"
-    table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + "\n".join(f"| {i} | x | |" for i in ids)
+    stars = {"W 2.0.1": " \\*", "W 2.0.2": " \\*\\*"}       # a key row may show the problem's stars
+    table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + "\n".join(f"| {i}{stars.get(i, '')} | x | |" for i in ids)
     return notebook(("markdown", "# Key\n\n" + sections + table), ("markdown", "## Check the key"), ("code", "print('All 0 checks passed.')"))
 
 

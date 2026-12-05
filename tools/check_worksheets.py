@@ -19,7 +19,8 @@ notebooks/part_N_worksheets_teacher_key.ipynb. This fails when:
    "#### R N.n" in the worksheet's "## Review" (n counts from 0). Stars may
    follow, escaped so Markdown shows them: "#### W 0.4.7 \\*";
 2. a problem has no row in its key, or the key has a row for no problem
-   (a row's first cell is the bare id: "| W 0.4.7 | ... |"), or the key's
+   (a row's first cell is the id, with its stars if it has any:
+   "| W 0.4.7 \\* | ... |"), or the key's
    sections are not the worksheet's;
 3. a problem is not laid out as one: its heading must have a cell of its own,
    its text must start with its kind, **(on paper)**, **(code)** or
@@ -40,7 +41,7 @@ from nbutil import fail, load, module_number, student_notebooks, text, worksheet
 
 HEADING = re.compile(r"^(#{1,6}) +(.*?)\s*$")
 PROBLEM = re.compile(r"^(W|R) (\d+)\.(\d+)(?:\.(\d+))?((?: (?:\\\*)+)?)$")
-KEY_ROW = re.compile(r"^\s*\|\s*((?:W|R) [0-9.]+)\s*\|", re.MULTILINE)
+KEY_ROW = re.compile(r"^\s*\|\s*((?:W|R) [0-9.]+)(?: (?:\\\*)+)?\s*\|", re.MULTILINE)
 KINDS = ("**(on paper)**", "**(code)**", "**Explore.**")
 FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
