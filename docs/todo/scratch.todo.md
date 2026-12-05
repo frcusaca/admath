@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 191)
+# Current (next id 192)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -115,6 +115,9 @@ Translations (i18n), all following `notebook-i18n/docs/execution-plan.md`, nothi
 - (97) PO files open in Weblate, Pontoon, Poedit (feeds D-1).
 - (98) Math, code and consistency in translations (phases 2 to 5; D-18, D-19).
 - (91) Anchors to the same spot in another version (phase 4).
+
+Worksheets:
+- (191) Worksheets, a workbench next to each module (`part_N_worksheets.ipynb`). Design written; part 0 being built; iterating with the user.
 
 Structure and fixes:
 - (175) Teacher guides for Modules 1 to 4. Silent exercises listed; waits on decisions 19 and 29, and on each module's package.
@@ -301,6 +304,12 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
     - Decision: the warm-ups at the top of Modules 1 to 4 ("Warm-up: same skills, new numbers") are typed answers too. Give them ids (which part number?), or leave them as plain lists?
   - Done when: no question whose answer a kid can type is left without a Check yourself id in Modules 0 to 4 (warm-ups per the decision), every id cell starts with `Check_Yourself = [m, p, n]`, `check-your-turn` passes, and the answers are in the teacher guides ((175) for Modules 1 to 4).
   - Status 2026-11-27 (checked against the repository): Module 2 is done (S2, 81bbbee: $[2, 2, 0]$ to $[2, 3, 3]$, seven cells); Module 4 has $[4, 0, 0]$ and $[4, 1, 0]$ (S4); Module 1 has eleven, $[1, 1, 5]$ the identity rule among them. Still open: Module 0's typed **On paper.** questions listed above (all still On paper), Module 1's `533b8ccd` and its end list, Module 4's end list (`376aede8`) and its Your turn, and decision 13 (the warm-ups).
+
+#### Worksheets
+
+- [ ] (191) **Worksheets** (user, 2026-12-05: "this is where we separate a 'teaching/learning' environment of the book from a 'working/exploring' environment of a worksheet"). One `notebooks/part_N_worksheets.ipynb` per module, sections mirroring the book's Parts and sub-sections, a Review from part 1 on, problems all new, rough stars (`*`, `**`), answers in `part_N_worksheets_teacher_key.ipynb`, ideas from The CAheius Matrix Problems chapters 1 to 3 where they fit (mostly the starred problems early on). Design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`.
+  - Steps: (191.0) tooling and `check-worksheets`; (191.1) part 0 and its key, reviewed by the user; (191.2) parts 1 to 5.
+  - Done when: six worksheet notebooks and keys exist, every key passes, `make check` passes, the user has reviewed each.
 
 #### Tooling
 
