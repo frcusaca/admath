@@ -746,3 +746,125 @@ class TestCopyright:
         assert "license is MIT" in result.stderr
         run(repo, "copyright.py", "--fix")
         assert (repo / "tool.py").read_text().splitlines()[1] == "# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0"
+
+
+BOOK = notebook(
+    ("markdown", "# Module 2: A book\n\n### About this notebook"),
+    ("markdown", "## Part 2.0: First\n\nText.\n\n### A sub-section\n\n### Mastery Coins 2.0\n\n#### M 2.0.0\n\ncoin"),
+    ("markdown", "### Beyond the coins: more\n\n## Part 2.1: Second"),
+    ("markdown", "## Cheat sheet\n\n### Not a part"),
+)
+FILL = "# Fill in every ___ before you run this cell.\n"
+
+
+def sheet(*cells, review=True, module=2):
+    """A worksheet for BOOK: a title, maybe a review, the given cells."""
+    top = [("markdown", f"# Worksheets for Module {module}")]
+    if review:
+        top += [("markdown", "## Review"), ("markdown", f"#### R {module}.0\n\n**Explore.** Try it."), ("code", "")]
+    return notebook(*top, *cells)
+
+
+GOOD_CURRENT = [
+    ("markdown", "## Part 2.0: First\n\nBook: Part 2.0."),
+    ("markdown", "#### W 2.0.0\n\n**(on paper)** Add."), ("code", FILL + 'print("W 2.0.0, the sum:", ___)'),
+    ("markdown", "### A sub-section"),
+    ("markdown", "#### W 2.0.1 \\*\n\n**(code)** Code it."), ("code", FILL + "x = ___"),
+    ("markdown", "### Beyond the coins: more"),
+    ("markdown", "#### W 2.0.2 \\*\\*\n\n**Explore.** Look."), ("code", ""),
+    ("markdown", "## Part 2.1: Second"),
+    ("markdown", "#### W 2.1.0\n\n**(on paper)** One."), ("code", FILL + 'print("a", ___, "b", ___)'),
+]
+GOOD_IDS = ["R 2.0", "W 2.0.0", "W 2.0.1", "W 2.0.2", "W 2.1.0"]
+
+
+def sheet_key(ids, sections=None):
+    """A key: the worksheet's sections, one table with a row per id, and Check the key."""
+    if sections is None:
+        sections = "## Part 2.0: First\n\n### A sub-section\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n"
+    table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + "\n".join(f"| {i} | x | |" for i in ids)
+    return notebook(("markdown", "# Key\n\n" + sections + table), ("markdown", "## Check the key"), ("code", "print('All 0 checks passed.')"))
+
+
+class TestWorksheets:
+    def setup(self, course, cells, ids=GOOD_IDS, review=True, key_sections=None):
+        write(course, "02_book.ipynb", BOOK)
+        write(course, "part_2_worksheets.ipynb", sheet(*cells, review=review))
+        write(course, "part_2_worksheets_teacher_key.ipynb", sheet_key(ids, key_sections))
+        return run(course, "check_worksheets.py")
+
+    def test_passes_when_everything_matches(self, course):
+        result = self.setup(course, GOOD_CURRENT)
+        assert result.returncode == 0, result.stderr
+        assert "5 problems" in result.stdout
+
+    def test_sections_must_mirror_the_book(self, course):
+        cells = [c for c in GOOD_CURRENT if c[1] != "### A sub-section"]
+        result = self.setup(course, cells, key_sections="## Part 2.0: First\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n")
+        assert result.returncode == 1
+        assert "section 1 is ### Beyond the coins: more, but 02_book.ipynb has ### A sub-section" in result.stderr
+
+    def test_key_sections_must_match_the_worksheet(self, course):
+        result = self.setup(course, GOOD_CURRENT, key_sections="## Part 2.0: First\n\n## Part 2.1: Second\n\n")
+        assert "part_2_worksheets_teacher_key.ipynb: section 1 is ## Part 2.1: Second" in result.stderr
+
+    @pytest.mark.parametrize(
+        "heading, message",
+        [
+            ("#### W 2.0.5", "W 2.0.5 should be W 2.0.1"),
+            ("#### W 2.0.0", "W 2.0.0 should be W 2.0.1"),
+            ("#### W 2.1.1", "its id must start W 2.0."),
+            ("#### W 2.0", "W 2.0 needs three numbers"),
+            ("#### W 2.0.1 *", "escape the stars"),
+            ("#### Problem 1", "is not a problem id"),
+            ("#### R 2.1", "is not inside the ## Review section"),
+        ],
+    )
+    def test_ids_are_well_formed_and_in_order(self, course, heading, message):
+        cells = [(k, s.replace("#### W 2.0.1 \\*", heading)) for k, s in GOOD_CURRENT]
+        result = self.setup(course, cells)
+        assert result.returncode == 1
+        assert message in result.stderr
+
+    def test_every_problem_has_one_key_row(self, course):
+        result = self.setup(course, GOOD_CURRENT, ids=["R 2.0", "W 2.0.0", "W 2.0.0", "W 2.0.2", "W 2.1.0", "W 2.1.7"])
+        assert "no row for W 2.0.1" in result.stderr
+        assert "W 2.0.0 has 2 rows" in result.stderr
+        assert "a row for W 2.1.7, which part_2_worksheets.ipynb does not have" in result.stderr
+
+    def test_fails_without_a_key(self, course):
+        write(course, "02_book.ipynb", BOOK)
+        write(course, "part_2_worksheets.ipynb", sheet(*GOOD_CURRENT))
+        assert "no answer key" in run(course, "check_worksheets.py").stderr
+
+    @pytest.mark.parametrize(
+        "old, new, message",
+        [
+            ('print("W 2.0.0, the sum:", ___)', 'print("W 2.0.0, the sum:", ___, "Python says", 2 + 3)', "gives the answer away"),
+            (FILL + 'print("W 2.0.0, the sum:", ___)', 'print("W 2.0.0, the sum:", ___)', "must start with '# Fill in every ___"),
+            ("**(on paper)** Add.", "Add.", "W 2.0.0 must start with its kind"),
+            (FILL + "x = ___", "x = ___", "W 2.0.1's cell has a blank"),
+        ],
+    )
+    def test_problems_are_laid_out(self, course, old, new, message):
+        cells = [(k, s.replace(old, new)) for k, s in GOOD_CURRENT]
+        result = self.setup(course, cells)
+        assert result.returncode == 1
+        assert message in result.stderr
+
+    def test_a_problem_needs_its_own_cell_and_code_cell(self, course):
+        cells = list(GOOD_CURRENT)
+        cells[1] = ("markdown", "#### W 2.0.0\n\n**(on paper)** Add.\n\n#### W 2.0.1\n\n**Explore.** Two.")
+        result = self.setup(course, cells[:2] + cells[3:])
+        assert "shares its cell" in result.stderr
+        cells = [c for c in GOOD_CURRENT if c[1] != ""]
+        result = self.setup(course, cells)
+        assert "W 2.0.2 needs its own code cell" in result.stderr
+
+    def test_review_from_part_1_on_and_never_in_part_0(self, course):
+        result = self.setup(course, GOOD_CURRENT, ids=GOOD_IDS[1:], review=False)
+        assert "starts with a ## Review section" in result.stderr
+        write(course, "00_book.ipynb", notebook(("markdown", "## Part 0.0: Zero")))
+        write(course, "part_0_worksheets.ipynb", sheet(("markdown", "## Part 0.0: Zero"), module=0))
+        write(course, "part_0_worksheets_teacher_key.ipynb", notebook(("markdown", "## Part 0.0: Zero\n\n| R 0.0 | x |")))
+        assert "part_0 has nothing to review" in run(course, "check_worksheets.py").stderr

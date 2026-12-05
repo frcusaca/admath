@@ -29,7 +29,7 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
-        notebooks check-static check-clean check-setup check-coins check-your-turn check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
+        notebooks check-static check-clean check-setup check-coins check-your-turn check-worksheets check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
         stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab sync-setup strip check clean distclean
 
 help: ## Show this list
@@ -100,6 +100,9 @@ check-coins: ## Every Mastery Coin has exactly one answer-key row, and the rever
 
 check-your-turn: ## Every "Your turn" has a workspace cell; every %%your_turn cell is named and safe
 	cd tools && $(PY) check_your_turn.py
+
+check-worksheets: ## Every worksheet mirrors its book's sections; every problem has a well-formed id and one key row
+	cd tools && $(PY) check_worksheets.py
 
 check-active: ## Something to do every few paragraphs (warns for now); 3+ prints carry labels
 	cd tools && $(PY) check_active.py
@@ -183,7 +186,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 # ---- everything ----------------------------------------------------------------
 
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
-	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-active check-latex
+	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-worksheets check-active check-latex
 	@$(MAKE) check-static
 	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher

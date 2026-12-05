@@ -370,6 +370,38 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   the skeleton in; a later cell's output in a build can then be wrong, so prefer
   lesson-made rules (a lambda) in cells whose output the site must show.
 
+### Worksheets
+
+The modules are **the book**, where kids are taught; the **worksheets** next to each module are
+where they work and explore (user, 2026-12-05; design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`).
+`notebooks/part_N_worksheets.ipynb` holds Module N's practice problems, and
+`notebooks/part_N_worksheets_teacher_key.ipynb` their answers, on the teacher site only.
+`check-worksheets` enforces the shape.
+
+- A worksheet teaches nothing new. Every problem is new: its numbers and its situation differ from
+  the book's and from every other problem's. It needs only what the book has taught by its
+  section, with friendly numbers (whole numbers first; lengths that come out whole), each problem
+  a small step from the last.
+- Its sections mirror the book: every `## Part m.p` and every `###` heading inside a Part (not
+  "Mastery Coins" headings or the coins under them, not "About this notebook"), with the same
+  titles in the same order, each opening with one line that points back ("Book: Part 0.3, ...").
+  From part_1 on, a `## Review` of all earlier modules comes first, shuffled; part_0 has none.
+- Problem ids: `#### W m.p.n`, with n counting from 0 through the whole Part, sub-sections
+  included, and `#### R N.n` in worksheet N's Review; one problem per heading, in a markdown cell
+  of its own. Stars follow the id, escaped so Markdown shows them: `#### W 0.4.7 \*` for more
+  recall or work, `\*\*` for the hardest. Most problems have none.
+- Three kinds, each named at the start of its problem, each followed by a code cell:
+  **(on paper)**, whose cell is a typed answer, `# Fill in every ___ before you run this cell.`
+  and labeled prints of blanks, **never printing Python's own answer** (that would give it away);
+  **(code)**, a short skeleton with `___` or `# change me`; and **Explore.**, an open problem with
+  an empty cell, where the key says what a kid should notice.
+- The key repeats the worksheet's sections, each with a table `| Problem | Answer | Notes |`, one
+  row per id. At its top: how many problems, how many starred, and "Ideas from the collection: N".
+  The notes credit each idea borrowed from The CAheius Matrix Problems ("Idea from The CAheius
+  Matrix Problems 1.3.1.1"; chapters 1 to 3 only, ideas restated, never wording) and mark silent
+  exercises. Its "Check the key" cell recomputes every answer, fills each problem cell's blanks from
+  its `ANSWERS` table and runs it, and ends with "All N checks passed.".
+
 ### Prose
 
 The lessons are English prose that happens to contain a second language of
@@ -496,7 +528,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make help` | List the targets. |
 
 `make check` runs, in order: `check-copyright`, `check-agents`, `check-gitignore`,
-`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-active`, `check-latex`,
+`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-worksheets`, `check-active`, `check-latex`,
 `check-static`, `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`,
 `site`, `teacher`, `test-site`, then `check-clean` again. Other targets:
 `setup-python`, `setup-node`, `setup-quarto`, `audit` (= `check-security`).
@@ -585,6 +617,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
+| `check_worksheets.py` | Each worksheet's sections mirror its book's Parts and their `###` headings; problem ids `W m.p.n` / `R N.n` are well formed, count from 0 and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row; part_1 on has a Review, part_0 none. | `check-worksheets` |
 | `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules and in every worksheet). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`. | `check-latex` |
 | `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`); a worksheet gets the same setup cells and one link, back to its book. | `sync-setup`, `check-setup` |
