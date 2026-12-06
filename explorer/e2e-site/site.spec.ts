@@ -41,6 +41,24 @@ test("the worksheets are on the student site, linked from the front page, and th
   expect(key).toMatch(/All \d+ checks passed\./);
 });
 
+test("every page's sidebar starts with a link home, on both sites, and still lists the pages", () => {
+  const sites: [string, string][] = [
+    [site, "index.html"],
+    [resolve(import.meta.dirname, "../../_site-teacher"), "teacher.html"],
+  ];
+  for (const [dir, home] of sites) {
+    for (const file of htmlFiles(dir)) {
+      const html = readFileSync(file, "utf-8");
+      const sidebar = html.match(/id="quarto-sidebar"[\s\S]*?<\/nav>/);
+      if (!sidebar) continue; // pages without a sidebar (the standalone explorer)
+      const links = [...sidebar[0].matchAll(/<a href="([^"]+)"[^>]*class="sidebar-item-text/g)].map((m) => m[1]);
+      expect(links[0], file).toMatch(new RegExp(`(^|/)${home.replace(".", "\\.")}$`));
+      expect(links.length, file).toBeGreaterThan(2);
+      expect(sidebar[0], file).not.toMatch(/menu-text">auto</);
+    }
+  }
+});
+
 test("nothing from docs/, inputs/, notebook-i18n/ or notebook-live-preview/ (plans, design notes, todo lists, notes) is published on either site", () => {
   for (const dir of [site, resolve(import.meta.dirname, "../../_site-teacher")]) {
     expect(existsSync(join(dir, "docs"))).toBe(false);

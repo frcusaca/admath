@@ -24,7 +24,7 @@ website:
   page-navigation: true
   sidebar:
     style: docked
-    contents: auto
+    # contents: in each profile, so each site's sidebar starts with a link to its own front page
   page-footer:
     left: "Copyright © 2026-present CAehi.us · Lessons: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · Code: [Prosperity 3.0.0](https://prosperitylicense.com/versions/3.0.0)"
     center: "Predict, then run."

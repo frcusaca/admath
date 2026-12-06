@@ -15,3 +15,8 @@ project:
 
 website:
   title: "Linear Algebra Circle"
+  sidebar:
+    contents:
+      - text: "Home: modules, worksheets and Colab links"
+        href: index.qmd
+      - auto: "*"

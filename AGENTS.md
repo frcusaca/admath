@@ -732,6 +732,7 @@ planned, not built yet (scratch list).
   `run_notebooks.py` removes it from the kernel's environment; any new code that
   starts a kernel must do the same. A site test fails if lesson pages lose their figures.
 - **Quarto profiles append to the base config's lists.** Keep file lists in the profiles only.
+- **In a sidebar's `contents` list, a bare `- auto` is a page named "auto".** Write `- auto: "*"` to list every page after the Home link (each profile starts its sidebar with its own Home link; 2026-12-06). A site test checks every page's sidebar starts with it.
 - **Quarto rewrote `<table>` markup inside the explorer's embedded `<script>`.**
   `html-table-processing: none` in `_quarto.yml` prevents it; `make test-site` catches it.
 - **A markdown cell starting with `---` followed by text is read as YAML** by Pandoc. `make strip` adds the blank line.
