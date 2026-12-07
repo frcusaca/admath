@@ -10,5 +10,5 @@
 # The repository must be public (or Colab cannot clone it without a token).
 url = "https://github.com/frcusaca/admath"
 # Branch or tag. "jia" is the repository's default branch. Pin a tag
-# (e.g. "v0.4.0") during a term so the library cannot change under the kids.
+# (e.g. "v0.4.0") during a semester so the library cannot change under the kids.
 ref = "jia"
