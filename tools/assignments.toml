@@ -1,0 +1,7 @@
+# Copyright © 2026-present CAehi.us
+# SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+# Settings for the Admath worksheet assignments (tools/make_assignments.py).
+# Changing any of them changes every assignment: run `make assignments` after.
+seed = 20261207   # numpy.random.RandomState(seed): its stream never changes
+new = 6           # problems from the section itself, spread through its staircase
+old = 6           # review problems drawn from every earlier section
