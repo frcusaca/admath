@@ -1,6 +1,6 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
-# Profile "teacher": the teacher guides and the problem bank's answer keys
+# Profile "teacher": the teacher guides and the answer keys of the problem bank and the worksheet assignments
 # (part_N_problem_bank_teacher_key.ipynb), rendered to their own folder.
 #   quarto render --profile teacher     (or: make teacher)
 # Nothing here is published with the student site.
@@ -8,7 +8,7 @@ project:
   output-dir: _site-teacher
   render:
     - teacher.qmd
-    - "notebooks/*teacher*.ipynb"        # the guides and the problem bank's keys
+    - "notebooks/*teacher*.ipynb"        # the guides and the keys (problem bank, worksheet assignments)
 
 website:
   title: "Linear Algebra Circle: teacher guides"

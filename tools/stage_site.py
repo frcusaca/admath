@@ -12,7 +12,7 @@ run_notebooks.py (which fails on any cell error, and checks each teacher
 guide's answer key), and `make site` / `make teacher` render that copy.
 
 Three rewrites happen in the copy only: the << / >> links (and a problem bank's
-link back to its book) point at the site's pages instead of Colab, hover hints (<span title="...">) become footnotes, and
+or assignments notebook's link back to its book) point at the site's pages instead of Colab, hover hints (<span title="...">) become footnotes, and
 "Remember..." boxes (<div class="remember">) become Quarto callouts.
 
     python tools/stage_site.py --notebook SRC --into DIR
@@ -28,8 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from nbutil import NOTEBOOKS, ROOT, load, save, set_text, text, problem_bank_notebooks
-from sync_setup import NAV_IDS, book_of, chapter_neighbors, nav_html, bank_nav_html
+from nbutil import NOTEBOOKS, ROOT, assignment_notebooks, load, save, set_text, text, problem_bank_notebooks
+from sync_setup import NAV_IDS, bank_nav_html, book_of, chapter_neighbors, nav_html, practice_what
 
 STAGE = ROOT / ".build" / "site"
 
@@ -136,9 +136,9 @@ def rewrite_for_site(staged):
     for path, prev, nxt in chapter_neighbors():
         if path.name == staged.name:
             strip = nav_html(prev, nxt, link=lambda q: q.with_suffix(".html").name)
-    for path in problem_bank_notebooks():          # a problem bank's one link goes back to its book's page
+    for path in problem_bank_notebooks() + assignment_notebooks():   # their one link goes back to the book's page
         if path.name == staged.name:
-            strip = bank_nav_html(book_of(path), link=lambda q: q.with_suffix(".html").name)
+            strip = bank_nav_html(book_of(path), link=lambda q: q.with_suffix(".html").name, what=practice_what(path))
     if strip is not None:
         for cell in nb["cells"]:
             if cell.get("id") in NAV_IDS:

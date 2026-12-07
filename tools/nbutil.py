@@ -63,9 +63,26 @@ def problem_bank_module(path):
     return int(m.group(1)) if m else None
 
 
+def assignment_notebooks():
+    """The Admath worksheet assignments, generated from the bank: part_N_worksheet_assignments.ipynb (never a key)."""
+    return sorted(NOTEBOOKS.glob("part_*_worksheet_assignments.ipynb"), key=assignment_module)
+
+
+def assignment_keys():
+    """The worksheet assignments' answer keys: part_N_worksheet_assignments_teacher_key.ipynb."""
+    return sorted(NOTEBOOKS.glob("part_*_worksheet_assignments_teacher_key.ipynb"), key=assignment_module)
+
+
+def assignment_module(path):
+    """'part_3_worksheet_assignments.ipynb' (or its key) -> 3. None if the name is not an assignments notebook's."""
+    m = re.match(r"part_(\d+)_worksheet_assignments", Path(path).name)
+    return int(m.group(1)) if m else None
+
+
 def all_notebooks():
-    """Every notebook: the lessons and teacher guides, then the problem bank and its keys."""
-    return sorted(NOTEBOOKS.glob("[0-9]*_*.ipynb")) + problem_bank_notebooks() + problem_bank_keys()
+    """Every notebook: the lessons and teacher guides, the problem bank and its keys, then the assignments and theirs."""
+    return (sorted(NOTEBOOKS.glob("[0-9]*_*.ipynb")) + problem_bank_notebooks() + problem_bank_keys()
+            + assignment_notebooks() + assignment_keys())
 
 
 def course_config():

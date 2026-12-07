@@ -24,7 +24,8 @@ import sys
 from pathlib import Path
 
 import assignments as asg
-from nbutil import NOTEBOOKS, fail, load, save, text
+from nbutil import NOTEBOOKS, course_config, fail, load, save, text
+from sync_setup import bank_nav_html, colab_link, practice_what
 
 
 def module_of(path, kind):
@@ -32,13 +33,18 @@ def module_of(path, kind):
     return int(m.group(1)) if m else None
 
 
-def book_title(notebooks, module):
-    """'# Module 0: Vectors, ...' in the book's first cell -> 'Vectors, ...'."""
+def book_of(notebooks, module):
+    """Module `module`'s notebook, the book."""
     for path in sorted(notebooks.glob(f"{module:02d}_*.ipynb")):
         if "teacher" not in path.stem:
-            first = text(load(path)["cells"][0]).splitlines()[0].lstrip("# ").strip()
-            return first.split(": ", 1)[1] if ": " in first else first
+            return path
     raise SystemExit(f"no book for Module {module} in {notebooks}")
+
+
+def book_title(book):
+    """'# Module 0: Vectors, ...' in the book's first cell -> 'Vectors, ...'."""
+    first = text(load(book)["cells"][0]).splitlines()[0].lstrip("# ").strip()
+    return first.split(": ", 1)[1] if ": " in first else first
 
 
 def banks(notebooks):
@@ -76,13 +82,17 @@ def generate(notebooks=NOTEBOOKS, drawn=None):
     """{path: notebook} for every module's assignments and key. drawn: draw_all's result, if already made."""
     notebooks = Path(notebooks)
     by_module, every = drawn or draw_all(notebooks)
+    repo = course_config()["repository"]
     out = {}
     for module, sections, mine in by_module:
-        title = book_title(notebooks, module)
+        book = book_of(notebooks, module)
+        title = book_title(book)
         sheet, key = paths_for(notebooks, module)
+        # the link back to the book, written exactly as sync_setup.py writes it
+        strip = bank_nav_html(book, link=lambda q: colab_link(q, repo), what=practice_what(sheet))
         bank = load(notebooks / f"part_{module}_problem_bank.ipynb")
         bank_key = load(notebooks / f"part_{module}_problem_bank_teacher_key.ipynb")
-        out[sheet] = asg.render_assignments(module, title, mine, bank, every)
+        out[sheet] = asg.render_assignments(module, title, mine, bank, every, strip)
         out[key] = asg.render_key(module, title, mine, asg.summary_text(asg.summary(mine)), bank_key, every)
     return out
 

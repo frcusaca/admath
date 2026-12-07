@@ -243,11 +243,12 @@ def notebook(cells, name, metadata):
     return {"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 5}
 
 
-def render_assignments(module, book_title, assignments, bank, sections):
+def render_assignments(module, book_title, assignments, bank, sections, strip=None):
     """Module `module`'s assignments notebook.
 
-    bank: the bank notebook (its title's notice line, setup cells, strip and footer
-    are copied); sections: every Section, so a review problem finds its own.
+    bank: the bank notebook (its title's notice line, setup cells and footer are
+    copied); sections: every Section, so a review problem finds its own; strip: the
+    link back to the book, top and bottom, as sync_setup.py writes it (the bank's if None).
     """
     bank_cells = bank["cells"]
     find = {c.get("id"): c for c in bank_cells}
@@ -256,6 +257,8 @@ def render_assignments(module, book_title, assignments, bank, sections):
     cells = [markdown_cell("title", f"# Admath worksheet assignments for Module {module}: {book_title}\n\n{notice}")]
     for cid in BANK_CELLS:
         cells.append(copy.deepcopy(find[cid]))
+    if strip is not None:
+        cells[1] = markdown_cell("nav-top", strip)
     cells.append(markdown_cell("how-to", HOW_TO.format(module=module, book_title=book_title)))
     for a in assignments:
         tag = sid_text(a.section.sid).replace(".", "-")
@@ -269,7 +272,7 @@ def render_assignments(module, book_title, assignments, bank, sections):
             starred = p.stars + (1 if source.optional else 0) > 0
             hint = hint_for(source) if part == "old" and starred else None
             cells += render_problem(p, aid, source.optional, hint)
-    cells.append(copy.deepcopy(find["nav-bottom"]))
+    cells.append(copy.deepcopy(find["nav-bottom"]) if strip is None else markdown_cell("nav-bottom", strip))
     cells.append(copy.deepcopy(bank_cells[-1]))
     return notebook(cells, f"part_{module}_worksheet_assignments.ipynb", bank["metadata"])
 

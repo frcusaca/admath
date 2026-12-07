@@ -12,8 +12,8 @@ stage = ".build/preview"
 # Executed for the stage, one at a time, by the course's own runner:
 # run_notebooks.py (kernel without MPLBACKEND, with VECDRAW_ALWAYS_RUN=1, the
 # teacher guides' "Check the key"), then the site rewrites (<< >> links, hover hints).
-notebooks = ["notebooks/[0-9]*_*.ipynb", "notebooks/part_*_problem_bank*.ipynb"]
-skip = ["notebooks/*teacher*.ipynb"]      # the teacher guides and the problem bank's keys
+notebooks = ["notebooks/[0-9]*_*.ipynb", "notebooks/part_*_problem_bank*.ipynb", "notebooks/part_*_worksheet_assignments*.ipynb"]
+skip = ["notebooks/*teacher*.ipynb"]      # the teacher guides and the keys
 execute = ["{python}", "tools/stage_site.py", "--notebook", "{source}", "--into", "{out_dir}"]
 
 # Copied as they are: what the Quarto project needs (as in tools/stage_site.py).
@@ -28,7 +28,7 @@ copy = [
     "explorer/dist/standalone/angle-explorer.html",
 ]
 
-# index.qmd builds its table of notebooks and the problem bank (titles, links) from the
+# index.qmd builds its table of notebooks, the problem bank and the assignments (titles, links) from the
 # staged notebooks when it renders: refresh it when a notebook is added, removed,
 # renamed or retitled. Each notebook's << >> strip names its neighbors and
 # their titles (stage_site.py writes it): re-execute the neighbors then too.
@@ -44,7 +44,7 @@ quarto = ".tools/quarto/bin/quarto"
 
 [variant.teacher]
 stage = ".build/preview-teacher"
-notebooks = ["notebooks/*teacher*.ipynb"]      # the teacher guides and the problem bank's keys
+notebooks = ["notebooks/*teacher*.ipynb"]      # the teacher guides and the keys (problem bank, assignments)
 skip = []
 listing_pages = []              # teacher.qmd lists no notebooks
 restage_neighbors = false      # the teacher guides have no << >> strip

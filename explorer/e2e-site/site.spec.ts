@@ -41,6 +41,27 @@ test("the problem bank is on the student site, linked from the front page, and i
   expect(key).toMatch(/All \d+ checks passed\./);
 });
 
+test("the worksheet assignments are on the student site, linked from the front page, and their key only on the teacher site", async ({ page }) => {
+  const files = htmlFiles(site).map((f) => f.slice(site.length));
+  expect(files).toContain("/notebooks/part_0_worksheet_assignments.html");
+  expect(existsSync(join(site, "notebooks/part_0_worksheet_assignments_teacher_key.pdf"))).toBe(false);
+  for (const file of htmlFiles(site)) {
+    expect(readFileSync(file, "utf-8"), file).not.toContain("Answer key: Admath worksheet assignments");
+  }
+  await page.goto("/index.html");
+  await expect(page.locator('main a[href$="notebooks/part_0_worksheet_assignments.html"]')).toHaveCount(1);
+  await page.goto("/notebooks/part_0_worksheet_assignments.html");
+  // its one link goes back to the book's page, top and bottom
+  await expect(page.locator('a[href$="/notebooks/00_vectors_and_inner_product.html"][target="_blank"]')).toHaveCount(2);
+  await expect(page.locator("h2", { hasText: "Assignment 0.4.2: The sign rule" })).toHaveCount(1);
+  const teacher = resolve(import.meta.dirname, "../../_site-teacher");
+  const teacherFiles = htmlFiles(teacher).map((f) => f.slice(teacher.length));
+  expect(teacherFiles).toContain("/notebooks/part_0_worksheet_assignments_teacher_key.html");
+  expect(teacherFiles).not.toContain("/notebooks/part_0_worksheet_assignments.html");
+  const key = readFileSync(join(teacher, "notebooks/part_0_worksheet_assignments_teacher_key.html"), "utf-8");
+  expect(key).toMatch(/All \d+ checks passed\./);
+});
+
 test("every page's sidebar starts with a link home, on both sites, and still lists the pages", () => {
   const sites: [string, string][] = [
     [site, "index.html"],

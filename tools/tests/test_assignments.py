@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent.parent
@@ -300,3 +301,66 @@ def test_hash_seed_independent(tmp_path):
         outputs.append((summary, files))
     assert outputs[0][0].startswith("Module 0: 27 assignments")
     assert outputs[0] == outputs[1]
+
+
+# ---- The other tools agree with the generator --------------------------------
+
+def course_copy(tmp_path):
+    """A throwaway course: the tools, every notebook and course.toml, nothing generated."""
+    shutil.copytree(TOOLS, tmp_path / "tools", ignore=shutil.ignore_patterns("tests", "__pycache__"))
+    (tmp_path / "notebooks").mkdir()
+    for path in (ROOT / "notebooks").glob("*.ipynb"):
+        if "worksheet_assignments" not in path.name:
+            shutil.copy(path, tmp_path / "notebooks" / path.name)
+    shutil.copy(ROOT / "course.toml", tmp_path / "course.toml")
+    return tmp_path
+
+
+def run_tool(course, *args):
+    return subprocess.run([sys.executable, *args], cwd=course / "tools", capture_output=True, text=True)
+
+
+def generated(course):
+    return {p.name: p.read_bytes() for p in sorted((course / "notebooks").glob("part_*_worksheet_assignments*.ipynb"))}
+
+
+def test_tools_agree_after_generation(tmp_path):
+    course = course_copy(tmp_path)
+    assert run_tool(course, "make_assignments.py").returncode == 0
+    before = generated(course)
+    assert list(before) == ["part_0_worksheet_assignments.ipynb", "part_0_worksheet_assignments_teacher_key.ipynb"]
+    check = run_tool(course, "sync_setup.py", "--check")
+    assert check.returncode == 0, check.stderr
+    assert run_tool(course, "sync_setup.py").returncode == 0
+    assert run_tool(course, "check_clean.py", "--fix").returncode == 0
+    fix = ("import copyright\n"
+           "for name in ['part_0_worksheet_assignments.ipynb', 'part_0_worksheet_assignments_teacher_key.ipynb']:\n"
+           "    rel = 'notebooks/' + name\n"
+           "    assert copyright.problem(rel, 'notebook') is None, (name, copyright.problem(rel, 'notebook'))\n"
+           "    copyright.fix(rel, 'notebook')\n")
+    result = run_tool(course, "-c", fix)
+    assert result.returncode == 0, result.stderr
+    assert generated(course) == before
+    again = run_tool(course, "make_assignments.py", "--check")
+    assert again.returncode == 0, again.stderr
+
+
+def test_strip_names_the_assignments(tmp_path):
+    course = course_copy(tmp_path)
+    run_tool(course, "make_assignments.py")
+    nb = json.loads((course / "notebooks/part_0_worksheet_assignments.ipynb").read_text())
+    strip = "".join(next(c for c in nb["cells"] if c["id"] == "nav-top")["source"])
+    assert 'title="The book for these worksheet assignments: Module 0: ' in strip
+    assert "00_vectors_and_inner_product.ipynb" in strip
+
+
+def test_colab_zip_has_the_assignments_and_no_keys(tmp_path):
+    course = course_copy(tmp_path)
+    run_tool(course, "make_assignments.py")
+    result = run_tool(course, "bundle_colab.py")
+    assert result.returncode == 0, result.stderr
+    with zipfile.ZipFile(course / "dist/colab/admath-notebooks.zip") as z:
+        names = z.namelist()
+    assert "part_0_worksheet_assignments.ipynb" in names
+    assert "part_0_problem_bank.ipynb" in names
+    assert not [n for n in names if "teacher" in n]

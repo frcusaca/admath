@@ -21,7 +21,7 @@ export QUARTO_PYTHON := $(PY)
 export PATH := $(if $(TEXBIN),$(TEXBIN):)$(PATH)
 export MPLBACKEND := Agg
 
-NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb)
+NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb notebooks/part_*_worksheet_assignments*.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
@@ -171,7 +171,7 @@ preview-watch: ## Live student preview: re-executes a notebook when it changes (
 preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
 	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
-colab: ## Bundle the student notebooks and the problem bank for Colab into dist/colab/
+colab: ## Bundle the student notebooks, the problem bank and the worksheet assignments for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py
 
 # ---- maintenance -------------------------------------------------------------
@@ -192,7 +192,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 # ---- everything ----------------------------------------------------------------
 
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
-	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-active check-latex
+	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex
 	@$(MAKE) check-static
 	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher

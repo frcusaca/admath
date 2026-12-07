@@ -9,7 +9,8 @@ project:
     - angle-explorer.qmd
     - "notebooks/[0-9]*_*.ipynb"
     - "notebooks/part_*_problem_bank.ipynb"
-    - "!notebooks/*teacher*.ipynb"     # never publish teacher guides or the problem bank's keys with the student site
+    - "notebooks/part_*_worksheet_assignments.ipynb"
+    - "!notebooks/*teacher*.ipynb"     # never publish teacher guides or any key with the student site
   resources:
     - explorer/dist/standalone/angle-explorer.html
 
@@ -17,6 +18,6 @@ website:
   title: "Linear Algebra Circle"
   sidebar:
     contents:
-      - text: "Home: modules, worksheet problem bank and Colab links"
+      - text: "Home: modules, problem bank, assignments and Colab links"
         href: index.qmd
       - auto: "*"

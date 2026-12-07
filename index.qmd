@@ -19,7 +19,7 @@ import sys, tomllib
 from pathlib import Path
 
 sys.path.insert(0, "tools")
-from nbutil import student_notebooks, problem_bank_notebooks, problem_bank_module, module_number, load, text, NOTEBOOKS
+from nbutil import student_notebooks, problem_bank_notebooks, problem_bank_module, assignment_notebooks, assignment_module, module_number, load, text, NOTEBOOKS
 
 repo = tomllib.loads(Path("course.toml").read_text())["repository"]
 url, ref = repo["url"].rstrip("/"), repo["ref"]
@@ -37,8 +37,9 @@ def links(path):
 
 
 bank = {problem_bank_module(path): path for path in problem_bank_notebooks()}
-print("| Notebook | Read | Run in Colab | Worksheet problem bank |")
-print("| --- | --- | --- | --- |")
+homework = {assignment_module(path): path for path in assignment_notebooks()}
+print("| Notebook | Read | Run in Colab | Worksheet problem bank | Worksheet assignments |")
+print("| --- | --- | --- | --- | --- |")
 for path in student_notebooks():
     first = text(load(path)["cells"][0]).splitlines()[0].lstrip("# ").strip()
     page, run = links(path)
@@ -46,10 +47,14 @@ for path in student_notebooks():
     if module_number(path) in bank:
         bank_page, bank_run = links(bank[module_number(path)])
         practice = f"[web page]({bank_page}), {bank_run}"
-    print(f"| {first} | [web page]({page}) | {run} | {practice} |")
+    assigned = ""
+    if module_number(path) in homework:
+        sheet_page, sheet_run = links(homework[module_number(path)])
+        assigned = f"[web page]({sheet_page}), {sheet_run}"
+    print(f"| {first} | [web page]({page}) | {run} | {practice} | {assigned} |")
 ```
 
-Each notebook page also links a PDF version. Next to a module, its **worksheet problem bank** holds practice problems: new problems on what that module teaches, to do on paper or in a little code.
+Each notebook page also links a PDF version. Next to a module, its **worksheet problem bank** holds practice problems: new problems on what that module teaches, to do on paper or in a little code. Its **worksheet assignments** hand them out, one assignment for each section of the book: a few problems on the section you just read, and a few from earlier sections, so that nothing gets rusty.
 
 **Why start at 0?** Two reasons. Zero is where everyone starts. And computers count from 0, too: in Python, the first item in a list is `my_list[0]`.
 

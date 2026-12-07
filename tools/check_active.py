@@ -15,13 +15,14 @@ In the student notebooks (AGENTS.md, "Doing"):
 - Labeled prints, in every module. A code cell with 3 or more print(...) calls must start every
   one of them with a string label, like print("3 * 5 is", 3 * 5). This fails in
   the modules listed in STRICT_PRINTS, and warns in the others.
-In the problem bank (part_N_problem_bank.ipynb) only the labeled prints are checked, and they always fail.
+In the problem bank (part_N_problem_bank.ipynb) and the worksheet assignments drawn from it
+(part_N_worksheet_assignments.ipynb) only the labeled prints are checked, and they always fail.
 """
 import ast
 import re
 import sys
 
-from nbutil import fail, load, module_number, student_notebooks, text, problem_bank_notebooks
+from nbutil import assignment_notebooks, fail, load, module_number, student_notebooks, text, problem_bank_notebooks
 
 MODULES = {0, 1, 2}           # the modules with an active bit every few paragraphs
 STRICT_PRINTS = {0, 1, 2, 3, 5}  # the modules whose prints must already be labeled (add each as it is done)
@@ -121,7 +122,7 @@ def unlabeled_prints(code):
 def main():
     strict = "--strict" in sys.argv[1:]
     problems = []
-    bank = problem_bank_notebooks()
+    bank = problem_bank_notebooks() + assignment_notebooks()
     for path in student_notebooks() + bank:
         module = module_number(path)
         cells = load(path)["cells"]
@@ -148,7 +149,7 @@ def main():
                     print("warning:", message)
     if problems:
         fail(problems)
-    print("active: reading runs in Modules", ", ".join(str(m) for m in sorted(MODULES)) + "; prints in every module and the problem bank")
+    print("active: reading runs in Modules", ", ".join(str(m) for m in sorted(MODULES)) + "; prints in every module, the problem bank and the assignments")
 
 
 if __name__ == "__main__":

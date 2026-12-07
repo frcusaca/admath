@@ -18,4 +18,6 @@ its answer key; it ran when this site was built.
 
 The Admath worksheet problem bank next to a module (practice problems for the kids, on
 the student site) has its own answer keys here, one per module, each with the
-same "Check the key" cell.
+same "Check the key" cell. So do the Admath worksheet assignments, the homework
+generated from the bank, one assignment per section of the book: their keys give
+each problem's id in the bank, with its answer and notes.

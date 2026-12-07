@@ -573,7 +573,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make help` | List the targets. |
 
 `make check` runs, in order: `check-copyright`, `check-agents`, `check-gitignore`,
-`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-problem-bank`, `check-active`, `check-latex`,
+`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-problem-bank`, `check-assignments`, `check-active`, `check-latex`,
 `check-static`, `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`,
 `site`, `teacher`, `test-site`, then `check-clean` again. Other targets:
 `setup-python`, `setup-node`, `setup-quarto`, `audit` (= `check-security`).
