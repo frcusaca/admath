@@ -453,11 +453,20 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   as a correction: a period, not a full stop; check mark and checked off, not tick
   and ticked; parentheses, not round brackets (brackets are `[ ]`); math, not maths;
   arithmetic or problems, not sums (a sum is still the answer to an addition);
-  a store, not a shop, where Americans would say so; elevator, not lift; semester,
-  not term; 5th grade, not year 5; students or kids, not pupils; points or a grade,
-  not marks; eraser, vacation, apartment, allowance; toward, not towards; finicky,
-  not fiddly; $ in made-up prices. The same exceptions as for spelling: direct
-  quotes, others' titles and others' license texts stay as they are.
+  a store, not a shop, where Americans would say so; elevator, not lift; school
+  year, not term or semester (user, 2026-12-07: semesters and trimesters begin in
+  earnest in American middle school); 5th grade, not year 5; students or kids, not
+  pupils; points or a grade, not marks; eraser, vacation, apartment, allowance;
+  toward, not towards; finicky, not fiddly; $ in made-up prices. The same
+  exceptions as for spelling: direct quotes, others' titles and others' license
+  texts stay as they are.
+- Vary "work out" (user, 2026-12-07): it is a school-system phrase, and the
+  lessons should sound more and more like real conversations among
+  mathematicians. Pick the word the sentence needs: **compute** or **calculate**
+  a number from given numbers (an inner product, a length); **derive** a formula,
+  a rule or a general fact, where a kid really builds one; **figure out** a
+  puzzle or a missing piece; **solve** an equation or a system; **find** a
+  vector, a point or weights. "Work out" may stay where it reads best.
 - **Every kid can understand the question.** Even when a fifth grader cannot
   solve a problem, they should mostly understand what it asks. Hard questions
   (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
