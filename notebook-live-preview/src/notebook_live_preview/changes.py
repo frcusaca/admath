@@ -18,7 +18,7 @@ The titles are the *listing*: which notebooks there are, in path order, and
 what they are called. A page that lists the notebooks (a table of contents)
 and the previous / next links of each notebook go stale when the listing
 changes, even though their own sources did not; `plan` can refresh such
-pages and re-execute such neighbours.
+pages and re-execute such neighbors.
 
 Everything here except `Scanner` is pure and has unit tests.
 """
@@ -115,7 +115,7 @@ def neighbours(titles):
 
 
 def stale_neighbours(old, new):
-    """{notebook: the neighbour that changed} for each notebook in both tables
+    """{notebook: the neighbor that changed} for each notebook in both tables
     whose previous or next notebook, or that one's title, is not what it was."""
     was, now = neighbours(old), neighbours(new)
     stale = {}

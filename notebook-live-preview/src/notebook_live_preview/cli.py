@@ -12,7 +12,7 @@ The loop, once a second (`poll`):
 3. otherwise compare it with what the stage was built from, and carry out
    the plan: copy files, execute changed notebooks, remove deleted ones, and
    when the list of notebooks or a title changed, refresh the pages that list
-   them (`listing_pages`) and re-execute the neighbours (`restage_neighbours`).
+   them (`listing_pages`) and re-execute the neighbors (`restage_neighbours`).
 Quarto's preview notices each replaced file, re-renders it and reloads the
 browser (design.md, experiment C). It does not notice files replaced while
 its first render runs, before it starts watching (design.md, experiment E):

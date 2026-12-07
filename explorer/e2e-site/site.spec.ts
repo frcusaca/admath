@@ -100,7 +100,7 @@ test("every notebook page links its PDF", async ({ page }) => {
   }
 });
 
-test("<< and >> link the neighbouring pages in a new tab, top and bottom", async ({ page }) => {
+test("<< and >> link the neighboring pages in a new tab, top and bottom", async ({ page }) => {
   await page.goto("/notebooks/02_span_everywhere_the_rover_can_reach.html");
   for (const name of ["01_rover_moves_linear_combinations", "03_getting_back_home_dependence"]) {
     // Quarto's script makes hrefs absolute, so match the end; target picks our strip

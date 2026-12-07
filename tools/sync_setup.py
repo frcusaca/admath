@@ -19,7 +19,7 @@ In the notebooks they point at "Open in Colab"; stage_site.py rewrites them to
 the website's .html pages (the PDF leaves the strip out: it is raw HTML).
 
 The worksheets (part_N_worksheets.ipynb) get the same setup cells, and a strip
-with one link only: back to their book, the module notebook they practise
+with one link only: back to their book, the module notebook they practice
 ("<< The book: Module N"). Their answer keys get neither.
 """
 import html
@@ -99,7 +99,7 @@ def nav_html(prev, nxt, link):
 
 
 def book_of(worksheet):
-    """The module notebook (the book) that a worksheet practises, or None."""
+    """The module notebook (the book) that a worksheet practices, or None."""
     for path in student_notebooks():
         if module_number(path) == worksheet_module(worksheet):
             return path

@@ -25,7 +25,7 @@ def build(project, log=None):
 
 
 def listing(project):
-    """Make page.qmd a listing page and re-execute neighbours."""
+    """Make page.qmd a listing page and re-execute neighbors."""
     with open(project / "live.toml", "a") as f:
         f.write('listing_pages = ["page.qmd"]\nrestage_neighbours = true\n')
 

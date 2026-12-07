@@ -221,7 +221,7 @@ class Stage:
 
         The `rerun_all` files and the titles are recorded only when `finished`:
         a plan that stops halfway (Ctrl-C) re-executes every notebook, or
-        refreshes the listing pages and the neighbours, on the next start.
+        refreshes the listing pages and the neighbors, on the next start.
         """
         for action in actions:
             if action.do == "copy":

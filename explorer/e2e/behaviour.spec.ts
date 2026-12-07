@@ -89,11 +89,11 @@ test.describe("standalone page", () => {
   });
 
   test("blue and orange follow the sign only", async ({ page }) => {
-    // left turn and right turn of the same size: same colour
+    // left turn and right turn of the same size: same color
     await q(page, "#vy1").fill("-3");
     await expect(q(page, "#plot path.arc")).toHaveClass(/pos/);
     await expect(q(page, "#read")).toContainText("clockwise");
-    // right angle: neither colour
+    // right angle: neither color
     await q(page, "#vx1").fill("0");
     await expect(q(page, "#plot path.arc")).toHaveClass(/flat/);
     await expect(q(page, "#plot path.square")).toHaveCount(1);

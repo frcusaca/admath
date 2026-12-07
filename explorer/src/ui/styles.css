@@ -29,7 +29,7 @@
   font-family: var(--body);
   font-size: 16px;
   line-height: 1.45;
-  text-align: start;   /* "start", not "left": table headers centre only when they inherit "start" */
+  text-align: start;   /* "start", not "left": table headers center only when they inherit "start" */
 }
 @media (prefers-color-scheme: dark) {
   :host(:not([data-theme="light"])) {

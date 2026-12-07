@@ -30,7 +30,7 @@ from plot_tool._figure import TurnablePicture
 INK = "#17242b"         # black-ish: the base, the supply robot's supply moves, the axes' names
 SHEET = "#9a9a9a"       # the see-through sheet
 GRID = "#6f6f6f"        # the sheet's grid lines at whole minutes
-# The explorers' colours only tell them apart (no blue or orange: Colour rules).
+# The explorers' colors only tell them apart (no blue or orange: Color rules).
 EXPLORER_COLORS = ["#009E73", "#CC79A7", "#9A7D00", "#555555", "#7a3f9d", "#2f6f4f"]
 
 MINUTES = range(-2, 3)  # the whole minutes of s1 and of s2 that the sheet shows

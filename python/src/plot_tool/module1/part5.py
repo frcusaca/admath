@@ -13,7 +13,7 @@ with the charger. The picture stops just as the robot reaches one pair:
   the floor of pairs (c, d). A clear sheet floats at the goal's east number.
 - Bottom right: the same for the north number.
 
-Each post says how its number compares with the goal's, by colour AND by shape:
+Each post says how its number compares with the goal's, by color AND by shape:
     v purple: too low     ^ yellow: too high     o green: hit
 The pair being checked right now gets an empty square and a "?".
 
@@ -101,7 +101,7 @@ def _checked(memory):
 
 
 def _legend(memory):
-    """What the shapes and colours mean (the square only when a pair is being checked)."""
+    """What the shapes and colors mean (the square only when a pair is being checked)."""
     if memory["now"] is None:
         return LEGEND
     return LEGEND + LEGEND_NOW
@@ -261,7 +261,7 @@ def _memory_traces(memory, slot, low, high):
             continue
         traces.append(go.Scatter3d(x=xs, y=ys, z=zs, mode="lines",
                                    line={"color": colors[kind], "width": 4}, hoverinfo="skip"))
-        # The tops: a shape as well as a colour. 3D markers have no triangles, so ▼ and ▲ are letters.
+        # The tops: a shape as well as a color. 3D markers have no triangles, so ▼ and ▲ are letters.
         if kind == "hit":
             traces.append(go.Scatter3d(x=tops_x, y=tops_y, z=tops_z, mode="markers",
                                        marker={"symbol": "circle", "size": 7, "color": HIT,

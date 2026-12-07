@@ -73,7 +73,7 @@ test-live-preview: ## pytest for notebook-live-preview (the tool behind `make pr
 test-explorer: ## Vitest unit tests for the explorer's math and state
 	$(NPM) run test -w explorer
 
-test-e2e: explorer ## Playwright: parity with the original page, behaviour, the Python embed
+test-e2e: explorer ## Playwright: parity with the original page, behavior, the Python embed
 	$(NPM) run test:e2e -w explorer
 
 test-site: ## Playwright smoke tests of the rendered sites (needs `make site teacher`)

@@ -99,7 +99,7 @@ def test_robot_plotly_figure_has_a_map_and_two_3d_memories():
     dots = [t for t in figure["data"] if t["type"] == "scatter" and t.get("hoverinfo") == "text"][0]
     assert len(dots["hovertext"]) == 22
     assert dots["hovertext"][5] == "check 5: c = -2, d = 3, lands at [7, -1]"
-    # shapes as well as colours: the tops are ▼, ▲ and circles, and the ? is there
+    # shapes as well as colors: the tops are ▼, ▲ and circles, and the ? is there
     texts = [str(t.get("text")) for t in figure["data"] if t["type"] == "scatter3d"]
     assert any("▼" in t for t in texts) and any("▲" in t for t in texts) and any("?" in t for t in texts)
 

@@ -30,8 +30,8 @@ copy = [
 
 # index.qmd builds its table of notebooks and worksheets (titles, links) from the
 # staged notebooks when it renders: refresh it when a notebook is added, removed,
-# renamed or retitled. Each notebook's << >> strip names its neighbours and
-# their titles (stage_site.py writes it): re-execute the neighbours then too.
+# renamed or retitled. Each notebook's << >> strip names its neighbors and
+# their titles (stage_site.py writes it): re-execute the neighbors then too.
 listing_pages = ["index.qmd"]
 restage_neighbours = true
 

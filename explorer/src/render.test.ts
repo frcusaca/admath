@@ -31,7 +31,7 @@ describe("blue and orange mean only the sign", () => {
     expect(renderPlot(createState({ vectors: [[4, 0], [3, 3]] }), false)).toContain('class="arc pos"');
     expect(renderPlot(createState({ vectors: [[4, 0], [-4, 2]] }), false)).toContain('class="arc neg"');
   });
-  it("the turn arrow is drawn in the sign colour, not a turn colour", () => {
+  it("the turn arrow is drawn in the sign color, not a turn color", () => {
     const left = renderPlot(createState({ vectors: [[4, 0], [3, 3]] }), false);
     const right = renderPlot(createState({ vectors: [[4, 0], [3, -3]] }), false);
     expect(left).toContain('<polygon class="pos"');

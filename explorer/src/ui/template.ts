@@ -4,7 +4,7 @@
 import { esc } from "../format";
 
 export interface TemplateOptions {
-  /** Use a <main> landmark (standalone page) instead of a labelled region (embedded). */
+  /** Use a <main> landmark (standalone page) instead of a labeled region (embedded). */
   landmark: boolean;
   /** Show the title and the one-line introduction. */
   header: boolean;

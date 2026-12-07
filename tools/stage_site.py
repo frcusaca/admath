@@ -131,7 +131,7 @@ def big_math_to_divs(source):
 def rewrite_for_site(staged):
     """The site-only rewrites of one executed notebook copy (never of a source)."""
     nb = load(staged)
-    # On the website, << and >> go to the neighbouring pages instead of Colab.
+    # On the website, << and >> go to the neighboring pages instead of Colab.
     strip = None
     for path, prev, nxt in chapter_neighbours():
         if path.name == staged.name:
