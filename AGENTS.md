@@ -21,7 +21,7 @@ task, scratch item and commit belongs to one of them; say which when it is not o
 | --- | --- | --- | --- |
 | **LA course** | Keep developing the linear algebra course: the modules, their teacher guides, the conventions in this file, `vecdraw`, `plot_tool`, the site and the tools that build it | `notebooks/`, `python/`, `explorer/`, `tools/`, the site pages | `docs/todo/scratch.todo.md`, thread "LA course" |
 | **Problem Catalog** | Ingest problem collections and research to build classical linear-algebra problem catalogs: problems with solutions, graded easy to hard (prodigy, genius, math user, math major) in a shallow hierarchy, with documented algorithms that generate fresh problems | to be decided (scratch (187)); research in `docs/research/` | scratch, thread "Problem Catalog" ((185), (187)) |
-| **FOE** | The Fountain of Exercises: a growing project that recommends problems from the catalogs with spaced repetition, later personalised, backing off to smaller inspiring problems when a kid is stuck | to be decided (scratch (188)) | scratch, thread "FOE" ((188)) |
+| **FOE** | The Fountain of Exercises: a growing project that recommends problems from the catalogs with spaced repetition, later personalized, backing off to smaller inspiring problems when a kid is stuck | to be decided (scratch (188)) | scratch, thread "FOE" ((188)) |
 
 The LA course thread uses the catalogs for its exercises and fresh sets; FOE draws on
 the catalogs and on what the Course teaches. Kids' data in FOE stays private (scratch (188.1)).
@@ -31,7 +31,7 @@ the catalogs and on what the Course teaches. Kids' data in FOE stays private (sc
 1. **Don't change the lessons by accident.** Math content, lesson wording and
    Mastery Coin ids (`M <module>.<part>.<n>`, e.g. `M 0.4.9`) only change when the task says so.
 2. **Follow the [Style](#style) section** for notation, fonts, symbols, words,
-   colour and hover hints. Vectors are rows; a matrix is a stack of row vectors.
+   color and hover hints. Vectors are rows; a matrix is a stack of row vectors.
    In 3D, **z is up** (plotly's and most math books' way, decided 2026-11-22),
    except in Roblox problems, which keep Roblox Studio's numbers, where y is up (see Style, Fonts).
 3. **Committed notebooks carry no outputs.** Kids predict before they run.
@@ -61,7 +61,7 @@ the catalogs and on what the Course teaches. Kids' data in FOE stays private (sc
    instead of guessing. Commits are made with the repository's noreply address
    (`git config user.email`, see SECURITY.md SEC-006), never a personal one.
 10. **Use open source liberally.** Borrow freely from open-source and openly
-   licensed material: ideas, architectures, organisations of a subject, and
+   licensed material: ideas, architectures, organizations of a subject, and
    code, for the math content and for the tools that build the course
    (decided 2026-11-20). A person filters what comes in for accuracy and for
    whether we want it. Keep each source's license and credit: note it in
@@ -154,7 +154,7 @@ convention, add it here in the same commit.
 - One exception, on purpose: Part 0.4's note "Another name, and other symbols"
   shows $\mathbf{u} \cdot \mathbf{v}$ and $3 \times 4$ to say what other books do.
   Its cell starts with `<!-- check-latex: product signs shown on purpose -->`,
-  which `check-latex` honours for that cell only. Don't use the marker anywhere else.
+  which `check-latex` honors for that cell only. Don't use the marker anywhere else.
 - The explorer writes products the same way: `⟨a, b⟩ = (4)(3) + (0)(3)`,
   `12 ÷ ((4)(4.24))`.
 
@@ -167,7 +167,7 @@ convention, add it here in the same commit.
 | entry, entry $i$ | a position in a vector named by its number, counted from the front **starting at 1**: the first number in a vector is entry 1, so "entry 5 of $\mathbf{v}$" is its fifth number. Entry 1 is Python's `[0]`; say so where code reaches into a vector. Subscripts count the same way: $v_1$ is entry 1. Memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." The course moves from "slot" toward "entry", gradually: say both once where a module first leans on slots ("the first slot, or entry 1 of the vector"), then use "entry" more and more (user, 2026-11-27) | Part 0.0, "Position names: reaching into vectors" |
 | -component, -coordinate | the precise, formal name for one entry by what it means: the **x-coordinate** (also **x-component**) of $[x, y]$; the **strength-component** of the Knight vector $\mathbf{k}$. Relaxed talk, "the strength of Knight $\mathbf{k}$", means the same thing | Part 0.0, "Position names: reaching into vectors" |
 | scalar, scalar multiplication | a scalar is a single number, the kind that scales a vector (as opposed to a vector, a list of numbers); multiplying a vector by a scalar, $2\mathbf{a}$ or `2 * a`, is scalar multiplication. Use the words where a lesson scales a vector or names weights | Part 0.2, the Scaling paragraph |
-| scalar multiple | $c\mathbf{a}$, a scalar times $\mathbf{a}$ ($2\mathbf{a}$, $-1\mathbf{a}$, $0\mathbf{a}$); drawn from the origin it lies along the same line as $\mathbf{a}$, which Module 3 calls **parallel** | Part 0.2, right after the scaling picture; practised again with the broken rover, Module 2, Part 2.2 |
+| scalar multiple | $c\mathbf{a}$, a scalar times $\mathbf{a}$ ($2\mathbf{a}$, $-1\mathbf{a}$, $0\mathbf{a}$); drawn from the origin it lies along the same line as $\mathbf{a}$, which Module 3 calls **parallel** | Part 0.2, right after the scaling picture; practiced again with the broken rover, Module 2, Part 2.2 |
 | negative, additive inverse | $-\mathbf{x}$, read "negative x": every entry with its sign flipped, the same move backwards; also called the **additive inverse** of $\mathbf{x}$, because $\mathbf{x} + (-\mathbf{x}) = \mathbf{0}$. In reasoning say "the negative", not "the opposite" | Part 0.2, "A few more, typed out the same way", then after a Try it |
 | identity (not yet) | the zero vector changes nothing when added, $\mathbf{a} + \mathbf{0} = \mathbf{a}$, and Module 0 says so without a name. "Identity" gets a whole section of its own that introduces the name, in Module 0 or, more formally, with the inverse (user, 2026-11-27; scratch (184), (159)); until then no lesson names it | not yet |
 | parallelogram | a shape with four sides in which opposite sides point the same way and are just as long; the trips $\mathbf{a}$ then $\mathbf{b}$ and $\mathbf{b}$ then $\mathbf{a}$ run along its sides and meet at $\mathbf{a} + \mathbf{b}$ (the kids' "slanted box") | Part 0.2, under the order picture |
@@ -195,7 +195,7 @@ convention, add it here in the same commit.
 | system of linear equations, unknowns, solution | equations that must all be true at the same time, in which the unknowns are only scaled and added; the **unknowns** are the letters being looked for, the **solution** the numbers that make every equation true. Finding the weights of a linear combination that reaches a spot is solving one: one equation per entry, the weights as its unknowns ($c + 3d = 7$, $2c + d = 4$). Books often call the unknowns $x$ and $y$; Module 1 keeps $c$ and $d$ | Module 1, Part 1.2 |
 | elimination | solving a system by hand: combine two equations so that one unknown disappears, solve for the other, then go back | Module 1, Deep 0 |
 | rule, identity rule | a **rule** takes values in and gives one back: $\lambda x.\, 2x$ in math, `lambda x: 2 * x` or a `def` in Python (Lambdas, below). The **identity rule** (or identity function), $\lambda x.\, x$, gives back exactly what it gets: the rule that changes nothing, as adding $\mathbf{0}$ and multiplying by 1 change nothing. The identity matrix waits for the special matrices (scratch (159)) | Module 1, Part 1.1 |
-| prodigy, genius, math user (math minor), math major | the four grades of exercises and exercise sets, **easiest to hardest** in that order (user, 2026-11-25); "math minor" is another name for "math user". Named after people in math's history: a **prodigy** understands early (the easiest problems, quick once the idea is seen); a **genius** brings depth and determination (problems that need sustained attention and knowledge); a **math user** has systematic mastery of the tools and applies them, modelling situations, also in other subjects such as statistics; a **math major** specialises, advances the field, and needs creativity (the hardest problems). How they map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End is not decided yet (scratch (185)) | not yet in a lesson |
+| prodigy, genius, math user (math minor), math major | the four grades of exercises and exercise sets, **easiest to hardest** in that order (user, 2026-11-25); "math minor" is another name for "math user". Named after people in math's history: a **prodigy** understands early (the easiest problems, quick once the idea is seen); a **genius** brings depth and determination (problems that need sustained attention and knowledge); a **math user** has systematic mastery of the tools and applies them, modeling situations, also in other subjects such as statistics; a **math major** specializes, advances the field, and needs creativity (the hardest problems). How they map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End is not decided yet (scratch (185)) | not yet in a lesson |
 | heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the unit vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 8 calls it `go`) | Part 0.1, Part 0.3 |
 | parallel | two vectors that lie along one line through the base: one is a number times the other, $[4, 2] = 2[2, 1]$ | Module 3, Part 3.3 |
 | linearly dependent, linearly independent | a vector in the span of some others is linearly dependent on them; a list of vectors is dependent when one of them lies in the span of the others, and independent when none does. In Module 3's story an explorer **depends on** the supply robot when the supply robot can reach its whole line, and is **independent** otherwise. Part 3.0 gives the math names with the story (the exploration move is linearly dependent on the supply moves, or linearly independent of them), the solutions of Parts 3.1 to 3.6 use them, and "The names for this" says them exactly, for lists too | Module 3, Part 3.0 (story and names, one vector), "The names for this" (lists) |
@@ -423,26 +423,30 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   prediction prompt that comes before code cells, but phrase it as an invitation.
 - Short sentences and plain words, as everywhere in the course; connect them,
   so that the paragraph reads as one thought and not as a list of facts.
+- Prefer American spelling (user, 2026-12-07): practice, color, center, -ize
+  (recognize, organize), labeled, modeling, catalog, neighbor. This holds for
+  the lessons, docs, comments and messages; direct quotes, titles of others'
+  works and names in code keep their own spelling.
 - **Every kid can understand the question.** Even when a fifth grader cannot
   solve a problem, they should mostly understand what it asks. Hard questions
   (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
   with other numbers, or simpler words where the asking itself is the hard part.
 
-### Colour
+### Color
 
-- Colour is never the only signal. Every coloured thing also has a word, a
+- Color is never the only signal. Every colored thing also has a word, a
   number, a sign, a shape or a position that says the same.
 - **In the explorer, blue and orange mean only the sign of an inner product**
   (rule 5), and nothing else there may use them. Elsewhere, don't use them to
   *mean* anything new. `vecdraw`'s arrow palette starts with blue and orange,
   but there they only tell arrows apart. Decoration (such as the `<<` / `>>`
   strip) avoids them.
-- Arrow colours in `vecdraw` come from the Okabe–Ito palette (`COLORS`), which
-  stays distinct for colour-blind viewers. They only tell arrows apart.
-- The `<<` / `>>` navigation colours are decoration; the arrows and names carry it.
-- Exception, by decision (2026-11-18): lessons about colour itself (mixing
+- Arrow colors in `vecdraw` come from the Okabe–Ito palette (`COLORS`), which
+  stays distinct for color-blind viewers. They only tell arrows apart.
+- The `<<` / `>>` navigation colors are decoration; the arrows and names carry it.
+- Exception, by decision (2026-11-18): lessons about color itself (mixing
   light: Module 1 Deep 1, Module 2 Deep 3) stay as they are, in plain RGB,
-  made for most kids. Don't add colour-blind variants to them unless asked.
+  made for most kids. Don't add color-blind variants to them unless asked.
 - Accessibility (Section 508, WCAG) is a big open TO-DO; see the README. Don't
   call the course accessible or 508 compliant. New work should not make it harder.
 
@@ -475,7 +479,7 @@ cannot hover, and the PDF drops it.
 The dotted underline shows there is something to hover over. Keep the words
 inside the span exactly as the sentence needs them without the span.
 
-Only this exact shape (`title` first) is recognised: for the website and the
+Only this exact shape (`title` first) is recognized: for the website and the
 PDFs, `stage_site.py` turns each hint into a Quarto footnote (a hint whose note
 already appeared on the page points back at that footnote's number instead of
 making a copy), which pops up on
@@ -487,7 +491,7 @@ hover version. Don't put `"` inside the note.
 A "Remember..." box holds one fact that kids must not lose, said in a sentence or two,
 with its math and its Python side by side (decided 2026-11-26; Module 5 has the first
 two: $m_{1,1}$ is `M[0, 0]`; $M_{i\cdot}$ is `M[i - 1, :]` and $M_{\cdot j}$ is `M[:, j - 1]`).
-It is loud on purpose: dark olive text, #3B3B00, on hot pink, #FF69B4 (the user's colours;
+It is loud on purpose: dark olive text, #3B3B00, on hot pink, #FF69B4 (the user's colors;
 contrast 4.38, a little under WCAG's 4.5 for small text, so keep the words short and never
 let the box be the only place a fact is said). It is a styled `<div>` in a markdown cell,
 with blank lines around its words so Jupyter reads them as markdown:
@@ -501,7 +505,7 @@ with blank lines around its words so Jupyter reads them as markdown:
 ```
 
 Only this shape (`class="remember"` first, the words starting with `**Remember...**`) is
-recognised: for the website and the PDFs, `stage_site.py` turns each box into a Quarto
+recognized: for the website and the PDFs, `stage_site.py` turns each box into a Quarto
 callout titled "Remember..." (the PDF would drop the raw HTML). Jupyter keeps the styled
 box; Colab is untested (it may drop `style`, leaving plain text, which still reads).
 
@@ -546,10 +550,10 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
-| `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/superpowers/specs/`: designs agreed with the user, one file per feature, named by date. `docs/research/`: catalogues of research the user brings in (findings, recommendations, verified references, relevance to the course), one file per source, named by date. `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept in two parts (restructured 2026-11-27): `# Current (next id N)`, appended to, holds only what is live (main threads, the decisions waiting for the user, one line per open item by thread, the remaining work packages, then each open item's full text); and a prepend-only `# Log`, newest first, holds all history (dated entries, every done item's full text, superseded plans). Ids are never reused; a done item's text moves from Current to the Log. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
+| `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/superpowers/specs/`: designs agreed with the user, one file per feature, named by date. `docs/research/`: catalogs of research the user brings in (findings, recommendations, verified references, relevance to the course), one file per source, named by date. `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept in two parts (restructured 2026-11-27): `# Current (next id N)`, appended to, holds only what is live (main threads, the decisions waiting for the user, one line per open item by thread, the remaining work packages, then each open item's full text); and a prepend-only `# Log`, newest first, holds all history (dated entries, every done item's full text, superseded plans). Ids are never reused; a done item's text moves from Current to the Log. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
 | `notebook-live-preview/` | A live `quarto preview` for projects whose notebooks stay output-free (generic, not course-specific): package in `src/notebook_live_preview/`, tests in `tests/`, `README.md`, and `docs/` (specification, use cases, design with the Quarto experiments, execution plan, a drafted, **unposted** Quarto feature request). The course's settings are `tools/live_preview.toml`. Internal like `docs/`: never published (a site test checks). |
 | `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
-| `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`), sometimes whole folders of research. **Costly research stays out of this public repository** (user, 2026-11-28): The CAheius Matrix Problems (two LaTeX volumes of problems with solutions, and their research) live in the user's private CAeHius repository, `math/the_caheius_matrix_problems/`, and `docs/research/2026-11-28-the-caheius-matrix-problems.md` catalogues them. **Only chapters 1 to 3 may be used, cited or discussed** (user, 2026-11-29): the rest awaits the user's inspection. Ask the user before adding anything large or costly here. Every file carries the notice in its own comment lines (`%` in `.tex`), except tables (`.tsv`) and PDFs, which cannot: a `COPYRIGHT.md` in their folder or a parent folder up to `inputs/YYYY/MM/DD/` covers them (`make copyright` writes it). License: the CAehi.us Property License 1.0 (`LicenseRef-CAehi-Property-1.0`, decided 2026-11-28): all rights reserved except non-commercial research with citation; problems quoted from other sources stay their authors'. Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
+| `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`), sometimes whole folders of research. **Costly research stays out of this public repository** (user, 2026-11-28): The CAheius Matrix Problems (two LaTeX volumes of problems with solutions, and their research) live in the user's private CAeHius repository, `math/the_caheius_matrix_problems/`, and `docs/research/2026-11-28-the-caheius-matrix-problems.md` catalogs them. **Only chapters 1 to 3 may be used, cited or discussed** (user, 2026-11-29): the rest awaits the user's inspection. Ask the user before adding anything large or costly here. Every file carries the notice in its own comment lines (`%` in `.tex`), except tables (`.tsv`) and PDFs, which cannot: a `COPYRIGHT.md` in their folder or a parent folder up to `inputs/YYYY/MM/DD/` covers them (`make copyright` writes it). License: the CAehi.us Property License 1.0 (`LicenseRef-CAehi-Property-1.0`, decided 2026-11-28): all rights reserved except non-commercial research with citation; problems quoted from other sources stay their authors'. Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
 | `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
 | `Makefile` | The single entry point. |
 | `_quarto.yml` | Shared Quarto settings; **holds no file lists** (profiles append to lists). |
@@ -636,7 +640,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
   Prosperity license's "Source Code:" line; `index.qmd` builds Colab links from it.
 - **Chapter navigation.** `sync_setup.py` writes a `<<` previous / next `>>` strip
   after each student notebook's title and before its footer, linking to the
-  neighbours in Colab, in a new tab. `stage_site.py` rewrites the links to the
+  neighbors in Colab, in a new tab. `stage_site.py` rewrites the links to the
   `.html` pages for the site; the PDF drops the strip (raw HTML). Never edit the
   strip by hand; never use blue or orange for it (they mean the sign of $\langle a, b \rangle$).
 - **Copyright in notebooks.** `copyright.py` keeps a `<small>` notice line at
