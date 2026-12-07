@@ -35,7 +35,7 @@ CAehi.us, nobody may:
 
 ## 2. Permission for research
 
-Anyone may read, copy, run and analyse the Material for **non-commercial
+Anyone may read, copy, run and analyze the Material for **non-commercial
 scientific research**, including research done at a school or university, as long
 as all of these hold:
 
