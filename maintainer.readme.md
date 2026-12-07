@@ -159,6 +159,22 @@ It takes 2 to 8 vectors, each with 2 numbers between −8 and 8, and shows a
 static picture in PDFs. Today it appears only on the site's `angle-explorer.qmd`
 page; no lesson calls it yet.
 
+### The problem bank and the worksheet assignments
+
+`notebooks/part_N_problem_bank.ipynb` (the Admath worksheet problem bank) is written by hand,
+like a lesson, and `make check-problem-bank` keeps its shape. The worksheet assignments,
+`notebooks/part_N_worksheet_assignments.ipynb` and its `_teacher_key`, are **generated** from it:
+never edit them. After any change to a bank or its key:
+
+1. `make assignments` (it prints how many assignments, problems and reuses it wrote;
+   `.venv/bin/python tools/make_assignments.py --print-summary` tells how often the bank's
+   problems are used, and how many never are).
+2. `make check`, then commit the bank and the regenerated assignments together.
+
+`make check-assignments` (part of `make check`) fails while they are out of date. Changing an
+early section reshuffles every later assignment, so regenerate before the kids get new copies.
+The seed and the sizes are in `tools/assignments.toml`.
+
 ## 5. Add a module
 
 1. **Student notebook:** `notebooks/05_short_name.ipynb`. The two-digit prefix is
@@ -301,7 +317,8 @@ privately: the PDFs in `_site-teacher/notebooks/`, or a password-protected host.
 - **From GitHub (best):** the site's front page has an "Open in Colab" link per
   notebook once `course.toml` has a real GitHub URL. Each kid gets a fresh copy;
   *File → Save a copy in Drive* keeps their work.
-- **As files:** `make colab`, then share `dist/colab/admath-notebooks.zip`.
+- **As files:** `make colab`, then share `dist/colab/admath-notebooks.zip` (the modules,
+  the problem bank and the worksheet assignments; never a key).
   In Colab: *File → Upload notebook*.
 
 **What to try in Colab** after publishing (none of this can be tested from

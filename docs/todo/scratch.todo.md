@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 192)
+# Current (next id 193)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -117,7 +117,8 @@ Translations (i18n), all following `notebook-i18n/docs/execution-plan.md`, nothi
 - (91) Anchors to the same spot in another version (phase 4).
 
 Problem bank:
-- (191) The admath problem bank, a workbench next to each module (`part_N_problem_bank.ipynb`; was "worksheets", renamed 2026-12-07). Tooling and `check-problem-bank` done (191.0); part 0 written (191.1), skimmed by the user ("looks fine"); being bulked up to 1 to 3 dozen problems per deepest section (191.3). The generated worksheets that draw from it are being designed with the user.
+- (191) The admath problem bank, a workbench next to each module (`part_N_problem_bank.ipynb`; was "worksheets", renamed 2026-12-07). Tooling and `check-problem-bank` done (191.0); part 0 written (191.1), skimmed by the user ("looks fine"); being bulked up to 1 to 3 dozen problems per deepest section (191.3). Renamed the Admath worksheet problem bank; the Admath worksheet assignments that draw from it are generated for Module 0 (191.4, `make assignments`).
+- (192) Freeze worksheet assignments kids already did, so a bank change does not reshuffle them. Later; the user regenerates often for now.
 
 Structure and fixes:
 - (175) Teacher guides for Modules 1 to 4. Silent exercises listed; waits on decisions 19 and 29, and on each module's package.
@@ -313,6 +314,9 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
   - Status 2026-12-07: renamed (191.0); ids by deepest section done: `### a.b.c: Title` headings, `#### P a.b.c.n` ids, "Also uses: ..." in the key's Notes, checked by `check-problem-bank`; the 134 problems renumbered, the ones that leaned on another problem made self-contained. Bulked up (191.3): 485 problems in the 27 deepest sections, 12 to 36 each (most in 0.2.0, 0.3.0, 0.4.0 and 0.4.4), written by five parallel forks in the scratchpad and merged; 3 more ideas from The CAheius Matrix Problems (1.3.1.30 quadrance; 3.1.1.23 twice: plus-and-minus-one orthogonal vectors, disagreements from an inner product), 9 in all. Waiting for the user's review.
   - Done when: six worksheet notebooks and keys exist, every key passes, `make check` passes, the user has reviewed each.
   - Status 2026-12-05: (191.0) done: the tools know `part_N_worksheets` and their keys (sites, Colab zip, live preview, index.qmd), and `check-worksheets` enforces the design's 5.3. (191.1) written: `part_0_worksheets.ipynb`, 134 problems in 27 sections (32 starred), 6 ideas from The CAheius Matrix Problems (1.3.1.1, 1.3.1.9 twice, 1.3.1.10, 1.3.1.16, 1.3.1.25), with its key (450 checks). Waiting for the user's review; what they change becomes the pattern for parts 1 to 5.
+  - Status 2026-12-07: renamed the **Admath worksheet problem bank** (the user's name; files and tools keep `problem_bank`). (191.4) the **Admath worksheet assignments**, designed with the user (`docs/superpowers/specs/2026-12-07-worksheet-assignments-design.md`, plan in `docs/superpowers/plans/`): `tools/make_assignments.py` (`make assignments`, `make check-assignments`) writes `part_0_worksheet_assignments.ipynb` and its key, one assignment per deepest section, 6 Old problems drawn with weights e^(-uses) from every earlier section and 6 New ones from the section; for Module 0, 27 assignments, 318 problems, 42 reuses, 209 of the 485 bank problems unused, at most 3 uses of one problem. On the student site, the Colab zip and the front page; the key on the teacher site.
+- [ ] (192) **Freeze worksheet assignments** (spec 6.3, 2026-12-07). Editing an early bank section reshuffles every later assignment; the user expects to regenerate often for now ("I expect to generate new worksheets frequently for now"), so nothing is frozen. Later: a committed list of picks that the generator reuses for assignments already handed out.
+  - Done when: the user asks for it, and `make assignments` keeps the frozen assignments as they are after a bank change.
 
 #### Tooling
 
@@ -453,6 +457,11 @@ Nothing open. Notation, symbols and color rules are in AGENTS.md; finished style
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (191): the Admath worksheet assignments, generated for Module 0
+*2026-12-07* changed
+
+The problem bank is renamed the Admath worksheet problem bank, and the Admath worksheet assignments are built as designed with the user: `tools/assignments.py` and `tools/make_assignments.py` (`make assignments`; `make check-assignments` in `make check`) write `part_0_worksheet_assignments.ipynb` and its key, 27 assignments of 6 Old and 6 New problems (the first has no Old), wired into the sites, the Colab zip, the live preview and the checks. Freezing assignments already handed out is a new item, (192).
 
 ## (191): the worksheets are now the admath problem bank
 *2026-12-07* changed
