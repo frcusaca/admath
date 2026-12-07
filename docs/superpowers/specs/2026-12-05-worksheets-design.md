@@ -57,11 +57,11 @@ Anti-goals (a failure even if it works):
 
 - AGENTS.md applies in full: Style (rows, square brackets, no product signs, official names then
   plain use, counting from 0 for ids and lists, from 1 for entries), Doing (labeled prints, the
-  blank `___`, `# Fill in every ___ before you run this cell.`), Prose, Colour, rule 3 (no outputs
+  blank `___`, `# Fill in every ___ before you run this cell.`), Prose, Color, rule 3 (no outputs
   committed), rule 4 (vecdraw untouched unless needed), rule 7 (worksheets and keys are lessons:
   CC BY-NC-SA 4.0), rule 8 (small commits, `make check`).
 - The CAheius Matrix Problems (user's private CAeHius repository, `math/the_caheius_matrix_problems/`;
-  catalogue `docs/research/2026-11-28-the-caheius-matrix-problems.md`): **chapters 1 to 3 only**, ideas
+  catalog `docs/research/2026-11-28-the-caheius-matrix-problems.md`): **chapters 1 to 3 only**, ideas
   only, restated at a 5th grader's size, every answer checked independently, each borrowed idea
   credited in the key with its book number (for example 1.1.1.31). Never write the local path of
   that repository into this one.
@@ -123,7 +123,7 @@ How to use these worksheets                            <- 3 to 5 sentences, once
 - **Mirroring.** Every `## Part m.p` of the book, and every `###` heading inside it (Beyond the coins
   included; "Mastery Coins", "About this notebook" excluded), gets a section with the same title.
   Book sections outside the Parts (Warm-up, The names for this, Check yourself, Cheat sheet,
-  Proficiency check, the Deep End) get none; their skills are practised in the Part that taught them.
+  Proficiency check, the Deep End) get none; their skills are practiced in the Part that taught them.
   Each section opens with one line pointing back: "Book: Part 1.0, Backwards."
 - **Problem ids.** `#### W m.p.n` for Current (module, Part, n counting from 0 through the whole
   Part, sub-sections included); `#### R N.n` for worksheet N's Review problems. Stars follow the id:

@@ -284,7 +284,7 @@ with its problem, and an answer-key row in the teacher guide.
    figures exist, no raw placeholder (`⟦`) appears, no link to `docs/` or
    `inputs/`.
 5. Colab: the generated copies are committed, so `https://colab.research.google.com/github/<repo>/blob/<ref>/notebooks-zh/<name>.ipynb`
-   opens them. The navigation strip in each copy links to the neighbouring
+   opens them. The navigation strip in each copy links to the neighboring
    copies in the same folder (R-BUILD-5). `make colab LANG=zh-Hans` zips the
    copies into `dist/colab/`.
 
@@ -364,7 +364,7 @@ math) are made for Arabic.
    of a line; tables readable; headings with coin ids readable.
 
 **Alternatives.**
-- 5a. Colab does not honour the HTML wrapper inside markdown (to be found in the
+- 5a. Colab does not honor the HTML wrapper inside markdown (to be found in the
   spike): fall back to Unicode isolates only, with left-aligned paragraphs in
   Colab, and record this in AGENTS.md "Gotchas".
 - 6a. A plot label in Arabic shows unjoined letters (phase 3 not done): labels

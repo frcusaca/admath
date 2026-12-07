@@ -33,7 +33,7 @@ stay fixed. A starting list:
 
 | Who | What is likely in the way now | Where |
 | --- | --- | --- |
-| Colour-blind kids | Some pictures carry meaning by colour; the colour-mixing lessons (Module 1 Deep 1, Module 2 Deep 3) are plain RGB by decision | notebooks, `vecdraw`, explorer |
+| Color-blind kids | Some pictures carry meaning by color; the color-mixing lessons (Module 1 Deep 1, Module 2 Deep 3) are plain RGB by decision | notebooks, `vecdraw`, explorer |
 | Blind kids, screen-reader users | Plots are images with no text alternative; math needs to be readable aloud; the PDFs are not tagged | `vecdraw`, site, PDFs |
 | Low-vision kids | Contrast and zoom not checked everywhere; small text in plots | site, plots, explorer |
 | Keyboard-only and switch users | The explorer has keyboard support, but nothing else is tested | explorer, site |
@@ -41,8 +41,8 @@ stay fixed. A starting list:
 | Kids who read slowly, or in a second language | Long paragraphs; no audio | lessons |
 | Kids with motion sensitivity | The explorer follows "reduced motion"; nothing else is checked | explorer, site |
 
-**Suggested first step for colour: a "color-blindness" setting.** Many
-examples could read one setting and, when it is on, show colour differences
+**Suggested first step for color: a "color-blindness" setting.** Many
+examples could read one setting and, when it is on, show color differences
 with **patterns** (hatching, dashes, marker shapes) or **brightness contrast**
 as well as hue. For example:
 

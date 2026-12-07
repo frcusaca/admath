@@ -11,7 +11,7 @@ user's two "alt-lingo" palettes are in `inputs/2026/11/20/`.
 - `inputs/2026/11/20/alt-lingo-comics.md` ("Living Epithets"): a Silver Age
   comic voice. Math objects get rotating nicknames (Ol' Brackets, Number-Train,
   The Sync-Check, The True-North, The Ghost) sorted by four lenses (kinetic,
-  structural, relational, mood), an atlas of Comic, Roblox and Hardware flavours,
+  structural, relational, mood), an atlas of Comic, Roblox and Hardware flavors,
   "Secret Identity" hover cards with the formal term, and a three-stage
   vocabulary fade (nickname only, then hybrid, then formal term with the
   nickname in the hover). Sample dialogue: Narrator Box, Avatar, Sidekick Drone.
@@ -30,8 +30,8 @@ which stage of the fade) for each segment.
 for products; thin `u, v` instead of bold; `\|v\|` instead of `\lVert\rVert`;
 slots counted from 1; "dot product" used freely; the fade's first stage puts the
 formal term only in a hover (a hover hint is never the only place something is
-said); multi-line hover cards (only a one-line `title` is recognised); a
-"consistent bracket colour" (never blue or orange; colour is never the only
+said); multi-line hover cards (only a one-line `title` is recognized); a
+"consistent bracket color" (never blue or orange; color is never the only
 signal); matrix and transpose topics ahead of Modules 0 to 4; real brands and
 people (Marvel, a real streamer) in published kid material.
 
@@ -76,7 +76,7 @@ learn the translated forms.
   extension. None protect LaTeX or track staleness. (`nbtranslate` was read on
   2026-11-20: 88 lines from 2016, splits by line, no masking, and its apply step
   only handles the old v3 notebook format.)
-- **Quarto:** `lang` only localises Quarto's own captions. rOpenSci's
+- **Quarto:** `lang` only localizes Quarto's own captions. rOpenSci's
   babelquarto builds multilingual sites with a language switcher, without sync.
 - **Weblate, Transifex, Crowdin:** web translation servers for PO files, with a
   "needs editing" state and the previous source shown.

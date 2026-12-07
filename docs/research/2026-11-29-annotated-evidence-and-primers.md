@@ -1,28 +1,28 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Catalogue: the Annotated Evidence Edition and its two primers (2026-11-29)
+# Catalog: the Annotated Evidence Edition and its two primers (2026-11-29)
 
-A catalogue of three research inputs the user brought on 2026-11-29, written by a
+A catalog of three research inputs the user brought on 2026-11-29, written by a
 subagent (Claude Opus 5.5) on 2026-11-29 for the Problem Catalog and FOE threads
 (scratch (187), (188)) and for `docs/COURSE_DESIGN.md`. Internal, like everything in
 `docs/`: never link it from, copy it into or quote it in student or teacher material.
 
-**This catalogue supersedes `docs/research/2026-11-27-terse-texts-and-how-children-learn.md`
-for numbers and reliability.** The 2026-11-27 catalogue stays as the record of the
+**This catalog supersedes `docs/research/2026-11-27-terse-texts-and-how-children-learn.md`
+for numbers and reliability.** The 2026-11-27 catalog stays as the record of the
 original report and of its 69 links; where the two disagree, use this one. Findings keep
-the 2026-11-27 catalogue's numbers, F0 to F45, so old references still point somewhere.
+the 2026-11-27 catalog's numbers, F0 to F45, so old references still point somewhere.
 The edition's study ledger is numbered L1 to L20 by the source itself (it counts from 1),
 and citations of the primers keep the source's forms, [S§n] and [M§n]. Findings that are
 new in the edition are N0, N1, ..., counting from 0, as everywhere in the course.
 
-Nothing here was checked against the primary papers by the cataloguer: the numbers,
+Nothing here was checked against the primary papers by the cataloger: the numbers,
 tiers and "verified" remarks are the edition's own, read and compared with the original.
 Where the edition and the original disagree, or the edition disagrees with itself, the
 entry says so (section 5).
 
 ## 0. Source
 
-Three files, filed 2026-11-29 (not yet committed when this catalogue was written; another
+Three files, filed 2026-11-29 (not yet committed when this catalog was written; another
 agent commits them with their notices):
 
 - **`inputs/2026/11/29/terse-math-texts-annotated-evidence.md`**, "Terse 'Classical' Math
@@ -57,14 +57,14 @@ agent commits them with their notices):
   **[M§n]**. How the data were generated: causal inference, the designs in the report
   (lab RCT, within-subject, cluster RCT, quasi-experiments, factorial), measurement
   (outcome types, timing, researcher-made versus independent tests, reliability,
-  validity), a catalogue of threats to validity, aptitude-by-treatment designs,
+  validity), a catalog of threats to validity, aptitude-by-treatment designs,
   process tracing (think-aloud, eye-tracking, observation), content analysis, the
   meta-analysis workflow with a table of each meta-analysis's choices, the IES and WWC
   ratings, and the **evidence tiers A to E** with how a course builder should use each.
 
 ### The evidence tiers ([M§10])
 
-The edition tags every claim with one of these; this catalogue uses them throughout.
+The edition tags every claim with one of these; this catalog uses them throughout.
 
 | Tier | What qualifies | How the course should use it |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ curves [S§6] (the edition's own calculation).
 | F5 | Searching the book is not retrieval | – | – | – | inference | unchanged: "a theoretical inference across literatures"; no study compares searching with retrieving |
 | F6 | Spaced retrieval for small facts; IES spacing moderate | L20, L3 | – | IES rating | moderate (IES) | unchanged |
 | F7 | Back references are accidental spacing | – | – | – | – | unchanged (not in the edition) |
-| F8 | Generation effect about 0.40 SD; within 0.50, between 0.28 (attribution unclear) | L2 | **0.28 between-subjects** (the classroom-relevant figure); 0.40 pooled [0.38, 0.42]; 0.50 within-subjects | Glass-type d (control SD); Hunter–Schmidt bare-bones, n-weighted; no bias analysis, no credibility interval; sampling error explains only 11% of variance | B/C | corrected: the within/between split is Bertsch et al. 2007's own (full text), which settles the 2026-11-27 catalogue's doubt about source [21]; the pooled 0.40 averages two estimands [S§3]. A separate meta-analysis of generation with texts (Schindler and Richter 2023) gives g = 0.41, 0.28 after trim-and-fill (N0). U3 66% (61% between) |
+| F8 | Generation effect about 0.40 SD; within 0.50, between 0.28 (attribution unclear) | L2 | **0.28 between-subjects** (the classroom-relevant figure); 0.40 pooled [0.38, 0.42]; 0.50 within-subjects | Glass-type d (control SD); Hunter–Schmidt bare-bones, n-weighted; no bias analysis, no credibility interval; sampling error explains only 11% of variance | B/C | corrected: the within/between split is Bertsch et al. 2007's own (full text), which settles the 2026-11-27 catalog's doubt about source [21]; the pooled 0.40 averages two estimands [S§3]. A separate meta-analysis of generation with texts (Schindler and Richter 2023) gives g = 0.41, 0.28 after trim-and-fill (N0). U3 66% (61% between) |
 | F9 | Desirable difficulties, only if the learner can respond | – | – | – | theory | unchanged: theoretical constructs supported by the spacing, testing and interleaving literatures |
 | F10 | Self-explanation g = 0.55 [0.45, 0.65]; beats an instructional explanation (about 0.35) | L4 | 0.55 [0.45, 0.65]; math 0.44 (k = 16); elementary 0.48 (k = 10); versus nothing extra 0.67, versus an instructional explanation 0.35 (k = 6), versus another strategy 0.30 | Hedges' g; random effects; between-subjects designs only; I² = 65%; fail-safe N only | B | unchanged, with subgroups (N1): the "beats an explanation" figure is a small subgroup; more time for the self-explaining group gave 0.72, equal time 0.41 [M§4]; illustrative prediction interval about [−0.04, 1.14]. U3 71% |
 | F11 | Short self-explanation training improves proof comprehension; gains last | L11 | **plan around 0.4**: Exp 3 (in lecture) 0.41 at once, 0.35 after 20 days; Exp 1 (lab) 0.95 | d (formula not stated); ANCOVA, mixed ANOVA | C | corrected: "lasting" means a 20-day delayed test in Exp 3, where d fell from 0.41 to 0.35; Exp 3 assigned by student-ID parity, not formal randomization; short researcher tests (split-half 0.64 to 0.73); undergraduates. The drop from 0.95 to about 0.4 as the setting gets realistic is typical [S§10]. U3 83% / 66% |
@@ -111,7 +111,7 @@ curves [S§6] (the edition's own calculation).
 | F14 | Expertise reversal; fading | L8 | – | narrative review, no pooled estimate | B/C | unchanged (the original also gave no effect size) |
 | F15 | Text-coherence reversal, "the most direct evidence" | L7 | – | two aptitude-by-treatment experiments, ANOVA interactions | C | weakened: junior-high students reading biology, not math; small cells, median-split-era methods; later partly qualified (Ozuru, Dempsey and McNamara 2009). Still the most direct evidence for the "filter" idea, but Tier C for math texts |
 | F16 | No study tests "definitions without an index" | – | – | – | absence | unchanged |
-| F17 | Split attention d = 0.85, 50 studies; 0.78 high versus 0.28 low element interactivity | L5 | 0.85 [0.68, 1.02]; the subgroup split **unconfirmed** | weighted mean d | B/C | corrected: 0.85 confirmed through a secondary citation (Beege et al. 2019); the 0.78 versus 0.28 split "could not be verified and should be treated as unconfirmed" (the 2026-11-27 catalogue had flagged it as odd). The edition does not repeat the original's 2,375 students. U3 80% |
+| F17 | Split attention d = 0.85, 50 studies; 0.78 high versus 0.28 low element interactivity | L5 | 0.85 [0.68, 1.02]; the subgroup split **unconfirmed** | weighted mean d | B/C | corrected: 0.85 confirmed through a secondary citation (Beege et al. 2019); the 0.78 versus 0.28 split "could not be verified and should be treated as unconfirmed" (the 2026-11-27 catalog had flagged it as odd). The edition does not repeat the original's 2,375 students. U3 80% |
 | F18 | Signaling g = 0.53 retention, 0.33 transfer; prior knowledge did not moderate | L6 | 0.53 retention, 0.33 transfer; low prior knowledge 0.42, high 0.67 (retention); **primary school n.s.** (0.19 / 0.21); **math n.s.** | weighted mean g+; model not verified | B for adults, C for 10-year-olds and math | corrected (⚠): both prior-knowledge groups benefit, high-knowledge numerically more (evidence against expertise reversal for signaling, between studies); not significant at primary level or for math materials. So boxed, findable definitions rest on contiguity, search cost and retrieval, not on signaling data for young math learners. U3 70% / 63% |
 | F19 | Concept image and concept definition; examples and non-examples | – | – | theory with illustrative data | E | unchanged: valuable framing, Tier E as evidence |
 | F20 | Interleaving trains choosing the method | L1 | – | – | A (through F21) | unchanged, with a condition: as in Rohrer's design, mix only problem types already taught one at a time |
@@ -127,7 +127,7 @@ curves [S§6] (the edition's own calculation).
 | F30 | Proof redesigns did not beat a plain proof | L12 | e-Proofs: similar at once, worse at two weeks | small lab experiments | C | unchanged: "consistent direction across three different format redesigns"; L12's sample size not verified |
 | F31 | Proof comprehension has several dimensions | – | – | assessment framework | E/C (as a prompt set) | unchanged |
 | F32 | About 70% of calculus exercises solvable by imitation | L15 | about 70% of 598 exercises | content analysis of one textbook | D (as learning evidence) | unchanged: describes materials, not learning; "solid as description" |
-| F33 | Practising creative reasoning beats algorithms | – | – | separate lab studies | C | unchanged (still no exact citation) |
+| F33 | Practicing creative reasoning beats algorithms | – | – | separate lab studies | C | unchanged (still no exact citation) |
 | F34 | About 50% of properties justified; under 6% proof-related exercises | L16 | as before | content analysis, 20 textbooks | D | unchanged: only three topics (exponents, logarithms, polynomials) |
 | F35 | Writers on exposition agree | – | – | expert advice | E | unchanged |
 | F36 | Definition-theorem-proof hides how math is made | – | – | essays and theory | E | unchanged |
@@ -248,12 +248,12 @@ clustered effect by the **total** SD to compare it with individually randomized 
 ### For FOE's measuring, (188.5), and the catalog's calibration, (187.6)
 
 What the primers imply for any claim that FOE "helps" (the primers do not discuss FOE;
-this is the cataloguer's reading of them):
+this is the cataloger's reading of them):
 
 - **Measure after a delay.** Spacing, interleaving and testing often look *worse* during
   practice and better days or weeks later [M§3.2]; a session's score is the wrong outcome.
   Retention after days and weeks, as (188.5) already says, and on mixed sets.
-- **Fresh items are the independent measure.** A test made of the practised items is
+- **Fresh items are the independent measure.** A test made of the practiced items is
   "treatment-aligned" and inflates [M§3.3]; generated items of the same kind (185) are
   the course's cheap way to get a less aligned measure.
 - **Short tests are unreliable.** A few items give split-half reliabilities around 0.6 to
@@ -323,18 +323,18 @@ ineffectiveness. Only 38 of more than 3,700 studies met the standards for the 20
 ### `docs/COURSE_DESIGN.md`'s principles whose support changed
 
 `COURSE_DESIGN.md` cites no research and no numbers: its principles rest on the course
-author's words, so nothing in it is rewritten. The 2026-11-27 catalogue, section 4(d),
+author's words, so nothing in it is rewritten. The 2026-11-27 catalog, section 4(d),
 mapped them to findings; this is how that support moves:
 
 - **"So the order is: a problem the kids care about ..." (problems first).** The tension
   with F24 is softer (F24 weakened), and the support from F23 is narrower (corrected). Net:
   neither for nor against at a 5th grader's age; the guided slow way and the rule that
   follows keep it close to "problem-first with a foothold".
-- **"Explain, then practise, a lot" and "Numbers that let those skills shine".** Support
+- **"Explain, then practice, a lot" and "Numbers that let those skills shine".** Support
   from F13 and F14 unchanged; from F24 weaker; from F17 the element-interactivity argument
   (hard material gains most from integration) is unconfirmed. Still supported (B, B/C).
-- **"Explain, then practise, a lot" (the staircase) versus interleaving.** The tension
-  (2026-11-27 catalogue, section 5, item 1) is **stronger**: F21 is now Tier A. N7's
+- **"Explain, then practice, a lot" (the staircase) versus interleaving.** The tension
+  (2026-11-27 catalog, section 5, item 1) is **stronger**: F21 is now Tier A. N7's
   condition is the reconciliation.
 - **"Fresh sets after tutoring".** Unchanged: F3 (0.51 versus restudy, B), F4 (strong).
 - **"Silent exercises foreshadow".** All four supports moved down: F8 (about 0.3), F15
@@ -345,7 +345,7 @@ mapped them to findings; this is how that support moves:
 
 ### The 2026-11-27 tensions, revisited
 
-The numbers refer to the 2026-11-27 catalogue's section 5.
+The numbers refer to the 2026-11-27 catalog's section 5.
 
 - **0 (problems first versus grades 2 to 5):** softer (F24 weakened).
 - **1 (the staircase is blocked practice):** stronger (F21 Tier A); N7 resolves it in
@@ -397,7 +397,7 @@ The numbers refer to the 2026-11-27 catalogue's section 5.
    unverified.
 10. **Signaling's tier.** The ledger tags L6 as B; the annotation says "Tier B for adults,
     C for this use case"; the methodology primer's mapping lists signaling under B with a
-    parenthetical caveat. Not a contradiction in substance; this catalogue uses "B for
+    parenthetical caveat. Not a contradiction in substance; this catalog uses "B for
     adults, C for our kids".
 11. **Derived numbers are the edition author's.** U3 values, cluster-adjusted CIs and
     prediction intervals are calculations from published figures ("my calculations"),
@@ -410,7 +410,7 @@ The numbers refer to the 2026-11-27 catalogue's section 5.
    items and in `COURSE_DESIGN.md` notes), and the primers' checklist as the rule before a
    number is relied on?
 1. Signaling no longer backs bold definitions and hover hints for 10-year-olds. Keep the
-   conventions on the contiguity and retrieval argument (this catalogue's reading), or look
+   conventions on the contiguity and retrieval argument (this catalog's reading), or look
    for direct evidence?
 2. With interleaving at Tier A and the condition "only kinds already taught one at a
    time", should the notebooks themselves interleave (mixed Check yourself sets at the end
@@ -418,11 +418,11 @@ The numbers refer to the 2026-11-27 catalogue's section 5.
 3. FOE's (188.5): is a within-kid design (skills on two schedules, counterbalanced) the
    measuring plan, and should the record log time on task from the start ((188.1))?
 4. The edition still has no spacing schedule or algorithm; decision 28 needs a separate
-   input on spacing (lags, Leitner, SM-2, FSRS), as the 2026-11-27 catalogue asked.
+   input on spacing (lags, Leitner, SM-2, FSRS), as the 2026-11-27 catalog asked.
 
 ## 6. References
 
-The edition's ledger (L1 to L20) lists the studies; the 2026-11-27 catalogue, section 3,
+The edition's ledger (L1 to L20) lists the studies; the 2026-11-27 catalog, section 3,
 judged their records. New works cited by the three files, as they report them (not
 re-checked here):
 

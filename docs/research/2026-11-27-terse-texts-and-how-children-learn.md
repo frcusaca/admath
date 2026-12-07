@@ -1,8 +1,8 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Catalogue: "Terse Classical Math Texts and How Children Learn" (2026-11-27)
+# Catalog: "Terse Classical Math Texts and How Children Learn" (2026-11-27)
 
-A catalogue of one research input, written by a subagent (Claude Opus 5.5) on
+A catalog of one research input, written by a subagent (Claude Opus 5.5) on
 2026-11-27 for the course's planned exercise catalog, spaced-repetition engine
 and problem generators (scratch (185), package 18). Internal, like everything in
 `docs/`: never link it from, copy it into or quote it in student or teacher material.
@@ -12,7 +12,7 @@ and problem generators (scratch (185), package 18). Internal, like everything in
 > and corrections, and two primers on statistics and study design
 > (`inputs/2026/11/29/`). Use `docs/research/2026-11-29-annotated-evidence-and-primers.md`
 > for every number and every judgment of how strong a finding is; it keeps the finding
-> numbers F0 to F45 below. This catalogue stays as the record of the original report and
+> numbers F0 to F45 below. This catalog stays as the record of the original report and
 > its 69 links. Findings whose number or claim changed carry a "⚠ Updated 2026-11-29"
 > line below; the old text is left as it was.
 
@@ -477,7 +477,7 @@ underlying work is real.
 
 - **Verified (web):** checked by a web search on 2026-11-27.
 - **Verified (record):** title, authors and year match the published record as the
-  cataloguer knows it; not fetched. Treat as likely, and check before quoting in public.
+  cataloger knows it; not fetched. Treat as likely, and check before quoting in public.
 - **Not verified:** not checked, or a web page (blog, news, slides) whose content
   was not opened.
 - **Mismatch:** the link does not appear to be the work the text cites it for.
@@ -518,7 +518,7 @@ underlying work is real.
 | 30 | belmontteach.wordpress.com | A teacher's blog summary of the IES 2007 guide | Not verified (secondary) |
 | 31 | ies.ed.gov PDF 20072004 | Pashler et al. (2007), *Organizing Instruction and Study to Improve Student Learning*, IES NCER 2007-2004 | Verified (record) |
 | 32 | notes.andymatuschak.org | Personal research notes on Rohrer et al. 2020 | Not verified (secondary) |
-| 33 | ERIC ED611830 | Labelled as an *Educational Psychology Review* 2020 paper, presumably [16]; not opened | Not verified |
+| 33 | ERIC ED611830 | Labeled as an *Educational Psychology Review* 2020 paper, presumably [16]; not opened | Not verified |
 | 34 | Semantic Scholar, "Expert and Novice Approaches to Reading Mathematical Proofs" | Inglis, Alcock (2012), *Journal for Research in Mathematics Education* 43 | Verified (record) |
 | 35 | psychologyinrussia.com, eye movements of language learners | An unrelated study on visual semantic search in language learners | Not verified; mismatch |
 | 36 | Rutgers PDF, "On Mathematicians' Proof Skimming: A Reply to Inglis and Alcock" | Weber, Mejía-Ramos (2013), *Journal for Research in Mathematics Education* 44 | Verified (record) |
@@ -604,7 +604,7 @@ Books and materials recommended, not research: Beast Academy, AoPS *Prealgebra*,
 ⚠ Updated 2026-11-29: how the support for each item below moved (signaling no longer
 backs findable definitions for young math learners; interleaving is now tier A; generation,
 productive failure and the grades 2 to 5 caution are weaker) is in the 2026-11-29
-catalogue, section 4, "What changes for the course".
+catalog, section 4, "What changes for the course".
 
 ### (a) An exercise catalog, graded easy to hard, in a shallow hierarchy
 
@@ -678,7 +678,7 @@ The document says nothing about number choice. What bears on it, by inference:
 
 `docs/COURSE_DESIGN.md`, "Important skills are established patiently":
 
-- **Explain, then practise a lot; build on firm skills; numbers that let them shine.**
+- **Explain, then practice a lot; build on firm skills; numbers that let them shine.**
   Supported by F13, F14, F24 and F26 (explicit instruction and worked examples first
   for novices, especially young children), F6 and F3 (practice that is retrieval,
   spaced), F17 (keep load on the new skill). The "long, gentle staircase" is close to
@@ -710,9 +710,9 @@ math major**, easiest to hardest:
 - **genius** (depth and determination, sustained attention): F2 (motivation and
   self-regulation), F39 (persevere, SMP1), the struggle budget's "hard problem of the
   week" (section 2).
-- **math user** (systematic mastery of tools, modelling, other subjects): F43 and the
+- **math user** (systematic mastery of tools, modeling, other subjects): F43 and the
   8th-grader modeling project; F41 (visual representations, monitoring problem solving).
-- **math major** (specialise, creativity): F32 and F33 (Lithner's 10% of global
+- **math major** (specialize, creativity): F32 and F33 (Lithner's 10% of global
   creative reasoning, and the evidence that practicing it pays); F15 and F30 (lean,
   gappy text is for high-knowledge readers trained to fill gaps).
 - Across the ladder: F14 says the grades should differ in *how much support* as well as
@@ -721,7 +721,7 @@ math major**, easiest to hardest:
 
 ## 5. Tensions and open questions
 
-⚠ Updated 2026-11-29: each tension below is revisited in the 2026-11-29 catalogue,
+⚠ Updated 2026-11-29: each tension below is revisited in the 2026-11-29 catalog,
 section 4, "The 2026-11-27 tensions, revisited" (0 softer, 1 stronger, 2 and 3 weaker
 evidence, 5 unchanged, 9 answered by the tiers, 10 improved for nine papers).
 
@@ -755,7 +755,7 @@ evidence, 5 unchanged, 9 answered by the tiers, 10 improved for nine papers).
    algorithm; this document gives none, and rates spacing only moderate. Open: a
    separate research input on spacing schedules and algorithms (lag studies, Leitner
    boxes, SM-2, FSRS) and on spacing *problem types* in mathematics, which this
-   document does not cite and this catalogue does not vouch for.
+   document does not cite and this catalog does not vouch for.
 6. **Backing off to smaller problems is not tested here.** F9, F14 and F25 support
    helping a stuck kid, but none tests "back off to smaller inspiring exercises" as a
    strategy, or says how small. Open: what the back-off step is (a worked example? a

@@ -1,8 +1,8 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Catalogue: The CAheius Matrix Problems (2026-11-28)
+# Catalog: The CAheius Matrix Problems (2026-11-28)
 
-A catalogue of The CAheius Matrix Problems, the user's large problem collection, with what it
+A catalog of The CAheius Matrix Problems, the user's large problem collection, with what it
 gives the course and how agents may use it. Written by the main session (Claude Opus
 5.5) on 2026-11-28, **a draft being worked out with the user** (section 3 and 4 change as
 the user answers). Threads: Problem Catalog ((185), (187)) and LA course ((184)).
@@ -112,7 +112,7 @@ add problems to our problems gradually as we figure out what works and what does
    models (traffic, tomography in miniature, Markov migration matrices, magic squares); the other experiments
    are our own ideas until the later chapters are inspected.
 3. **Skeletons for our own problems.** For each section of a module, the collection's problems at the matching
-   stage name the ideas worth practising. We write **our own** problems, at a 5th grader's size, with friendly
+   stage name the ideas worth practicing. We write **our own** problems, at a 5th grader's size, with friendly
    numbers and rows, and a generator for fresh sets ((185)); the collection's version is a reference, credited.
 4. **A ladder for the four grades.** Its difficulty and stage tags give a rough ladder for prodigy, genius, math
    user, math major (to agree, (185)).

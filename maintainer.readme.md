@@ -58,7 +58,7 @@ admath/
 - Committed notebooks carry **no outputs**. Kids predict before they run.
 - Don't change the math content, the lesson wording or any coin id without
   meaning to. `make check` catches broken coins, but not changed wording.
-- Notation, fonts, symbols, words, colour and hover hints: see the **Style** section of
+- Notation, fonts, symbols, words, color and hover hints: see the **Style** section of
   `AGENTS.md`. In short: vectors bold, numbers thin, products as `(3)(4)` or `2\mathbf{a}`,
   never `\cdot` or `\times` (`check-latex` fails on them).
   Vectors are rows; a matrix is a stack of row vectors. In Roblox-style 3D, y is up.
@@ -115,7 +115,7 @@ What `make check` runs, in order:
 4. `check-latex`: every `$…$` and `$$…$$` parses with KaTeX (strict).
 5. `check-static`: the explorer bundle committed in `python/` matches a fresh build.
 6. Tests: pytest (`python/`, `tools/tests`), Vitest (explorer math and state), and
-   Playwright (pixel parity with the original page, behaviour, the Python embed).
+   Playwright (pixel parity with the original page, behavior, the Python embed).
 7. `site` and `teacher`: executes every notebook. Each teacher guide's "Check
    the key" cell must print `All N checks passed.`. Then renders HTML and PDF.
 8. `test-site`: the explorer mounts on the site, KaTeX has no errors, PDFs are
@@ -323,7 +323,7 @@ this machine):
 8. *Runtime → Restart session*, then run the setup and import cells again. Everything works.
 9. Under the title, click `Module 1 >>`: Module 1 opens in Colab in a **new tab**.
    Hover over it first: a tooltip names the notebook. The `>>` is purple-ish, a
-   `<<` green-ish (if Colab strips the colours, the links still work). Scroll to
+   `<<` green-ish (if Colab strips the colors, the links still work). Scroll to
    the bottom: the same strip is above the copyright line.
 
 ## 11. Upgrade the tools
@@ -367,7 +367,7 @@ comments: a `#` after a pattern becomes part of the pattern.
 **`check-clean` fails.** Someone committed or saved outputs. `make strip`.
 
 **`check-setup` fails.** `course.toml` changed, a notebook was added, renamed or retitled
-(the `<<` / `>>` strips name the neighbours), or a generated cell was edited by hand.
+(the `<<` / `>>` strips name the neighbors), or a generated cell was edited by hand.
 `make sync-setup`.
 
 **`check-static` fails.** The explorer changed but its copy in `python/` was not
@@ -407,7 +407,7 @@ convention). Which license depends on the path:
 | Everything else: `python/`, `explorer/`, `tools/`, configuration, docs | Prosperity Public License 3.0.0 | `LicenseRef-Prosperity-3.0.0` |
 
 The rule is `license_for()` in `tools/copyright.py`. The texts are in
-`LICENSES/`, and `LICENSE.md` summarises the split. Prosperity is not on the
+`LICENSES/`, and `LICENSE.md` summarizes the split. Prosperity is not on the
 SPDX list, which is why its identifier starts with `LicenseRef-`.
 
 `make check` fails if anything is missing or wrong; `make copyright` fixes it:

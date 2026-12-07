@@ -108,7 +108,7 @@ later lessons stand on (the inner product under matrix multiplication; length
 and unit vectors under the cosine; linear combinations under span) is not done
 when it has been explained once. It is done when kids do it without thinking.
 
-- **Explain, then practise, a lot.** After the explanation comes a long, gentle
+- **Explain, then practice, a lot.** After the explanation comes a long, gentle
   staircase of exercises, each a small step from the last: whole numbers first,
   then negatives, fractions and decimals, then square roots that cancel; small
   vectors first, then longer ones.
@@ -159,7 +159,7 @@ when it has been explained once. It is done when kids do it without thinking.
   commits to a guess, then the code answers. Committed notebooks carry no
   outputs (rule 3), so the guess is real.
 - **Mastery Coins are fluency, not discovery.** Coins (`### Mastery Coins 0.3`,
-  then `#### M 0.3.0` and so on; bronze, silver, gold) practise skills that a
+  then `#### M 0.3.0` and so on; bronze, silver, gold) practice skills that a
   part has already built, on paper unless marked **(code)**. They can carry
   small real stories (M 0.3.8 is a chaser NPC's velocity), but they are not where
   new ideas are found.
@@ -192,7 +192,7 @@ when it has been explained once. It is done when kids do it without thinking.
       try before the rule.
 - [ ] Even a fifth grader who cannot solve it mostly understands what it asks
       (`AGENTS.md`, "Prose"): a picture, an example or plainer words where needed.
-- [ ] Every skill it stands on was practised to fluency earlier ("Important
+- [ ] Every skill it stands on was practiced to fluency earlier ("Important
       skills are established patiently"); if not, that practice comes first.
 
 **Student notebook**

@@ -167,7 +167,7 @@ enabled), using each block token's line map (R-SEG-1, R-SEG-2):
   (`- `, `1. `, `> `, `#### `, indentation) so that the builder can write the
   translation back with the first line's prefix, as one line (R-CJK-1).
 - Author comments `<!-- i18n:skip -->`, `<!-- i18n:skip-start -->`,
-  `<!-- i18n:skip-end -->` and `<!-- i18n:comment: ... -->` are honoured as in
+  `<!-- i18n:skip-end -->` and `<!-- i18n:comment: ... -->` are honored as in
   mdbook-i18n-helpers (R-CFG-5).
 - A segment with no letters left after masking is literal (R-SEG-3).
 - Each segment gets context: the nearest heading above it (in the cell, or in
@@ -229,7 +229,7 @@ under the same keys.
 
 Implements R-MERGE-2 in passes over one notebook's catalog, in the spirit of
 `msgmerge` (whose code is GPL and is *not* copied; only the documented
-behaviour):
+behavior):
 
 ```
 for each English segment s (in order):
@@ -262,7 +262,7 @@ For each English notebook and language:
 5. set metadata: `notebook_i18n = {lang, source, tool_version}`,
    `colab.name` (R-IO-5, R-BUILD-6);
 6. run the configured `after_build` hook (for this course, write the
-   navigation strip pointing at the neighbouring copies, R-BUILD-5, R-CFG-7);
+   navigation strip pointing at the neighboring copies, R-BUILD-5, R-CFG-7);
 7. save atomically (R-ERR-1).
 
 The builder never executes code (R-BUILD-7).
@@ -297,7 +297,7 @@ browser (127.0.0.1:PORT/?token=...)               review server (Python stdlib)
 | queue: 37 left  [new] [fuzzy] ... |  GET /api/queue?lang=ar&state=fuzzy             |
 | English (rendered, KaTeX)         | <---------- | Store.load -> merge view -> list    |
 | previous English  + word diff     |  GET /api/segment/<key>                          |
-| context: part heading, neighbours |             | masked text, placeholders rendered, |
+| context: part heading, neighbors |             | masked text, placeholders rendered, |
 | editor (dir=rtl), chips (ltr)     |             | previous, difflib word diff, context|
 | [save] [keep] [next]  glossary    |  POST /api/segment/<key> {text, action, token}   |
 +-----------------------------------+ ----------> | placeholder check -> Store.save     |
@@ -461,7 +461,7 @@ An alternative that keeps the top level smaller is to put the copies under
 All small, and each in its own commit (rule 8):
 
 - `tools/nbutil.py`: `notebooks_in(folder)` and student/teacher variants that
-  take a folder; the existing functions keep their behaviour.
+  take a folder; the existing functions keep their behavior.
 - `tools/check_clean.py`, `tools/check_coins.py`, `tools/check_your_turn.py`:
   accept a folder (default `notebooks/`). `check_your_turn.py` and
   `check_coins.py` accept the marker forms of a language (from
@@ -609,7 +609,7 @@ the other tools.
 | Source | License | What we take | How |
 | --- | --- | --- | --- |
 | mdbook-i18n-helpers (Google), https://github.com/google/mdbook-i18n-helpers | Apache-2.0 | one message per block and per list item; `i18n:skip`, `i18n:skip-start/end`, `i18n:comment` comments; fuzzy entries fall back to the source at build time; extracting comments and literal strings from code, not code | ideas; if any code is ported (it is Rust, so unlikely), its notice goes in `notebook-i18n/THIRD_PARTY_NOTICES.md` |
-| GNU gettext `msgmerge` | GPL-3.0 | the merge behaviour: exact match, fuzzy match with `--previous`, obsolete `#~` entries | documented behaviour only; no code |
+| GNU gettext `msgmerge` | GPL-3.0 | the merge behavior: exact match, fuzzy match with `--previous`, obsolete `#~` entries | documented behavior only; no code |
 | polib, https://github.com/izimobil/polib | MIT | reading and writing PO files | dependency, pinned |
 | markdown-it-py | MIT | block parsing with line maps; rendering for the emphasis check | dependency, pinned (license to re-check when pinned) |
 | sphinx-intl, https://github.com/sphinx-doc/sphinx-intl | BSD-2-Clause | one folder per language; an `update` step that merges templates into every language; a `stat` command | ideas |

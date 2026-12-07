@@ -223,7 +223,7 @@ for the site, so the site and PDF don't change.
   *File > Open notebook*, *Recent*"); Module 0's opening says the same.
 - **The borrowed tab may stay open.** If the copy opens in a new tab, the
   kid can keep typing in the old one. Option (a) catches exactly this case.
-- **Cancelling the dialog** leaves the kid in the borrowed view (option (a)
+- **Canceling the dialog** leaves the kid in the borrowed view (option (a)
   again).
 - **Not signed in**: Colab must ask them to sign in first (untested).
 - **Google could drop the feature.** The links still work; only the dialog
@@ -423,8 +423,8 @@ Notes on the prototype:
   cell's own output, the first output a kid sees.
 - `notebook_path()` asks only `jupyter_server`. If the probe shows Colab runs
   the older `notebook` server, add `notebook.notebookapp` as wandb does.
-- Colour isn't the only signal: the box says STOP in words. The border is
-  red, not blue or orange (Style, Colour).
+- Color isn't the only signal: the box says STOP in words. The border is
+  red, not blue or orange (Style, Color).
 - `save_my_work` has a default file name because `get_ipynb` doesn't say
   what the notebook is called; the sessions reply has a `name` that could be
   used instead.

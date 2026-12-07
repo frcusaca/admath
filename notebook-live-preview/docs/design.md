@@ -127,7 +127,7 @@ python/src/** ──────┘   (rerun_all: execute all)       into <stage
 
 Some pages are built from the list of notebooks, not from their own source:
 this course's `index.qmd` lists the staged notebooks and their titles when it
-renders, and each notebook's `<<`/`>>` strip names its neighbours and their
+renders, and each notebook's `<<`/`>>` strip names its neighbors and their
 titles. Neither source changes when a notebook is added, so before
 2026-11-27 the index kept showing Modules 0 to 4 after Module 5 appeared,
 until the preview was restarted. Now, when the old and new `titles` differ:
@@ -190,7 +190,7 @@ hints to footnotes), through one shared function, `rewrite_for_site`.
 
 ### Known limits
 
-- A neighbour whose `<<`/`>>` strip is stale is executed again in full
+- A neighbor whose `<<`/`>>` strip is stale is executed again in full
   (4 to 10 s each), not just rewritten.
 - A new notebook's page is rendered when it is first requested, not when it
   is staged (experiment F), and Quarto's sidebar (`contents: auto`), built

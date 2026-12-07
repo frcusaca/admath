@@ -129,7 +129,7 @@ C, the review UI. A and B are usable without C (translators can use Poedit).
   `⟦m1⟧ and ⟦m2⟧.` plus one word): mitigated by "same cell first" and by
   showing carried-over entries as fuzzy when the context heading differs.
 - `contenteditable` editors are fiddly (caret around chips, RTL caret
-  movement). Fallback: a plain `textarea` with tokens shown as text, coloured,
+  movement). Fallback: a plain `textarea` with tokens shown as text, colored,
   plus the placeholder check on save.
 - The other agent's lesson edits land while this is built: every English change
   makes `check-i18n` ask for `i18n-extract`, which is exactly the workflow; no

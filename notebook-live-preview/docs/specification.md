@@ -68,7 +68,7 @@ is allowed. Each requirement says where it is met: a module, a test, or
   a restart only redoes what changed meanwhile. A changed configuration
   starts the stage over, keeping Quarto's cache `.quarto/`. The listing is
   recorded only when a plan finishes, so an interrupted one refreshes the
-  listing pages and neighbours on the next start. (v1;
+  listing pages and neighbors on the next start. (v1;
   `test_an_interrupted_listing_change_is_redone_on_the_next_start`)
 - **R-PLAN-5** The *listing* is which notebooks there are, in path order,
   and their titles (the first non-blank line of each one's first markdown
