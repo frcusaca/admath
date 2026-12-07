@@ -140,7 +140,7 @@ until the preview was restarted. Now, when the old and new `titles` differ:
   preview` renders it again (experiment F; a touch is not enough). A refresh
   before the preview watches is touched again once it does (experiment E),
   which works there because the watcher has not rendered that page yet;
-- with `restage_neighbours`, each notebook whose (previous, its title, next,
+- with `restage_neighbors`, each notebook whose (previous, its title, next,
   its title) in path order differs is executed again: on an addition the one
   or two notebooks around it, on a removal or rename both sides, on a new
   title the two around the retitled one. The executor writes the strip, so
@@ -216,7 +216,7 @@ with a note`, and the page showed the note and the error. SIGTERM to the tool
 stopped Quarto. `git status` showed no change to any notebook.
 
 2026-11-27, in a worktree, `make preview-watch ARGS="--port 4999 --no-browser"`
-with `listing_pages = ["index.qmd"]` and `restage_neighbours = true`. Adding a
+with `listing_pages = ["index.qmd"]` and `restage_neighbors = true`. Adding a
 dummy `notebooks/06_dummy_live_preview.ipynb` while it watched: Module 5
 executed again ("next to ..."), the dummy executed, then "refreshed
 index.qmd"; Quarto's watcher rendered the index, which then listed Module 6;

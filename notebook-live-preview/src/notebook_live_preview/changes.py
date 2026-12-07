@@ -103,7 +103,7 @@ def listing_mark(titles):
     return f"<!-- notebook-live-preview: listing {digest} -->"
 
 
-def neighbours(titles):
+def neighbors(titles):
     """{notebook: ((previous, its title), (next, its title))} in path order; None at the ends."""
     order = sorted(titles)
     table = {}
@@ -114,10 +114,10 @@ def neighbours(titles):
     return table
 
 
-def stale_neighbours(old, new):
+def stale_neighbors(old, new):
     """{notebook: the neighbor that changed} for each notebook in both tables
     whose previous or next notebook, or that one's title, is not what it was."""
-    was, now = neighbours(old), neighbours(new)
+    was, now = neighbors(old), neighbors(new)
     stale = {}
     for rel in sorted(now):
         if rel not in was or was[rel] == now[rel]:
@@ -129,7 +129,7 @@ def stale_neighbours(old, new):
     return stale
 
 
-def plan(old, new, listing=(), restage_neighbours=False):
+def plan(old, new, listing=(), restage_neighbors=False):
     """The actions that turn a stage built from `old` into one built from `new`.
 
     Copies and removals come first (they are quick), then the notebooks to
@@ -139,7 +139,7 @@ def plan(old, new, listing=(), restage_neighbours=False):
     the staged copies of the copied files that match the globs in `listing`
     are refreshed (staged again with `listing_mark` at the end, so the
     preview renders them again), and with
-    `restage_neighbours` each notebook whose previous or next notebook
+    `restage_neighbors` each notebook whose previous or next notebook
     changed is executed again (its previous / next links name them).
     """
     quick = []
@@ -166,8 +166,8 @@ def plan(old, new, listing=(), restage_neighbours=False):
         for rel in new["notebooks"]:
             execute.setdefault(rel, f"{reason} changed")
     listed = listing_changes(old["titles"], new["titles"])
-    if listed and restage_neighbours:
-        for rel, near in stale_neighbours(old["titles"], new["titles"]).items():
+    if listed and restage_neighbors:
+        for rel, near in stale_neighbors(old["titles"], new["titles"]).items():
             if rel in new["notebooks"]:
                 execute.setdefault(rel, f"next to {near}")
     actions = quick

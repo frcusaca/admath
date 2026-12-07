@@ -79,7 +79,7 @@ def test_a_new_notebook_while_watching_refreshes_the_listing_page(project):
     fake.write_text(FAKE_QUARTO)
     fake.chmod(0o755)
     with open(project / "live.toml", "a") as f:
-        f.write('quarto = "./fake_quarto.sh"\nlisting_pages = ["page.qmd"]\nrestage_neighbours = true\n')
+        f.write('quarto = "./fake_quarto.sh"\nlisting_pages = ["page.qmd"]\nrestage_neighbors = true\n')
     env = {**os.environ, "PYTHONPATH": str(SRC)}
     process = subprocess.Popen(
         [sys.executable, "-m", "notebook_live_preview", "--config", str(project / "live.toml")],

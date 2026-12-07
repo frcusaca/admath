@@ -65,7 +65,7 @@ Paths and globs are relative to `root`; `root` is relative to the file.
 | `copy` | globs of files staged as they are (pages, `_quarto.yml`, ...) | `[]` |
 | `rerun_all` | globs whose change re-executes every notebook (a library they import) | `[]` |
 | `listing_pages` | globs of copied pages that list the notebooks (a table of contents built when the page renders): refreshed (staged again after the executions, with a comment line `<!-- notebook-live-preview: listing ... -->` at the end, so a Markdown-like page only) when a notebook is added, removed or renamed, or its title (the first line of its first markdown cell) changes | `[]` |
-| `restage_neighbours` | `true`: on such a change, also re-execute each notebook whose previous or next notebook (in path order), or that one's title, changed, for "previous / next" links the executor writes | `false` |
+| `restage_neighbors` | `true`: on such a change, also re-execute each notebook whose previous or next notebook (in path order), or that one's title, changed, for "previous / next" links the executor writes | `false` |
 | `execute` | the command that executes one notebook: placeholders `{python}`, `{source}`, `{out_dir}`, `{name}`, `{root}`, `{stage}`; it must write `{out_dir}/{name}` and exit 0 | the built-in executor |
 | `kernel_unset`, `kernel_set` | environment for the built-in executor's kernel | `[]`, `{}` |
 | `require` | `{ "path" = "hint" }`: files that must exist before staging | `{}` |

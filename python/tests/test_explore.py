@@ -80,7 +80,7 @@ def test_html_cannot_break_out_of_the_script_tag():
     assert json.loads(re.search(r"(\{.*\})\);", options).group(1))["names"] == ["<b>", "</s"]
 
 
-def test_a_script_end_tag_inside_the_bundle_is_neutralised(monkeypatch):
+def test_a_script_end_tag_inside_the_bundle_is_neutralized(monkeypatch):
     from vecdraw import explore
 
     class FakeFile:

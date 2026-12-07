@@ -8,7 +8,7 @@ import pytest
 
 from conftest import notebook, write_notebook
 from notebook_live_preview.changes import (
-    Action, Scanner, empty_snapshot, listing_changes, listing_mark, matches, notebook_title, plan, stale_neighbours, staged_path,
+    Action, Scanner, empty_snapshot, listing_changes, listing_mark, matches, notebook_title, plan, stale_neighbors, staged_path,
 )
 from notebook_live_preview.config import load
 
@@ -28,7 +28,7 @@ def test_nothing_changed_means_nothing_to_do():
 
 def test_from_an_empty_stage_everything_is_new():
     new = snap({"n/b.ipynb": "1", "n/a.ipynb": "2"}, {"p.qmd": "3"}, {"lib/x.py": "4"})
-    assert plan(empty_snapshot(), new, listing=["p.qmd"], restage_neighbours=True) == [
+    assert plan(empty_snapshot(), new, listing=["p.qmd"], restage_neighbors=True) == [
         Action("copy", "p.qmd", "new"),
         Action("execute", "n/a.ipynb", "new"),
         Action("execute", "n/b.ipynb", "new"),
@@ -52,7 +52,7 @@ def test_changed_and_removed_files():
     ]
 
 
-# The listing: which notebooks there are, and their titles (listing_pages, restage_neighbours).
+# The listing: which notebooks there are, and their titles (listing_pages, restage_neighbors).
 
 FIVE = {f"n/{i}.ipynb": str(i) for i in range(5)}
 
@@ -82,25 +82,25 @@ def test_listing_mark_is_a_comment_that_follows_the_listing():
     assert listing_mark({"a": "A", "b": "B2"}) != one and listing_mark({"a": "A"}) != one
 
 
-def test_stale_neighbours():
+def test_stale_neighbors():
     old = {"a": "A", "b": "B", "c": "C", "d": "D"}
-    assert stale_neighbours(old, old) == {}
-    assert stale_neighbours(old, {**old, "e": "E"}) == {"d": "e"}               # added at the end
-    assert stale_neighbours(old, {**old, "bb": "BB"}) == {"b": "bb", "c": "bb"}  # added in the middle
-    assert stale_neighbours(old, {"a": "A", "b": "B", "d": "D"}) == {"b": "d", "d": "b"}   # removed
-    assert stale_neighbours(old, {**old, "b": "B, new"}) == {"a": "b", "c": "b"}         # retitled
-    assert stale_neighbours({}, old) == {}                                     # all new anyway
+    assert stale_neighbors(old, old) == {}
+    assert stale_neighbors(old, {**old, "e": "E"}) == {"d": "e"}               # added at the end
+    assert stale_neighbors(old, {**old, "bb": "BB"}) == {"b": "bb", "c": "bb"}  # added in the middle
+    assert stale_neighbors(old, {"a": "A", "b": "B", "d": "D"}) == {"b": "d", "d": "b"}   # removed
+    assert stale_neighbors(old, {**old, "b": "B, new"}) == {"a": "b", "c": "b"}         # retitled
+    assert stale_neighbors({}, old) == {}                                     # all new anyway
 
 
-def test_an_added_notebook_refreshes_the_listing_and_its_neighbour():
+def test_an_added_notebook_refreshes_the_listing_and_its_neighbor():
     old = snap(dict(FIVE), {"index.qmd": "i", "other.qmd": "o"})
     new = snap({**FIVE, "n/5.ipynb": "5"}, {"index.qmd": "i", "other.qmd": "o"})
-    assert plan(old, new, listing=["index.qmd"], restage_neighbours=True) == [
+    assert plan(old, new, listing=["index.qmd"], restage_neighbors=True) == [
         Action("execute", "n/4.ipynb", "next to n/5.ipynb"),
         Action("execute", "n/5.ipynb", "new"),
         Action("refresh", "index.qmd", "new n/5.ipynb"),
     ]
-    # without restage_neighbours, only the page; without listing pages, nothing more
+    # without restage_neighbors, only the page; without listing pages, nothing more
     assert [a.path for a in plan(old, new, listing=["*.qmd"])] == ["n/5.ipynb", "index.qmd", "other.qmd"]
     assert [a.path for a in plan(old, new)] == ["n/5.ipynb"]
 
@@ -122,7 +122,7 @@ def test_a_removed_or_renamed_notebook_refreshes_both_sides():
         ("refresh", "index.qmd")]
 
 
-def test_a_new_title_refreshes_the_listing_and_neighbours_but_other_edits_do_not():
+def test_a_new_title_refreshes_the_listing_and_neighbors_but_other_edits_do_not():
     old = snap(dict(FIVE), {"index.qmd": "i"})
     edited = snap({**FIVE, "n/2.ipynb": "changed"}, {"index.qmd": "i"}, titles=old["titles"])
     assert plan(old, edited, ["index.qmd"], True) == [Action("execute", "n/2.ipynb", "changed")]

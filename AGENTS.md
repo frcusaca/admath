@@ -425,8 +425,10 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   so that the paragraph reads as one thought and not as a list of facts.
 - Prefer American spelling (user, 2026-12-07): practice, color, center, -ize
   (recognize, organize), labeled, modeling, catalog, neighbor. This holds for
-  the lessons, docs, comments and messages; direct quotes, titles of others'
-  works and names in code keep their own spelling.
+  the lessons, docs, our own license (the CAehi.us Property License), and code:
+  names, files, settings, comments and messages ("code definitely should be
+  American English", user, 2026-12-07). Only direct quotes, titles of others'
+  works and others' license texts (CC BY-NC-SA, Prosperity) keep their own spelling.
 - **Every kid can understand the question.** Even when a fifth grader cannot
   solve a problem, they should mostly understand what it asks. Hard questions
   (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
@@ -617,7 +619,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks, the worksheets (`worksheet_notebooks()`) and their keys (`worksheet_keys()`); `all_notebooks()` is all of them. | – |
 | `run_notebooks.py` | Execute notebooks; teacher guides and worksheet keys must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
 | `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` (and a worksheet's link back to its book) at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
-| `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbours`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
+| `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbors`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |

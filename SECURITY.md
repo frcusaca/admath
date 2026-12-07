@@ -114,7 +114,7 @@ on our side, e.g. the advisory was withdrawn).
   (`python/src/vecdraw/explore.py`). Names are also checked (1 to 8 characters).
 - **Kept fixed by:** `python/tests/test_explore.py`
   (`test_html_cannot_break_out_of_the_script_tag`,
-  `test_a_script_end_tag_inside_the_bundle_is_neutralised`).
+  `test_a_script_end_tag_inside_the_bundle_is_neutralized`).
 
 ### SEC-004
 

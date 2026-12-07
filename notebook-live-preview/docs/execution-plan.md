@@ -30,7 +30,7 @@ user, 2026-11-22).
 | 2.1 | Automated smoke test: the throwaway project, `quarto preview` on a free port, replace a notebook, wait for the websocket's `reload` (R-TEST-2). Slow (about 15 s); maybe only in `make check`, not `make test`. | 3 h |
 | 2.2 | Stop a running execution when its source changes again (R-EXEC-5). | 2 h |
 | 2.3 | A failure note that keeps the course's site rewrites (run the rewrite on the source copy too). | 1 h |
-| 2.4 | Re-render the neighbors' `<<`/`>>` strips when a title changes. **Done 2026-11-27** by re-executing them (`restage_neighbours`), with `listing_pages` for the index; a rewrite without executing would be faster. | 2 h |
+| 2.4 | Re-render the neighbors' `<<`/`>>` strips when a title changes. **Done 2026-11-27** by re-executing them (`restage_neighbors`), with `listing_pages` for the index; a rewrite without executing would be faster. | 2 h |
 | 2.5 | Decide D-1 (what `make preview` becomes) and apply it. | 0.5 h |
 
 ## Phase 3: maybe

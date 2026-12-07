@@ -56,7 +56,7 @@ def test_the_real_security_md_tracks_the_known_advisory():
         assert f"### SEC-{n:03d}" in text, f"SEC-{n:03d} section"
 
 
-def test_closed_findings_are_recognised_by_their_status_line():
+def test_closed_findings_are_recognized_by_their_status_line():
     text = """
 ### SEC-001
 

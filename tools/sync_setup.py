@@ -119,7 +119,7 @@ def worksheet_nav_html(book, link):
     )
 
 
-def chapter_neighbours():
+def chapter_neighbors():
     """[(path, previous path or None, next path or None)] for the student notebooks, in order."""
     paths = student_notebooks()
     return [(p, paths[i - 1] if i else None, paths[i + 1] if i + 1 < len(paths) else None) for i, p in enumerate(paths)]
@@ -156,11 +156,11 @@ def main():
     repo = course_config()["repository"]
     code = SETUP_CODE.format(url=repo["url"], ref=repo["ref"])
     problems = []
-    neighbours = {p: (a, b) for p, a, b in chapter_neighbours()}
+    neighbors = {p: (a, b) for p, a, b in chapter_neighbors()}
     for path in student_notebooks() + worksheet_notebooks():
         nb = load(path)
-        if path in neighbours:
-            strip = nav_html(*neighbours[path], link=lambda q: colab_link(q, repo))
+        if path in neighbors:
+            strip = nav_html(*neighbors[path], link=lambda q: colab_link(q, repo))
         else:
             strip = worksheet_nav_html(book_of(path), link=lambda q: colab_link(q, repo))
         if place_nav(nb, strip):

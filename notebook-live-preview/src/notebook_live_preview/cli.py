@@ -12,7 +12,7 @@ The loop, once a second (`poll`):
 3. otherwise compare it with what the stage was built from, and carry out
    the plan: copy files, execute changed notebooks, remove deleted ones, and
    when the list of notebooks or a title changed, refresh the pages that list
-   them (`listing_pages`) and re-execute the neighbors (`restage_neighbours`).
+   them (`listing_pages`) and re-execute the neighbors (`restage_neighbors`).
 Quarto's preview notices each replaced file, re-renders it and reloads the
 browser (design.md, experiment C). It does not notice files replaced while
 its first render runs, before it starts watching (design.md, experiment E):
@@ -87,7 +87,7 @@ def start_preview(config, extra):
 
 
 def plan_for(config, stage, snapshot):
-    return plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+    return plan(stage.built, snapshot, config.listing_pages, config.restage_neighbors)
 
 
 def touch_missed(stage, ready, started):

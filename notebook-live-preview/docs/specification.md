@@ -78,12 +78,12 @@ is allowed. Each requirement says where it is met: a module, a test, or
   that their content changes and a page that lists the notebooks when it
   renders shows the new list (a touch is not enough: `design.md`, experiment F). Added 2026-11-27: the course's index page kept
   showing Modules 0 to 4 after Module 5 appeared. (`changes.plan`,
-  `test_an_added_notebook_refreshes_the_listing_and_its_neighbour`,
+  `test_an_added_notebook_refreshes_the_listing_and_its_neighbor`,
   `test_a_new_notebook_while_watching_refreshes_the_listing_page`)
-- **R-PLAN-6** With `restage_neighbours`, the same change also re-executes
+- **R-PLAN-6** With `restage_neighbors`, the same change also re-executes
   each notebook whose previous or next notebook, or that one's title, is not
-  what it was, since its previous / next links name them. (`changes.stale_neighbours`,
-  `test_stale_neighbours`)
+  what it was, since its previous / next links name them. (`changes.stale_neighbors`,
+  `test_stale_neighbors`)
 
 ## 5. Executing
 

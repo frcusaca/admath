@@ -20,14 +20,14 @@ def build(project, log=None):
     stage = Stage(config, log=log or (lambda m: None))
     stage.open()
     snapshot = Scanner(config).scan()
-    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours), snapshot)
+    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbors), snapshot)
     return config, stage
 
 
 def listing(project):
     """Make page.qmd a listing page and re-execute neighbors."""
     with open(project / "live.toml", "a") as f:
-        f.write('listing_pages = ["page.qmd"]\nrestage_neighbours = true\n')
+        f.write('listing_pages = ["page.qmd"]\nrestage_neighbors = true\n')
 
 
 def staged(config, rel):
@@ -163,14 +163,14 @@ def test_install_is_atomic_rename(project):
     assert staged(config, "notebooks/a.ipynb")["cells"][0]["source"] == ["# A2"]
 
 
-def test_a_new_notebook_refreshes_the_listing_page_and_reexecutes_its_neighbour(project):
+def test_a_new_notebook_refreshes_the_listing_page_and_reexecutes_its_neighbor(project):
     listing(project)
     config, stage = build(project)
     page = config.stage / "page.qmd"
     os.utime(page, ns=(1, 1))
     write_notebook(project / "notebooks" / "c.ipynb", notebook("# C"))
     snapshot = Scanner(config).scan()
-    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbors)
     assert [(a.do, a.path) for a in actions] == [
         ("execute", "notebooks/b.ipynb"), ("execute", "notebooks/c.ipynb"), ("refresh", "page.qmd")]
     stage.recent = []
@@ -194,11 +194,11 @@ def test_an_interrupted_listing_change_is_redone_on_the_next_start(project):
     config, stage = build(project)
     write_notebook(project / "notebooks" / "c.ipynb", notebook("# C"))
     snapshot = Scanner(config).scan()
-    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours)
+    actions = plan(stage.built, snapshot, config.listing_pages, config.restage_neighbors)
     stage.apply(actions[1:2], snapshot, finished=False)      # c executed, then Ctrl-C
     again = Stage(config, log=lambda m: None)
     again.open()
-    redo = plan(again.built, Scanner(config).scan(), config.listing_pages, config.restage_neighbours)
+    redo = plan(again.built, Scanner(config).scan(), config.listing_pages, config.restage_neighbors)
     assert [(a.do, a.path) for a in redo] == [("execute", "notebooks/b.ipynb"), ("refresh", "page.qmd")]
 
 
@@ -209,7 +209,7 @@ def test_a_removed_notebook_refreshes_the_listing_page(project):
     messages = []
     stage.log = messages.append
     snapshot = Scanner(config).scan()
-    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbours), snapshot)
+    stage.apply(plan(stage.built, snapshot, config.listing_pages, config.restage_neighbors), snapshot)
     assert messages[0] == "removed  notebooks/b.ipynb"
     assert messages[-1] == "refreshed page.qmd  (removed notebooks/b.ipynb)"
     assert "notebooks/b.ipynb" not in stage.built["titles"]

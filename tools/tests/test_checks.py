@@ -345,7 +345,7 @@ class TestSyncSetup:
         assert "CHANGE-ME" in setup and "#subdirectory=python" in setup
         assert "".join(nb["cells"][4]["source"]) == "import vecdraw"
 
-    def test_navigation_links_neighbours_in_new_tabs(self, course):
+    def test_navigation_links_neighbors_in_new_tabs(self, course):
         for n in range(3):
             write(course, f"0{n}_x.ipynb", self.chapter(f"Notebook {n}: Title <{n}>"))
         assert run(course, "sync_setup.py").returncode == 0

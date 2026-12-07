@@ -29,7 +29,7 @@ import sys
 from pathlib import Path
 
 from nbutil import NOTEBOOKS, ROOT, load, save, set_text, text, worksheet_notebooks
-from sync_setup import NAV_IDS, book_of, chapter_neighbours, nav_html, worksheet_nav_html
+from sync_setup import NAV_IDS, book_of, chapter_neighbors, nav_html, worksheet_nav_html
 
 STAGE = ROOT / ".build" / "site"
 
@@ -133,7 +133,7 @@ def rewrite_for_site(staged):
     nb = load(staged)
     # On the website, << and >> go to the neighboring pages instead of Colab.
     strip = None
-    for path, prev, nxt in chapter_neighbours():
+    for path, prev, nxt in chapter_neighbors():
         if path.name == staged.name:
             strip = nav_html(prev, nxt, link=lambda q: q.with_suffix(".html").name)
     for path in worksheet_notebooks():          # a worksheet's one link goes back to its book's page

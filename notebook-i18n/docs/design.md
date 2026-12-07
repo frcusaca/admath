@@ -468,7 +468,7 @@ All small, and each in its own commit (rule 8):
   `i18n/config.toml`, passed by `tools/i18n.py`) if D-4 translates markers.
   `check_latex.mjs` already takes file arguments; for Arabic it may need a
   per-file strictness option (D-13).
-- `tools/sync_setup.py`: `chapter_neighbours(folder)` and a Colab link builder
+- `tools/sync_setup.py`: `chapter_neighbors(folder)` and a Colab link builder
   that takes the folder, so the hook can reuse `nav_html` for the copies.
   `--check` stays English-only; the copies are covered by `check-i18n`.
 - `tools/run_notebooks.py`: run each notebook from its own folder (today it uses

@@ -33,7 +33,7 @@ copy = [
 # renamed or retitled. Each notebook's << >> strip names its neighbors and
 # their titles (stage_site.py writes it): re-execute the neighbors then too.
 listing_pages = ["index.qmd"]
-restage_neighbours = true
+restage_neighbors = true
 
 # The notebooks import vecdraw and plot_tool from python/src: a change there re-executes them all.
 rerun_all = ["python/src/vecdraw/**/*.py", "python/src/vecdraw/static/*", "python/src/plot_tool/**/*.py"]
@@ -47,5 +47,5 @@ stage = ".build/preview-teacher"
 notebooks = ["notebooks/*teacher*.ipynb"]      # the teacher guides and the worksheet keys
 skip = []
 listing_pages = []              # teacher.qmd lists no notebooks
-restage_neighbours = false      # the teacher guides have no << >> strip
+restage_neighbors = false      # the teacher guides have no << >> strip
 preview_args = ["--profile", "teacher"]
