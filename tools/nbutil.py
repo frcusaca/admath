@@ -48,7 +48,7 @@ def teacher_notebooks():
 
 
 def problem_bank_notebooks():
-    """The admath problem bank, one notebook per module: part_N_problem_bank.ipynb (never a key)."""
+    """The Admath worksheet problem bank, one notebook per module: part_N_problem_bank.ipynb (never a key)."""
     return sorted((p for p in NOTEBOOKS.glob("part_*_problem_bank.ipynb") if not is_teacher(p)), key=problem_bank_module)
 
 

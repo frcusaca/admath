@@ -4,8 +4,8 @@
 
     python tools/check_problem_bank.py
 
-The admath problem bank, notebooks/part_N_problem_bank.ipynb, holds practice
-problems for Module N, the book (AGENTS.md, Style, "The admath problem bank");
+The Admath worksheet problem bank, notebooks/part_N_problem_bank.ipynb, holds practice
+problems for Module N, the book (AGENTS.md, Style, "The Admath worksheet problem bank");
 its answers are in notebooks/part_N_problem_bank_teacher_key.ipynb.
 
 A deepest section of the book is the opening of a "## Part m.p" heading (before

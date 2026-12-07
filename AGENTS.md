@@ -370,11 +370,11 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   the skeleton in; a later cell's output in a build can then be wrong, so prefer
   lesson-made rules (a lambda) in cells whose output the site must show.
 
-### The admath problem bank
+### The Admath worksheet problem bank
 
-The modules are **the book**, where kids are taught; the **admath problem bank** next to each module
-is where they work and explore (user, 2026-12-05, named 2026-12-07; design:
-`docs/superpowers/specs/2026-12-05-worksheets-design.md`). It is ours, not to be confused with The
+The modules are **the book**, where kids are taught; the **Admath worksheet problem bank** (the
+worksheet problem bank, or the bank, for short) next to each module is where they work and explore
+(user, 2026-12-05, named 2026-12-07; design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`). It is ours, not to be confused with The
 CAheius Matrix Problems, the user's private collection. `notebooks/part_N_problem_bank.ipynb` holds
 Module N's practice problems, and `notebooks/part_N_problem_bank_teacher_key.ipynb` their answers,
 on the teacher site only. `check-problem-bank` enforces the shape. The word **worksheets** is kept
@@ -586,7 +586,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 
 | Path | What it is |
 | --- | --- |
-| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), the modules, also called **the book**; `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`); `part_N_problem_bank.ipynb`, the admath problem bank, practice problems for Module N (Style, "The admath problem bank"), and `part_N_problem_bank_teacher_key.ipynb`, its answer key (teacher site only). License CC BY-NC-SA 4.0. |
+| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), the modules, also called **the book**; `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`); `part_N_problem_bank.ipynb`, the Admath worksheet problem bank, practice problems for Module N (Style, "The Admath worksheet problem bank"), and `part_N_problem_bank_teacher_key.ipynb`, its answer key (teacher site only). License CC BY-NC-SA 4.0. |
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |

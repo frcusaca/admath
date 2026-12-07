@@ -16,6 +16,6 @@ answer key for every coin.
 Each guide ends with a "Check the key" cell that recomputes every number in
 its answer key; it ran when this site was built.
 
-The admath problem bank next to a module (practice problems for the kids, on
+The Admath worksheet problem bank next to a module (practice problems for the kids, on
 the student site) has its own answer keys here, one per module, each with the
 same "Check the key" cell.

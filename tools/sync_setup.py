@@ -18,7 +18,7 @@ Cell ids "nav-top" and "nav-bottom" mark them. Links open in a new tab.
 In the notebooks they point at "Open in Colab"; stage_site.py rewrites them to
 the website's .html pages (the PDF leaves the strip out: it is raw HTML).
 
-The admath problem bank (part_N_problem_bank.ipynb) gets the same setup cells, and
+The Admath worksheet problem bank (part_N_problem_bank.ipynb) gets the same setup cells, and
 a strip with one link only: back to its book, the module notebook it practices
 ("<< The book: Module N"). Its answer keys get neither.
 """
@@ -114,7 +114,7 @@ def bank_nav_html(book, link):
     arrow = f'<b style="color:{NAV_COLORS["prev"]}">&lt;&lt;</b>'
     return (
         f'<p><a href="{html.escape(link(book))}" target="_blank" rel="noopener" '
-        f'title="The book for this problem bank: {html.escape(full)} (opens in a new tab)">'
+        f'title="The book for this worksheet problem bank: {html.escape(full)} (opens in a new tab)">'
         f"{arrow} The book: {html.escape(short)}</a></p>"
     )
 

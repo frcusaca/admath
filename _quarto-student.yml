@@ -17,6 +17,6 @@ website:
   title: "Linear Algebra Circle"
   sidebar:
     contents:
-      - text: "Home: modules, problem bank and Colab links"
+      - text: "Home: modules, worksheet problem bank and Colab links"
         href: index.qmd
       - auto: "*"
