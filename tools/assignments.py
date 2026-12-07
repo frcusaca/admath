@@ -11,6 +11,7 @@ used yet come first and reuse comes smoothly when a section runs low
 
 make_assignments.py writes the notebooks; this module only computes them.
 """
+import copy
 import re
 import tomllib
 from dataclasses import dataclass, field
@@ -155,9 +156,217 @@ def draw(sections, seed, new, old):
 
 
 def use_counts(sections, assignments):
-    """{problem id: how many assignments use it}, for every bank problem, in bank order."""
+    """{problem id: how many of the assignments use it}: every problem of the sections (0 if none does), then the others they use."""
     counts = {p.pid: 0 for section in sections for p in section.problems}
     for a in assignments:
         for p in a.old + a.new:
-            counts[p.pid] += 1
+            counts[p.pid] = counts.get(p.pid, 0) + 1
     return counts
+
+
+# ---- The notebooks ---------------------------------------------------------
+
+BANK_CELLS = ("nav-top", "setup-md", "setup", "imports")
+
+HOW_TO = (
+    "**How to use these assignments.** There is one assignment for each section of the book, "
+    "Module {module}: {book_title}, in the book's order: do each one after you read its section. "
+    "**Old** brings back problems from earlier sections, so that what you learned stays fresh, and "
+    "**New** practices the section you just read. "
+    "A star, \\*, marks a problem that takes more thinking or more work, and two stars, \\*\\*, the "
+    "hardest ones; a starred problem in Old ends with a hint that says which part of the book to look back at. "
+    "Work on paper first, then type your answers into the cell below the problem and run it; your "
+    "teacher or a parent checks them."
+)
+
+
+def sid_text(sid):
+    """(0, 4, 2) -> "0.4.2"."""
+    return ".".join(str(x) for x in sid)
+
+
+def assignment_id(a, n):
+    """The id of problem n of an assignment, counting from 0 through Old and then New: "A 0.4.2.3"."""
+    return f"A {sid_text(a.section.sid)}.{n}"
+
+
+def relabel(source, pid, aid):
+    """Every occurrence of the bank id pid becomes aid; a longer id (P 0.2.0.13 for P 0.2.0.1) stays."""
+    return re.sub(re.escape(pid) + r"(?!\d)", aid, source)
+
+
+def stars_text(stars):
+    """3 -> " \\*\\*\\*", 0 -> ""."""
+    return " " + "\\*" * stars if stars else ""
+
+
+def markdown_cell(cid, source):
+    return {"cell_type": "markdown", "id": cid, "metadata": {}, "source": source.splitlines(keepends=True)}
+
+
+def code_cell(cid, source):
+    return {"cell_type": "code", "execution_count": None, "id": cid, "metadata": {}, "outputs": [],
+            "source": source.splitlines(keepends=True)}
+
+
+def hint_for(section):
+    """The last line of a starred review problem: the book's Part and the section's title."""
+    part = section.part_title.split(":")[0]
+    return f'*Hint: this uses {part}, "{section.title}".*'
+
+
+def render_problem(p, aid, extra_star, hint):
+    """A problem's two cells in an assignment, its text and its code, with aid for its bank id."""
+    _, _, rest = p.markdown.partition("\n")
+    markdown = f"#### {aid}" + stars_text(p.stars + (1 if extra_star else 0))
+    if rest:
+        markdown += "\n" + relabel(rest, p.pid, aid)
+    if hint:
+        markdown = markdown.rstrip("\n") + "\n\n" + hint
+    cid = "a-" + aid[2:].replace(".", "-")
+    return [markdown_cell(cid, markdown), code_cell(cid + "-code", relabel(p.code, p.pid, aid))]
+
+
+def numbered(a):
+    """[(assignment id, problem, "old" or "new")], in display order: Old first, then New."""
+    out = []
+    for p in a.old:
+        out.append((assignment_id(a, len(out)), p, "old"))
+    for p in a.new:
+        out.append((assignment_id(a, len(out)), p, "new"))
+    return out
+
+
+def notebook(cells, name, metadata):
+    meta = copy.deepcopy(metadata)
+    meta.setdefault("colab", {})["name"] = name
+    return {"cells": cells, "metadata": meta, "nbformat": 4, "nbformat_minor": 5}
+
+
+def render_assignments(module, book_title, assignments, bank, sections):
+    """Module `module`'s assignments notebook.
+
+    bank: the bank notebook (its title's notice line, setup cells, strip and footer
+    are copied); sections: every Section, so a review problem finds its own.
+    """
+    bank_cells = bank["cells"]
+    find = {c.get("id"): c for c in bank_cells}
+    home = {s.sid: s for s in sections}
+    notice = text(bank_cells[0]).splitlines()[-1]
+    cells = [markdown_cell("title", f"# Admath worksheet assignments for Module {module}: {book_title}\n\n{notice}")]
+    for cid in BANK_CELLS:
+        cells.append(copy.deepcopy(find[cid]))
+    cells.append(markdown_cell("how-to", HOW_TO.format(module=module, book_title=book_title)))
+    for a in assignments:
+        tag = sid_text(a.section.sid).replace(".", "-")
+        cells.append(markdown_cell(f"assignment-{tag}", f"## Assignment {sid_text(a.section.sid)}: {a.section.title}"))
+        heading = None
+        for aid, p, part in numbered(a):
+            if part != heading:
+                heading = part
+                cells.append(markdown_cell(f"assignment-{tag}-{part}", "### Old" if part == "old" else "### New"))
+            source = home[p.section]
+            starred = p.stars + (1 if source.optional else 0) > 0
+            hint = hint_for(source) if part == "old" and starred else None
+            cells += render_problem(p, aid, source.optional, hint)
+    cells.append(copy.deepcopy(find["nav-bottom"]))
+    cells.append(copy.deepcopy(bank_cells[-1]))
+    return notebook(cells, f"part_{module}_worksheet_assignments.ipynb", bank["metadata"])
+
+
+def summary(assignments):
+    """Counts for a key's top and for make_assignments.py: problems drawn, reuses, bank problems never used, most uses."""
+    sections = [a.section for a in assignments]
+    counts = use_counts(sections, assignments)
+    return {
+        "assignments": len(assignments),
+        "drawn": sum(len(a.old) + len(a.new) for a in assignments),
+        "old": sum(len(a.old) for a in assignments),
+        "new": sum(len(a.new) for a in assignments),
+        "bank": sum(len(s.problems) for s in sections),
+        "reuses": sum(c - 1 for c in counts.values() if c > 1),
+        "never": sum(1 for s in sections for p in s.problems if counts[p.pid] == 0),
+        "most": max(counts.values(), default=0),
+    }
+
+
+def summary_text(numbers):
+    """summary()'s counts in a sentence or two, for the top of a key."""
+    return (
+        f"{numbers['assignments']} assignments hold {numbers['drawn']} problems, {numbers['old']} in Old and "
+        f"{numbers['new']} in New. {numbers['reuses']} times an assignment reuses a problem that an earlier one "
+        f"already has, and no problem is in more than {numbers['most']} assignments; {numbers['never']} of the "
+        f"{numbers['bank']} problems in this module's sections of the bank are in none yet."
+    )
+
+
+def key_row(aid, p, stars):
+    return f"| {aid}{stars_text(stars)} | {p.pid} | {p.answer} | {p.notes} |"
+
+
+def render_key(module, book_title, assignments, summary, key, sections):
+    """The teacher's key to Module `module`'s assignments. key: the bank key notebook (notice, footer, metadata)."""
+    home = {s.sid: s for s in sections}
+    key_cells = key["cells"]
+    notice = text(key_cells[0]).splitlines()[-1]
+    intro = (
+        f"# Answer key: Admath worksheet assignments for Module {module}: {book_title}\n\n"
+        f"**For the teacher. Do not share with the kids.** This is the key to the Admath worksheet assignments "
+        f"for Module {module}, `part_{module}_worksheet_assignments.ipynb`, one table for each assignment. "
+        f"Every problem is copied word for word from the Admath worksheet problem bank, "
+        f"`part_{module}_problem_bank.ipynb`, except that its id changes from the bank's P id to the "
+        f"assignment's A id; the Bank id column names it, and its Answer and Notes are the bank key's. "
+        f"A problem from a \"Beyond the coins\" section has one star more than in the bank, since it is off the coin track. "
+        f"The assignments are generated (`make assignments`): do not edit them by hand.\n\n"
+        f"{summary}\n\n{notice}"
+    )
+    cells = [markdown_cell("title", intro)]
+    rows = []
+    for a in assignments:
+        tag = sid_text(a.section.sid).replace(".", "-")
+        lines = [f"## Assignment {sid_text(a.section.sid)}: {a.section.title}", "",
+                 "| Problem | Bank id | Answer | Notes |", "| --- | --- | --- | --- |"]
+        for aid, p, part in numbered(a):
+            source = home[p.section]
+            lines.append(key_row(aid, p, p.stars + (1 if source.optional else 0)))
+            rows.append(f'    ("{aid}", "{p.pid}"),')
+        cells.append(markdown_cell(f"key-assignment-{tag}", "\n".join(lines)))
+    cells.append(markdown_cell("check-the-key", CHECK_MARKDOWN))
+    cells.append(code_cell("check-the-key-cell", CHECK_CODE.replace("ROWS_HERE", "\n".join(rows))))
+    cells.append(copy.deepcopy(key_cells[-1]))
+    return notebook(cells, f"part_{module}_worksheet_assignments_teacher_key.ipynb", key["metadata"])
+
+
+CHECK_MARKDOWN = (
+    "## Check the key\n\n"
+    "Run this cell. It checks every row of the tables above: each assignment's ids count from 0, "
+    "its Old problems come from earlier sections, oldest first, and its New problems from its own section."
+)
+
+CHECK_CODE = '''\
+# (assignment id, bank id) for every row of the tables above, in order
+ROWS = [
+ROWS_HERE
+]
+
+
+def place(pid):
+    """'P 0.4.2.3' -> ((0, 4, 2), 3): its section and its place there."""
+    numbers = [int(x) for x in pid.split()[1].split(".")]
+    return tuple(numbers[:3]), numbers[3]
+
+
+checked = 0
+last = {}          # an assignment's section -> (its last row's n, that row's bank problem's place)
+for aid, pid in ROWS:
+    here, n = place(aid)
+    before_n, before = last.get(here, (-1, None))
+    assert n == before_n + 1, f"{aid}: an assignment's ids count from 0, in order"
+    assert place(pid)[0] <= here, f"{aid} is {pid}, from a later section"
+    assert before is None or before < place(pid), f"{aid}: Old first, oldest section first, then New, each in the bank's order"
+    last[here] = (n, place(pid))
+    checked += 1
+for here, (n, end) in last.items():
+    assert end[0] == here, f"the assignment for section {here} has no New problems"
+    checked += 1
+print(f"All {checked} checks passed.")'''

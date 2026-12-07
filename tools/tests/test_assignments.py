@@ -1,6 +1,9 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """The worksheet assignments: the draw, the notebooks and make_assignments.py."""
+import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -106,3 +109,120 @@ def test_read_bank_part0():
 
 def test_settings():
     assert asg.load_settings() == {"seed": 20261207, "new": 6, "old": 6}
+
+
+# ---- The notebooks ---------------------------------------------------------
+
+BANK = ROOT / "notebooks/part_0_problem_bank.ipynb"
+BANK_KEY = ROOT / "notebooks/part_0_problem_bank_teacher_key.ipynb"
+BOOK_TITLE = "Vectors, length and the inner product"
+
+
+def module0():
+    sections = asg.read_bank(BANK, BANK_KEY)
+    settings = asg.load_settings()
+    return sections, asg.draw(sections, settings["seed"], settings["new"], settings["old"])
+
+
+def cell_text(cell):
+    return "".join(cell["source"])
+
+
+def test_relabel_whole_ids():
+    code = 'print("P 0.2.0.1, sum:", ___)\nprint("P 0.2.0.13, sum:", ___)\n# as in P 0.2.0.1.'
+    out = asg.relabel(code, "P 0.2.0.1", "A 0.4.2.3")
+    assert out == 'print("A 0.4.2.3, sum:", ___)\nprint("P 0.2.0.13, sum:", ___)\n# as in A 0.4.2.3.'
+
+
+def test_heading_and_stars():
+    plain = problem((0, 5, 3), 2)
+    md, code = asg.render_problem(plain, "A 0.5.3.2", True, None)
+    assert cell_text(md).startswith("#### A 0.5.3.2 \\*\n\n**(on paper)**")
+    assert cell_text(code) == 'print("A 0.5.3.2, answer:", ___)'
+    starred = problem((0, 5, 3), 2, stars=1)
+    md, _ = asg.render_problem(starred, "A 0.5.3.2", True, None)
+    assert cell_text(md).startswith("#### A 0.5.3.2 \\*\\*\n")
+    md, _ = asg.render_problem(starred, "A 0.5.3.2", False, None)
+    assert cell_text(md).startswith("#### A 0.5.3.2 \\*\n")
+
+
+def test_hint_only_on_starred_old():
+    sections, assignments = module0()
+    home = {s.sid: s for s in sections}
+    nb = asg.render_assignments(0, BOOK_TITLE, assignments, json.loads(BANK.read_text()), sections)
+    cells = {c["id"]: cell_text(c) for c in nb["cells"]}
+    seen_hint = seen_sub0_hint = 0
+    for a in assignments:
+        for aid, p, part in asg.numbered(a):
+            source = cells["a-" + aid[2:].replace(".", "-")]
+            starred = "\\*" in source.splitlines()[0]
+            hint = source.splitlines()[-1]
+            if part == "old" and starred:
+                s = home[p.section]
+                assert hint == f'*Hint: this uses Part {s.sid[0]}.{s.sid[1]}, "{s.title}".*'
+                seen_hint += 1
+                if s.sid[2] == 0:
+                    assert s.title == s.part_title.split(": ", 1)[1]
+                    seen_sub0_hint += 1
+            else:
+                assert "*Hint:" not in source
+    assert seen_hint and seen_sub0_hint
+    beyond = asg.hint_for(home[(0, 3, 1)])
+    assert beyond == '*Hint: this uses Part 0.3, "Beyond the coins: other ways to measure size".*'
+
+
+def test_cell_ids_unique():
+    sections, assignments = module0()
+    nb = asg.render_assignments(0, BOOK_TITLE, assignments, json.loads(BANK.read_text()), sections)
+    ids = [c["id"] for c in nb["cells"]]
+    assert len(ids) == len(set(ids))
+    used = [p.pid for a in assignments for p in a.old + a.new]
+    assert len(used) > len(set(used))       # some bank problem is in more than one assignment
+    key = asg.render_key(0, BOOK_TITLE, assignments, "summary", json.loads(BANK_KEY.read_text()), sections)
+    ids = [c["id"] for c in key["cells"]]
+    assert len(ids) == len(set(ids))
+
+
+def test_layout():
+    sections, assignments = module0()
+    nb = asg.render_assignments(0, BOOK_TITLE, assignments, json.loads(BANK.read_text()), sections)
+    cells = nb["cells"]
+    assert cell_text(cells[0]).startswith(f"# Admath worksheet assignments for Module 0: {BOOK_TITLE}\n")
+    assert [c["id"] for c in cells[1:6]] == ["nav-top", "setup-md", "setup", "imports", "how-to"]
+    assert [c["id"] for c in cells[-2:]] == ["nav-bottom", "copyright"]
+    assert all(c.get("outputs", []) == [] and c.get("execution_count") is None for c in cells if c["cell_type"] == "code")
+    heads = [cell_text(c) for c in cells if cell_text(c).startswith(("## ", "### "))]
+    first = heads.index("## Assignment 0.0.0: What is a vector?")
+    assert heads[first + 1] == "### New" and heads[first + 2].startswith("## Assignment 0.0.1")
+    at = heads.index("## Assignment 0.4.2: The sign rule")
+    assert heads[at + 1: at + 3] == ["### Old", "### New"]
+    count = [c for c in cells if cell_text(c).startswith("#### A 0.4.2.")]
+    assert len(count) == 12
+    assert len(heads) == 27 + 26 * 2 + 1
+
+
+def test_key_rows():
+    sections, assignments = module0()
+    key = asg.render_key(0, BOOK_TITLE, assignments, "summary", json.loads(BANK_KEY.read_text()), sections)
+    bank_rows = asg.read_key(BANK_KEY)
+    tables = [cell_text(c) for c in key["cells"] if cell_text(c).startswith("## Assignment ")]
+    assert len(tables) == 27
+    for a, table in zip(assignments, tables):
+        lines = table.splitlines()
+        assert lines[2] == "| Problem | Bank id | Answer | Notes |"
+        rows = lines[4:]
+        assert len(rows) == len(a.old) + len(a.new)
+        for (aid, p, _), row in zip(asg.numbered(a), rows):
+            cells = [c.strip() for c in re.split(r"(?<!\\)\|", row)[1:-1]]
+            assert cells[0].split(" \\*")[0] == aid and cells[1] == p.pid
+            assert (cells[2], cells[3]) == bank_rows[p.pid]
+
+
+def test_key_checks_itself():
+    sections, assignments = module0()
+    key = asg.render_key(0, BOOK_TITLE, assignments, "summary", json.loads(BANK_KEY.read_text()), sections)
+    code = cell_text(next(c for c in key["cells"] if c["id"] == "check-the-key-cell"))
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
+    assert re.fullmatch(r"All \d+ checks passed\.\n", out.stdout), out.stderr
+    broken = code.replace('("A 0.4.2.0",', '("A 0.4.2.1",', 1)
+    assert subprocess.run([sys.executable, "-c", broken], capture_output=True, text=True).returncode != 0
