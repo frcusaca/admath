@@ -253,7 +253,7 @@ make check
 git push origin jia
 ```
 
-Then try it in Colab (see §10). For a term, pin a tag so the library can't
+Then try it in Colab (see §10). For a semester, pin a tag so the library can't
 change under the kids: `git tag v0.4.0 && git push origin v0.4.0`, set
 `ref = "v0.4.0"` in `course.toml`, then `make sync-setup`, commit and push.
 

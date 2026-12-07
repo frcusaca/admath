@@ -128,7 +128,7 @@ C, the review UI. A and B are usable without C (translators can use Poedit).
   paragraphs share text after masking (for example two lines that are only
   `⟦m1⟧ and ⟦m2⟧.` plus one word): mitigated by "same cell first" and by
   showing carried-over entries as fuzzy when the context heading differs.
-- `contenteditable` editors are fiddly (caret around chips, RTL caret
+- `contenteditable` editors are finicky (caret around chips, RTL caret
   movement). Fallback: a plain `textarea` with tokens shown as text, colored,
   plus the placeholder check on save.
 - The other agent's lesson edits land while this is built: every English change

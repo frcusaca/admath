@@ -39,7 +39,7 @@ The course has no server, no accounts and collects no data. What matters:
 - When the check fails, add a finding below (template at the end), then rerun.
 - When the check says an id "is in SECURITY.md but no audit reports it now",
   confirm the fix and mark that finding **Fixed**.
-- Review the open findings at the start of each term and before tagging a
+- Review the open findings at the start of each semester and before tagging a
   release, and add a line to the review log.
 
 Severity is our rating for **this project**, which can be lower than the
@@ -129,7 +129,7 @@ on our side, e.g. the advisory was withdrawn).
   1. Turn on two-factor authentication for every account that can push.
   2. Protect `jia` on GitHub (no force-pushes; require pull requests if more
      people join).
-  3. During a term, pin `ref` in `course.toml` to a tag (or a commit id), then
+  3. During a semester, pin `ref` in `course.toml` to a tag (or a commit id), then
      `make sync-setup` (maintainer guide §8). A tag can still be moved by
      someone with push access; a commit id cannot.
 
