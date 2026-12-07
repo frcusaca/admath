@@ -799,6 +799,9 @@ planned, not built yet (scratch list).
   and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
   the slot as a value, `slot = ___`, and put the indexing in a commented "To check"
   line the kid uncomments: `# print("knight[slot] is", knight[slot])`.
+- **The blank `___` also breaks NumPy and Python functions:** `np.arccos(___)` and `abs(___)` raise an
+  error, though `___ + 1` stays a blank. Put the blank where the whole expression goes
+  (`angle = ___`), as the problem bank's cells do.
 
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
