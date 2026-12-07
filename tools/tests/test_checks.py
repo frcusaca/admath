@@ -763,71 +763,111 @@ def bank(*cells, module=2):
 
 
 GOOD_CURRENT = [
-    ("markdown", "## Part 2.0: First\n\nBook: Part 2.0."),
-    ("markdown", "#### W 2.0.0\n\n**(on paper)** Add."), ("code", FILL + 'print("W 2.0.0, the sum:", ___)'),
-    ("markdown", "### A sub-section"),
-    ("markdown", "#### W 2.0.1 \\*\n\n**(code)** Code it."), ("code", FILL + "x = ___"),
-    ("markdown", "### Beyond the coins: more"),
-    ("markdown", "#### W 2.0.2 \\*\\*\n\n**Explore.** Look."), ("code", ""),
+    ("markdown", "## Part 2.0: First"),
+    ("markdown", "### 2.0.0: First\n\nBook: Part 2.0."),
+    ("markdown", "#### P 2.0.0.0\n\n**(on paper)** Add."), ("code", FILL + 'print("P 2.0.0.0, the sum:", ___)'),
+    ("markdown", "#### P 2.0.0.1\n\n**(on paper)** Add more."), ("code", FILL + 'print("P 2.0.0.1, the sum:", ___)'),
+    ("markdown", "### 2.0.1: A sub-section"),
+    ("markdown", "#### P 2.0.1.0 \\*\n\n**(code)** Code it."), ("code", FILL + "x = ___"),
+    ("markdown", "### 2.0.2: Beyond the coins: more"),
+    ("markdown", "#### P 2.0.2.0 \\*\\*\n\n**Explore.** Look."), ("code", ""),
     ("markdown", "## Part 2.1: Second"),
-    ("markdown", "#### W 2.1.0\n\n**(on paper)** One."), ("code", FILL + 'print("a", ___, "b", ___)'),
+    ("markdown", "### 2.1.0: Second"),
+    ("markdown", "#### P 2.1.0.0\n\n**(on paper)** One."), ("code", FILL + 'print("a", ___, "b", ___)'),
 ]
-GOOD_IDS = ["W 2.0.0", "W 2.0.1", "W 2.0.2", "W 2.1.0"]
+GOOD_IDS = ["P 2.0.0.0", "P 2.0.0.1", "P 2.0.1.0", "P 2.0.2.0", "P 2.1.0.0"]
+GOOD_SECTIONS = (
+    "## Part 2.0: First\n\n### 2.0.0: First\n\n### 2.0.1: A sub-section\n\n### 2.0.2: Beyond the coins: more\n\n"
+    "## Part 2.1: Second\n\n### 2.1.0: Second\n\n"
+)
 
 
-def bank_key(ids, sections=None):
+def bank_key(ids, sections=None, notes=None):
     """A key: the bank's sections, one table with a row per id, and Check the key."""
     if sections is None:
-        sections = "## Part 2.0: First\n\n### A sub-section\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n"
-    stars = {"W 2.0.1": " \\*", "W 2.0.2": " \\*\\*"}       # a key row may show the problem's stars
-    table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + "\n".join(f"| {i}{stars.get(i, '')} | x | |" for i in ids)
+        sections = GOOD_SECTIONS
+    notes = notes or {}
+    stars = {"P 2.0.1.0": " \\*", "P 2.0.2.0": " \\*\\*"}       # a key row may show the problem's stars
+    rows = [f"| {i}{stars.get(i, '')} | x | {notes.get(i, '')} |" for i in ids]
+    table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + "\n".join(rows)
     return notebook(("markdown", "# Key\n\n" + sections + table), ("markdown", "## Check the key"), ("code", "print('All 0 checks passed.')"))
 
 
 class TestProblemBank:
-    def setup(self, course, cells, ids=GOOD_IDS, key_sections=None):
+    def setup(self, course, cells, ids=GOOD_IDS, key_sections=None, notes=None):
         write(course, "02_book.ipynb", BOOK)
         write(course, "part_2_problem_bank.ipynb", bank(*cells))
-        write(course, "part_2_problem_bank_teacher_key.ipynb", bank_key(ids, key_sections))
+        write(course, "part_2_problem_bank_teacher_key.ipynb", bank_key(ids, key_sections, notes))
         return run(course, "check_problem_bank.py")
 
     def test_passes_when_everything_matches(self, course):
-        result = self.setup(course, GOOD_CURRENT)
+        result = self.setup(course, GOOD_CURRENT, notes={"P 2.0.2.0": "Also uses: 2.0.0, 2.0.1. A note.", "P 2.1.0.0": "Also uses: 2.0.2."})
         assert result.returncode == 0, result.stderr
-        assert "4 problems" in result.stdout
+        assert "5 problems" in result.stdout
 
-    def test_sections_must_mirror_the_book(self, course):
-        cells = [c for c in GOOD_CURRENT if c[1] != "### A sub-section"]
-        result = self.setup(course, cells, key_sections="## Part 2.0: First\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n")
+    def test_sections_mirror_the_book_with_their_ids(self, course):
+        cells = [c for c in GOOD_CURRENT if c[1] != "### 2.0.1: A sub-section"]
+        result = self.setup(course, cells)
         assert result.returncode == 1
-        assert "section 1 is ### Beyond the coins: more, but 02_book.ipynb has ### A sub-section" in result.stderr
+        assert "section 2 is ### 2.0.2: Beyond the coins: more, but 02_book.ipynb asks for ### 2.0.1: A sub-section there" in result.stderr
+        cells = [(k, s.replace("### 2.0.1: A sub-section", "### 2.0.3: A sub-section")) for k, s in GOOD_CURRENT]
+        result = self.setup(course, cells)
+        assert "but 02_book.ipynb asks for ### 2.0.1: A sub-section there" in result.stderr
+        cells = [c for c in GOOD_CURRENT if c[1] != "### 2.1.0: Second"]
+        result = self.setup(course, cells)
+        assert "sections missing at the end: ### 2.1.0: Second" in result.stderr
 
     def test_key_sections_must_match_the_bank(self, course):
-        result = self.setup(course, GOOD_CURRENT, key_sections="## Part 2.0: First\n\n## Part 2.1: Second\n\n")
-        assert "part_2_problem_bank_teacher_key.ipynb: section 1 is ## Part 2.1: Second" in result.stderr
+        result = self.setup(course, GOOD_CURRENT, key_sections="## Part 2.0: First\n\n### 2.0.0: First\n\n## Part 2.1: Second\n\n")
+        assert "part_2_problem_bank_teacher_key.ipynb: section 2 is ## Part 2.1: Second" in result.stderr
 
     @pytest.mark.parametrize(
         "heading, message",
         [
-            ("#### W 2.0.5", "W 2.0.5 should be W 2.0.1"),
-            ("#### W 2.0.0", "W 2.0.0 should be W 2.0.1"),
-            ("#### W 2.1.1", "its id must start W 2.0."),
-            ("#### W 2.0", "W 2.0 needs three numbers"),
-            ("#### W 2.0.1 *", "escape the stars"),
+            ("#### P 2.0.1.5", "P 2.0.1.5 should be P 2.0.1.0"),
+            ("#### P 2.0.2.0", "P 2.0.2.0 sits in section 2.0.1; its id must start P 2.0.1."),
+            ("#### P 2.0.1", "P 2.0.1 needs four numbers"),
+            ("#### P 2.0.1.0 *", "escape the stars"),
             ("#### Problem 1", "is not a problem id"),
+            ("#### W 2.0.1", "is not a problem id"),
         ],
     )
     def test_ids_are_well_formed_and_in_order(self, course, heading, message):
-        cells = [(k, s.replace("#### W 2.0.1 \\*", heading)) for k, s in GOOD_CURRENT]
+        cells = [(k, s.replace("#### P 2.0.1.0 \\*", heading)) for k, s in GOOD_CURRENT]
         result = self.setup(course, cells)
         assert result.returncode == 1
         assert message in result.stderr
 
+    def test_ids_count_from_0_in_each_section(self, course):
+        cells = [(k, s.replace("#### P 2.0.0.1", "#### P 2.0.0.0")) for k, s in GOOD_CURRENT]
+        result = self.setup(course, cells)
+        assert "P 2.0.0.0 should be P 2.0.0.1" in result.stderr
+
+    def test_a_problem_needs_a_section(self, course):
+        cells = [c for c in GOOD_CURRENT if c[1] != "### 2.1.0: Second"]
+        result = self.setup(course, cells)
+        assert "P 2.1.0.0 is not inside a '### m.p.s: ...' section" in result.stderr
+
     def test_every_problem_has_one_key_row(self, course):
-        result = self.setup(course, GOOD_CURRENT, ids=["W 2.0.0", "W 2.0.0", "W 2.0.2", "W 2.1.0", "W 2.1.7"])
-        assert "no row for W 2.0.1" in result.stderr
-        assert "W 2.0.0 has 2 rows" in result.stderr
-        assert "a row for W 2.1.7, which part_2_problem_bank.ipynb does not have" in result.stderr
+        ids = ["P 2.0.0.0", "P 2.0.0.0", "P 2.0.0.1", "P 2.0.2.0", "P 2.1.0.0", "P 2.1.0.7"]
+        result = self.setup(course, GOOD_CURRENT, ids=ids)
+        assert "no row for P 2.0.1.0" in result.stderr
+        assert "P 2.0.0.0 has 2 rows" in result.stderr
+        assert "a row for P 2.1.0.7, which the problem bank does not have" in result.stderr
+
+    @pytest.mark.parametrize(
+        "note, message",
+        [
+            ("Also uses: 2.0.2.", "P 2.0.1.0 also uses 2.0.2, which does not come before its own section 2.0.1"),
+            ("Also uses: 2.0.1.", "P 2.0.1.0 also uses 2.0.1, which does not come before"),
+            ("Also uses: 2.0.7.", "P 2.0.1.0 also uses 2.0.7, which is not a section of the bank"),
+            ("Also uses: Part 2.0.", "write 'Also uses: 0.2.0, 0.3.0.'"),
+        ],
+    )
+    def test_also_uses_names_earlier_sections(self, course, note, message):
+        result = self.setup(course, GOOD_CURRENT, notes={"P 2.0.1.0": note})
+        assert result.returncode == 1
+        assert message in result.stderr
 
     def test_fails_without_a_key(self, course):
         write(course, "02_book.ipynb", BOOK)
@@ -837,10 +877,10 @@ class TestProblemBank:
     @pytest.mark.parametrize(
         "old, new, message",
         [
-            ('print("W 2.0.0, the sum:", ___)', 'print("W 2.0.0, the sum:", ___, "Python says", 2 + 3)', "gives the answer away"),
-            (FILL + 'print("W 2.0.0, the sum:", ___)', 'print("W 2.0.0, the sum:", ___)', "must start with '# Fill in every ___"),
-            ("**(on paper)** Add.", "Add.", "W 2.0.0 must start with its kind"),
-            (FILL + "x = ___", "x = ___", "W 2.0.1's cell has a blank"),
+            ('print("P 2.0.0.0, the sum:", ___)', 'print("P 2.0.0.0, the sum:", ___, "Python says", 2 + 3)', "gives the answer away"),
+            (FILL + 'print("P 2.0.0.0, the sum:", ___)', 'print("P 2.0.0.0, the sum:", ___)', "must start with '# Fill in every ___"),
+            ("**(on paper)** Add.", "Add.", "P 2.0.0.0 must start with its kind"),
+            (FILL + "x = ___", "x = ___", "P 2.0.1.0's cell has a blank"),
         ],
     )
     def test_problems_are_laid_out(self, course, old, new, message):
@@ -851,10 +891,9 @@ class TestProblemBank:
 
     def test_a_problem_needs_its_own_cell_and_code_cell(self, course):
         cells = list(GOOD_CURRENT)
-        cells[1] = ("markdown", "#### W 2.0.0\n\n**(on paper)** Add.\n\n#### W 2.0.1\n\n**Explore.** Two.")
-        result = self.setup(course, cells[:2] + cells[3:])
+        cells[2] = ("markdown", "#### P 2.0.0.0\n\n**(on paper)** Add.\n\n#### P 2.0.0.1\n\n**Explore.** Two.")
+        result = self.setup(course, cells[:3] + cells[4:])
         assert "shares its cell" in result.stderr
         cells = [c for c in GOOD_CURRENT if c[1] != ""]
         result = self.setup(course, cells)
-        assert "W 2.0.2 needs its own code cell" in result.stderr
-
+        assert "P 2.0.2.0 needs its own code cell" in result.stderr

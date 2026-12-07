@@ -378,31 +378,48 @@ is where they work and explore (user, 2026-12-05, named 2026-12-07; design:
 CAheius Matrix Problems, the user's private collection. `notebooks/part_N_problem_bank.ipynb` holds
 Module N's practice problems, and `notebooks/part_N_problem_bank_teacher_key.ipynb` their answers,
 on the teacher site only. `check-problem-bank` enforces the shape. The word **worksheets** is kept
-for the generated incremental homework that will draw its problems from the bank (being designed
-with the user): build the bank so that it can feed them.
+for the generated incremental homework that will draw its problems from the bank (for section
+a.b.c: a review of earlier sections plus new problems for a.b.c; being designed with the user):
+build the bank so that it can feed them.
 
 - The bank teaches nothing new. Every problem is new: its numbers and its situation differ from
   the book's and from every other problem's. It needs only what the book has taught by its
-  section, with friendly numbers (whole numbers first; lengths that come out whole), each problem
-  a small step from the last.
-- Its sections mirror the book: every `## Part m.p` and every `###` heading inside a Part (not
-  "Mastery Coins" headings or the coins under them, not "About this notebook"), with the same
-  titles in the same order, each opening with one line that points back ("Book: Part 0.3, ...").
-- Problem ids: `#### W m.p.n`, with n counting from 0 through the whole Part, sub-sections
-  included; one problem per heading, in a markdown cell
-  of its own. Stars follow the id, escaped so Markdown shows them: `#### W 0.4.7 \*` for more
-  recall or work, `\*\*` for the hardest. Most problems have none.
+  section (a problem in section a.b.c may use anything taught up to and including a.b.c, never
+  later), with friendly numbers (whole numbers first; lengths that come out whole).
+- **Every problem stands on its own**, so a generator can lift it alone into a worksheet: no
+  "the previous problem", "the same vectors as above" or a setup shared by several problems; its
+  text names all its numbers, and its code cell defines everything it uses.
+- Its sections are the book's **deepest sections**: in each `## Part m.p`, the Part's opening
+  text before its first `###` heading is sub-section 0, and the `###` headings inside the Part
+  (not "Mastery Coins" headings or the coins under them, not "About this notebook") are
+  sub-sections 1, 2, ... in order. A section's id is `a.b.c`, module, part and sub-section, all
+  counting from 0. The bank repeats each `## Part m.p: Title` heading and gives every deepest
+  section a heading with its id and the book's title, `### 0.4.0: The inner product: sign and size`
+  (the opening takes the Part's title), `### 0.4.2: The sign rule`, each opening with one line
+  that points back ("Book: Part 0.4, "The sign rule".").
+- Each deepest section holds 12 to 36 problems (user, 2026-12-07: "1-3 dozens"), more in early
+  sections and core skills, since every later worksheet reviews them; varied in setting,
+  dimension and kind, easy staircases first and harder starred ones after. As a module goes on,
+  its problems use more and more of the earlier sections too.
+- Problem ids: `#### P a.b.c.n`, n counting from 0 within the section; one problem per heading, in
+  a markdown cell of its own. Stars follow the id, escaped so Markdown shows them:
+  `#### P 0.4.2.13 \*` for more recall or work, `\*\*` for much more. Most problems have none.
 - Three kinds, each named at the start of its problem, each followed by a code cell:
   **(on paper)**, whose cell is a typed answer, `# Fill in every ___ before you run this cell.`
   and labeled prints of blanks, **never printing Python's own answer** (that would give it away);
   **(code)**, a short skeleton with `___` or `# change me`; and **Explore.**, an open problem with
-  an empty cell, where the key says what a kid should notice.
-- The key repeats the bank's sections, each with a table `| Problem | Answer | Notes |`, one
-  row per id. At its top: how many problems, how many starred, and "Ideas from the collection: N".
-  The notes credit each idea borrowed from The CAheius Matrix Problems ("Idea from The CAheius
-  Matrix Problems 1.3.1.1"; chapters 1 to 3 only, ideas restated, never wording) and mark silent
-  exercises. Its "Check the key" cell recomputes every answer, fills each problem cell's blanks from
-  its `ANSWERS` table and runs it, and ends with "All N checks passed.".
+  an empty cell, where the key says what a kid should notice. Print labels start with the
+  problem's id: `print("P 0.4.2.13, the inner product:", ___)`.
+- The key repeats the bank's headings, with a table `| Problem | Answer | Notes |` in each deepest
+  section, one row per id. At its top: how many problems, how many starred, the count per
+  section, and "Ideas from the collection: N" with their numbers. In the Notes, **"Also uses:
+  0.2.0, 0.3.0."** names the earlier sections whose skills a problem needs besides its own (the
+  worksheet generator and the teacher use it; `check-problem-bank` checks that each id is a
+  section of the bank before the problem's own). The notes credit each idea borrowed from The
+  CAheius Matrix Problems ("Idea from The CAheius Matrix Problems 1.3.1.1"; chapters 1 to 3 only,
+  ideas restated, never wording) and mark silent exercises. Its "Check the key" cell recomputes
+  every answer, fills each problem cell's blanks from its `ANSWERS` table and runs it, and ends
+  with "All N checks passed.".
 
 ### Prose
 
@@ -625,7 +642,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
-| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's Parts and their `###` headings; problem ids `W m.p.n` are well formed, count from 0 and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row. | `check-problem-bank` |
+| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, count from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections. | `check-problem-bank` |
 | `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules and in the problem bank). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`. | `check-latex` |
 | `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`); a problem bank notebook gets the same setup cells and one link, back to its book. | `sync-setup`, `check-setup` |

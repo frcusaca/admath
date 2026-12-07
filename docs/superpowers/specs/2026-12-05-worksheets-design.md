@@ -10,6 +10,12 @@
 > for a.b.c), which will draw its problems from the bank and is being designed with the user; the Review
 > sections and their R ids below belong to it, not to the bank. Read "worksheet" below as "problem bank"
 > wherever it means these notebooks.
+>
+> **Ids by deepest section (2026-12-07).** The bank's sections are now the book's deepest sections: each
+> Part's opening (sub-section 0) and its `###` headings (1, 2, ...), headed `### a.b.c: Title`. Problems are
+> `#### P a.b.c.n`, n counting from 0 within the section, so 5.1's `W m.p.n` is gone. Every problem stands on its
+> own, and the key's Notes say "Also uses: 0.2.0, 0.3.0." for the earlier sections a problem needs (AGENTS.md,
+> Style, "The admath problem bank").
 
 Thread: **LA course** (scratch (191)). Worked out with the user on 2026-12-05; written by the
 main session (Claude Opus 5.5). Internal, like everything in `docs/`.

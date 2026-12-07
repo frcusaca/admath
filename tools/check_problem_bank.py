@@ -6,39 +6,47 @@
 
 The admath problem bank, notebooks/part_N_problem_bank.ipynb, holds practice
 problems for Module N, the book (AGENTS.md, Style, "The admath problem bank");
-its answers are in notebooks/part_N_problem_bank_teacher_key.ipynb. This fails when:
+its answers are in notebooks/part_N_problem_bank_teacher_key.ipynb.
 
-0. the bank's sections do not match the book: every "## Part m.p"
-   heading of the book, and every "###" heading inside a Part (except "Mastery
-   Coins" headings, the coins under them and "About this notebook"), must come
-   back as the same heading, in the same order, from the bank's first
-   "## Part" heading on;
+A deepest section of the book is the opening of a "## Part m.p" heading (before
+its first "###" heading), sub-section 0, or one of the "###" headings inside the
+Part, sub-sections 1, 2, ... in order ("Mastery Coins" headings, the coins under
+them and "About this notebook" are skipped and not counted). Its id is m.p.s,
+counting from 0. This fails when:
+
+0. the bank's sections do not match the book: from the bank's first "## Part"
+   heading on, every "## Part m.p: Title" of the book comes back as the same
+   heading, followed by "### m.p.0: Title" for its opening (the Part's title
+   without "Part m.p: ") and "### m.p.s: Title" for each of its "###"
+   headings, with the book's titles, in the book's order;
 1. a problem id is malformed, out of order, repeated or not counting from 0.
-   A problem is a level-4 heading alone on its line: "#### W m.p.n" in Part
-   m.p (n counts from 0 through the whole Part, sub-sections included). Stars may
-   follow, escaped so Markdown shows them: "#### W 0.4.7 \\*";
+   A problem is a level-4 heading alone on its line, "#### P m.p.s.n", in
+   section m.p.s, where n counts from 0 within the section. Stars may follow,
+   escaped so Markdown shows them: "#### P 0.4.2.7 \\*";
 2. a problem has no row in its key, or the key has a row for no problem
    (a row's first cell is the id, with its stars if it has any:
-   "| W 0.4.7 \\* | ... |"), or the key's
-   sections are not the bank's;
+   "| P 0.4.2.7 \\* | ... |"), or the key's sections are not the bank's;
 3. a problem is not laid out as one: its heading must have a cell of its own,
    its text must start with its kind, **(on paper)**, **(code)** or
    **Explore.**, and a code cell must follow it. After an (on paper) problem
    that cell is a typed answer: it starts with
    "# Fill in every ___ before you run this cell." and may print only labels
    and blanks, never Python's own answer. Any other cell with a blank starts
-   with that line too.
+   with that line too;
+4. a key row's last cell says "Also uses: ..." with anything but ids of
+   sections of the bank that come before the problem's own section
+   ("Also uses: 0.2.0, 0.3.0."): the worksheets drawn from the bank rely on it.
 """
 import ast
 import re
-import sys
 from collections import Counter
 
-from nbutil import fail, load, module_number, student_notebooks, text, problem_bank_keys, problem_bank_module, problem_bank_notebooks
+from nbutil import fail, load, module_number, problem_bank_keys, problem_bank_module, problem_bank_notebooks, student_notebooks, text
 
 HEADING = re.compile(r"^(#{1,6}) +(.*?)\s*$")
-PROBLEM = re.compile(r"^W (\d+)\.(\d+)(?:\.(\d+))?((?: (?:\\\*)+)?)$")
-KEY_ROW = re.compile(r"^\s*\|\s*(W [0-9.]+)(?: (?:\\\*)+)?\s*\|", re.MULTILINE)
+SECTION = re.compile(r"^(\d+)\.(\d+)\.(\d+): ")
+PROBLEM = re.compile(r"^P ((?:\d+\.)*\d+)((?: (?:\\\*)+)?)$")
+KEY_ROW = re.compile(r"^\s*\|\s*(P [0-9.]+)(?: (?:\\\*)+)?\s*\|(.*)\|\s*$", re.MULTILINE)
 KINDS = ("**(on paper)**", "**(code)**", "**Explore.**")
 FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
@@ -58,16 +66,22 @@ def headings(cells):
 
 
 def book_sections(cells):
-    """The book's Part headings and the ### headings inside each Part, as (level, title)."""
+    """The headings the bank must have for the book, as (level, title): each Part, then its deepest sections."""
     out = []
-    in_part = False
+    part = None
+    sub = 0
     for level, title, _ in headings(cells):
         if level <= 2:
-            in_part = level == 2 and title.startswith("Part ")
-            if in_part:
+            m = re.match(r"Part (\d+)\.(\d+): (.*)$", title) if level == 2 else None
+            part = None
+            if m:
+                part = f"{m.group(1)}.{m.group(2)}"
+                sub = 0
                 out.append((2, title))
-        elif level == 3 and in_part and not any(skip in title for skip in SKIPPED):
-            out.append((3, title))
+                out.append((3, f"{part}.0: {m.group(3)}"))
+        elif level == 3 and part is not None and not any(skip in title for skip in SKIPPED):
+            sub += 1
+            out.append((3, f"{part}.{sub}: {title}"))
     return out
 
 
@@ -94,10 +108,10 @@ def compare_sections(name, want, got, what):
         return []
     for i, (w, g) in enumerate(zip(want, got)):
         if w != g:
-            return [f"{name}: section {i} is {show([g])}, but {what} has {show([w])} there"]
+            return [f"{name}: section {i} is {show([g])}, but {what} asks for {show([w])} there"]
     if len(got) < len(want):
-        return [f"{name}: sections missing at the end: {show(want[len(got):])} ({what} has them)"]
-    return [f"{name}: sections {what} does not have: {show(got[len(want):])}"]
+        return [f"{name}: sections missing at the end: {show(want[len(got):])} ({what} asks for them)"]
+    return [f"{name}: sections {what} does not ask for: {show(got[len(want):])}"]
 
 
 def blanks_only(code):
@@ -120,20 +134,22 @@ def blanks_only(code):
 
 
 def problems_of(path, cells, module):
-    """Check rules 1 and 3. Gives back (messages, the problem ids in order)."""
+    """Check rules 1 and 3. Gives back (messages, {problem id: its section id}, in order)."""
     name = path.name
     messages = []
-    ids = []
-    part = None                 # the Part's number p
-    next_n = {}
+    ids = {}
+    section = None              # the deepest section's id, m.p.s
+    next_n = Counter()
     for level, title, i in headings(cells):
         if level == 2:
+            section = None
             m = re.match(r"Part (\d+)\.(\d+):", title)
-            part = None
-            if m:
-                if int(m.group(1)) != module:
-                    messages.append(f"{name}: ## {title} is not a part of Module {module}")
-                part = int(m.group(2))
+            if m and int(m.group(1)) != module:
+                messages.append(f"{name}: ## {title} is not a part of Module {module}")
+            continue
+        if level == 3:
+            m = SECTION.match(title)
+            section = ".".join(m.groups()) if m else None
             continue
         if level != 4:
             continue
@@ -142,24 +158,24 @@ def problems_of(path, cells, module):
             continue
         m = PROBLEM.match(title)
         if not m:
-            messages.append(f"{name}: '#### {title}' is not a problem id like 'W {module}.0.0'")
+            messages.append(f"{name}: '#### {title}' is not a problem id like 'P {module}.0.0.0'")
             continue
-        first, second, third = int(m.group(1)), int(m.group(2)), m.group(3)
-        pid = title[: len(title) - len(m.group(4))]
-        if third is None:
-            messages.append(f"{name}: {pid} needs three numbers, W module.part.n")
+        numbers = m.group(1).split(".")
+        pid = "P " + m.group(1)
+        if len(numbers) != 4:
+            messages.append(f"{name}: {pid} needs four numbers, P module.part.section.n")
             continue
-        if part is None:
-            messages.append(f"{name}: {pid} is not inside a ## Part section")
+        if section is None:
+            messages.append(f"{name}: {pid} is not inside a '### m.p.s: ...' section")
             continue
-        if first != module or second != part:
-            messages.append(f"{name}: {pid} sits in Part {module}.{part}; its id must start W {module}.{part}.")
+        if ".".join(numbers[:3]) != section:
+            messages.append(f"{name}: {pid} sits in section {section}; its id must start P {section}.")
             continue
-        want = next_n.get(part, 0)
-        if int(third) != want:
-            messages.append(f"{name}: {pid} should be W {module}.{part}.{want} (ids count from 0, in order, once each)")
-        next_n[part] = int(third) + 1
-        ids.append(pid)
+        want = next_n[section]
+        if int(numbers[3]) != want:
+            messages.append(f"{name}: {pid} should be P {section}.{want} (ids count from 0, in order, once each)")
+        next_n[section] = int(numbers[3]) + 1
+        ids[pid] = section
         messages += layout_problems(name, cells, i, pid)
     return messages, ids
 
@@ -191,13 +207,46 @@ def layout_problems(name, cells, i, pid):
     return out
 
 
+def order(section):
+    return tuple(int(x) for x in section.split("."))
+
+
+def key_problems(key_name, rows, ids, sections):
+    """Rules 2 and 4 for the key's rows: [(id, the rest of the row)]."""
+    out = []
+    count = Counter(pid for pid, _ in rows)
+    for pid in ids:
+        if count[pid] == 0:
+            out.append(f"{key_name}: no row for {pid}")
+        elif count[pid] > 1:
+            out.append(f"{key_name}: {pid} has {count[pid]} rows")
+    for pid in count:
+        if pid not in ids:
+            out.append(f"{key_name}: a row for {pid}, which the problem bank does not have")
+    for pid, rest in rows:
+        if pid not in ids:
+            continue
+        notes = rest.split("|")[-1]
+        for m in re.finditer(r"Also uses: ([^|]*)", notes):
+            listed = re.match(r"((?:\d+\.\d+\.\d+)(?:, \d+\.\d+\.\d+)*)\.", m.group(1))
+            if not listed:
+                out.append(f"{key_name}: {pid}: write 'Also uses: 0.2.0, 0.3.0.' (section ids, a comma and a space between, a period at the end)")
+                continue
+            for other in listed.group(1).split(", "):
+                if other not in sections:
+                    out.append(f"{key_name}: {pid} also uses {other}, which is not a section of the bank")
+                elif order(other) >= order(ids[pid]):
+                    out.append(f"{key_name}: {pid} also uses {other}, which does not come before its own section {ids[pid]}")
+    return out
+
+
 def main():
     problems = []
     books = {module_number(p): p for p in student_notebooks()}
     keys = {problem_bank_module(p): p for p in problem_bank_keys()}
-    sheets = problem_bank_notebooks()
+    banks = problem_bank_notebooks()
     total = 0
-    for path in sheets:
+    for path in banks:
         module = problem_bank_module(path)
         cells = load(path)["cells"]
         mine = current_sections(cells)
@@ -214,21 +263,15 @@ def main():
             continue
         key_cells = load(key)["cells"]
         problems += compare_sections(key.name, mine, current_sections(key_cells, stop="Check the key"), path.name)
-        rows = Counter(KEY_ROW.findall("\n".join(text(c) for c in key_cells if c["cell_type"] == "markdown")))
-        for pid in ids:
-            if rows[pid] == 0:
-                problems.append(f"{key.name}: no row for {pid}")
-            elif rows[pid] > 1:
-                problems.append(f"{key.name}: {pid} has {rows[pid]} rows")
-        for pid in rows:
-            if pid not in ids:
-                problems.append(f"{key.name}: a row for {pid}, which {path.name} does not have")
+        rows = KEY_ROW.findall("\n".join(text(c) for c in key_cells if c["cell_type"] == "markdown"))
+        sections = {SECTION.match(title).group(0)[:-2] for level, title in mine if level == 3 and SECTION.match(title)}
+        problems += key_problems(key.name, rows, ids, sections)
     for module, key in keys.items():
-        if module not in {problem_bank_module(p) for p in sheets}:
+        if module not in {problem_bank_module(p) for p in banks}:
             problems.append(f"{key.name}: a key without its problem bank, part_{module}_problem_bank.ipynb")
     if problems:
         fail(problems)
-    print(f"problem bank: {len(sheets)} notebooks follow their books; {total} problems, each with one key row")
+    print(f"problem bank: {len(banks)} notebooks follow their books; {total} problems, each with one key row")
 
 
 if __name__ == "__main__":
