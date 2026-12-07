@@ -5,7 +5,7 @@ robot_picture - what the searching robot of Module 1, Part 1.5 has checked so fa
 
 The robot tries every pair of minutes: c minutes of known move a and d minutes of known move b.
 Its loop goes through c_values, and for each c through every d in d_values.
-For each pair it works out where the trip c a + d b ends and compares that
+For each pair it computes where the trip c a + d b ends and compares that
 with the charger. The picture stops just as the robot reaches one pair:
 
 - Top: the map. A gray dot for every trip checked so far, and the goal.

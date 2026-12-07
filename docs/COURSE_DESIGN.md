@@ -33,7 +33,7 @@ sizes, same rules?". Each step below names what that example does.
 1. **A real problem, small enough to build.** Something a kid would want to
    make anyway: a game, a robot, a picture. *Chase:* an NPC runs laps on a square
    track; you write the chaser. A radar base station at $(0, 0)$ reports where the
-   NPC is, so the move from you to it is something you must work out yourself
+   NPC is, so the move from you to it is something you must figure out yourself
    ("radar echo minus me").
 2. **Build it and play with it.** Give a runnable harness and a first, naive
    attempt, and let the kids change numbers and rules. *Chase:* Deep 8's `chase`
@@ -280,7 +280,7 @@ The course itself should grow the way a kid's understanding does.
    version in the material until it has been used in more than one place.
 3. **Add the tool or theorem that answers it directly**, in the part or module
    where it fits, and go back and point the earlier tasks at it ("This leads to:
-   ..."). Deep 6 points at Module 1, where linear combinations work out exactly
+   ..."). Deep 6 points at Module 1, where linear combinations say exactly
    where everyone ends up.
 4. **Record the route in the teacher guide**, so the next teacher knows both the
    shortcut and the long way kids took to want it.

@@ -17,7 +17,7 @@
 > own, and the key's Notes say "Also uses: 0.2.0, 0.3.0." for the earlier sections a problem needs (AGENTS.md,
 > Style, "The admath problem bank").
 
-Thread: **LA course** (scratch (191)). Worked out with the user on 2026-12-05; written by the
+Thread: **LA course** (scratch (191)). Agreed with the user on 2026-12-05; written by the
 main session (Claude Opus 5.5). Internal, like everything in `docs/`.
 
 ## 0. Intent

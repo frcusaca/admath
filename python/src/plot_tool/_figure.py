@@ -195,7 +195,7 @@ def _plotly_program_hash():
     """The fingerprint of plotly's program, so the browser refuses a changed copy from the CDN.
 
     The CDN file for a version is the same file the plotly package carries (checked
-    2026-11-22 for plotly.js 2.35.2 and 4.1.1), so its fingerprint can be worked out here.
+    2026-11-22 for plotly.js 2.35.2 and 4.1.1), so its fingerprint can be computed here.
     """
     global _program_hash
     if _program_hash is None:
