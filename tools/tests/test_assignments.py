@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
 """The worksheet assignments: the draw, the notebooks and make_assignments.py."""
 import json
+import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -226,3 +228,75 @@ def test_key_checks_itself():
     assert re.fullmatch(r"All \d+ checks passed\.\n", out.stdout), out.stderr
     broken = code.replace('("A 0.4.2.0",', '("A 0.4.2.1",', 1)
     assert subprocess.run([sys.executable, "-c", broken], capture_output=True, text=True).returncode != 0
+
+
+# ---- make_assignments.py ---------------------------------------------------
+
+def notebooks_copy(tmp_path):
+    """A notebooks/ folder with Module 0's book, bank and key (and nothing generated)."""
+    folder = tmp_path / "notebooks"
+    folder.mkdir(parents=True)
+    for name in ("00_vectors_and_inner_product.ipynb", "part_0_problem_bank.ipynb", "part_0_problem_bank_teacher_key.ipynb"):
+        shutil.copy(ROOT / "notebooks" / name, folder / name)
+    return folder
+
+
+def make(folder, *args, hash_seed="0"):
+    env = dict(os.environ, PYTHONHASHSEED=hash_seed)
+    return subprocess.run([sys.executable, str(TOOLS / "make_assignments.py"), "--notebooks", str(folder), *args],
+                          cwd=TOOLS, capture_output=True, text=True, env=env)
+
+
+def test_check_passes_on_fresh_output(tmp_path):
+    folder = notebooks_copy(tmp_path)
+    assert make(folder).returncode == 0
+    assert (folder / "part_0_worksheet_assignments.ipynb").exists()
+    assert (folder / "part_0_worksheet_assignments_teacher_key.ipynb").exists()
+    result = make(folder, "--check")
+    assert result.returncode == 0, result.stderr
+    assert "assignments: 27 assignments in 1 module, 318 problems drawn" in result.stdout
+
+
+def test_check_fails_on_edit(tmp_path):
+    folder = notebooks_copy(tmp_path)
+    make(folder)
+    path = folder / "part_0_worksheet_assignments.ipynb"
+    nb = json.loads(path.read_text())
+    cell = next(c for c in nb["cells"] if c["id"] == "a-0-4-2-6")
+    cell["source"] = ["#### A 0.4.2.6\n", "\n", "A problem someone typed in by hand."]
+    path.write_text(json.dumps(nb, indent=1))
+    result = make(folder, "--check")
+    assert result.returncode == 1
+    assert "part_0_worksheet_assignments.ipynb: cell a-0-4-2-6" in result.stderr
+
+
+def test_check_fails_on_missing_file(tmp_path):
+    folder = notebooks_copy(tmp_path)
+    make(folder)
+    (folder / "part_0_worksheet_assignments_teacher_key.ipynb").unlink()
+    result = make(folder, "--check")
+    assert result.returncode == 1
+    assert "part_0_worksheet_assignments_teacher_key.ipynb is missing" in result.stderr
+
+
+def test_check_fails_on_a_late_section(tmp_path):
+    # a key row that says it also uses a later section makes the assignment that holds it too early
+    folder = notebooks_copy(tmp_path)
+    make(folder)
+    key = folder / "part_0_problem_bank_teacher_key.ipynb"
+    key.write_text(key.read_text().replace("| P 0.0.0.0 | 2 snails and 7 plants. |  |", "| P 0.0.0.0 | 2 snails and 7 plants. | Also uses: 0.6.0. |"))
+    result = make(folder, "--check")
+    assert result.returncode == 1
+    assert "A 0.0.0.0 (P 0.0.0.0) needs section 0.6.0, which comes after its assignment, 0.0.0" in result.stderr
+
+
+def test_hash_seed_independent(tmp_path):
+    outputs = []
+    for seed in ("1", "2"):
+        folder = notebooks_copy(tmp_path / seed)
+        summary = make(folder, "--print-summary", hash_seed=seed).stdout
+        make(folder, hash_seed=seed)
+        files = [(folder / name).read_bytes() for name in ("part_0_worksheet_assignments.ipynb", "part_0_worksheet_assignments_teacher_key.ipynb")]
+        outputs.append((summary, files))
+    assert outputs[0][0].startswith("Module 0: 27 assignments")
+    assert outputs[0] == outputs[1]

@@ -29,8 +29,8 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
-        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
-        stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab sync-setup strip check clean distclean
+        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
+        stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments sync-setup strip check clean distclean
 
 help: ## Show this list
 	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-zA-Z0-9_-]+):.*## (.*)$$/  make \1|\2/' | awk -F'|' '{printf "%-24s %s\n", $$1, $$2}'
@@ -104,6 +104,9 @@ check-your-turn: ## Every "Your turn" has a workspace cell; every %%your_turn ce
 check-problem-bank: ## The problem bank mirrors its book's deepest sections; every problem has a well-formed id and one key row
 	cd tools && $(PY) check_problem_bank.py
 
+check-assignments: ## The committed worksheet assignments and their key match a fresh run of make assignments
+	cd tools && $(PY) make_assignments.py --check
+
 check-active: ## Something to do every few paragraphs (warns for now); 3+ prints carry labels
 	cd tools && $(PY) check_active.py
 
@@ -172,6 +175,9 @@ colab: ## Bundle the student notebooks and the problem bank for Colab into dist/
 	cd tools && $(PY) bundle_colab.py
 
 # ---- maintenance -------------------------------------------------------------
+
+assignments: ## Generate the worksheet assignments and their keys from the problem bank (after any bank change)
+	cd tools && $(PY) make_assignments.py
 
 sync-setup: ## Copy course.toml into every setup cell, the chapter navigation and the Prosperity license
 	cd tools && $(PY) sync_setup.py
