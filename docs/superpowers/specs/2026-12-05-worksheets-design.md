@@ -2,6 +2,15 @@
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 # Worksheets: a workbench next to each module (design, 2026-12-05)
 
+> **Renamed 2026-12-07: the admath problem bank.** The user, after a first skim of part 0: "let's call
+> this admath problem bank (as opposed to our external research produced linear algebra problem bank)".
+> The notebooks are now `notebooks/part_N_problem_bank.ipynb` and `part_N_problem_bank_teacher_key.ipynb`,
+> the check `check-problem-bank` (`tools/check_problem_bank.py`). The word **worksheets** is now reserved
+> for the generated incremental homework (for section a.b.c: a review of earlier sections plus new problems
+> for a.b.c), which will draw its problems from the bank and is being designed with the user; the Review
+> sections and their R ids below belong to it, not to the bank. Read "worksheet" below as "problem bank"
+> wherever it means these notebooks.
+
 Thread: **LA course** (scratch (191)). Worked out with the user on 2026-12-05; written by the
 main session (Claude Opus 5.5). Internal, like everything in `docs/`.
 

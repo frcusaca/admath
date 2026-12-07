@@ -116,8 +116,8 @@ Translations (i18n), all following `notebook-i18n/docs/execution-plan.md`, nothi
 - (98) Math, code and consistency in translations (phases 2 to 5; D-18, D-19).
 - (91) Anchors to the same spot in another version (phase 4).
 
-Worksheets:
-- (191) Worksheets, a workbench next to each module (`part_N_worksheets.ipynb`). Tooling and `check-worksheets` done (191.0); part 0 and its key written (191.1), waiting for the user's review before parts 1 to 5.
+Problem bank:
+- (191) The admath problem bank, a workbench next to each module (`part_N_problem_bank.ipynb`; was "worksheets", renamed 2026-12-07). Tooling and `check-problem-bank` done (191.0); part 0 written (191.1), skimmed by the user ("looks fine"); being bulked up to 1 to 3 dozen problems per deepest section (191.3). The generated worksheets that draw from it are being designed with the user.
 
 Structure and fixes:
 - (175) Teacher guides for Modules 1 to 4. Silent exercises listed; waits on decisions 19 and 29, and on each module's package.
@@ -305,10 +305,11 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
   - Done when: no question whose answer a kid can type is left without a Check yourself id in Modules 0 to 4 (warm-ups per the decision), every id cell starts with `Check_Yourself = [m, p, n]`, `check-your-turn` passes, and the answers are in the teacher guides ((175) for Modules 1 to 4).
   - Status 2026-11-27 (checked against the repository): Module 2 is done (S2, 81bbbee: $[2, 2, 0]$ to $[2, 3, 3]$, seven cells); Module 4 has $[4, 0, 0]$ and $[4, 1, 0]$ (S4); Module 1 has eleven, $[1, 1, 5]$ the identity rule among them. Still open: Module 0's typed **On paper.** questions listed above (all still On paper), Module 1's `533b8ccd` and its end list, Module 4's end list (`376aede8`) and its Your turn, and decision 13 (the warm-ups).
 
-#### Worksheets
+#### Problem bank
 
-- [ ] (191) **Worksheets** (user, 2026-12-05: "this is where we separate a 'teaching/learning' environment of the book from a 'working/exploring' environment of a worksheet"). One `notebooks/part_N_worksheets.ipynb` per module, sections mirroring the book's Parts and sub-sections, a Review from part 1 on, problems all new, rough stars (`*`, `**`), answers in `part_N_worksheets_teacher_key.ipynb`, ideas from The CAheius Matrix Problems chapters 1 to 3 where they fit (mostly the starred problems early on). Design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`.
-  - Steps: (191.0) tooling and `check-worksheets`; (191.1) part 0 and its key, reviewed by the user; (191.2) parts 1 to 5.
+- [ ] (191) **The admath problem bank**, first called **Worksheets** (user, 2026-12-05: "this is where we separate a 'teaching/learning' environment of the book from a 'working/exploring' environment of a worksheet"). One `notebooks/part_N_worksheets.ipynb` per module, sections mirroring the book's Parts and sub-sections, a Review from part 1 on, problems all new, rough stars (`*`, `**`), answers in `part_N_worksheets_teacher_key.ipynb`, ideas from The CAheius Matrix Problems chapters 1 to 3 where they fit (mostly the starred problems early on). Design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`.
+  - Renamed (user, 2026-12-07: "The worksheet for part 0 looks fine upon first skim. It is the right first step, let's call this admath problem bank (as opposed to our external research produced linear algebra problem bank). We could even consider expanding per-section (deepest section) to have 1-3 dozens of problems each, increase variety, increase intersection with previous topics as you progress."): the notebooks are now `part_N_problem_bank.ipynb` and `part_N_problem_bank_teacher_key.ipynb`, the check `check-problem-bank`. The word "worksheets" now means the generated incremental homework (for section a.b.c: a review of earlier sections plus new problems for a.b.c), which draws its problems from the bank and is being designed with the user; so the Review sections (R ids) left the bank's design.
+  - Steps: (191.0) tooling and `check-problem-bank`; (191.1) part 0 and its key, reviewed by the user; (191.2) parts 1 to 5; (191.3) part 0 bulked up: ids by deepest section, 12 to 36 problems in each, every problem self-contained so a worksheet generator can lift it alone.
   - Done when: six worksheet notebooks and keys exist, every key passes, `make check` passes, the user has reviewed each.
   - Status 2026-12-05: (191.0) done: the tools know `part_N_worksheets` and their keys (sites, Colab zip, live preview, index.qmd), and `check-worksheets` enforces the design's 5.3. (191.1) written: `part_0_worksheets.ipynb`, 134 problems in 27 sections (32 starred), 6 ideas from The CAheius Matrix Problems (1.3.1.1, 1.3.1.9 twice, 1.3.1.10, 1.3.1.16, 1.3.1.25), with its key (450 checks). Waiting for the user's review; what they change becomes the pattern for parts 1 to 5.
 
@@ -451,6 +452,11 @@ Nothing open. Notation, symbols and color rules are in AGENTS.md; finished style
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (191): the worksheets are now the admath problem bank
+*2026-12-07* changed
+
+The user named the practice notebooks "the admath problem bank" (as opposed to The CAheius Matrix Problems, the external research collection) and asked for more problems per deepest section. Renamed: `part_0_problem_bank.ipynb` and its `_teacher_key`, `tools/check_problem_bank.py` and `make check-problem-bank`, nbutil's helpers, the site, the Colab zip, the live preview, `index.qmd`'s "Problem bank" column and AGENTS.md. The word "worksheets" is kept for the generated incremental homework being designed with the user, so the bank has no Review section and no R ids.
 
 ## (191): worksheets for Module 0 written, with their tools and check
 *2026-12-05* changed

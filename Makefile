@@ -21,7 +21,7 @@ export QUARTO_PYTHON := $(PY)
 export PATH := $(if $(TEXBIN),$(TEXBIN):)$(PATH)
 export MPLBACKEND := Agg
 
-NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_worksheets*.ipynb)
+NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
@@ -29,7 +29,7 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
-        notebooks check-static check-clean check-setup check-coins check-your-turn check-worksheets check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
+        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
         stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab sync-setup strip check clean distclean
 
 help: ## Show this list
@@ -101,8 +101,8 @@ check-coins: ## Every Mastery Coin has exactly one answer-key row, and the rever
 check-your-turn: ## Every "Your turn" has a workspace cell; every %%your_turn cell is named and safe
 	cd tools && $(PY) check_your_turn.py
 
-check-worksheets: ## Every worksheet mirrors its book's sections; every problem has a well-formed id and one key row
-	cd tools && $(PY) check_worksheets.py
+check-problem-bank: ## The problem bank mirrors its book's deepest sections; every problem has a well-formed id and one key row
+	cd tools && $(PY) check_problem_bank.py
 
 check-active: ## Something to do every few paragraphs (warns for now); 3+ prints carry labels
 	cd tools && $(PY) check_active.py
@@ -168,7 +168,7 @@ preview-watch: ## Live student preview: re-executes a notebook when it changes (
 preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
 	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
-colab: ## Bundle the student notebooks and worksheets for Colab into dist/colab/
+colab: ## Bundle the student notebooks and the problem bank for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py
 
 # ---- maintenance -------------------------------------------------------------
@@ -186,7 +186,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 # ---- everything ----------------------------------------------------------------
 
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
-	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-worksheets check-active check-latex
+	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-active check-latex
 	@$(MAKE) check-static
 	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher

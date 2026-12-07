@@ -1,47 +1,44 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
-"""Every worksheet mirrors its book, numbers its problems right, and has a key for each one.
+"""The problem bank mirrors its book, numbers its problems right, and has a key for each one.
 
-    python tools/check_worksheets.py
+    python tools/check_problem_bank.py
 
-A worksheet, notebooks/part_N_worksheets.ipynb, holds practice problems for
-Module N, the book (AGENTS.md, Style, "Worksheets"); its answers are in
-notebooks/part_N_worksheets_teacher_key.ipynb. This fails when:
+The admath problem bank, notebooks/part_N_problem_bank.ipynb, holds practice
+problems for Module N, the book (AGENTS.md, Style, "The admath problem bank");
+its answers are in notebooks/part_N_problem_bank_teacher_key.ipynb. This fails when:
 
-0. the worksheet's Current sections do not match the book: every "## Part m.p"
+0. the bank's sections do not match the book: every "## Part m.p"
    heading of the book, and every "###" heading inside a Part (except "Mastery
    Coins" headings, the coins under them and "About this notebook"), must come
-   back as the same heading, in the same order, from the worksheet's first
+   back as the same heading, in the same order, from the bank's first
    "## Part" heading on;
 1. a problem id is malformed, out of order, repeated or not counting from 0.
    A problem is a level-4 heading alone on its line: "#### W m.p.n" in Part
-   m.p (n counts from 0 through the whole Part, sub-sections included), or
-   "#### R N.n" in the worksheet's "## Review" (n counts from 0). Stars may
+   m.p (n counts from 0 through the whole Part, sub-sections included). Stars may
    follow, escaped so Markdown shows them: "#### W 0.4.7 \\*";
 2. a problem has no row in its key, or the key has a row for no problem
    (a row's first cell is the id, with its stars if it has any:
    "| W 0.4.7 \\* | ... |"), or the key's
-   sections are not the worksheet's;
+   sections are not the bank's;
 3. a problem is not laid out as one: its heading must have a cell of its own,
    its text must start with its kind, **(on paper)**, **(code)** or
    **Explore.**, and a code cell must follow it. After an (on paper) problem
    that cell is a typed answer: it starts with
    "# Fill in every ___ before you run this cell." and may print only labels
    and blanks, never Python's own answer. Any other cell with a blank starts
-   with that line too;
-4. part_N with N of 1 or more has no "## Review" before its first Part, or
-   part_0 has one.
+   with that line too.
 """
 import ast
 import re
 import sys
 from collections import Counter
 
-from nbutil import fail, load, module_number, student_notebooks, text, worksheet_keys, worksheet_module, worksheet_notebooks
+from nbutil import fail, load, module_number, student_notebooks, text, problem_bank_keys, problem_bank_module, problem_bank_notebooks
 
 HEADING = re.compile(r"^(#{1,6}) +(.*?)\s*$")
-PROBLEM = re.compile(r"^(W|R) (\d+)\.(\d+)(?:\.(\d+))?((?: (?:\\\*)+)?)$")
-KEY_ROW = re.compile(r"^\s*\|\s*((?:W|R) [0-9.]+)(?: (?:\\\*)+)?\s*\|", re.MULTILINE)
+PROBLEM = re.compile(r"^W (\d+)\.(\d+)(?:\.(\d+))?((?: (?:\\\*)+)?)$")
+KEY_ROW = re.compile(r"^\s*\|\s*(W [0-9.]+)(?: (?:\\\*)+)?\s*\|", re.MULTILINE)
 KINDS = ("**(on paper)**", "**(code)**", "**Explore.**")
 FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
@@ -75,7 +72,7 @@ def book_sections(cells):
 
 
 def current_sections(cells, stop=None):
-    """The worksheet's (or key's) ## and ### headings from its first "## Part" on, up to `stop`."""
+    """The bank's (or key's) ## and ### headings from its first "## Part" on, up to `stop`."""
     out = []
     started = False
     for level, title, _ in headings(cells):
@@ -123,30 +120,20 @@ def blanks_only(code):
 
 
 def problems_of(path, cells, module):
-    """Check rules 1, 3 and 4. Gives back (messages, the problem ids in order)."""
+    """Check rules 1 and 3. Gives back (messages, the problem ids in order)."""
     name = path.name
     messages = []
     ids = []
-    section = None              # "review", or the Part's number p
+    part = None                 # the Part's number p
     next_n = {}
-    review_seen = False
-    first_part_seen = False
     for level, title, i in headings(cells):
         if level == 2:
-            if title == "Review":
-                if first_part_seen:
-                    messages.append(f"{name}: ## Review must come before the first ## Part")
-                review_seen = True
-                section = "review"
-                continue
             m = re.match(r"Part (\d+)\.(\d+):", title)
+            part = None
             if m:
-                first_part_seen = True
                 if int(m.group(1)) != module:
                     messages.append(f"{name}: ## {title} is not a part of Module {module}")
-                section = int(m.group(2))
-                continue
-            section = None
+                part = int(m.group(2))
             continue
         if level != 4:
             continue
@@ -155,44 +142,25 @@ def problems_of(path, cells, module):
             continue
         m = PROBLEM.match(title)
         if not m:
-            messages.append(f"{name}: '#### {title}' is not a problem id like 'W {module}.0.0' or 'R {module}.0'")
+            messages.append(f"{name}: '#### {title}' is not a problem id like 'W {module}.0.0'")
             continue
-        kind, first, second, third = m.group(1), int(m.group(2)), int(m.group(3)), m.group(4)
-        pid = title[: len(title) - len(m.group(5))]
-        if kind == "W":
-            if third is None:
-                messages.append(f"{name}: {pid} needs three numbers, W module.part.n")
-                continue
-            if section is None or section == "review":
-                messages.append(f"{name}: {pid} is not inside a ## Part section")
-                continue
-            if first != module or second != section:
-                messages.append(f"{name}: {pid} sits in Part {module}.{section}; its id must start W {module}.{section}.")
-                continue
-            want = next_n.get(section, 0)
-            if int(third) != want:
-                messages.append(f"{name}: {pid} should be W {module}.{section}.{want} (ids count from 0, in order, once each)")
-            next_n[section] = int(third) + 1
-        else:
-            if third is not None:
-                messages.append(f"{name}: {pid} needs two numbers, R module.n")
-                continue
-            if section != "review":
-                messages.append(f"{name}: {pid} is not inside the ## Review section")
-                continue
-            if first != module:
-                messages.append(f"{name}: {pid} is in worksheet {module}; its id must start R {module}.")
-                continue
-            want = next_n.get("review", 0)
-            if second != want:
-                messages.append(f"{name}: {pid} should be R {module}.{want} (ids count from 0, in order, once each)")
-            next_n["review"] = second + 1
+        first, second, third = int(m.group(1)), int(m.group(2)), m.group(3)
+        pid = title[: len(title) - len(m.group(4))]
+        if third is None:
+            messages.append(f"{name}: {pid} needs three numbers, W module.part.n")
+            continue
+        if part is None:
+            messages.append(f"{name}: {pid} is not inside a ## Part section")
+            continue
+        if first != module or second != part:
+            messages.append(f"{name}: {pid} sits in Part {module}.{part}; its id must start W {module}.{part}.")
+            continue
+        want = next_n.get(part, 0)
+        if int(third) != want:
+            messages.append(f"{name}: {pid} should be W {module}.{part}.{want} (ids count from 0, in order, once each)")
+        next_n[part] = int(third) + 1
         ids.append(pid)
         messages += layout_problems(name, cells, i, pid)
-    if module >= 1 and not review_seen:
-        messages.append(f"{name}: from part_1 on, a worksheet starts with a ## Review section")
-    if module == 0 and review_seen:
-        messages.append(f"{name}: part_0 has nothing to review; it has no ## Review section")
     return messages, ids
 
 
@@ -226,11 +194,11 @@ def layout_problems(name, cells, i, pid):
 def main():
     problems = []
     books = {module_number(p): p for p in student_notebooks()}
-    keys = {worksheet_module(p): p for p in worksheet_keys()}
-    sheets = worksheet_notebooks()
+    keys = {problem_bank_module(p): p for p in problem_bank_keys()}
+    sheets = problem_bank_notebooks()
     total = 0
     for path in sheets:
-        module = worksheet_module(path)
+        module = problem_bank_module(path)
         cells = load(path)["cells"]
         mine = current_sections(cells)
         if module not in books:
@@ -242,7 +210,7 @@ def main():
         total += len(ids)
         key = keys.get(module)
         if key is None:
-            problems.append(f"{path.name}: no answer key, part_{module}_worksheets_teacher_key.ipynb")
+            problems.append(f"{path.name}: no answer key, part_{module}_problem_bank_teacher_key.ipynb")
             continue
         key_cells = load(key)["cells"]
         problems += compare_sections(key.name, mine, current_sections(key_cells, stop="Check the key"), path.name)
@@ -256,11 +224,11 @@ def main():
             if pid not in ids:
                 problems.append(f"{key.name}: a row for {pid}, which {path.name} does not have")
     for module, key in keys.items():
-        if module not in {worksheet_module(p) for p in sheets}:
-            problems.append(f"{key.name}: a key without its worksheet, part_{module}_worksheets.ipynb")
+        if module not in {problem_bank_module(p) for p in sheets}:
+            problems.append(f"{key.name}: a key without its problem bank, part_{module}_problem_bank.ipynb")
     if problems:
         fail(problems)
-    print(f"worksheets: {len(sheets)} worksheets follow their books; {total} problems, each with one key row")
+    print(f"problem bank: {len(sheets)} notebooks follow their books; {total} problems, each with one key row")
 
 
 if __name__ == "__main__":

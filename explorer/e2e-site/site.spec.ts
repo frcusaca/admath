@@ -21,23 +21,23 @@ test("no teacher guide is published with the student site", () => {
   expect(existsSync(join(site, "notebooks/03_teacher_guide.pdf"))).toBe(false);
   expect(existsSync(join(site, "notebooks/04_teacher_guide.pdf"))).toBe(false);
   expect(existsSync(join(site, "notebooks/05_teacher_guide.pdf"))).toBe(false);
-  expect(existsSync(join(site, "notebooks/part_0_worksheets_teacher_key.pdf"))).toBe(false);
+  expect(existsSync(join(site, "notebooks/part_0_problem_bank_teacher_key.pdf"))).toBe(false);
 });
 
-test("the worksheets are on the student site, linked from the front page, and their keys only on the teacher site", async ({ page }) => {
+test("the problem bank is on the student site, linked from the front page, and its keys only on the teacher site", async ({ page }) => {
   const files = htmlFiles(site).map((f) => f.slice(site.length));
-  expect(files).toContain("/notebooks/part_0_worksheets.html");
+  expect(files).toContain("/notebooks/part_0_problem_bank.html");
   await page.goto("/index.html");
   // the front page's table links it (the sidebar does too)
-  await expect(page.locator('main a[href$="notebooks/part_0_worksheets.html"]')).toHaveCount(1);
-  await page.goto("/notebooks/part_0_worksheets.html");
+  await expect(page.locator('main a[href$="notebooks/part_0_problem_bank.html"]')).toHaveCount(1);
+  await page.goto("/notebooks/part_0_problem_bank.html");
   // its one link goes back to the book's page, top and bottom
   await expect(page.locator('a[href$="/notebooks/00_vectors_and_inner_product.html"][target="_blank"]')).toHaveCount(2);
   const teacher = resolve(import.meta.dirname, "../../_site-teacher");
   const teacherFiles = htmlFiles(teacher).map((f) => f.slice(teacher.length));
-  expect(teacherFiles).toContain("/notebooks/part_0_worksheets_teacher_key.html");
-  expect(teacherFiles).not.toContain("/notebooks/part_0_worksheets.html");
-  const key = readFileSync(join(teacher, "notebooks/part_0_worksheets_teacher_key.html"), "utf-8");
+  expect(teacherFiles).toContain("/notebooks/part_0_problem_bank_teacher_key.html");
+  expect(teacherFiles).not.toContain("/notebooks/part_0_problem_bank.html");
+  const key = readFileSync(join(teacher, "notebooks/part_0_problem_bank_teacher_key.html"), "utf-8");
   expect(key).toMatch(/All \d+ checks passed\./);
 });
 

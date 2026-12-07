@@ -370,24 +370,26 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   the skeleton in; a later cell's output in a build can then be wrong, so prefer
   lesson-made rules (a lambda) in cells whose output the site must show.
 
-### Worksheets
+### The admath problem bank
 
-The modules are **the book**, where kids are taught; the **worksheets** next to each module are
-where they work and explore (user, 2026-12-05; design: `docs/superpowers/specs/2026-12-05-worksheets-design.md`).
-`notebooks/part_N_worksheets.ipynb` holds Module N's practice problems, and
-`notebooks/part_N_worksheets_teacher_key.ipynb` their answers, on the teacher site only.
-`check-worksheets` enforces the shape.
+The modules are **the book**, where kids are taught; the **admath problem bank** next to each module
+is where they work and explore (user, 2026-12-05, named 2026-12-07; design:
+`docs/superpowers/specs/2026-12-05-worksheets-design.md`). It is ours, not to be confused with The
+CAheius Matrix Problems, the user's private collection. `notebooks/part_N_problem_bank.ipynb` holds
+Module N's practice problems, and `notebooks/part_N_problem_bank_teacher_key.ipynb` their answers,
+on the teacher site only. `check-problem-bank` enforces the shape. The word **worksheets** is kept
+for the generated incremental homework that will draw its problems from the bank (being designed
+with the user): build the bank so that it can feed them.
 
-- A worksheet teaches nothing new. Every problem is new: its numbers and its situation differ from
+- The bank teaches nothing new. Every problem is new: its numbers and its situation differ from
   the book's and from every other problem's. It needs only what the book has taught by its
   section, with friendly numbers (whole numbers first; lengths that come out whole), each problem
   a small step from the last.
 - Its sections mirror the book: every `## Part m.p` and every `###` heading inside a Part (not
   "Mastery Coins" headings or the coins under them, not "About this notebook"), with the same
   titles in the same order, each opening with one line that points back ("Book: Part 0.3, ...").
-  From part_1 on, a `## Review` of all earlier modules comes first, shuffled; part_0 has none.
 - Problem ids: `#### W m.p.n`, with n counting from 0 through the whole Part, sub-sections
-  included, and `#### R N.n` in worksheet N's Review; one problem per heading, in a markdown cell
+  included; one problem per heading, in a markdown cell
   of its own. Stars follow the id, escaped so Markdown shows them: `#### W 0.4.7 \*` for more
   recall or work, `\*\*` for the hardest. Most problems have none.
 - Three kinds, each named at the start of its problem, each followed by a code cell:
@@ -395,7 +397,7 @@ where they work and explore (user, 2026-12-05; design: `docs/superpowers/specs/2
   and labeled prints of blanks, **never printing Python's own answer** (that would give it away);
   **(code)**, a short skeleton with `___` or `# change me`; and **Explore.**, an open problem with
   an empty cell, where the key says what a kid should notice.
-- The key repeats the worksheet's sections, each with a table `| Problem | Answer | Notes |`, one
+- The key repeats the bank's sections, each with a table `| Problem | Answer | Notes |`, one
   row per id. At its top: how many problems, how many starred, and "Ideas from the collection: N".
   The notes credit each idea borrowed from The CAheius Matrix Problems ("Idea from The CAheius
   Matrix Problems 1.3.1.1"; chapters 1 to 3 only, ideas restated, never wording) and mark silent
@@ -525,7 +527,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
 | `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Quarto arguments: `ARGS="--port 4444 --no-browser"`. |
 | `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` (re-run after an edit; collides with a running `make check`). |
-| `make colab` | Zip the student notebooks and the worksheets into `dist/colab/`. |
+| `make colab` | Zip the student notebooks and the problem bank into `dist/colab/`. |
 | `make sync-setup` | Write `course.toml` into every setup cell, the chapter navigation and the Prosperity license. |
 | `make strip` | Remove notebook outputs (and fix `---` rules Quarto misreads). |
 | `make copyright` | Add or correct copyright and license lines in every file. |
@@ -534,7 +536,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make help` | List the targets. |
 
 `make check` runs, in order: `check-copyright`, `check-agents`, `check-gitignore`,
-`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-worksheets`, `check-active`, `check-latex`,
+`check-security`, `check-clean`, `check-setup`, `check-coins`, `check-your-turn`, `check-problem-bank`, `check-active`, `check-latex`,
 `check-static`, `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`,
 `site`, `teacher`, `test-site`, then `check-clean` again. Other targets:
 `setup-python`, `setup-node`, `setup-quarto`, `audit` (= `check-security`).
@@ -548,7 +550,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 
 | Path | What it is |
 | --- | --- |
-| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), the modules, also called **the book**; `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`); `part_N_worksheets.ipynb`, practice problems for Module N (Style, "Worksheets"), and `part_N_worksheets_teacher_key.ipynb`, its answer key (teacher site only). License CC BY-NC-SA 4.0. |
+| `notebooks/` | **Source of truth for the course.** `NN_<name>.ipynb` student notebooks (`00`–`05`), the modules, also called **the book**; `NN_teacher_guide.ipynb` teacher guides, one per student notebook (`00`–`05`); `part_N_problem_bank.ipynb`, the admath problem bank, practice problems for Module N (Style, "The admath problem bank"), and `part_N_problem_bank_teacher_key.ipynb`, its answer key (teacher site only). License CC BY-NC-SA 4.0. |
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
@@ -559,9 +561,9 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
 | `Makefile` | The single entry point. |
 | `_quarto.yml` | Shared Quarto settings; **holds no file lists** (profiles append to lists). |
-| `_quarto-student.yml` | Default profile `student`: student site → `_site/`, the modules and the worksheets, never teacher guides or worksheet keys (`!notebooks/*teacher*.ipynb`). |
-| `_quarto-teacher.yml` | Profile `teacher`: teacher guides and worksheet keys → `_site-teacher/`. |
-| `index.qmd`, `angle-explorer.qmd`, `teacher.qmd` | Site pages (CC BY-NC-SA 4.0). `index.qmd` builds the notebook table and Colab links from `course.toml`, with each module's worksheets in the last column. |
+| `_quarto-student.yml` | Default profile `student`: student site → `_site/`, the modules and the problem bank, never teacher guides or the bank's keys (`!notebooks/*teacher*.ipynb`). |
+| `_quarto-teacher.yml` | Profile `teacher`: teacher guides and the problem bank's keys → `_site-teacher/`. |
+| `index.qmd`, `angle-explorer.qmd`, `teacher.qmd` | Site pages (CC BY-NC-SA 4.0). `index.qmd` builds the notebook table and Colab links from `course.toml`, with each module's problem bank in the last column. |
 | `package.json`, `package-lock.json` | npm workspace root (`explorer` + KaTeX/markdown-it for the LaTeX check). |
 | `requirements.txt` | Python libraries to run the notebooks (kept equal to `python/pyproject.toml` by a test). |
 | `requirements-dev.txt` | `requirements.txt` plus test and notebook tools (installed by `make setup`). |
@@ -616,22 +618,22 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 
 | Script | What it does | Make target |
 | --- | --- | --- |
-| `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks, the worksheets (`worksheet_notebooks()`) and their keys (`worksheet_keys()`); `all_notebooks()` is all of them. | – |
-| `run_notebooks.py` | Execute notebooks; teacher guides and worksheet keys must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
-| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` (and a worksheet's link back to its book) at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
+| `nbutil.py` | Shared helpers: load/save notebooks in Jupyter's format, list student/teacher notebooks, the problem bank (`problem_bank_notebooks()`) and its keys (`problem_bank_keys()`); `all_notebooks()` is all of them. | – |
+| `run_notebooks.py` | Execute notebooks; teacher guides and the problem bank's keys must print "All N checks passed."; `--write DIR` saves executed copies. | `notebooks` |
+| `stage_site.py` | Copy the Quarto project to `.build/site/` and execute the notebooks there; point `<<`/`>>` (and a problem bank's link back to its book) at the site's pages, turn hover hints into footnotes and "Remember..." boxes into callouts. `--notebook SRC --into DIR` does that for one notebook (the live preview's executor). | `stage` |
 | `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbors`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
-| `check_worksheets.py` | Each worksheet's sections mirror its book's Parts and their `###` headings; problem ids `W m.p.n` / `R N.n` are well formed, count from 0 and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row; part_1 on has a Review, part_0 none. | `check-worksheets` |
-| `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules and in every worksheet). | `check-active` |
+| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's Parts and their `###` headings; problem ids `W m.p.n` are well formed, count from 0 and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row. | `check-problem-bank` |
+| `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules and in the problem bank). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`. | `check-latex` |
-| `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`); a worksheet gets the same setup cells and one link, back to its book. | `sync-setup`, `check-setup` |
+| `sync_setup.py` | Write the setup cells and the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) from `course.toml` (`--check`); a problem bank notebook gets the same setup cells and one link, back to its book. | `sync-setup`, `check-setup` |
 | `copyright.py` | Copyright + SPDX license line in every file, in its comment syntax (`.tex` too); `.tsv` and `.pdf` files, allowed only under `inputs/YYYY/MM/DD/`, are covered by the nearest `COPYRIGHT.md` up to that folder (`--fix` writes it); `inputs/` gets `LicenseRef-CAehi-Property-1.0` (`PROPERTY`); syncs license copies with `course.toml`. | `copyright`, `check-copyright` |
 | `check_gitignore.py` | Junk is ignored, source is not, nothing committed is ignored. | `check-gitignore` |
 | `check_security.py` | `npm audit` + `pip-audit` advisories must all be tracked in `SECURITY.md`. | `check-security` |
 | `check_agents.py` | This file mentions every top-level entry, tool script and `make` target. | `check-agents` |
-| `bundle_colab.py` | Student notebooks and worksheets (never keys) → `dist/colab/admath-notebooks.zip`. | `colab` |
+| `bundle_colab.py` | Student notebooks and the problem bank (never keys) → `dist/colab/admath-notebooks.zip`. | `colab` |
 | `install_quarto.sh`, `install_tinytex.sh` | Pinned Quarto and TinyTeX into `.tools/`. | `setup-quarto` |
 | `tests/` | pytest for the tools: every check must fail when it should. | `test-tools` |
 

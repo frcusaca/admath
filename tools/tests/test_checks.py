@@ -757,12 +757,9 @@ BOOK = notebook(
 FILL = "# Fill in every ___ before you run this cell.\n"
 
 
-def sheet(*cells, review=True, module=2):
-    """A worksheet for BOOK: a title, maybe a review, the given cells."""
-    top = [("markdown", f"# Worksheets for Module {module}")]
-    if review:
-        top += [("markdown", "## Review"), ("markdown", f"#### R {module}.0\n\n**Explore.** Try it."), ("code", "")]
-    return notebook(*top, *cells)
+def bank(*cells, module=2):
+    """A problem bank notebook for BOOK: a title, then the given cells."""
+    return notebook(("markdown", f"# Problem bank for Module {module}"), *cells)
 
 
 GOOD_CURRENT = [
@@ -775,11 +772,11 @@ GOOD_CURRENT = [
     ("markdown", "## Part 2.1: Second"),
     ("markdown", "#### W 2.1.0\n\n**(on paper)** One."), ("code", FILL + 'print("a", ___, "b", ___)'),
 ]
-GOOD_IDS = ["R 2.0", "W 2.0.0", "W 2.0.1", "W 2.0.2", "W 2.1.0"]
+GOOD_IDS = ["W 2.0.0", "W 2.0.1", "W 2.0.2", "W 2.1.0"]
 
 
-def sheet_key(ids, sections=None):
-    """A key: the worksheet's sections, one table with a row per id, and Check the key."""
+def bank_key(ids, sections=None):
+    """A key: the bank's sections, one table with a row per id, and Check the key."""
     if sections is None:
         sections = "## Part 2.0: First\n\n### A sub-section\n\n### Beyond the coins: more\n\n## Part 2.1: Second\n\n"
     stars = {"W 2.0.1": " \\*", "W 2.0.2": " \\*\\*"}       # a key row may show the problem's stars
@@ -787,17 +784,17 @@ def sheet_key(ids, sections=None):
     return notebook(("markdown", "# Key\n\n" + sections + table), ("markdown", "## Check the key"), ("code", "print('All 0 checks passed.')"))
 
 
-class TestWorksheets:
-    def setup(self, course, cells, ids=GOOD_IDS, review=True, key_sections=None):
+class TestProblemBank:
+    def setup(self, course, cells, ids=GOOD_IDS, key_sections=None):
         write(course, "02_book.ipynb", BOOK)
-        write(course, "part_2_worksheets.ipynb", sheet(*cells, review=review))
-        write(course, "part_2_worksheets_teacher_key.ipynb", sheet_key(ids, key_sections))
-        return run(course, "check_worksheets.py")
+        write(course, "part_2_problem_bank.ipynb", bank(*cells))
+        write(course, "part_2_problem_bank_teacher_key.ipynb", bank_key(ids, key_sections))
+        return run(course, "check_problem_bank.py")
 
     def test_passes_when_everything_matches(self, course):
         result = self.setup(course, GOOD_CURRENT)
         assert result.returncode == 0, result.stderr
-        assert "5 problems" in result.stdout
+        assert "4 problems" in result.stdout
 
     def test_sections_must_mirror_the_book(self, course):
         cells = [c for c in GOOD_CURRENT if c[1] != "### A sub-section"]
@@ -805,9 +802,9 @@ class TestWorksheets:
         assert result.returncode == 1
         assert "section 1 is ### Beyond the coins: more, but 02_book.ipynb has ### A sub-section" in result.stderr
 
-    def test_key_sections_must_match_the_worksheet(self, course):
+    def test_key_sections_must_match_the_bank(self, course):
         result = self.setup(course, GOOD_CURRENT, key_sections="## Part 2.0: First\n\n## Part 2.1: Second\n\n")
-        assert "part_2_worksheets_teacher_key.ipynb: section 1 is ## Part 2.1: Second" in result.stderr
+        assert "part_2_problem_bank_teacher_key.ipynb: section 1 is ## Part 2.1: Second" in result.stderr
 
     @pytest.mark.parametrize(
         "heading, message",
@@ -818,7 +815,6 @@ class TestWorksheets:
             ("#### W 2.0", "W 2.0 needs three numbers"),
             ("#### W 2.0.1 *", "escape the stars"),
             ("#### Problem 1", "is not a problem id"),
-            ("#### R 2.1", "is not inside the ## Review section"),
         ],
     )
     def test_ids_are_well_formed_and_in_order(self, course, heading, message):
@@ -828,15 +824,15 @@ class TestWorksheets:
         assert message in result.stderr
 
     def test_every_problem_has_one_key_row(self, course):
-        result = self.setup(course, GOOD_CURRENT, ids=["R 2.0", "W 2.0.0", "W 2.0.0", "W 2.0.2", "W 2.1.0", "W 2.1.7"])
+        result = self.setup(course, GOOD_CURRENT, ids=["W 2.0.0", "W 2.0.0", "W 2.0.2", "W 2.1.0", "W 2.1.7"])
         assert "no row for W 2.0.1" in result.stderr
         assert "W 2.0.0 has 2 rows" in result.stderr
-        assert "a row for W 2.1.7, which part_2_worksheets.ipynb does not have" in result.stderr
+        assert "a row for W 2.1.7, which part_2_problem_bank.ipynb does not have" in result.stderr
 
     def test_fails_without_a_key(self, course):
         write(course, "02_book.ipynb", BOOK)
-        write(course, "part_2_worksheets.ipynb", sheet(*GOOD_CURRENT))
-        assert "no answer key" in run(course, "check_worksheets.py").stderr
+        write(course, "part_2_problem_bank.ipynb", bank(*GOOD_CURRENT))
+        assert "no answer key" in run(course, "check_problem_bank.py").stderr
 
     @pytest.mark.parametrize(
         "old, new, message",
@@ -862,10 +858,3 @@ class TestWorksheets:
         result = self.setup(course, cells)
         assert "W 2.0.2 needs its own code cell" in result.stderr
 
-    def test_review_from_part_1_on_and_never_in_part_0(self, course):
-        result = self.setup(course, GOOD_CURRENT, ids=GOOD_IDS[1:], review=False)
-        assert "starts with a ## Review section" in result.stderr
-        write(course, "00_book.ipynb", notebook(("markdown", "## Part 0.0: Zero")))
-        write(course, "part_0_worksheets.ipynb", sheet(("markdown", "## Part 0.0: Zero"), module=0))
-        write(course, "part_0_worksheets_teacher_key.ipynb", notebook(("markdown", "## Part 0.0: Zero\n\n| R 0.0 | x |")))
-        assert "part_0 has nothing to review" in run(course, "check_worksheets.py").stderr

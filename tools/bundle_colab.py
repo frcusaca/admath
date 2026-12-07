@@ -1,10 +1,10 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
-"""Bundle the student notebooks and the worksheets for Colab.
+"""Bundle the student notebooks and the problem bank for Colab.
 
     python tools/bundle_colab.py       -> dist/colab/*.ipynb and dist/colab/admath-notebooks.zip
 
-Only student notebooks and worksheets (never teacher guides or worksheet keys), with no outputs, and each with
+Only student notebooks and the problem bank (never teacher guides or the bank's keys), with no outputs, and each with
 its Colab title set. Kids can upload a notebook from the zip to Colab
 (File > Upload notebook), or open it straight from GitHub once the repository
 is public: see the links on the site's front page.
@@ -14,7 +14,7 @@ import copy
 import zipfile
 from pathlib import Path
 
-from nbutil import ROOT, course_config, fail, load, save, student_notebooks, worksheet_notebooks
+from nbutil import ROOT, course_config, fail, load, save, student_notebooks, problem_bank_notebooks
 
 OUT = ROOT / "dist" / "colab"
 
@@ -28,7 +28,7 @@ def main():
     for old in OUT.glob("*.ipynb"):
         old.unlink()
     written = []
-    for path in student_notebooks() + worksheet_notebooks():
+    for path in student_notebooks() + problem_bank_notebooks():
         nb = copy.deepcopy(load(path))
         for cell in nb["cells"]:
             if cell["cell_type"] == "code":
@@ -45,7 +45,7 @@ def main():
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
         for target in written:
             z.write(target, arcname=target.name)
-    print(f"colab: {len(written)} student notebooks and worksheets in {archive.relative_to(ROOT)}")
+    print(f"colab: {len(written)} student notebooks and problem bank notebooks in {archive.relative_to(ROOT)}")
     for w in warnings:
         print("WARNING:", w)
 
