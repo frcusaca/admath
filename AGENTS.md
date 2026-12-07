@@ -449,6 +449,15 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   names, files, settings, comments and messages ("code definitely should be
   American English", user, 2026-12-07). Only direct quotes, titles of others'
   works and others' license texts (CC BY-NC-SA, Prosperity) keep their own spelling.
+- Prefer American idioms and colloquialisms too (user, 2026-12-07), as a rule and
+  as a correction: a period, not a full stop; check mark and checked off, not tick
+  and ticked; parentheses, not round brackets (brackets are `[ ]`); math, not maths;
+  arithmetic or problems, not sums (a sum is still the answer to an addition);
+  a store, not a shop, where Americans would say so; elevator, not lift; semester,
+  not term; 5th grade, not year 5; students or kids, not pupils; points or a grade,
+  not marks; eraser, vacation, apartment, allowance; toward, not towards; finicky,
+  not fiddly; $ in made-up prices. The same exceptions as for spelling: direct
+  quotes, others' titles and others' license texts stay as they are.
 - **Every kid can understand the question.** Even when a fifth grader cannot
   solve a problem, they should mostly understand what it asks. Hard questions
   (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
