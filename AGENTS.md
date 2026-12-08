@@ -400,6 +400,11 @@ for the generated homework that draws its problems from the bank, the Admath wor
   sections and core skills, since every later worksheet reviews them; varied in setting,
   dimension and kind, easy staircases first and harder starred ones after. As a module goes on,
   its problems use more and more of the earlier sections too.
+- **Keep feeding the bank** (user, 2026-12-07: "always integrate interesting new problems"):
+  whenever a lesson is extended or a new source brings an interesting problem idea, add new
+  problems to the bank's section that teaches the skill, in the same commit or the next, and
+  regenerate the assignments (`make assignments`). Ideas only from outside sources, never their
+  wording or numbers.
 - Problem ids: `#### P a.b.c.n`, n counting from 0 within the section; one problem per heading, in
   a markdown cell of its own. Stars follow the id, escaped so Markdown shows them:
   `#### P 0.4.2.13 \*` for more recall or work, `\*\*` for much more. Most problems have none.
