@@ -4,7 +4,8 @@
 
 This is how new study material for *Linear Algebra Circle* should be written.
 It is for anyone adding a part, a Deep End task or a whole module, human or AI
-agent. Read it together with `AGENTS.md` ("Rules that never bend" and "Style");
+agent. Read it together with `AGENTS.md` ("Rules that never bend" and "Style") and
+`docs/conventions.md` (notation, symbols, words, indexing);
 this file says what to write, `AGENTS.md` says how it must look.
 
 ## The direction
@@ -267,7 +268,7 @@ when it has been explained once. It is done when kids do it without thinking.
 - **Dead ends with no exit.** A Deep task with no "This leads to" and no Deep End
   row in the teacher guide.
 - **New notation for convenience.** No `\cdot`, no `\times`, no new symbols for
-  ideas the course already names. Follow `AGENTS.md` "Style".
+  ideas the course already names. Follow `docs/conventions.md`.
 
 ## How the course grows
 

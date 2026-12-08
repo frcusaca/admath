@@ -237,7 +237,7 @@ def test_draw_product_names_each_box_by_its_row_and_column():
     for text in shown:
         if "langle" in text:
             names.append(text)
-    # in math, row i of A is A_{i.} and column j of B is B_{.j} (AGENTS.md, Symbols)
+    # in math, row i of A is A_{i.} and column j of B is B_{.j} (docs/conventions.md, Symbols)
     assert names == [r"$\langle A_{1\cdot}, B_{\cdot 1} \rangle$", r"$\langle A_{1\cdot}, B_{\cdot 2} \rangle$",
                      r"$\langle A_{2\cdot}, B_{\cdot 1} \rangle$", r"$\langle A_{2\cdot}, B_{\cdot 2} \rangle$"]
     assert "19" not in shown

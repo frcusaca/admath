@@ -30,10 +30,14 @@ the catalogs and on what the Course teaches. Kids' data in FOE stays private (sc
 
 1. **Don't change the lessons by accident.** Math content, lesson wording and
    Mastery Coin ids (`M <module>.<part>.<n>`, e.g. `M 0.4.9`) only change when the task says so.
-2. **Follow the [Style](#style) section** for notation, fonts, symbols, words,
-   color and hover hints. Vectors are rows; a matrix is a stack of row vectors.
+2. **Follow the conventions** in `docs/conventions.md` (notation, symbols, words,
+   indexing) and the [Style](#style) section (doing, prose, color, boxes, hover hints).
+   **Vectors are columns** (decided 2026-12-08), as in most books; a row is a transpose,
+   $\mathbf{v}^\top$; a table of data stacks one sample per row. In code a vector is a flat
+   array, `np.array([3, 4])`, read as a column; the inner product is `np.dot(a, b)`.
    In 3D, **z is up** (plotly's and most math books' way, decided 2026-11-22),
-   except in Roblox problems, which keep Roblox Studio's numbers, where y is up (see Style, Fonts).
+   except in Roblox problems, which keep Roblox Studio's numbers, where y is up
+   (`docs/conventions.md`, Fonts).
 3. **Committed notebooks carry no outputs.** Kids predict before they run.
    `make strip` removes outputs; never let Quarto execute `notebooks/` in place.
 4. **`python/src/vecdraw/__init__.py` is read by 10-year-olds.** No decorators,
@@ -78,166 +82,23 @@ the catalogs and on what the Course teaches. Kids' data in FOE stays private (sc
 structure, and only then the theorem) is in `docs/COURSE_DESIGN.md`. This section
 is **how it must look**.
 
-How the lessons write math and talk to kids. It applies to the notebooks, the
+How the lessons look and how they talk to kids. It applies to the notebooks, the
 teacher guides, the site pages and anything the explorer shows. New content
 follows it. Old content that breaks it is a bug: fix it in its own commit
 (after asking, if it changes lesson wording). When the user sets a new
 convention, add it here in the same commit.
 
-### Fonts (LaTeX)
+### Notation, symbols, words and indexing: `docs/conventions.md`
 
-| What | Written | Looks like |
-| --- | --- | --- |
-| A vector or a point | `\mathbf{a}`, `\mathbf{P}` | bold upright |
-| Its unit vector (length 1) | `\hat{\mathbf{a}}` | bold with a hat |
-| A number (a scalar), a scale factor, time | `c`, `d`, `t` | thin italics |
-| A coordinate or an axis | `x`, `y`, `z`, as in `[x, y]` | thin italics, never bold |
-| A written-out vector or point, Modules 0 to 4 | `[3, 4]` | plain numbers in square brackets with commas, like Python's `np.array([3, 4])` |
-| A written-out row vector, from Module 5 on | `\begin{bmatrix} 3 & 4 \end{bmatrix}` | a 1-row matrix: a grid in tall square brackets, no commas; in code `np.array([[3, 4]])` |
-| A matrix | `A`, `B`, `M` | a plain italic capital, never bold (bold stays for vectors) |
-| A written-out matrix | `\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}` | a grid in tall square brackets; a column vector is a 1-column one |
-| An entry of a matrix $M$ | `m_{i,j}` | a thin small letter with the row and the column below it, row first, counting from 1: the upper left entry is `m_{1,1}`, Python's `M[0, 0]` |
-| Row $i$ and column $j$ of a matrix (Module 5 on) | `M_{i\cdot}`, `M_{\cdot j}` | the matrix's letter with a centered dot below it where "every column" or "every row" goes (Symbols); the entry in row $i$, column $j$ of $AB$ is `\langle A_{i\cdot}, B_{\cdot j} \rangle`, written so every time: no short names such as $\mathbf{r}_i$, $\mathbf{c}_j$ (user, 2026-11-26) |
-| Inner product | `\langle \mathbf{a}, \mathbf{b} \rangle` | angle brackets |
-| Length | `\lVert \mathbf{a} \rVert` | double bars |
+How the course writes vectors, matrices and symbols, the words it uses and how it
+indexes are in **`docs/conventions.md`** (moved there from this section on 2026-12-08):
+vectors are columns and a row is a transpose; fonts; no product signs; the Words table;
+"Indexing from 0, indexing from 1". Read it before writing or converting lesson
+material, and record a new notation, word or indexing convention there, in the same
+commit. Like the rest of `docs/`, it is internal: lessons never link to it.
 
-- The same letter can be both: `x` is a coordinate in `[x, y]` but a vector in
-  "find the vector $\mathbf{x}$". Decide from the sentence, never by search and replace.
-- In Part 0.2's build-up ("5 apples", `5x`, `cx + dy`), `x` and `y` are *things*,
-  so they stay thin; they turn bold when the lesson says they are vectors.
-- Kids writing by hand draw a small arrow over a vector letter instead of bold.
-- Matrices given as numbers are shown as the grid, never only as a letter (user,
-  2026-11-25: "in the material render the matrix, not the letter M"), above all in
-  exercises; a letter is a name for a grid already shown. From Module 5 on, Part 5.0
-  says once, plainly, that the course now writes row vectors as 1-row matrices;
-  Modules 0 to 4 keep their commas.
-- Which way is up in 3D (decided 2026-11-22): in the course's own 3D pictures and math,
-  $[x, y, z]$ has **z up**, as in plotly and most math books. Roblox problems keep Roblox
-  Studio's numbers, where **y is up** (Studio must agree with the lesson), and say so
-  ("The slots are $[x, y, z]$, and $y$ is up"). Module 0 says once, with two pictures of
-  the same list $[3, 2, 4]$, that the two worlds put "up" in different slots. A 3D picture
-  of a Roblox scene labels its axes the Roblox way.
+### Coins, templates and exercises
 
-### Symbols
-
-- **No raised dot and no times cross for multiplication**, in math or text:
-  not `\cdot`, `\times`, `·` or `×`. Both get their own meanings later (the dot and
-  cross products), and kids who already use them for ordinary multiplication
-  would mix them up. `check-latex` fails on them; code spans are exempt.
-- A number times a number: `(3)(4)`. A number times a vector: `2\mathbf{a}` or
-  `2[3, 4]`. Two lengths: `\lVert \mathbf{a} \rVert \, \lVert \mathbf{b} \rVert`.
-  Division: `\div` or `\frac{}{}`. Read `5x` aloud as "five x".
-- Python's `*` is the only multiplication star, and only in code. Say so
-  where code first scales a vector (`2 * a`).
-- Vectors and points are written with square brackets, like Python: `[3, 4]`,
-  never `(3, 4)` (decided 2026-11-20). Parentheses stay for grouping, for
-  multiplying numbers and for function calls. From Module 5 on, a row vector is
-  written as a 1-row matrix, `\begin{bmatrix} 3 & 4 \end{bmatrix}` (Fonts).
-- The matrix product is written side by side, `AB`, with nothing between, like `5x`;
-  a row vector times a matrix is `\mathbf{v}A`, the vector on the left (most books
-  use columns and write `A\mathbf{x}`). A number times a matrix: `2A`. In code the
-  product is first `np.matmul(A, B)`, built from inner products where it first appears
-  (Part 5.1), and then `A @ B`, the same thing written shorter, which the course uses from
-  then on (user, 2026-11-27); say that `A * B` is element-wise.
-- Lists of slot names are written in square brackets, the same shape as the numbers
-  they name: [strength, stealth, armor, magic, luck] next to $[9, 3, 8, 1, 5]$.
-  In plain prose, never put such a list directly before `(` or `[`: Markdown reads it as a link.
-  The same goes for code comments that name slots: `# [x, y, z] in studs. y is up.`, `# [red, green, blue]`
-  (not for a comment that describes one move, such as `# 3 steps east, 4 steps north`).
-- **Row $i$ and column $j$ of a matrix** (decided 2026-11-26): in math, $M_{i\cdot}$ is
-  row $i$ and $M_{\cdot j}$ is column $j$ of $M$, with a centered dot in the place that
-  runs over everything ("every column", "every row"); in code, `M[i - 1, :]` and
-  `M[:, j - 1]`, with a colon. The centered dot here is a placeholder in a subscript,
-  never multiplication: it is the one allowed use of `\cdot` outside the exception
-  below, and `check-latex` must accept exactly this shape (`_{i\cdot}`, `_{\cdot j}`)
-  and nothing else. Don't show MATLAB's `A(:, j)`; Python's form covers it.
-- One exception, on purpose: Part 0.4's note "Another name, and other symbols"
-  shows $\mathbf{u} \cdot \mathbf{v}$ and $3 \times 4$ to say what other books do.
-  Its cell starts with `<!-- check-latex: product signs shown on purpose -->`,
-  which `check-latex` honors for that cell only. Don't use the marker anywhere else.
-- The explorer writes products the same way: `⟨a, b⟩ = (4)(3) + (0)(3)`,
-  `12 ÷ ((4)(4.24))`.
-
-### Words
-
-| Word | Meaning in this course | Where it is introduced |
-| --- | --- | --- |
-| slot | one position in a vector; the everyday word, used in the introduction (Part 0.0) and wherever relaxed talk is enough | Part 0.0 |
-| element | the number in a slot; the math word | Part 0.0 |
-| entry, entry $i$ | a position in a vector named by its number, counted from the front **starting at 1**: the first number in a vector is entry 1, so "entry 5 of $\mathbf{v}$" is its fifth number. Entry 1 is Python's `[0]`; say so where code reaches into a vector. Subscripts count the same way: $v_1$ is entry 1. Memory hook: "If we say *Part*, that is counting from 0. If we say *entry*, that is counting from 1." The course moves from "slot" toward "entry", gradually: say both once where a module first leans on slots ("the first slot, or entry 1 of the vector"), then use "entry" more and more (user, 2026-11-27) | Part 0.0, "Position names: reaching into vectors" |
-| -component, -coordinate | the precise, formal name for one entry by what it means: the **x-coordinate** (also **x-component**) of $[x, y]$; the **strength-component** of the Knight vector $\mathbf{k}$. Relaxed talk, "the strength of Knight $\mathbf{k}$", means the same thing | Part 0.0, "Position names: reaching into vectors" |
-| scalar, scalar multiplication | a scalar is a single number, the kind that scales a vector (as opposed to a vector, a list of numbers); multiplying a vector by a scalar, $2\mathbf{a}$ or `2 * a`, is scalar multiplication. Use the words where a lesson scales a vector or names weights | Part 0.2, the Scaling paragraph |
-| scalar multiple | $c\mathbf{a}$, a scalar times $\mathbf{a}$ ($2\mathbf{a}$, $-1\mathbf{a}$, $0\mathbf{a}$); drawn from the origin it lies along the same line as $\mathbf{a}$, which Module 3 calls **parallel** | Part 0.2, right after the scaling picture; practiced again with the broken rover, Module 2, Part 2.2 |
-| negative, additive inverse | $-\mathbf{x}$, read "negative x": every entry with its sign flipped, the same move backwards; also called the **additive inverse** of $\mathbf{x}$, because $\mathbf{x} + (-\mathbf{x}) = \mathbf{0}$. In reasoning say "the negative", not "the opposite" | Part 0.2, "A few more, typed out the same way", then after a Try it |
-| identity (not yet) | the zero vector changes nothing when added, $\mathbf{a} + \mathbf{0} = \mathbf{a}$, and Module 0 says so without a name. "Identity" gets a whole section of its own that introduces the name, in Module 0 or, more formally, with the inverse (user, 2026-11-27; scratch (184), (159)); until then no lesson names it | not yet |
-| parallelogram | a shape with four sides in which opposite sides point the same way and are just as long; the trips $\mathbf{a}$ then $\mathbf{b}$ and $\mathbf{b}$ then $\mathbf{a}$ run along its sides and meet at $\mathbf{a} + \mathbf{b}$ (the kids' "slanted box") | Part 0.2, under the order picture |
-| length, norm | $\lVert \mathbf{a} \rVert$, read "the length of a" or "the norm of a": square, add, square root. **Norm** is the math word (NumPy's `np.linalg.norm`, Roblox's `Magnitude`); say it again next to length, as with orthogonal and perpendicular (scratch (165)). The $L_p$ norms are its family | Part 0.3 |
-| unit vector, normalize | a vector of length 1, written $\hat{\mathbf{a}}$ ("a hat"); dividing a vector by its length to get one is normalizing it. Say "unit vector", not "length-1 vector" or "hat version" | Part 0.3 |
-| origin | the point $[0, 0]$ (or $[0, 0, 0]$) where the axes cross, the kids' "home"; in code `np.array([0, 0])`, in Roblox Studio `Vector3.new(0, 0, 0)`. "Home" stays in captions, code comments and stories; reasoning says "the origin". Module 3's robots call their home the **base** | Part 0.1, the caption of the first picture |
-| row vector, column vector | a vector written sideways, $[3, 4]$, is a **row vector**; written top to bottom it is a **column vector**. It is the same vector either way, and the course writes rows (rule 2), as Python prints them. From Module 5 on a column vector is a 1-column matrix (next rows) | Part 0.0, "Names matter because the order matters" |
-| zero vector | the vector whose every entry is 0, written $\mathbf{0}$; as a move it goes nowhere, as a point it is the origin. Say "the zero vector" where $[0, 0]$ means that | Part 0.2, after $0[7, 2] = [0, 0]$ |
-| acute, right, obtuse, straight angle | an angle less than $90^\circ$, exactly $90^\circ$, between $90^\circ$ and $180^\circ$, and exactly $180^\circ$. Use the words wherever an inner product's sign or a view angle is read (positive inner product: acute; zero: right; negative: obtuse) | Part 0.4, the sign table |
-| orthogonal | perpendicular: two vectors whose inner product is 0, a right angle. Say both words, again and again (scratch (165)) | Part 0.4, after the sign table |
-| element-wise | adjective: one element at a time, each with its partner in the same slot (adding, subtracting, scaling); for matrices, each entry with the entry in the same row and column, as NumPy's `A * B` and `A + B` do | Part 0.0, "A new word"; matrices in Module 5, Part 5.8 |
-| matrix, row, column, shape | a **matrix** is a table of numbers in rows and columns, a stack of row vectors of the same length (rule 2); a **row** goes across, a **column** goes down; its **shape**, said rows first, is "$m$-by-$n$" ("2-by-3"), and kids type it as a list, `[2, 3]` (NumPy writes `(2, 3)`) | Module 5, Part 5.0 |
-| entry of a matrix | named by its row and its column, the row first, both counting from 1: row 2, column 3 is $m_{2,3}$ in math and Python's `M[1, 2]`; a whole row is $M_{2\cdot}$, `M[1, :]`, a whole column $M_{\cdot 3}$, `M[:, 2]` (Symbols) | Module 5, Part 5.0 (entries, in a "Remember..." box), Part 5.1 (rows and columns, in another) |
-| column vector, 1-row matrix | a **column vector** is a matrix with one column; a row vector written as a matrix is a 1-row matrix (Fonts) | Module 5, Part 5.0 |
-| product (of matrices), compatible | row $i$ of the left matrix and column $j$ of the right one give their inner product, $\langle A_{i\cdot}, B_{\cdot j} \rangle$, in row $i$, column $j$ of $AB$ (always written so, no short names); in code `np.matmul(A, B)`, then `A @ B` (Symbols); an $m$-by-$k$ times a $k$-by-$n$ is $m$-by-$n$, the shapes written above the matrices and the answer's above the pair, always with "by"; shapes that fit are **compatible**, other shapes "incompatible" | Module 5, Parts 5.1 and 5.5 |
-| square, diagonal | a **square** matrix has as many rows as columns; its **diagonal** runs from the top left corner to the bottom right one. Module 5 says "the matrix with 1s on its diagonal" and never yet names it: identity, inverse, triangular, permutation, eigenvector and eigenvalue wait for the special matrices (scratch (159)) | Module 5, Parts 5.4 and 5.6 |
-| associative, distributive, commutative | a rule is **associative** when grouping does not matter, $(AB)C = A(BC)$; **distributive** when a product spreads over a sum, $A(B + C) = AB + AC$; **commutative** when order does not matter, $(3)(4) = (4)(3)$. Vector addition is commutative and associative, and scalar multiplication distributes over vector addition, $c(\mathbf{a} + \mathbf{b}) = c\mathbf{a} + c\mathbf{b}$; each comes with its number version ($3 + 4 = 4 + 3$). For matrices each is shown on an example and checked with `@` before it is named, and then said in its official sentence (Official names, then plain use): "matrix multiplication is associative", "matrix multiplication distributes over matrix addition" ("over", never "into"), "scalar multiplication distributes over matrix addition", $c(M + N) = cM + cN$, "matrix addition is commutative", "matrix multiplication is not commutative". Part 5.9 ends with a table of every rule, in words and in symbols | Part 0.2 for vectors (the order picture, "Many routes, one place", the distributive rule before the $2(\mathbf{a} + \mathbf{b})$ cell and in M 0.2.9); Module 5, Part 5.9 for matrices |
-| stays on its line, comes back unchanged | a row $\mathbf{v}$ that is not the zero vector **stays on its line** under a square matrix $M$ when $\mathbf{v}M$ is a number times $\mathbf{v}$ (on the same line through $\mathbf{0}$: maybe flipped, stretched, shrunk, or shrunk all the way to $\mathbf{0}$); it **comes back unchanged** when $\mathbf{v}M = \mathbf{v}$. Never "a row the matrix does not turn" (user, 2026-11-26). The eigenvector idea, unnamed until the special matrices | Module 5, Part 5.7 |
-| dimension | the number of slots; not "space" | Part 0.0 |
-| plane | the graph paper made endless in every direction: every spot $[x, y]$, written $\mathbb{R}^2$ ("R two": $\mathbb{R}$ for the real numbers, 2 for the number of slots). "Flat sheet, or a plane" for a while where the idea is new (user, 2026-11-27), then just "plane"; older text that says "flat sheet" or "flat paper" alone is updated to that, in 2D and for a plane in 3D (scratch (176), decided) | Module 2, "The name for this" |
-| inner product | $\langle \mathbf{a}, \mathbf{b} \rangle$; the only name the course uses. "Dot product", the centered dot and the times sign appear once, in Part 0.4's note on other books' names and symbols (`np.dot` stays in code) | Part 0.4 |
-| move / point | a vector is a move, a point is a place; both are bold | Part 0.1 |
-| robot move: known move, supply move, exploration move; kit | a vector a robot rides, for any minutes, forward or back, so it can take the robot anywhere along its line through the base. Always with a word in front, never a bare "move" and never "mode" (user, 2026-11-24), because *to move* is also the verb: the rover of Modules 1 and 2 has **known moves** $\mathbf{a}$, $\mathbf{b}$; in Module 3 the supply robot has **supply moves** $\mathbf{s}_1, \mathbf{s}_2$ and each explorer one **exploration move** $\mathbf{e}$; "robot move" is the general name (defined in Module 3, Part 3.0, informally, with examples). A robot's moves are its **tool kit** (Module 3, Parts 3.0 to 3.5: mix and match the tools), which Part 3.5 renames its **move kit** (user, 2026-11-24), so Module 4's "Kit of Moves" is obvious | Module 1, Part 1.0 (known move); Module 3, Part 3.0 (robot move, supply move, exploration move, kit) |
-| linear combination, weights, coefficients | a sum of vectors, each scaled by a scalar: $c\mathbf{a} + d\mathbf{b}$, in Python `c * a + d * b`. The scalars are its **weights**, also called its **coefficients**; the lessons reason with "weights". Every trip of the rover is a linear combination of its known moves (the story says minutes, the math says weights). With more vectors, $c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \dots + c_k\mathbf{v}_k$, counting from 1 | Module 1, Part 1.0; gathered in Module 1's "The names for this" |
-| system of linear equations, unknowns, solution | equations that must all be true at the same time, in which the unknowns are only scaled and added; the **unknowns** are the letters being looked for, the **solution** the numbers that make every equation true. Finding the weights of a linear combination that reaches a spot is solving one: one equation per entry, the weights as its unknowns ($c + 3d = 7$, $2c + d = 4$). Books often call the unknowns $x$ and $y$; Module 1 keeps $c$ and $d$ | Module 1, Part 1.2 |
-| elimination | solving a system by hand: combine two equations so that one unknown disappears, solve for the other, then go back | Module 1, Deep 0 |
-| rule, identity rule | a **rule** takes values in and gives one back: $\lambda x.\, 2x$ in math, `lambda x: 2 * x` or a `def` in Python (Lambdas, below). The **identity rule** (or identity function), $\lambda x.\, x$, gives back exactly what it gets: the rule that changes nothing, as adding $\mathbf{0}$ and multiplying by 1 change nothing. The identity matrix waits for the special matrices (scratch (159)) | Module 1, Part 1.1 |
-| prodigy, genius, math user (math minor), math major | the four grades of exercises and exercise sets, **easiest to hardest** in that order (user, 2026-11-25); "math minor" is another name for "math user". Named after people in math's history: a **prodigy** understands early (the easiest problems, quick once the idea is seen); a **genius** brings depth and determination (problems that need sustained attention and knowledge); a **math user** has systematic mastery of the tools and applies them, modeling situations, also in other subjects such as statistics; a **math major** specializes, advances the field, and needs creativity (the hardest problems). How they map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End is not decided yet (scratch (185)) | not yet in a lesson |
-| heading | always say which: **heading in the direction of** $\mathbf{v}$ (any length); **heading toward** a point $\mathbf{Q}$ (from $\mathbf{P}$, the direction of $\mathbf{Q} - \mathbf{P}$); **the heading**, the unit vector for a direction, $\frac{\mathbf{Q} - \mathbf{P}}{\lVert \mathbf{Q} - \mathbf{P} \rVert}$ when heading toward $\mathbf{Q}$. Say once that a captain's heading is a compass angle and that people also call a velocity a heading; never call a vector that may be shorter than 1 "the heading" (Deep 8 calls it `go`) | Part 0.1, Part 0.3 |
-| parallel | two vectors that lie along one line through the base: one is a number times the other, $[4, 2] = 2[2, 1]$ | Module 3, Part 3.3 |
-| linearly dependent, linearly independent | a vector in the span of some others is linearly dependent on them; a list of vectors is dependent when one of them lies in the span of the others, and independent when none does. In Module 3's story an explorer **depends on** the supply robot when the supply robot can reach its whole line, and is **independent** otherwise. Part 3.0 gives the math names with the story (the exploration move is linearly dependent on the supply moves, or linearly independent of them), the solutions of Parts 3.1 to 3.6 use them, and "The names for this" says them exactly, for lists too | Module 3, Part 3.0 (story and names, one vector), "The names for this" (lists) |
-| redundant | a vector in the span of the others: they can already do its job, as $[2, 1]$ does the job of $[4, 2]$ | Module 3, Part 3.3 |
-| trivial combination, nontrivial combination, round trip; nontrivial vector | the trivial combination has every weight 0 (staying parked) and always ends at the base; a nontrivial combination has weights that are not all 0, and one that ends at the base is a round trip, which shows the vectors are dependent. A **nontrivial vector** is one that is not the zero vector, such as a supply move that is not $\mathbf{0}$ (user, 2026-11-26, decision 8). In both uses *nontrivial* means "not all zeros"; "The names for this" says so once | Module 3, Part 3.3 (combinations, round trip, at $2\mathbf{s}_1 - \mathbf{s}_2 = \mathbf{0}$), Part 3.5 (nontrivial vector), recalled in "The names for this" |
-| span | the set of all linear combinations of some vectors; also a verb, "$\mathbf{a}$ and $\mathbf{b}$ span the plane". "Everywhere the rover can reach" is the picture, "span" the math word, and the lessons say both where the idea is reasoned about; Module 3 adds the everyday word "range" | Module 2, "The name for this" |
-| range (of a robot) | everywhere a robot's robot moves can take it: the same set of spots as their **span**. Say "range, or span" (user, 2026-11-24): "range" is the everyday word, "span" the math word. Later, the range of a matrix (its column space) is the same idea | Module 3, Part 3.0 |
-| base | the robots' home, $[0, 0]$ (or $[0, 0, 0]$). There is only one: the places robots reach are **spots**, never "bases", since Module 4's *basis* sounds the same | Module 3, Part 3.0 |
-| set of vectors | some vectors taken together: the math name for a robot's kit (its tool kit, its move kit). Said once where a kit first means it; after that, "basis" where the set is one | Module 4, Part 4.0 |
-| basis, bases | a set of vectors whose span is the whole space and that is linearly independent: a move kit with just enough robot moves, none of them redundant. The plural is **bases** ("BAY-seez"); say once that it has nothing to do with the robots' base | Module 4, Part 4.0 |
-| address; coordinates (with respect to a basis) | with a basis, each spot is exactly one linear combination of its vectors; that one list of weights, in the basis's order, is the spot's **address** (the story word) or its **coordinates with respect to the basis** (the math word, used in reasoning): $\mathbf{f} = 0.5\mathbf{s}_1 + 2.5\mathbf{s}_2$ has the coordinates $[0.5, 2.5]$ with respect to $\mathbf{s}_1$, $\mathbf{s}_2$. Finding them is solving a system of linear equations (`np.linalg.solve`) | Module 4, Part 4.0 (named), Part 4.2 (solved) |
-| standard basis | $\mathbf{e}_1 = [1, 0]$, $\mathbf{e}_2 = [0, 1]$ (in 3D, $[1, 0, 0]$, $[0, 1, 0]$, $[0, 0, 1]$); a spot's coordinates with respect to it are its own numbers, which is why Module 0's x-coordinate and y-coordinate are called coordinates. Its $\mathbf{e}$ is not an explorer's exploration move, and the lesson says so | Module 4, Part 4.0 |
-
-- A new word is **bold** where it is defined, and explained right there, in
-  plain words. Hyphenated words get one sentence on what kind of word they are.
-- **Official names, then plain use** (user, 2026-11-26). When a lesson introduces a
-  concept or an operation, it uses the official name ("matrix multiplication
-  distributes over matrix addition", not only a kid word), sets the convention the
-  course follows, and says how mathematicians and programmers write and use it.
-  The introducing section then gives drawings, formulas and more words so the idea
-  sinks in. After that section the name is a known word, used in the conventional
-  way, which keeps the mathematics clear. Where the name comes is a prose choice,
-  whatever teaches best (user, 2026-11-27): announce it first, as an attention
-  grabber and a handle that brings back context across several sittings ("Today:
-  eigenvectors"), above all when the idea takes several sections; or build the idea
-  first and close with "Those vectors, then, are called linearly independent."
-  After its introduction, a big word is used when the lesson needs accuracy,
-  precision and specificity, or as a chance to review it ("recall: scalar
-  multiplication distributes over matrix addition"); elsewhere plain words are fine,
-  since big words everywhere feel pompous (user, 2026-11-27). In natural languages
-  words mostly get longer to cover more complex concepts: the long word earns its
-  place where the concept needs that coverage.
-  Kid words and picture words are free in
-  problem setups, stories and titles; when the lesson talks math (reasoning,
-  rules, solutions) it uses the math words. Moving from everyday or impressionistic
-  words to a mathematical model is often the hard part, so lessons keep both and
-  show the move from one to the other.
-- Counting: see "Counting from 0, counting from 1" below. It matters.
-- Lambdas: Module 1, Part 1.1 writes rules as $\lambda x.\, 2x$ and in Python as
-  `double = lambda x: 2 * x`, next to the `def` version. Naming a lambda is on purpose
-  (a rule is a value you can name); ignore PEP 8's E731 in the lessons, and exempt
-  the notebooks from it if a style checker is ever added.
 - Mastery Coins: `### Mastery Coins 0.3`, then each coin as its own heading
   `#### M 0.3.0` with the problem below it (`check-coins` enforces the shape).
 - Coin templates (Module 0, decided 2026-11-22): each coin sits in its own markdown
@@ -258,43 +119,12 @@ convention, add it here in the same commit.
   cell): `%guess_first 2 * a` asks for a guess on the first run and shows the
   value on the next; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
   the kid has changed the code. The name is module, part, and which "Your turn"
-  of that part it is, counting from 0; never a cell number. Use them only where they help.
+  of that part it is, indexed from 0; never a cell number. Use them only where they help.
 - "Your turn": an exercise inside a part is followed by its own code cell, the
   kid's workspace, never an instruction to edit an example further up. In
   Modules 0 and 1 that cell starts as a copy of the example (the seven-segment
   cell already draws a 7 to change into a 4); later, a skeleton with `# change me` marks.
 
-### Counting from 0, counting from 1
-
-The course counts in **two** ways, and kids must always know which one is in
-play (decided 2026-11-22). Make a big deal of it: in the lessons it has its own
-section with exercises early in Module 0 (scratch list (143)), and every place
-where both meet says which is which.
-
-| What | Counts from | Examples |
-| --- | --- | --- |
-| Chapters, sections, subsections: modules, parts, Mastery Coins, Deep End problems, the third number of a `%%your_turn` name | **0** | Module 0; Part 0.0, 0.1, …; M 0.1.0, M 0.1.1, …; Deep 0, Deep 1, …; `%%your_turn 0.2.0` |
-| Python (and NumPy) indexing | **0** | `knight[0]` is the first number; the last of 5 is `knight[4]` |
-| Math (LaTeX): entries and subscripts | **1** | entry 1 is the first number; $v_1$, $a_k$, $\lVert \mathbf{v} \rVert_p$'s $v_1, \dots, v_n$ |
-| Rows and columns of a matrix, in math and in `draw_product(A, B, entry=(i, j))` | **1** | row 1, column 1 is Python's `M[0, 0]`; $m_{1,1}$; $A_{1\cdot}$, $B_{\cdot 1}$; the pictures say "row 1", "column 1" |
-
-- So entry $i$ is Python's `[i - 1]`, and Python's `[i]` is entry $i + 1$. Say so
-  wherever code reaches into a vector that the math names by entries.
-- In Module 0's counting section (the one subsection that hammers this in),
-  convert only with real small numbers, never a letter: $v_1$ is `v[0]`, $v_2$ is
-  `v[1]`, $v_3$ is `v[2]`, and back (`v[2]` is $v_3$), drilled until it is easy.
-  Elsewhere, letters are fine (Part 0.4's $a_1 b_1 + \dots + a_k b_k$).
-- The memory hook for kids: "If we say *Part* (or chapter, section, coin), that is
-  counting from 0. If we say *entry*, that is counting from 1. Python counts from 0."
-- Numbered list items count from 0 too (decided 2026-11-22, "consistency is
-  important"): the questions of a Deep End problem, the proficiency check, a
-  "Your turn" list, the teacher guide's worked examples. Write `0.` for the first
-  item. Markdown keeps the start, checked 2026-11-22: Quarto's HTML gets
-  `<ol start="0">`, the PDF `\setcounter{enumi}{-1}`, and Jupyter's renderer
-  (marked) writes `start="0"`, which JupyterLab's sanitizer keeps. Colab is untested.
-- `check-coins` and `check-your-turn` enforce it: in each part the coins
-  (`M 0.1.0`, `M 0.1.1`, …) and the `%%your_turn` names (`0.2.0`, `0.2.1`, …)
-  count from 0, in order. Bronze coins are 0 to 4, silver 5 to 7, gold 8 and up.
 
 ### Doing: something to do every few paragraphs
 
@@ -314,7 +144,7 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   yourself cell instead. "**Your turn.**" and the Mastery Coins count too. The label is an
   invitation, not an order (Prose).
 - **Check yourself $[m, p, n]$.** (decided 2026-11-22): a question whose answer a kid
-  writes down and a teacher may check gets an id, a vector counting from 0 like
+  writes down and a teacher may check gets an id, a vector indexed from 0 like
   everything else: module, part, and which question of that part. The kid answers in
   the code cell right below, which starts with the same id as code,
   `Check_Yourself = [1, 1, 0]`, so the id travels with the answer in the notebook a
@@ -335,7 +165,7 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   things about it; it does everything but name it or formally define it ("silent
   about the decomposition to come"). Exercises are the only place
   where the course stays silent on purpose; everywhere else it names things
-  (Words, "Official names, then plain use"). The teacher guide marks each silent
+  (`docs/conventions.md`, Words, "Official names, then plain use"). The teacher guide marks each silent
   exercise and says what it foreshadows. The Deep End need not be silent: its
   "*This leads to: ...*" lines point to the future section by name, without
   introducing the concept there (user, 2026-11-27). A name inside a coin is fine;
@@ -392,7 +222,7 @@ for the generated homework that draws its problems from the bank, the Admath wor
   text before its first `###` heading is sub-section 0, and the `###` headings inside the Part
   (not "Mastery Coins" headings or the coins under them, not "About this notebook") are
   sub-sections 1, 2, ... in order. A section's id is `a.b.c`, module, part and sub-section, all
-  counting from 0. The bank repeats each `## Part m.p: Title` heading and gives every deepest
+  indexed from 0. The bank repeats each `## Part m.p: Title` heading and gives every deepest
   section a heading with its id and the book's title, `### 0.4.0: The inner product: sign and size`
   (the opening takes the Part's title), `### 0.4.2: The sign rule`, each opening with one line
   that points back ("Book: Part 0.4, "The sign rule".").
@@ -405,7 +235,7 @@ for the generated homework that draws its problems from the bank, the Admath wor
   problems to the bank's section that teaches the skill, in the same commit or the next, and
   regenerate the assignments (`make assignments`). Ideas only from outside sources, never their
   wording or numbers.
-- Problem ids: `#### P a.b.c.n`, n counting from 0 within the section; one problem per heading, in
+- Problem ids: `#### P a.b.c.n`, n indexed from 0 within the section; one problem per heading, in
   a markdown cell of its own. Stars follow the id, escaped so Markdown shows them:
   `#### P 0.4.2.13 \*` for more recall or work, `\*\*` for much more. Most problems have none.
 - Three kinds, each named at the start of its problem, each followed by a code cell:
@@ -443,7 +273,7 @@ through its staircase. `notebooks/part_N_worksheet_assignments.ipynb` holds Modu
   e^(-k), so problems not used yet come first and a section is drawn as often as it has
   problems; New picks count as uses. NumPy's `RandomState` keeps the stream the same forever.
   Old is shown oldest section first, then in bank order.
-- **What changes in a copied problem.** Its id, `P a.b.c.n`, becomes `A a.b.c.n` (counting from 0
+- **What changes in a copied problem.** Its id, `P a.b.c.n`, becomes `A a.b.c.n` (indexed from 0
   through Old, then New), in its heading and in its print labels; a "Beyond the coins" problem
   gets one star more than in the bank; a starred problem in Old ends with
   `*Hint: this uses Part 0.3, "Beyond the coins: other ways to measure size".*`. Everything
@@ -620,7 +450,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `python/` | The `vecdraw` package, and next to it `plot_tool` (pictures you can turn), in one wheel (pip-installable; Colab installs it from git). |
 | `explorer/` | The Angle Explorer: strict TypeScript, ES modules, no framework. |
 | `tools/` | Checks and build helpers, run through `make`. |
-| `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/superpowers/specs/`: designs agreed with the user, one file per feature, named by date. `docs/research/`: catalogs of research the user brings in (findings, recommendations, verified references, relevance to the course), one file per source, named by date. `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept in two parts (restructured 2026-11-27): `# Current (next id N)`, appended to, holds only what is live (main threads, the decisions waiting for the user, one line per open item by thread, the remaining work packages, then each open item's full text); and a prepend-only `# Log`, newest first, holds all history (dated entries, every done item's full text, superseded plans). Ids are never reused; a done item's text moves from Current to the Log. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
+| `docs/` | `docs/COURSE_DESIGN.md`: **how to write lesson material** (problems first, theorems as shortcuts; read it before adding content). `docs/conventions.md`: **how the course writes math**: vectors are columns, fonts, symbols, the Words table, indexing from 0 and from 1 (rule 2; read it before writing or converting lesson material). `docs/PLAN.md`: the original restructuring plan and its deviations (history). `docs/superpowers/specs/`: designs agreed with the user, one file per feature, named by date. `docs/research/`: catalogs of research the user brings in (findings, recommendations, verified references, relevance to the course), one file per source, named by date. `docs/todo/*.todo.md`: todo lists (e.g. `scratch.todo.md`, work-in-progress brainstorming of small lesson changes), kept in two parts (restructured 2026-11-27): `# Current (next id N)`, appended to, holds only what is live (main threads, the decisions waiting for the user, one line per open item by thread, the remaining work packages, then each open item's full text); and a prepend-only `# Log`, newest first, holds all history (dated entries, every done item's full text, superseded plans). Ids are never reused; a done item's text moves from Current to the Log. **`docs/` is internal: never link it from, copy it into, or quote it in student or teacher material** (a site test checks nothing from it is published). |
 | `notebook-live-preview/` | A live `quarto preview` for projects whose notebooks stay output-free (generic, not course-specific): package in `src/notebook_live_preview/`, tests in `tests/`, `README.md`, and `docs/` (specification, use cases, design with the Quarto experiments, execution plan, a drafted, **unposted** Quarto feature request). The course's settings are `tools/live_preview.toml`. Internal like `docs/`: never published (a site test checks). |
 | `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
 | `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`), sometimes whole folders of research. **Costly research stays out of this public repository** (user, 2026-11-28): The CAheius Matrix Problems (two LaTeX volumes of problems with solutions, and their research) live in the user's private CAeHius repository, `math/the_caheius_matrix_problems/`, and `docs/research/2026-11-28-the-caheius-matrix-problems.md` catalogs them. **Only chapters 1 to 3 may be used, cited or discussed** (user, 2026-11-29): the rest awaits the user's inspection. Ask the user before adding anything large or costly here. Every file carries the notice in its own comment lines (`%` in `.tex`), except tables (`.tsv`) and PDFs, which cannot: a `COPYRIGHT.md` in their folder or a parent folder up to `inputs/YYYY/MM/DD/` covers them (`make copyright` writes it). License: the CAehi.us Property License 1.0 (`LicenseRef-CAehi-Property-1.0`, decided 2026-11-28): all rights reserved except non-commercial research with citation; problems quoted from other sources stay their authors'. Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
@@ -649,7 +479,7 @@ Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
 
 | Path | What it is |
 | --- | --- |
-| `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `draw_histogram`, `draw_matrix`, `draw_product`, `angle_between`, `show`, `COLORS`). `draw_matrix` and `draw_product` draw matrices as grids of numbers in brackets, each row in a thin box named "row 1", "row 2", ... on its left and each column in one named "column 1", ... slanted above it; `draw_matrix(M, row=i, column=j)` lights up row i and column j in yellow with their math names $M_{i\cdot}$, $M_{\cdot j}$; `draw_product(A, B, entry=(i, j))` lights up row i, column j and the box they fill, counting from 1, and names each box $\langle A_{i\cdot}, B_{\cdot j} \rangle$ (Module 5). Both take the names the lesson uses, `draw_matrix(party, name="M")`, `draw_product(row, M, names=("row", "M"))` (user, 2026-11-27: "Names should match when talking about the same thing"); a one-letter name is slanted, a longer one upright. |
+| `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `draw_histogram`, `draw_matrix`, `draw_product`, `angle_between`, `show`, `COLORS`). `draw_matrix` and `draw_product` draw matrices as grids of numbers in brackets, each row in a thin box named "row 1", "row 2", ... on its left and each column in one named "column 1", ... slanted above it; `draw_matrix(M, row=i, column=j)` lights up row i and column j in yellow with their math names $M_{i\cdot}$, $M_{\cdot j}$; `draw_product(A, B, entry=(i, j))` lights up row i, column j and the box they fill, indexed from 1, and names each box $\langle A_{i\cdot}, B_{\cdot j} \rangle$ (Module 5). Both take the names the lesson uses, `draw_matrix(party, name="M")`, `draw_product(row, M, names=("row", "M"))` (user, 2026-11-27: "Names should match when talking about the same thing"); a one-letter name is slanted, a longer one upright. |
 | `src/vecdraw/_blank.py` | The blank `___` for exercises: one object (`BLANK`, tested with `is`) that prints "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)"; arithmetic on it stays a blank. `_predict.py` puts it in the notebook as `___`; every drawing function in `__init__.py` answers it with the same reminder instead of an error. |
 | `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.3")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
 | `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
@@ -691,7 +521,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
-| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, count from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections. | `check-problem-bank` |
+| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, are indexed from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections. | `check-problem-bank` |
 | `assignments.py`, `assignments.toml` | The Admath worksheet assignments' library: read the worksheet problem bank and its key (`read_bank`), pick each section's New problems (`new_picks`) and draw its Old ones from every earlier section with weights e^(-uses) (`draw`, NumPy's `RandomState`); the settings file holds the seed and the sizes. | – |
 | `make_assignments.py` | Write the Admath worksheet assignments and their keys from the worksheet problem bank, one draw through every module (`--check`: the committed ones match a fresh run, and no problem needs a section after its assignment; `--print-summary`: how often each bank problem is used). | `assignments`, `check-assignments` |
 | `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules, the problem bank and the assignments). | `check-active` |
@@ -869,7 +699,8 @@ AGENTS.md is part of the code. **In the same commit** as the change:
   `python/` module, or a `tools/` script → update the map.
 - Add or change a `make` target or what `make check` runs → update "Commands".
 - Learn something that cost you time → add it to "Gotchas".
-- Change a rule or convention (only when the user asks) → update the rules.
+- Change a rule or convention (only when the user asks) → update the rules here, or
+  `docs/conventions.md` for notation, symbols, words and indexing.
 - Find a security problem → add it to `SECURITY.md`, not here.
 
 `make check-agents` (part of `make check`) fails when a top-level entry, a

@@ -499,7 +499,7 @@ class TestLatex:
 
 
     def test_row_and_column_subscripts_may_use_cdot_and_nothing_else(self, course):
-        # AGENTS.md, Symbols: M_{i\cdot} is row i, M_{\cdot j} column j; i and j a letter or a number.
+        # docs/conventions.md, Symbols: M_{i\cdot} is row i, M_{\cdot j} column j; i and j a letter or a number.
         write(course, "05_x.ipynb", notebook((
             "markdown",
             "Row $M_{i\\cdot}$, column $M_{\\cdot j}$, row $A_{2\\cdot}$, column $B_{\\cdot 3}$, "

@@ -40,7 +40,7 @@ for (const { scheme, width } of cases) {
         });
         test.skip(!fontsOk, "Google Fonts not reachable, so the original page cannot be rendered faithfully");
         // The one intended change from the original: products are written (a)(b), not a × b
-        // (AGENTS.md, rule 2). Apply it to the original too, so everything else must still match.
+        // (docs/conventions.md, Symbols). Apply it to the original too, so everything else must still match.
         await page.evaluate(() => {
           const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
           for (let n = walk.nextNode(); n; n = walk.nextNode()) {
