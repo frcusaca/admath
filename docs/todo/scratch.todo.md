@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 193)
+# Current (next id 198)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -11,7 +11,7 @@ How this file works (restructured 2026-11-27 at the user's request: "a '# curren
 - When an item is done, its full text moves, checked off, to the Log's "## Done items" (under the same aspect), with a "Done YYYY-MM-DD" line naming the commits; its line leaves Current, and a Log entry says so. A done child of an open parent moves too, and the parent names it.
 - Current keeps one line per open item: its id, a short title, its status, what it waits on. The details are for agents; they keep the user's words verbatim, with dated "Status" lines (the newest last) and a "Done when".
 - A settled decision leaves "## Decisions waiting for the user" and is recorded in a Log entry (decision numbers are never reused either). A finished work package leaves "## Work packages" for the Log's "## Superseded plans".
-- Done items keep the words of their day ("mode", "drive mode", "Notebook N", coin and Deep numbers from before (142)); today the lessons say known move, supply move, exploration move, tool kit, move kit, range (Words table in AGENTS.md).
+- Done items keep the words of their day ("mode", "drive mode", "Notebook N", coin and Deep numbers from before (142)); today the lessons say known move, supply move, exploration move, tool kit, move kit, range (Words table in `docs/conventions.md`, moved there from AGENTS.md on 2026-12-08).
 - Duplicates keep both ids; the later one is checked off as "Merged into (N)".
 -->
 
@@ -19,15 +19,14 @@ How this file works (restructured 2026-11-27 at the user's request: "a '# curren
 
 Three named threads (user, 2026-11-27: "named main threads which are to continue developing the LA course, ingest problem catalog to create a classical LA style problem catalogs, and finally the large project to create a growing project for FOE"); AGENTS.md, "Main threads", describes them. Every item and package belongs to one:
 
-- **LA course**: the modules, their words and active bits, teacher guides, Colab, tooling and translations. Work packages 1 to 9, 11 to 15 and 17; most items below.
+- **LA course**: the modules, their words and active bits, teacher guides, Colab, tooling and translations. Work packages 1 to 9, 11 to 15, 17 and 21; most items below.
 - **Problem Catalog**: (185) fresh sets and problem generators, (187) the exercise catalog, with (187.9) the user's catalog research first. Work packages 18 and 19; research in `docs/research/`.
 - **FOE**: (188) the Fountain of Exercises. Work package 20, after the catalog's records exist.
 
 ## Decisions waiting for the user
 
-Each is one question; the ids say where the details are. Numbers are kept from the plan of 2026-11-24, so items that say "decision N" still point here; settled ones (0 in part, 1, 8, 9 in part, 12, 25 in part) are in the Log.
+Each is one question; the ids say where the details are. Numbers are kept from the plan of 2026-11-24, so items that say "decision N" still point here; settled ones (0, 1, 8, 9 in part, 12, 25 in part) are in the Log.
 
-- **Decision 0, rest** ((161)): rows first is settled. Do Modules 1, 3 and 4 keep `np.column_stack` for solving (Module 1 Deep 0, Module 3 Deep 1 to 3, Module 4), with one sentence in AGENTS.md rule 2, or do those cells stack rows and solve with the transpose?
 - **Decision 2** ((162)): Is "dimension" bridged as "Module 0's number of slots is the dimension of the space the vectors live in; Module 4 extends it to lines and sheets inside that space"?
 - **Decision 4** ((173)): After its new Part 4.0, does Module 4 keep the rover with known moves or switch to Module 3's supply robot, and may Part 3.4 end "We will come back to this in Module 4, coming right up." (an exception to AGENTS.md's "No promises")?
 - **Decision 5** ((172)): Which Stand up replaces the tilted book in Part 3.6: flashlight on a page, the floor and jump, straws through cardboard, the quick-check race, a Roblox build, or another? (AGENTS.md since 2026-11-27 still allows a Stand up in Module 3's 3D pictures; dropping it for a With a partner or a Check yourself is also possible.)
@@ -75,7 +74,7 @@ Module 5 and after:
 
 Words:
 - (160) Real linear algebra words (parent). (164) and (166) done; open children (161), (162), (163), (165), (167).
-- (161) Rows or columns. Rows first settled; waits on decision 0, rest (`np.column_stack`).
+- (161) Rows or columns. Decided 2026-12-08: columns (decision 0 reversed, in the Log); closes with (194).
 - (162) Bridge the two meanings of "dimension". Waits on decision 2.
 - (163) Name the triangle inequality? Unnamed on purpose; waits on decision 3.
 - (165) Medium words. Mostly done (S0 to S4); left: subspace and the low items. No decision needed (package 2).
@@ -125,6 +124,13 @@ Structure and fixes:
 - (80) Number parts as vectors? Waits on decision 23.
 - (146) Module 1's warm-up is LaTeX; close? Waits on decision 24.
 
+Column vectors and indexing (2026-12-08):
+- (193) Questions from comparing the course's notation with the exams'. Kept privately; waits on the user.
+- (194) The switch to column vectors: Task 0 built (`docs/conventions.md`, AGENTS.md, `tools/columnize.py`); then the Module 0 pilot (194.0), the user's read (the gate), and the packages (194.1) to (194.8).
+- (195) "Indexing", not "counting", in the lessons. Tools and AGENTS.md done (Task 0); the lessons change with each (194) package.
+- (196) Exam-style versions of the questions. Specified privately; nothing here.
+- (197) Lesson additions for exam topics the course does not teach yet. To list with the user.
+
 ### Problem Catalog
 
 - (185) Problem generators and fresh exercise sets; the grades prodigy, genius, math user, math major. Brainstorm, grades settled; waits on decision 26.
@@ -141,7 +147,7 @@ Structure and fixes:
 The order of the plan of 2026-11-24 (its text is in the Log, "Superseded plans"); packages 0, 10 and 16 and the sweep S0 to S5 are done. Packages that touch different notebooks can run side by side, each in its own worktree.
 
 - **1. Module 3, finishing touches**: (172), (179), (169)'s Module 3 searches. Waits on decisions 5, 6, 7, 11. Inline, or a subagent if the Deep End is retold.
-- **2. Module 4, the rest**: (173) after decision 4, (162)'s bridge, (123)'s active bits, (145)'s end list, (165) subspace, (169) `count_ways`, (154) Deep 3. Waits on decisions 0 (rest), 2, 4, 9 (rest), 11, 16. Subagent.
+- **2. Module 4, the rest**: (173) after decision 4, (162)'s bridge, (123)'s active bits, (145)'s end list, (165) subspace, (169) `count_ways`, (154) Deep 3. Waits on decisions 2, 4, 9 (rest), 11, 16, and on (194.4) for Module 4's columns. Subagent.
 - **3. Module 2, the rest**: (154) Deep 2's picture, (169) Deep 1 and Deep 4. Waits on decisions 11, 16.
 - **4. Module 1, the rest**: (145) `533b8ccd` and the end list, (169) Deep 0 and Deep 3. Waits on decisions 11, 13.
 - **5. Module 0, the rest**: (110) the run at `7b29b9ed`, (145) the typed On paper questions, (163), (162)'s bridge sentence, (158). Waits on decisions 2, 3, 17 (the first two parts need none).
@@ -158,6 +164,7 @@ The order of the plan of 2026-11-24 (its text is in the Log, "Superseded plans")
 - **18. Problem generators and fresh sets**: (185). Waits on decision 26.
 - **19. The exercise catalog**: (187), (187.9) first. Waits on the user's research and decision 27.
 - **20. The Fountain of Exercises**: (188). Waits on package 19 and decision 28.
+- **21. Column vectors**: (194) with (195), as in `docs/superpowers/plans/2026-12-08-column-vectors.md`: Task 0, then the Module 0 pilot and the user's read, then the other packages in parallel worktrees, the bank after Module 0, `make assignments` last.
 
 ## Open items, details
 
@@ -256,6 +263,7 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
   - [ ] (161) Decide: is a matrix a stack of rows (AGENTS.md rule 2, the ML class's way) or are the moves its columns (`np.column_stack` in M1 Deep 0, M3 Deep 1 and 3, M4; textbooks' $A\mathbf{x} = \mathbf{b}$; what `np.linalg.solve` wants)? Needed before "matrix" and "identity matrix" appear.
     - Status 2026-11-24 (checked against the repository): still open, but (174) (Module 5, user, 2026-11-24) proposes the answer: rows first ("a collection of row vectors written together"), columns as a second reading of the same table; confirm. The cells that put moves in columns today: Module 1 Deep 0 (`d2b11e2f`), Module 3 Deep 1 (`12458624`), Deep 2 (`50d3f1e9`) and Deep 3 (`8966c45e`), Module 4 Part 4.1 (`373c772f`, `af8366a0` "Each **column** of the table is one move", `ebb9bbee`). Once decided: either AGENTS.md rule 2 gains one sentence (a matrix is a stack of rows; to solve for weights, the moves stand as columns, as NumPy wants), or those cells stack rows and solve with the transpose. Done when: the decision is in AGENTS.md, the cells agree, and "matrix" can be named ((164), (159)).
     - Status 2026-11-27 (checked against the repository): rows first, columns as a second reading, was settled by the user on 2026-11-26 (decision 0) and is built in Module 5 (a matrix is a stack of rows; $\mathbf{v}A$). Still open (decision 0, rest): `np.column_stack` is still used in Module 1 Deep 0 (`d2b11e2f`), Module 3 Deep 1 to 3 (`12458624`, `50d3f1e9`, `8966c45e`) and Module 4 (`373c772f`, `ebb9bbee`): keep it with one sentence in AGENTS.md rule 2, or stack rows and solve with the transpose.
+    - Status 2026-12-08: the user reversed decision 0: vectors are columns, from Module 0 on (`docs/superpowers/specs/2026-12-08-column-vectors-design.md`). The `np.column_stack` half is closed: with columns, stacking the moves as columns is the natural form, and those cells now match the convention. Done when (194) is done.
   - [ ] (162) Decide: **dimension**. M0 says "the number of slots", M4 "the number of moves in a basis", and M4's Check yourself asks the dimension of the line $y = 3x$ (1, not 2). Suggested bridge: M0's number of slots is the dimension of the space the vectors live in; M4 extends it to lines and sheets inside that space.
     - Status 2026-11-24 (checked against the repository): still open. Cells: Module 0 `how-many-slots` (the number of slots), Module 4 `f461c843` (the number of moves in a basis), Module 4 `376aede8` question 2 (the line $y = 3x$: 1). AGENTS.md's Words row has only "the number of slots; not space". Done when: the user accepts a bridge (or another), the Words row gives both meanings and where the second arrives, Module 4's "The names for this" says the bridge sentence, `make check` passes.
   - [ ] (163) Name the **triangle inequality** (M 0.3.10 or Deep 7); teacher guide 00 says on purpose "the kids need not hear the name yet". The user's 2026-11-22 "okay to introduce a few new words" suggests yes; confirm.
@@ -269,6 +277,7 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
 - [ ] (159) Special matrix words, when matrices arrive (user, 2026-11-22: "identity vector (when the time comes)", then: "identity matrix I meant among all the other special matrix words"). Define each where its idea first appears, bold and in plain words, and keep using it: **identity matrix** (and the standard basis vectors $\mathbf{e}_1, \mathbf{e}_2, \dots$ as its rows, which Module 4's basis can name early), **zero matrix**, **square matrix**, **diagonal matrix**, **transpose** and **symmetric matrix**, **upper and lower triangular**, **inverse** (and **invertible** / **singular**), **orthogonal matrix**, **permutation matrix**, **scalar matrix**; maybe **rotation**, **reflection** and **projection** matrices for the geometry. Vectors are rows and a matrix is a stack of row vectors (AGENTS.md rule 2): check how each definition reads with that convention.
   - Status 2026-11-24 (checked against the repository): none of Modules 0 to 4 has matrices; Module 1 Deep 0 and Module 4 Deep 1 point ahead ("Modules 5 and 8"). Waits for (161) and for Module 5 ((174)), which brings matrices. The **standard basis** part overlaps (164) and (173): name it there first. Done when: each word is defined where its idea first appears, with a Words row.
   - Status 2026-11-27: Module 5 is built and, as decided, names none of these (it says "the matrix with 1s on its diagonal"); they arrive in the next module ((184)), package 17.
+  - Status 2026-12-08: vectors are now columns and a row is a transpose, $\mathbf{v}^\top$ (`docs/conventions.md`); the transpose of a vector arrives with (194), Module 0. Read each definition with columns.
 
 #### Pictures you can turn with the mouse (plotly)
 
@@ -330,7 +339,7 @@ Grouped by thread, then by aspect and module, as before. Each item has dated "St
 
 #### Style
 
-Nothing open. Notation, symbols and color rules are in AGENTS.md; finished style work is under Done, Style.
+Nothing open here; the switch to column vectors has its own aspect below. Notation, symbols, words and indexing are in `docs/conventions.md` (since 2026-12-08), color rules in AGENTS.md; finished style work is under Done, Style.
 
 #### Other versions (i18n)
 
@@ -387,6 +396,26 @@ Nothing open. Notation, symbols and color rules are in AGENTS.md; finished style
 
 - [ ] (146) Review 2026-11-22: the user asked whether Module 1's warm-up is LaTeX. It is (converted 2026-11-20, commit 2e86980): `$3[2, -1] + 2[1, 4]$`, `$\lVert [8, 6] \rVert$`, `$\langle [2, -1], [3, 6] \rangle$`. Text copied from the rendered page comes out one character per line, followed by a second plain copy: that is KaTeX's hidden MathML (for screen readers) being copied along with the visible math, not a sign that the source is wrong. Nothing to change; close after the user confirms.
   - Status 2026-11-24 (checked against the repository): still waiting for the user to confirm. Done when: the user says close; nothing changes in the lessons.
+
+#### Column vectors and indexing
+
+- [ ] (193) Added 2026-12-08: questions from comparing the course's notation with the notation of the exams the course prepares for. The exam material is private, so the comparison and the questions stay out of this repository; the user answers them privately. Done when: the user has answered, and each answer that changes the course is written into `docs/conventions.md` (and, where it changes lessons, into a (194) package).
+- [ ] (194) Added 2026-12-08: the switch to column vectors (user, 2026-12-08: a vector is a column, from Module 0 on, reversing decision 0). Design: `docs/superpowers/specs/2026-12-08-column-vectors-design.md` (its last sections supersede earlier items); plan: `docs/superpowers/plans/2026-12-08-column-vectors.md`; conventions: `docs/conventions.md`; work list per notebook: `tools/columnize.py`. Each package changes notation only (rule 1), in its own worktree from jia, and leaves AGENTS.md, `docs/conventions.md` and this list to the main session.
+  - Status 2026-12-08: Task 0 built in a worktree (conventions moved to `docs/conventions.md`, rule 2, the maintainer's manual, the tools' "indexed from 0", `tools/columnize.py`); waits for review and the fast-forward.
+  - [ ] (194.0) **P0, the Module 0 pilot**: `00_vectors_and_inner_product.ipynb`, `00_teacher_guide.ipynb`. Part 0.0's row and column wording turned around; a "Remember..." box (a flat array is a column); the illustrating inner products of Part 0.4 with boxed pairs; the 3D "which way is up" text; the indexing section and its memory hook ((195)); the Part 0.4 note on other books gains the transpose spelling. Then the gate: the user reads Module 0 on the site, in the PDF and in Colab before the other packages start.
+  - [ ] (194.1) **P1, Module 1** and its guide: the system of equations written with column vectors; Deep 0's `np.column_stack` cells now match the text.
+  - [ ] (194.2) **P2, Module 2** and its guide: notation only; the span pictures are code and stay.
+  - [ ] (194.3) **P3, Module 3** and its guide: Deep 1 to 3's `np.column_stack` now natural; Part 3.6's 3D text.
+  - [ ] (194.4) **P4, Module 4** and its guide: Part 4.1's "each column of the table is one move" is now the convention; coordinates as columns.
+  - [ ] (194.5) **P5, Module 5** and its guide: Part 5.0 about columns and the transpose (a column vector is an $n$-by-1 matrix), Parts 5.2 and 5.3 a matrix times one vector and times a bigger vector ($A\mathbf{v}$), Part 5.7's "stays on its line" as $M\mathbf{v}$, `v.T @ A` where the math has $\mathbf{v}^\top A$, the 2-D row arrays become flat vectors or real matrices. Its new Part titles are lesson wording: the user approves them first.
+  - [ ] (194.6) **P6, the bank** (`part_0_problem_bank.ipynb` and its key): problem text only, small columns in the key's tables; starts after (194.0) is merged (the bank's headings mirror the book's). Then `make assignments` in the main session.
+  - [ ] (194.7) **P7, the explorer**: the readout keeps plain-text sideways vectors (Python's way of printing); "Copy as NumPy" gives one flat array per vector; rule 5 unchanged.
+  - [ ] (194.8) **P8, vecdraw's docstrings**: "indexed from 1"; `draw_product`'s examples written $A\mathbf{v}$ first; rule 4.
+  - Done when: every package is merged into jia, the assignments are regenerated, `make check` passes, a `check-columns` check built on `tools/columnize.py` is strict in `make check`, and (161) and (195) are closed with it.
+- [ ] (195) Added 2026-12-08: "indexing", not "counting" (user, 2026-12-08): an ordinal that starts at 0 (Modules, Parts, coins, Python's `[0]`) or at 1 (entries) is an index; "count" means how many. Module 0's section becomes "Indexing from 0, indexing from 1", with the memory hook "If we say *Part*, that is indexing from 0. If we say *entry*, that is indexing from 1. Python indexes from 0.", and the lessons say often that two ways of indexing exist and that indexing from 0 is the more common one. "Count(ing) from 0/1" also appears in Module 1 and its guide, Module 5 and its guide, the bank and its key, and vecdraw's docstrings.
+  - Status 2026-12-08: AGENTS.md, `docs/conventions.md` and the tools (with the text the assignments generator writes) say "indexed from" (Task 0). The lessons change with their (194) package. Done when: no lesson, guide, bank or docstring says "count(ing) from 0" or "from 1" for an ordinal.
+- [ ] (196) Added 2026-12-08: exam-style versions of the course's questions. Specified privately; nothing about them goes into this repository. Done when the user says so.
+- [ ] (197) Added 2026-12-08: lesson additions for topics the exams expect that the course does not teach yet. To list with the user, naming only course topics here; each addition follows `docs/COURSE_DESIGN.md` and finds its place in the road after Module 5 ((184), decision 30). Done when: the list is agreed and each item is built or has its own id.
 
 ### Problem Catalog
 
@@ -457,6 +486,11 @@ Nothing open. Notation, symbols and color rules are in AGENTS.md; finished style
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Decision 0 reversed: vectors are columns; (193) to (197)
+*2026-12-08* decided
+
+The user reversed decision 0 ("rows first", 2026-11-26): a vector is a column vector from Module 0 on, as most books, PyTorch and the exams do; a row is a transpose, $\mathbf{v}^\top$; code keeps flat arrays, `A @ v`, and `np.dot(a, b)` for the inner product in every module; "dot product" may alternate with "inner product"; and ordinals are "indexed", not "counted". The open half of decision 0 (`np.column_stack` in Modules 1, 3 and 4) is closed: with columns it is the natural form. Design and plan in `docs/superpowers/`; the notation moved from AGENTS.md's Style to `docs/conventions.md`. New items: (193) the exam-notation questions (private), (194) the conversion, one step per package, (195) indexing wording, (196) exam-style versions (private), (197) lesson additions for exam topics. Work package 21.
 
 ## (191): the Admath worksheet assignments, generated for Module 0
 *2026-12-07* changed
