@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 198)
+# Current (next id 199)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -130,6 +130,9 @@ Column vectors and indexing (2026-12-08):
 - (195) "Indexing", not "counting", in the lessons. Tools and AGENTS.md done (Task 0); the lessons change with each (194) package.
 - (196) Exam-style versions of the questions. Specified privately; nothing here.
 - (197) Lesson additions for exam topics the course does not teach yet. To list with the user.
+
+Version number (2026-12-08):
+- (198) A visible version number, from v0.5.6; the patch number goes up with every commit; major and minor bumps suggested to the user.
 
 ### Problem Catalog
 
@@ -416,6 +419,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Status 2026-12-08: AGENTS.md, `docs/conventions.md` and the tools (with the text the assignments generator writes) say "indexed from" (Task 0). The lessons change with their (194) package. Done when: no lesson, guide, bank or docstring says "count(ing) from 0" or "from 1" for an ordinal.
 - [ ] (196) Added 2026-12-08: exam-style versions of the course's questions. Specified privately; nothing about them goes into this repository. Done when the user says so.
 - [ ] (197) Added 2026-12-08: lesson additions for topics the exams expect that the course does not teach yet. To list with the user, naming only course topics here; each addition follows `docs/COURSE_DESIGN.md` and finds its place in the road after Module 5 ((184), decision 30). Done when: the list is agreed and each item is built or has its own id.
+- [ ] (198) Added 2026-12-08: a visible version number (user, 2026-12-08: "put a visible version number start with v0.5.6, make it a configuration where the 3rd patch number is bumped anytime a commit is made. suggest major and minor version bumps along the way").
+  - Start at **v0.5.6**: major 0, minor 5, patch 6. The patch goes up by one with every commit; the major and minor numbers change only when the user says so, and the main session suggests a bump at milestones (for example: minor when the column-vector switch (194) is merged, or when a module's bank and assignments land; 1.0 when Modules 0 to 5, their banks and assignments are ready for a school year).
+  - Proposed design (to agree with the user): `course.toml` holds the major and minor numbers and the commit they start from (`version = "0.5"`, `patch_base = 6`, `since = "<commit>"`); the patch is computed, `patch_base` plus the number of commits since then (`git rev-list --count <since>..HEAD`), so no commit has to edit a file to bump it and history stays linear (fast-forward merges keep the count the same on every machine). A bump of the minor or major number resets `since` and `patch_base`. A hook that rewrites a file in every commit was considered: it churns every notebook that shows the number and conflicts across parallel worktrees.
+  - Where it shows: **in the footer of every page** (user, 2026-12-08: "should be in the foot note somewhere each page"): the site's page footer and each PDF page's footer (written at build time by `stage_site.py`), `make` prints it, and the notebooks' setup cell or footer (written by `sync-setup`, so it is only as fresh as the last sync; or computed in the setup cell at run time from the installed package). A test checks the site shows the same number as `git`.
+  - Done when: the number shows on the site, the PDF and in the notebooks, AGENTS.md and the manual say how it is bumped, and the first minor bump is agreed.
 
 ### Problem Catalog
 
