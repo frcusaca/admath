@@ -23,8 +23,8 @@ Coin ids look like M <module>.<part>.<n>, e.g. M 0.4.9 (capital M, a space).
 - In the parts listed in TEMPLATE_PARTS, each coin sits in its own markdown
   cell, followed by its own code cell (a template to try or check the answer),
   unless the coin is marked **(on paper)**.
-- Coins count from 0, like the parts (AGENTS.md, "Counting from 0, counting
-  from 1"): in each part the coins, in order, are M <m>.<p>.0, M <m>.<p>.1, ...
+- Coins are indexed from 0, like the parts (docs/conventions.md, "Indexing from
+  0, indexing from 1"): in each part the coins, in order, are M <m>.<p>.0, M <m>.<p>.1, ...
 """
 import re
 import sys
@@ -104,7 +104,7 @@ def main():
             want = expected.get(part, 0)
             if int(m.group(4)) != want:
                 problems.append(f"{student.name}: {m.group(1)} should be M {part[0]}.{part[1]}.{want}: "
-                                "coins in a part count from 0, in order")
+                                "coins in a part are indexed from 0, in order")
             expected[part] = int(m.group(4)) + 1
 
         guide = guides.get(module)

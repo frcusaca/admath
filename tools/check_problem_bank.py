@@ -12,16 +12,16 @@ A deepest section of the book is the opening of a "## Part m.p" heading (before
 its first "###" heading), sub-section 0, or one of the "###" headings inside the
 Part, sub-sections 1, 2, ... in order ("Mastery Coins" headings, the coins under
 them and "About this notebook" are skipped and not counted). Its id is m.p.s,
-counting from 0. This fails when:
+indexed from 0. This fails when:
 
 0. the bank's sections do not match the book: from the bank's first "## Part"
    heading on, every "## Part m.p: Title" of the book comes back as the same
    heading, followed by "### m.p.0: Title" for its opening (the Part's title
    without "Part m.p: ") and "### m.p.s: Title" for each of its "###"
    headings, with the book's titles, in the book's order;
-1. a problem id is malformed, out of order, repeated or not counting from 0.
+1. a problem id is malformed, out of order, repeated or not indexed from 0.
    A problem is a level-4 heading alone on its line, "#### P m.p.s.n", in
-   section m.p.s, where n counts from 0 within the section. Stars may follow,
+   section m.p.s, where n is indexed from 0 within the section. Stars may follow,
    escaped so Markdown shows them: "#### P 0.4.2.7 \\*";
 2. a problem has no row in its key, or the key has a row for no problem
    (a row's first cell is the id, with its stars if it has any:
@@ -173,7 +173,7 @@ def problems_of(path, cells, module):
             continue
         want = next_n[section]
         if int(numbers[3]) != want:
-            messages.append(f"{name}: {pid} should be P {section}.{want} (ids count from 0, in order, once each)")
+            messages.append(f"{name}: {pid} should be P {section}.{want} (ids are indexed from 0, in order, once each)")
         next_n[section] = int(numbers[3]) + 1
         ids[pid] = section
         messages += layout_problems(name, cells, i, pid)

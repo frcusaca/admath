@@ -9,8 +9,8 @@ In each student notebook:
   "## Your turn: ..." heading) is followed by a code cell: the kid's workspace.
 - A code cell that starts with "%%your_turn <name>" has a name of the form
   <module>.<part>.<n> (quotes allowed), whose module matches the notebook, and
-  no two cells in a notebook share a name. In each part they count from 0,
-  in order: <module>.<part>.0, <module>.<part>.1, ...
+  no two cells in a notebook share a name. In each part they are indexed
+  from 0, in order: <module>.<part>.0, <module>.<part>.1, ...
 - "Run all" skips an unchanged %%your_turn cell. So a later cell must not use
   a name that only such a cell makes; it would fail with NameError.
 - The blank ___ (an exercise's place for the answer) appears only in an
@@ -22,7 +22,7 @@ In each student notebook:
   is Check_Yourself = [m, p, n], the same id. m is the notebook's module; inside
   a "Part m.p" section, p is that part; in the warm-up (a "## Warm-up" section,
   before Part m.0) p is 0, so the warm-up's ids open Part m.0's sequence; in
-  each part the n's count from 0, in order; no id is used twice; and no cell
+  each part the n's are indexed from 0, in order; no id is used twice; and no cell
   has a Check_Yourself line without its label.
 """
 import ast
@@ -118,7 +118,7 @@ def check_ids(path, module, cells):
             want = next_n.get(p, 0)
             if n != want and name not in seen:
                 problems.append(f"{path.name}: Check yourself {name} should be [{m}, {p}, {want}]: "
-                                "the ids of a part count from 0, in order")
+                                "the ids of a part are indexed from 0, in order")
             next_n[p] = n + 1
             if name in seen:
                 problems.append(f"{path.name}: Check yourself {name} is used twice; each needs its own id")
@@ -169,7 +169,7 @@ def check(path):
                 want = next_in_part.get(part, 0)
                 if int(shape.group(3)) != want and name not in names:
                     problems.append(f"{path.name}: %%your_turn {name} should be {module}.{part}.{want}: "
-                                    "the exercises of a part count from 0, in order")
+                                    "the exercises of a part are indexed from 0, in order")
                 next_in_part[part] = int(shape.group(3)) + 1
             names[name] += 1
             body = "\n".join(lines[1:])

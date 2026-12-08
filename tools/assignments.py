@@ -188,7 +188,7 @@ def sid_text(sid):
 
 
 def assignment_id(a, n):
-    """The id of problem n of an assignment, counting from 0 through Old and then New: "A 0.4.2.3"."""
+    """The id of problem n of an assignment, indexed from 0 through Old and then New: "A 0.4.2.3"."""
     return f"A {sid_text(a.section.sid)}.{n}"
 
 
@@ -344,7 +344,7 @@ def render_key(module, book_title, assignments, summary, key, sections):
 
 CHECK_MARKDOWN = (
     "## Check the key\n\n"
-    "Run this cell. It checks every row of the tables above: each assignment's ids count from 0, "
+    "Run this cell. It checks every row of the tables above: each assignment's ids are indexed from 0, "
     "its Old problems come from earlier sections, oldest first, and its New problems from its own section."
 )
 
@@ -366,7 +366,7 @@ last = {}          # an assignment's section -> (its last row's n, that row's ba
 for aid, pid in ROWS:
     here, n = place(aid)
     before_n, before = last.get(here, (-1, None))
-    assert n == before_n + 1, f"{aid}: an assignment's ids count from 0, in order"
+    assert n == before_n + 1, f"{aid}: an assignment's ids are indexed from 0, in order"
     assert place(pid)[0] <= here, f"{aid} is {pid}, from a later section"
     assert before is None or before < place(pid), f"{aid}: Old first, oldest section first, then New, each in the bank's order"
     last[here] = (n, place(pid))
