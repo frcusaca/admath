@@ -174,7 +174,9 @@ HOW_TO = (
     "**Old** brings back problems from earlier sections, so that what you learned stays fresh, and "
     "**New** practices the section you just read. "
     "A star, \\*, marks a problem that takes more thinking or more work, and two stars, \\*\\*, the "
-    "hardest ones; a starred problem in Old ends with a hint that says which part of the book to look back at. "
+    "hardest ones. A problem from a \"Beyond the coins\" section, extra material past the Mastery Coins, "
+    "gets one more star than it would have, so it can have three. A starred problem in Old ends with a hint "
+    "that says which part of the book to look back at. "
     "Work on paper first, then type your answers into the cell below the problem and run it; your "
     "teacher or a parent checks them."
 )

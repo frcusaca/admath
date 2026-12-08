@@ -364,3 +364,11 @@ def test_colab_zip_has_the_assignments_and_no_keys(tmp_path):
     assert "part_0_worksheet_assignments.ipynb" in names
     assert "part_0_problem_bank.ipynb" in names
     assert not [n for n in names if "teacher" in n]
+
+
+def test_how_to_explains_every_star():
+    # a "Beyond the coins" problem gets one more star, up to three: the how-to says why
+    sections, assignments = module0()
+    nb = asg.render_assignments(0, BOOK_TITLE, assignments, json.loads(BANK.read_text()), sections)
+    how_to = cell_text(next(c for c in nb["cells"] if c["id"] == "how-to"))
+    assert "Beyond the coins" in how_to and "one more star" in how_to
