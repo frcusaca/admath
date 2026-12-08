@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 199)
+# Current (next id 202)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -133,6 +133,13 @@ Column vectors and indexing (2026-12-08):
 
 Version number (2026-12-08):
 - (198) A visible version number, from v0.5.6; the patch number goes up with every commit; major and minor bumps suggested to the user.
+
+Seven-segment display (2026-12-08):
+- (199) The digit picture's top bar is index 0, not entry 1: bars numbered 0 to 6, Python's way. Logged only; not changed yet.
+
+Part 0.1 wording (2026-12-08):
+- (200) Part 0.1's q - p should say "This is element-wise subtraction". Logged only; not changed yet.
+- (201) Part 0.1's picture of q - p drawn twice: label the copy from p to q "p + (q - p)", with "p +" dot-dashed, so only the copy from the origin is plainly "q - p". Logged only; not changed yet.
 
 ### Problem Catalog
 
@@ -424,6 +431,19 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Proposed design (to agree with the user): `course.toml` holds the major and minor numbers and the commit they start from (`version = "0.5"`, `patch_base = 6`, `since = "<commit>"`); the patch is computed, `patch_base` plus the number of commits since then (`git rev-list --count <since>..HEAD`), so no commit has to edit a file to bump it and history stays linear (fast-forward merges keep the count the same on every machine). A bump of the minor or major number resets `since` and `patch_base`. A hook that rewrites a file in every commit was considered: it churns every notebook that shows the number and conflicts across parallel worktrees.
   - Where it shows: **in the footer of every page** (user, 2026-12-08: "should be in the foot note somewhere each page"): the site's page footer and each PDF page's footer (written at build time by `stage_site.py`), `make` prints it, and the notebooks' setup cell or footer (written by `sync-setup`, so it is only as fresh as the last sync; or computed in the setup cell at run time from the installed package). A test checks the site shows the same number as `git`.
   - Done when: the number shows on the site, the PDF and in the notebooks, AGENTS.md and the manual say how it is bumped, and the first minor bump is agreed.
+- [ ] (199) Added 2026-12-08: in the seven-segment display examples, the top bar is index 0, not 1 (user, 2026-12-08: "the 7-segment display examples the top bar should have index '0' not '1', log this request don't change it"). Logged only: nothing changes until the user asks.
+  - Today Module 0 numbers the bars by entry, 1 to 7 ("Entry 1 is the top bar. Entries 2 to 6 go clockwise ... Entry 7 is the bar in the middle"), and `draw_digit(digit, numbers=True)` writes 1 to 7 on the bars (`python/src/vecdraw/__init__.py`, its docstring says "entry number, 1 to 7"). The request would number them 0 to 6, Python's indices, so the picture matches `digit[0]`.
+  - Touches: Module 0's digit cells (the agreement paragraph, "without each bar's entry number", the coin templates for 2 and 8), the slot/entry check cell, teacher guide 00, the bank and key's digit problems (then `make assignments`), `draw_digit`'s labels and docstring, and its tests. Settles the open wording question "entry number" vs "slot numbers" for the digit picture in favor of indices. Fits (195): call them indices, not entries, once they start at 0.
+  - Done when: the user says to make the change, and every digit picture, its text and `draw_digit` agree on 0 to 6.
+- [ ] (200) Added 2026-12-08: Part 0.1 should name the subtraction of points as element-wise (user, 2026-12-08: log the example where "With a partner. One of you says a column of two numbers, top number first. The other says it ..." should say "This is element-wise subtraction"). Logged only: nothing changes until the user asks.
+  - The quoted **With a partner.** is the last paragraph of cell `call-it-a-point` (say a column as a point and as a move) and has no subtraction in it. The next cell, `pq-move`, is where $\mathbf{q} - \mathbf{p}$ is first computed, "computed one slot at a time"; the sentence most likely goes there, tying it back to Part 0.0's element-wise (entry-wise, componentwise) operations. Confirm the spot with the user when making the change.
+  - Also check "one slot at a time" against the (195) wording ("entry by entry", or simply "element-wise"), and the guide's matching text (`f036ce85`) and Part 0.1's bank problems on moves between points.
+  - Done when: Part 0.1 says the subtraction is element-wise where the user wants it.
+- [ ] (201) Added 2026-12-08: in Part 0.1's picture that draws $\mathbf{q} - \mathbf{p}$ twice (cell `pq-from-home`, after the text "Now draw $\mathbf{q} - \mathbf{p}$ twice in one picture: once from $\mathbf{p}$ to $\mathbf{q}$, as the answer to the subtraction, and once starting at the origin"), the higher copy, from $\mathbf{p}$ to $\mathbf{q}$, could be labeled with a dot-dashed "$\mathbf{p}$ +" in front of a solid "$\mathbf{q} - \mathbf{p}$" (user, 2026-12-08: "to show that that's the one that's added to p, it's located there, and does that. but the vector "(q-p)" is from origin. still logging my comments no changes."). Logged only: nothing changes until the user asks.
+  - The idea: the vector $\mathbf{q} - \mathbf{p}$ itself is the arrow from the origin; the copy sitting at $\mathbf{p}$ is that vector added to $\mathbf{p}$, which is why it ends at $\mathbf{q}$. The dot-dashed "$\mathbf{p}$ +" says where it was put and what it does.
+  - Today both copies are labeled "q - p", by `draw_arrow(p, q, ..., label="q - p", label_at="middle")` and `draw_vector(q - p, ..., label="q - p")`. `draw_arrow` and `draw_vector` take one plain label, so a label with a dot-dashed part and a solid part needs new drawing code in vecdraw (rule 4: plain loops and names, a comment per idea), or two labels placed side by side. The text before the cell, the guide's "The story, said out loud." (`f036ce85`) and Check yourself [0, 1, 0]'s "lands on" print may want the same words.
+  - Pairs with (200) (element-wise subtraction), the user's other comment on this part. The user expects more changes to Part 0.1 "to establish a firm understanding".
+  - Done when: the user says to make the change, and the picture and its text show the copy at $\mathbf{p}$ as $\mathbf{p}$ plus the vector from the origin.
 
 ### Problem Catalog
 
