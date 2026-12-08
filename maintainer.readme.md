@@ -58,10 +58,12 @@ admath/
 - Committed notebooks carry **no outputs**. Kids predict before they run.
 - Don't change the math content, the lesson wording or any coin id without
   meaning to. `make check` catches broken coins, but not changed wording.
-- Notation, fonts, symbols, words, color and hover hints: see the **Style** section of
-  `AGENTS.md`. In short: vectors bold, numbers thin, products as `(3)(4)` or `2\mathbf{a}`,
-  never `\cdot` or `\times` (`check-latex` fails on them).
-  Vectors are rows; a matrix is a stack of row vectors. In Roblox-style 3D, y is up.
+- Notation, fonts, symbols, words and indexing: see `docs/conventions.md`; color and
+  hover hints: the **Style** section of `AGENTS.md`. In short: vectors bold, numbers thin,
+  products as `(3)(4)` or `2\mathbf{a}`, never `\cdot` or `\times` (`check-latex` fails on them).
+  Vectors are columns (since 2026-12-08), written tall; a row is a transpose,
+  $\mathbf{v}^\top$. In code a vector is a flat `np.array`, read as a column. In
+  Roblox-style 3D, y is up.
 - Blue and orange in the explorer mean **only** the sign of the inner product.
 
 ## 2. First-time setup
