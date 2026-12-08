@@ -245,13 +245,13 @@ conversion pass may move it.
   rules, solutions) it uses the math words. Moving from everyday or impressionistic
   words to a mathematical model is often the hard part, so lessons keep both and
   show the move from one to the other.
-- Indexing: see "Indexing from 0, indexing from 1" below. It matters.
+- Indexing: see "Indexing from 0 or from 1, counting from 1" below. It matters.
 - Lambdas: Module 1, Part 1.1 writes rules as $\lambda x.\, 2x$ and in Python as
   `double = lambda x: 2 * x`, next to the `def` version. Naming a lambda is on purpose
   (a rule is a value you can name); ignore PEP 8's E731 in the lessons, and exempt
   the notebooks from it if a style checker is ever added.
 
-## Indexing from 0, indexing from 1
+## Indexing from 0 or from 1, counting from 1
 
 The course indexes in **two** ways, and kids must always know which one is in play
 (decided 2026-11-22). An ordinal that picks one thing out of a list (Module 0, Part 0.2,

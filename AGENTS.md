@@ -93,7 +93,7 @@ convention, add it here in the same commit.
 How the course writes vectors, matrices and symbols, the words it uses and how it
 indexes are in **`docs/conventions.md`** (moved there from this section on 2026-12-08):
 vectors are columns and a row is a transpose; fonts; no product signs; the Words table;
-"Indexing from 0, indexing from 1". Read it before writing or converting lesson
+"Indexing from 0 or from 1, counting from 1". Read it before writing or converting lesson
 material, and record a new notation, word or indexing convention there, in the same
 commit. Like the rest of `docs/`, it is internal: lessons never link to it.
 
