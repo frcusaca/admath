@@ -31,7 +31,7 @@ JUNK = [
     ".ipynb_checkpoints/x", ".ipython/profile_default/history.sqlite", ".jupyter/x", ".virtual_documents/x",
     # Node and the explorer
     "node_modules/vite/package.json", "explorer/node_modules/x", "explorer/dist/lib/angle-explorer.js",
-    "explorer/test-results/x.png", "explorer/playwright-report/index.html",
+    "explorer/test-results/x.png", "explorer/playwright-report/index.html", ".playwright-mcp/page-x.png",
     # Quarto, LaTeX, the site and the bundles
     "_site/index.html", "_site-teacher/index.html", ".build/site/_quarto.yml",
     ".build/preview/_quarto.yml", ".build/preview.work/state.json", ".build/preview-teacher/notebooks/x.ipynb", ".quarto/x",

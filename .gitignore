@@ -13,6 +13,8 @@
 /.build/
 # Claude Code session notes
 /.remember/
+# screenshots and page snapshots from the Playwright MCP browser tool
+/.playwright-mcp/
 node_modules/
 /_site/
 /_site-teacher/
