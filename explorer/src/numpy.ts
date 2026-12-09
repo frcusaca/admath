@@ -29,14 +29,22 @@ export function pyNumber(v: number): string {
 }
 
 /**
- * One line per vector, `a = np.array([4, 0])`. If some name cannot be a Python
- * variable, everything goes into one matrix instead, one row per vector.
+ * One flat array per vector, each on its own line: `a = np.array([4, 0])`.
+ * A vector whose name cannot be a Python variable gets a plain name, `v1`, `v2`,
+ * ..., and a comment with its own name (newlines turned into spaces, so the
+ * comment stays on its line).
  */
 export function toNumpy(vecs: readonly NamedVec[]): string {
-  const row = (v: NamedVec) => `[${pyNumber(v.x)}, ${pyNumber(v.y)}]`;
-  if (vecs.every((v) => isPythonName(v.n))) {
-    return vecs.map((v) => `${v.n} = np.array(${row(v)})`).join("\n");
-  }
-  const names = vecs.map((v) => v.n.replace(/[\r\n]/g, " ")).join(", ");
-  return `vectors = np.array([${vecs.map(row).join(", ")}])    # rows: ${names}`;
+  const used = new Set(vecs.filter((v) => isPythonName(v.n)).map((v) => v.n));
+  let next = 1;
+  return vecs
+    .map((v) => {
+      const array = `np.array([${pyNumber(v.x)}, ${pyNumber(v.y)}])`;
+      if (isPythonName(v.n)) return `${v.n} = ${array}`;
+      while (used.has(`v${next}`)) next++;
+      const name = `v${next}`;
+      used.add(name);
+      return `${name} = ${array}    # the vector named: ${v.n.replace(/[\r\n]/g, " ")}`;
+    })
+    .join("\n");
 }

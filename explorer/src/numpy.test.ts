@@ -24,10 +24,11 @@ describe("Copy as NumPy", () => {
       { n: "a\nimport os; os.system('x')", x: 1, y: 2 },
       { n: "b\r\nprint(1)", x: 3, y: 4 },
     ]);
-    expect(code.split("\n")).toHaveLength(1);            // one line: nothing runs after the comment
-    expect(code.startsWith("vectors = np.array([[1, 2], [3, 4]])    # rows:")).toBe(true);
+    expect(code.split("\n")).toHaveLength(2);            // one line per vector: nothing runs on its own line
+    expect(code.split("\n")[0].startsWith("v1 = np.array([1, 2])    # the vector named:")).toBe(true);
+    expect(code.split("\n")[1].startsWith("v2 = np.array([3, 4])    # the vector named:")).toBe(true);
   });
-  it("falls back to one matrix when a name is not a Python variable", () => {
+  it("gives a plain name, still one flat array each, when a name is not a Python variable", () => {
     expect(isPythonName("knight")).toBe(true);
     expect(isPythonName("my vec")).toBe(false);
     expect(isPythonName("if")).toBe(false);
@@ -38,6 +39,12 @@ describe("Copy as NumPy", () => {
         { n: "a", x: 1, y: 2 },
         { n: "my vec", x: 3, y: 4 },
       ]),
-    ).toBe("vectors = np.array([[1, 2], [3, 4]])    # rows: a, my vec");
+    ).toBe("a = np.array([1, 2])\nv1 = np.array([3, 4])    # the vector named: my vec");
+    expect(
+      toNumpy([
+        { n: "v1", x: 1, y: 2 },
+        { n: "my vec", x: 3, y: 4 },
+      ]),
+    ).toBe("v1 = np.array([1, 2])\nv2 = np.array([3, 4])    # the vector named: my vec");
   });
 });
