@@ -167,7 +167,7 @@ test("plot_tool's pictures turn with the mouse, and plotly.js is on each page on
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   for (const [name, count] of [
-    ["00_vectors_and_inner_product", 1],
+    ["00_vectors_and_inner_product", 2],
     ["01_rover_moves_linear_combinations", 3],
     ["03_getting_back_home_dependence", 2],
   ] as const) {
