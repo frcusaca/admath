@@ -207,7 +207,7 @@ def draw_digit(segments, color="#D55E00", numbers=False):
         shade = color if segments[i] == 1 else "#DDDDDD"    # lit or dark
         ax.add_patch(plt.Rectangle((left, bottom), width, height, color=shade))
         if numbers:
-            # write the bar's entry number in its middle: entries count from 1
+            # write the bar's entry number in its middle: entries are indexed from 1
             ax.text(left + width / 2, bottom + height / 2, str(i + 1),
                     color="black", fontsize=8, fontweight="bold",
                     ha="center", va="center")
@@ -247,10 +247,10 @@ def _number_text(x):
 
 
 def _as_grid(M):
-    """Make M a grid of numbers with rows and columns. A plain list [3, 4] is one row."""
+    """Make M a grid of numbers with rows and columns. A plain list [3, 4] is a vector, a column; it is drawn lying down, as one row."""
     M = np.array(M, dtype=float)
     if M.ndim == 1:
-        M = M.reshape(1, len(M))            # a vector is a matrix with one row
+        M = M.reshape(1, len(M))            # a vector is a column; lying down, it is a matrix with one row
     return M
 
 
@@ -275,10 +275,10 @@ _YELLOW = "#F0E442"    # the color that lights up a row, a column, or a box bein
 def _draw_row_names(ax, M, left, top, which=None):
     """Write "row 1", "row 2", ... to the left of a matrix, with a thin box around each row.
 
-    which=i names only row i (counting from 1) and draws no box.
+    which=i names only row i (indexed from 1) and draws no box.
     """
     for i in range(M.shape[0]):
-        # row i + 1, because rows count from 1 in math (Python's row 0 is row 1)
+        # row i + 1, because rows are indexed from 1 in math (Python's row 0 is row 1)
         if which is None or which == i + 1:
             ax.text(left - 0.25, top - i - 0.5, "row " + str(i + 1),
                     fontsize=13, color="#444444", ha="right", va="center")
@@ -290,7 +290,7 @@ def _draw_row_names(ax, M, left, top, which=None):
 def _draw_column_names(ax, M, left, top, which=None):
     """Write "column 1", "column 2", ... slanted above a matrix, with a thin box around each column.
 
-    which=j names only column j (counting from 1) and draws no box.
+    which=j names only column j (indexed from 1) and draws no box.
     """
     for j in range(M.shape[1]):
         if which is None or which == j + 1:
@@ -303,12 +303,12 @@ def _draw_column_names(ax, M, left, top, which=None):
 
 
 def _light_up_row(ax, M, left, top, i):
-    """Color row i of a matrix yellow (counting from 1)."""
+    """Color row i of a matrix yellow (indexed from 1)."""
     ax.add_patch(plt.Rectangle((left, top - i), M.shape[1], 1, color=_YELLOW, alpha=0.6, zorder=0))
 
 
 def _light_up_column(ax, M, left, top, j):
-    """Color column j of a matrix yellow (counting from 1)."""
+    """Color column j of a matrix yellow (indexed from 1)."""
     ax.add_patch(plt.Rectangle((left + j - 1, top - M.shape[0]), 1, M.shape[0],
                                color=_YELLOW, alpha=0.6, zorder=0))
 
@@ -351,16 +351,16 @@ def draw_matrix(M, rows=False, columns=False, row=None, column=None, name="M"):
     row=i lights up row i in yellow, and writes its math name next to it: M with "i dot" below.
     column=j lights up column j, and writes its math name under it: M with "dot j" below.
     name is the matrix's name in those math names; give it the name the lesson uses.
-    Rows and columns count from 1, as in math.
+    Rows and columns are indexed from 1, as in math.
     """
     if _got_blank("draw_matrix", [M, row, column, name]):
         return None
     M = _as_grid(M)
     if row is not None and (row < 1 or row > M.shape[0]):
-        print("draw_matrix: the matrix has", M.shape[0], "rows, counting from 1, so there is no row", row)
+        print("draw_matrix: the matrix has", M.shape[0], "rows, indexed from 1, so there is no row", row)
         return None
     if column is not None and (column < 1 or column > M.shape[1]):
-        print("draw_matrix: the matrix has", M.shape[1], "columns, counting from 1, so there is no column", column)
+        print("draw_matrix: the matrix has", M.shape[1], "columns, indexed from 1, so there is no column", column)
         return None
 
     # Room around the grid: on the left for row names, above for column names.
@@ -418,7 +418,7 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
     is B with "dot j" below it; their inner product fills row i, column j.
 
     entry=(i, j) picks out row i of A, column j of B and the box they fill,
-    counting from 1 as in math. Boxes up to that one show their numbers.
+    indexed from 1 as in math. Boxes up to that one show their numbers.
     numbers=True shows every number of the answer.
     names=("row", "M") gives the two matrices the names the lesson uses;
     without it, they are called A and B.
@@ -461,7 +461,7 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
         i, j = entry
         if i < 1 or i > rows or j < 1 or j > columns:
             print("draw_product: the answer has", rows, "rows and", columns,
-                  "columns, counting from 1, so there is no entry", entry)
+                  "columns, indexed from 1, so there is no entry", entry)
             plt.close(ax.figure)
             return None
         done = (i - 1) * columns + j        # how many boxes are filled in so far
@@ -497,7 +497,7 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
                 ax.text(middle_x, middle_y, _number_text(answer[r, c]),
                         fontsize=18, ha="center", va="center", zorder=3)
             else:
-                # rows and columns count from 1: Python's row 0 is row 1
+                # rows and columns are indexed from 1: Python's row 0 is row 1
                 name = (r"$\langle " + left_math + "_{" + str(r + 1) + r"\cdot}, "
                         + right_math + r"_{\cdot " + str(c + 1) + r"} \rangle$")
                 ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
