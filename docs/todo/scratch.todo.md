@@ -143,7 +143,7 @@ Part 0.1 wording (2026-12-08):
 - (202) Part 0.1: an example or Mastery Coin showing that the math books' axes (z up) and Roblox's (y up) are both right-handed, x to y curls the fingers and the thumb gives z; a picture of the right-hand rule, then a left-handed set of axes. Logged only; not built yet.
 - (203) Part 0.1, "my house plus the school": more words advising kids to add vectors carefully, so that every sum means something. Logged only; not changed yet.
 - (204) Part 0.1's picture under "The same move can start anywhere. It is still the same vector.": draw a few more red copies of the move, one starting at the tip of another. Logged only; not changed yet.
-- (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Ready to build.
+- (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 
 ### Problem Catalog
 
@@ -473,6 +473,7 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - No $\sum$ (user, 2026-12-08: "Okay to not use summation symbol"). The user first asked for "a_0*b_0 + a_1*b_1....a_k*b_k" on paper; that was set aside because math subscripts index from 1 like entries (rule 2), $k$ entries counted from 0 end at $k - 1$, and the math is written without `*` (Part 0.4: "nothing goes between $a_1$ and $b_1$"). The 0-indexed form lives in the NumPy column instead.
   - A long row may need the table's columns to stay readable on the site and in Colab; check the rendered page. The teacher guide's matching section, if it has one, follows.
   - Status 2026-12-08: decided; ready to build (passed to the admath session).
+  - Status 2026-12-09: built on jia (the session it was passed to ended with a reboot); `make check` passed. Left: look at the rendered table on the site and in Colab.
   - Done when: the unit-vector row shows $\hat{\mathbf{a}} = \mathbf{a} / \lVert \mathbf{a} \rVert$, the inner-product row shows the subscript form on paper and the 0-indexed code under `np.dot(a, b)`, and the rendered table stays readable on the site and in Colab.
 
 ### Problem Catalog
