@@ -13,10 +13,11 @@ When the user sets a new convention, add it here in the same commit.
 Like the rest of `docs/`, this file is internal: lessons and guides never link to it or
 quote it. They say what they need in their own words.
 
-**Status, 2026-12-08.** The user reversed "vectors are rows" (decided 2026-11-26): **a
-vector is a column**, from Module 0 on. This file states the new conventions. The lessons,
-guides, bank and assignments still write rows until each module's pass converts them
-(scratch (194)); until then, follow this file in new work and leave old text to its pass.
+**Status, 2026-12-09.** The user reversed "vectors are rows" (decided 2026-11-26): **a
+vector is a column**, from Module 0 on. This file states the new conventions. Module 0 and
+its guide were converted first, as a pilot; the user read it ("looks quite nice",
+2026-12-09) and the other modules, the bank and the assignments follow it (scratch (194)).
+The rules marked "(pilot, 2026-12-09)" below came out of that pass.
 
 ## Vectors are columns
 
@@ -67,10 +68,41 @@ guides, bank and assignments still write rows until each module's pass converts 
   in the text.
 - **A few short vectors may sit inline** (2 or 3 entries), rarely, best at the end of a
   paragraph, where the taller line does the least harm (user, 2026-12-08). Everything else
-  gets a name or a display line.
+  gets a name or a display line. **Teacher guides and answer keys** are made of answer
+  bullets, so there short tall columns (2 or 3 entries) may sit inline wherever an answer
+  needs one (pilot, 2026-12-09).
+- **Lists of tall columns become labeled display lines** (pilot, 2026-12-09): a practice
+  list whose items are written-out columns is one display line with labels, two or three
+  items to a line, `\text{0. } \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \text{1. } ...`,
+  not a markdown list. In a markdown list, tall columns touch from one item to the next, and
+  blank lines between items make `check-active` count each item as a paragraph.
+- **A display line inside a list item** (pilot, 2026-12-09): `$$...$$` on its own line,
+  indented like the item, with no blank lines around it; that renders in Quarto and
+  Jupyter.
+- **Names next to numbers** (pilot, 2026-12-09): to say what each entry of a numeric column
+  means, put arrow labels on its right, `\begin{array}{l} \leftarrow \text{pepperoni} \\ ... \end{array}`
+  beside the `bmatrix`, so each name sits level with its number. Two bracketed columns side
+  by side could be read as a product, so a bracketed column of names appears only where the
+  list of names itself is the subject.
+- **Unnamed vectors with a role** (pilot, 2026-12-09) get an underbrace label under the
+  column, `\underbrace{\begin{bmatrix} 1 \\ 2 \end{bmatrix}}_{\text{the start}}`, rather
+  than "the vector on the left".
+- **Not vectors, so never turned into columns:** Check yourself ids, $[0, 1, 0]$, which
+  `check-your-turn` requires in that form (in tables too, even without the "Check yourself"
+  prefix); intervals, $t \in [0, 1]$, "over $[-1, 1]$"; code, `Vector3.new(10, 0, 5)`.
+  Letter vectors, $[x, y]$, $[-y, x]$, $[1, 0, \dots, 0]$, and entries with units,
+  $[400 \text{ m}, 60 \text{ s}]$, *are* vectors and become columns (pilot, 2026-12-09;
+  `tools/columnize.py` does not find these yet).
+- **Lengths grow too:** a tall column inside a length is written
+  `\left\lVert \begin{bmatrix} 3 \\ 4 \end{bmatrix} \right\rVert`, like `\left\langle`
+  (pilot, 2026-12-09; `columnize.py --display` does not do this yet).
 - **Inside a markdown table** a written-out vector is a small column,
   `\left[\begin{smallmatrix} 3 \\ 4 \end{smallmatrix}\right]`, so a row stays one line high
-  (user, 2026-12-08); full size everywhere else.
+  (user, 2026-12-08); full size everywhere else. From about **5 entries** up, or with
+  fractions, a small column is cramped (MathJax nearly clips its top entry): write it as a
+  transpose, $\begin{bmatrix} 1 & 2 & 3 & 4 & 5 \end{bmatrix}^\top$, or name it in the table
+  and write it out in a display line under the table (pilot, 2026-12-09). Keep a pair of
+  small columns in one math span, so the cell does not wrap between them.
 - **Slot names stand the same way as the numbers they name** (user, 2026-12-08): a short
   list of slot names is stacked next to its vector, in display math with `\text{}`
   entries. A long one may be said in words ("in the order strength, stealth, armor, magic,
