@@ -11,7 +11,7 @@ import numpy as np
 import pytest
 
 from plot_tool import _figure
-from plot_tool.module0.part1 import OURS, ROBLOX, _tip, which_way_is_up
+from plot_tool.module0.part1 import MIRROR, OURS, ROBLOX, _tip, handedness, right_hand_rule, which_way_is_up
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
 from plot_tool.module3.part6 import supply_range
 
@@ -134,6 +134,42 @@ def test_which_way_is_up_bundle_and_labels():
 def test_which_way_is_up_needs_3_numbers():
     with pytest.raises(ValueError, match="3 numbers"):
         which_way_is_up([3, 2])
+
+
+def test_both_worlds_of_which_way_is_up_are_right_handed_and_the_mirror_is_left_handed():
+    assert handedness(OURS) == "right"
+    assert handedness(ROBLOX) == "right"      # Roblox: x right, y up, z toward you
+    assert handedness(MIRROR) == "left"       # z flipped
+    flipped = {"x": OURS["x"], "y": OURS["y"], "z": [0, 0, -1]}
+    assert handedness(flipped) == "left"
+
+
+def test_right_hand_rule_thumb_lies_along_z_only_on_right_handed_axes():
+    picture = right_hand_rule()
+    bundle = picture._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "text/html", "image/png"}
+    assert base64.b64decode(bundle["image/png"])[:4] == b"\x89PNG"
+    figure = figure_json(bundle["text/html"])
+    # each scene says "right thumb"; the Scatter3d thumb is the thick line from home along x cross y
+    for scene, world in [("scene", OURS), ("scene2", ROBLOX), ("scene3", MIRROR)]:
+        texts = [a["text"] for a in figure["layout"][scene]["annotations"]]
+        assert "right thumb" in texts and "fingers" in texts
+        assert [t for t in texts if t in ("<b>x</b>", "<b>y</b>", "<b>z</b>")] == ["<b>x</b>", "<b>y</b>", "<b>z</b>"]
+    titles = [a["text"] for a in figure["layout"]["annotations"] if a["text"].startswith("<b>")]
+    assert titles == ["<b>Right-handed: this course (z up)</b>", "<b>Right-handed: Roblox Studio (y up)</b>",
+                      "<b>Left-handed: z the other way</b>"]
+    lines = [t for t in figure["data"] if t["type"] == "scatter3d" and t["line"]["width"] == 12]
+    ends = [[t["x"][1], t["y"][1], t["z"][1]] for t in lines]
+    assert np.allclose(ends[0], [0, 0, 2.6])          # ours: the thumb is along z (up)
+    assert np.allclose(ends[1], [0, -2.6, 0])         # Roblox: z toward you
+    assert np.allclose(ends[2], [0, -2.6, 0])         # the mirror: thumb toward you, z points away
+
+
+def test_right_hand_rule_uses_no_blue_or_orange():
+    html = right_hand_rule().html(include_program=False).lower()
+    figure = html.split("var config", 1)[0]
+    for color in ["#0072b2", "#56b4e9", "#e69f00", "#d55e00", "#1c6bb0", "#c44d1c"]:
+        assert color not in figure
 
 
 # ---- how the pictures reach the page ----------------------------------------------
