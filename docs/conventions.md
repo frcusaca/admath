@@ -96,13 +96,21 @@ those marked "(packages, 2026-12-09)" out of the others.
   prefix); intervals, $t \in [0, 1]$, "over $[-1, 1]$"; code, `Vector3.new(10, 0, 5)`.
   Letter vectors, $[x, y]$, $[-y, x]$, $[1, 0, \dots, 0]$, and entries with units,
   $[400 \text{ m}, 60 \text{ s}]$, *are* vectors and become columns (pilot, 2026-12-09;
-  `tools/columnize.py` does not find these yet). The rows of a table or a matrix written
+  `tools/columnize.py` finds these too). The rows of a table or a matrix written
   one at a time, $[1, 3]$, are rows: write them as 1-row matrices,
-  `\begin{bmatrix} 1 & 3 \end{bmatrix}`, not columns (`columnize.py --display` turns them
-  into columns by mistake; packages, 2026-12-09).
+  `\begin{bmatrix} 1 & 3 \end{bmatrix}`, not columns (`columnize.py --display` leaves a
+  list inside a matrix or an array alone and only reports it).
 - **Lengths grow too:** a tall column inside a length is written
   `\left\lVert \begin{bmatrix} 3 \\ 4 \end{bmatrix} \right\rVert`, like `\left\langle`
-  (pilot, 2026-12-09; `columnize.py --display` does not do this yet).
+  (`columnize.py --display` writes both).
+- **`make check-columns` keeps it so** (`tools/columnize.py --check`, 2026-12-10): it fails
+  on every sideways vector left in a notebook's math (numbers, letters, `\dots`, units),
+  except intervals, Check yourself ids, indexes, lists of bold vectors and code. A cell that
+  writes rows sideways on purpose starts with `<!-- check-columns: rows on purpose -->`,
+  which the check honors for that cell only (like `check-latex`'s marker, which stays
+  Part 0.4's alone: use the new one only for real rows, and say why in the cell). Check
+  yourself ids are exempt when their first number is the notebook's module: in a student
+  notebook, in a cell that says "Check yourself"; in a teacher guide, anywhere.
 - **Inside a markdown table** a written-out vector is a small column,
   `\left[\begin{smallmatrix} 3 \\ 4 \end{smallmatrix}\right]`, so a row stays one line high
   (user, 2026-12-08); full size everywhere else. From about **5 entries** up, or with

@@ -29,7 +29,7 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
-        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-copyright check-agents check-gitignore check-security audit copyright \
+        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-columns check-copyright check-agents check-gitignore check-security audit copyright \
         stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments sync-setup strip check clean distclean
 
 help: ## Show this list
@@ -127,6 +127,9 @@ audit: check-security ## Same as check-security
 check-latex: ## Every $...$ and $$...$$ parses with KaTeX; no dot or cross for multiplication
 	node tools/check_latex.mjs $(NOTEBOOKS)
 
+check-columns: ## Vectors stay columns: no sideways vector [3, 4] in any notebook's math
+	$(PY) tools/columnize.py --check $(NOTEBOOKS)
+
 # ---- render ----------------------------------------------------------------
 # Quarto never executes notebooks/ in place (it would write outputs into them).
 # `stage` copies the project to .build/site/ with executed notebooks; the
@@ -192,7 +195,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 # ---- everything ----------------------------------------------------------------
 
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
-	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex
+	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-columns
 	@$(MAKE) check-static
 	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher
