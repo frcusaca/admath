@@ -1,16 +1,18 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
-"""Find written-out sideways vectors in a notebook's math, for the switch to columns.
+"""Find written-out sideways vectors in a notebook's math; the guard that keeps vectors columns.
 
     python tools/columnize.py notebooks/00_vectors_and_inner_product.ipynb            # --report
     python tools/columnize.py --display notebooks/00_vectors_and_inner_product.ipynb
+    python tools/columnize.py --check notebooks/*.ipynb                               # make check-columns
 
 Since 2026-12-08 a vector is a column (docs/conventions.md, "Vectors are columns"),
-and the lessons still write many vectors sideways, $[3, 4]$. This tool helps the
-conversion packages (scratch (194)). It reads only markdown cells, and only the
-math in them ($...$ and $$...$$). A written-out vector is a list in square
-brackets of two or more numbers, or a little arithmetic on numbers: 3, -2, 0.5,
-\\frac{1}{2}, \\sqrt{2}, 0 + 3, (3)(4). A list with a letter in it, [x, y], is not one.
+and the lessons used to write many vectors sideways, $[3, 4]$. The conversion is done
+(scratch (194), 2026-12-09); with --check this tool is the guard that keeps it so.
+It reads only markdown cells, and only the math in them ($...$ and $$...$$). A
+written-out vector is a list in square brackets of two or more entries, where an
+entry is a number, a letter or a little arithmetic on them: 3, -2, 0.5, \\frac{1}{2},
+\\sqrt{2}, 0 + 3, x, -y, c + d, 2k, \\dots, and numbers with units, 400 \\text{ m}.
 
 --report (the default) lists each one with its cell id, its kind and a little
 of the text around it. The kinds are:
@@ -18,24 +20,41 @@ of the text around it. The kinds are:
     inline    in inline math, $...$
     heading   in a heading line (# ...)
     table     in a markdown table row (| ... |)
-That list is the work list of a conversion package.
+    grid      in display math inside a matrix or an array, where it may be a row
+--check does the same and exits 1 when there is any (`make check-columns`).
+A cell can switch it off for itself with a first line,
+<!-- check-columns: rows on purpose -->, for rows written sideways on purpose.
 
 --display rewrites only the display ones, in place, into tall columns,
-\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}, and turns \\langle ... \\rangle around a
-tall column into \\left\\langle ... \\right\\rangle, so the brackets grow. Inline,
-heading and table vectors are never rewritten: a person decides (give the vector
-a name, move it to a display line, keep a short one, or use a small column in a
-table).
+\\begin{bmatrix} 3 \\\\ 4 \\end{bmatrix}, and turns \\langle ... \\rangle and
+\\lVert ... \\rVert around a tall column into \\left\\langle ... \\right\\rangle and
+\\left\\lVert ... \\right\\rVert, so the brackets grow. Inline, heading and table
+vectors are never rewritten: a person decides (give the vector a name, move it to a
+display line, keep a short one, or use a small column in a table). A "grid" vector,
+inside \\begin{bmatrix} ... \\end{bmatrix} or an array, may be a row of a matrix or a
+table and the tool cannot tell, so it is reported, never rewritten.
 
 It never touches, and never reports:
 - code cells, code spans (`...`) and fenced code;
 - a hover hint's title="..." text, link text and link targets, HTML comments;
-- \\text{...}, \\texttt{...}, \\mathtt{...} and \\verb|...| inside math;
-- intervals and ranges: a list right after \\in in the math, t \\in [0, 1], or
-  right after the word "interval" or "range" in the text; a list with \\dots in
-  it, [1, 2, \\dots, 9], has an entry that is not a number. "From" and
-  "between" do not make an interval: in the lessons, "from $[0, 2]$ to $[5, 3]$"
-  and "the angle between $[3, 0]$ and $[0, 4]$" hold vectors;
+- \\texttt{...}, \\mathtt{...} and \\verb|...| inside math (the words of \\text{...}
+  count as a unit or a name, not as code, so [400 \\text{ m}, 60 \\text{ s}] is a vector);
+- intervals: a list of two right after \\in, or after a word that makes an interval:
+  "interval", "range", "in", "inside", "within", "over", "leaves", "stays", "spread".
+  So t \\in [0, 1], "over $[-1, 1]$", "never leaves $[-1, 1]$". "From" and "between"
+  do not make an interval: "from $[0, 2]$ to $[5, 3]$" and "the angle between
+  $[3, 0]$ and $[0, 4]$" hold vectors;
+- an index right after a letter, a brace or a subscript sign, v[1, 2], x_[1, 2];
+- Check yourself ids, $[m, p, n]$: three whole numbers whose first is this notebook's
+  module number, in inline, heading or table math (check-your-turn requires them
+  sideways). In a student notebook, only in a cell that mentions "Check yourself". In a
+  teacher guide anywhere, and the part number p must be 9 or less: the guides' tables
+  of ids (silent exercises, answers) and prose ("accept either in $[3, 3, 1]$") do not
+  say "Check yourself". Nothing else is exempt: $[0, 0, 4]$ as a vector in a student
+  cell without "Check yourself", or in another module's notebook, is found; in a
+  module's own teacher guide such a vector is hidden, so write vectors as columns;
+- a list of bold vectors, [\\mathbf{r}, \\mathbf{s}, \\mathbf{t}] (a list of vectors given
+  to code, not a vector);
 - Roblox numbers, Vector3.new(1, 2, 3): round brackets, not square ones;
 - the Part 0.4 cell marked <!-- check-latex: product signs shown on purpose -->.
 """
@@ -50,24 +69,78 @@ import nbutil  # noqa: E402
 # The one cell that shows other books' symbols on purpose: left alone.
 ON_PURPOSE = "<!-- check-latex: product signs shown on purpose -->"
 
-# One entry: a number or a little arithmetic on numbers, and nothing else:
-# 3, -2, 0.5, \frac{1}{2}, \sqrt{2}, 0 + 3, (3)(4), 3^2. A letter (x, \dots) makes
-# the list something else, so [x, y] and [1, 2, \dots, 9] are never reported.
-ENTRY = r"(?:[-+\d.\s()^{}]|\\[dt]?frac|\\sqrt|\\div)+"
-VECTOR = re.compile(r"\[" + ENTRY + r"(?:," + ENTRY + r")+\]")
+# A cell whose first line is this keeps its sideways vectors (rows on purpose): --check
+# and --report skip it, --display leaves it alone.
+ROWS_ON_PURPOSE = "<!-- check-columns: rows on purpose -->"
+
+# What an entry may be made of: letters, digits, arithmetic, \dots, a unit in \text{}.
+# Anything else in it ("=", "|", "<", "&", an \in, a nested environment) makes the
+# bracket something else than a vector.
+ENTRY_CHARS = re.compile(r"[\w\s.+\-*/^(){}\\']*")
+NOT_IN_ENTRY = re.compile(r"\\(?:begin|end|in|langle|rangle|left|right|lVert|rVert)\b|\\\\")
+HAS_CONTENT = re.compile(r"[A-Za-z0-9]")
+
+CLOSER = {"(": ")", "{": "}", "[": "]"}
 
 
-def is_vector(text):
-    """Every entry has a digit in it (so '[ , ]' and '[(), ()]' are not vectors)."""
-    for entry in text.strip()[1:-1].split(","):
-        if not re.search(r"\d", entry):
-            return False
-    return True
+def parse_list(math, i):
+    """If math[i] is '[' opening a list of two or more entries, return (end, entries):
+    end is just past the closing ']' and each entry is (start, end). Otherwise None."""
+    stack = []
+    entries = []
+    entry_start = i + 1
+    j = i + 1
+    while j < len(math):
+        c = math[j]
+        escaped = math[j - 1] == "\\"
+        if c in CLOSER and not escaped:
+            stack.append(CLOSER[c])
+        elif c in ")}]" and not escaped:
+            if stack:
+                if stack.pop() != c:
+                    return None
+            elif c == "]":
+                entries.append((entry_start, j))
+                return (j + 1, entries) if len(entries) >= 2 else None
+            else:
+                return None
+        elif c == "," and not stack:
+            entries.append((entry_start, j))
+            entry_start = j + 1
+        j += 1
+    return None
 
 
-# Right before a list, these make it an interval or a range, not a vector:
-# \in in the math (t \in [0, 1]), or the word "interval" or "range" in the text.
-INTERVAL_BEFORE = re.compile(r"(?:\\in|\binterval|\brange)\s*\$*\s*$", re.IGNORECASE)
+def entry_ok(text):
+    """One entry of a vector: some content, and only math that belongs in an entry."""
+    return (HAS_CONTENT.search(text) is not None
+            and ENTRY_CHARS.fullmatch(text) is not None
+            and NOT_IN_ENTRY.search(text) is None)
+
+
+def split_entries(vector_text):
+    """'[3, -4]' -> ['3', '-4'] (commas inside braces or parentheses stay in their entry)."""
+    end, entries = parse_list(vector_text, 0)
+    return [vector_text[a:b].strip() for a, b in entries]
+
+
+# Right before a list of two, these make it an interval, not a vector: \in in the math
+# (t \in [0, 1]), or one of these words in the text: "the interval", "in", "over",
+# "never leaves", ... ("from" and "between" are not here: they take vectors).
+INTERVAL_BEFORE = re.compile(
+    r"(?:\\in|\\subseteq|\\subset|\binterval|\brange|\bin|\binside|\bwithin|\bover|"
+    r"\bleaves?|\bstays?|\bspread)\s*\$*\s*$",
+    re.IGNORECASE)
+
+# A list right after one of these is an index, v[1, 2], or in a subscript, x_{[1, 2]}
+INDEXED = re.compile(r"[A-Za-z}_^]$|[_^]\{$")
+
+# A Check yourself id [m, p, n] is three whole numbers; m is the notebook's module
+CHECK_ID = re.compile(r"\[\s*(\d+)\s*,\s*(\d+)\s*,\s*\d+\s*\]")
+CHECK_WORDS = re.compile(r"check\s+yourself", re.IGNORECASE)
+
+# Environments whose rows are written one at a time: a sideways list in one may be a row
+GRID = re.compile(r"\\begin\{(\w*matrix|array|tabular)\}.*?\\end\{\1\}", re.DOTALL)
 
 # Parts of a markdown cell that are not lesson math: code, hover-hint titles, links, comments
 NOT_MATH = [
@@ -78,8 +151,8 @@ NOT_MATH = [
     re.compile(r"\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]\([^)\n]*\)"),  # links: [text](target), text may hold [3, 4]
 ]
 
-# Text commands inside math whose braces hold words or code, not math
-TEXT_COMMANDS = re.compile(r"\\(?:text|texttt|mathtt|textrm|mathrm)\s*\{")
+# Text commands inside math: \texttt and \mathtt hold code, \text and \textrm words or units
+TEXT_COMMANDS = re.compile(r"\\(text|texttt|mathtt|textrm|mathrm)\s*\{")
 VERB = re.compile(r"\\verb(.).*?\1")
 
 DISPLAY_MATH = re.compile(r"\$\$(.+?)\$\$", re.DOTALL)
@@ -100,7 +173,9 @@ def mask_not_math(text):
 
 
 def mask_text_commands(math):
-    """Blank out \\text{...} and friends (with nested braces) and \\verb|...|."""
+    """Blank out \\texttt{...}, \\mathtt{...} and \\verb|...| (code), and fill \\text{...}
+    and \\textrm{...} (a unit or a name, 400 \\text{ m}) with T: its words stay content
+    of an entry, and a bracket inside it is not a vector. Keeps every offset."""
     for m in VERB.finditer(math):
         math = blank_out(math, m.start(), m.end())
     m = TEXT_COMMANDS.search(math)
@@ -113,7 +188,10 @@ def mask_text_commands(math):
             elif math[i] == "}":
                 depth -= 1
             i += 1
-        math = blank_out(math, m.start(), i)
+        if m.group(1) in ("texttt", "mathtt"):
+            math = blank_out(math, m.start(), i)
+        else:
+            math = math[:m.start()] + "T" * (i - m.start()) + math[i:]
         m = TEXT_COMMANDS.search(math, i)
     return math
 
@@ -144,62 +222,98 @@ def line_kind(source, offset, kind):
     return kind
 
 
-def find_vectors(source):
-    """Every written-out sideways vector in a markdown cell: (start, end, kind)."""
-    if ON_PURPOSE in source:
+def is_check_id(vector_text, module, anywhere):
+    """A Check yourself id: [m, p, n], m this notebook's module and p a part number (9 or
+    less); anywhere is True where ids may stand without the words "Check yourself"."""
+    m = CHECK_ID.fullmatch(vector_text)
+    return bool(m and anywhere and module is not None and int(m.group(1)) == module
+                and int(m.group(2)) <= 9)
+
+
+def is_rows_on_purpose(source):
+    return source.lstrip().startswith(ROWS_ON_PURPOSE)
+
+
+def find_vectors(source, module=None, guide=False):
+    """Every written-out sideways vector in a markdown cell: (start, end, kind).
+    module is the notebook's module number (None: no Check yourself id is exempt);
+    guide is True in a teacher guide, where an id needs no "Check yourself" near it."""
+    if ON_PURPOSE in source or is_rows_on_purpose(source):
         return []
     masked = mask_not_math(source)
+    ids_here = guide or CHECK_WORDS.search(masked) is not None
     found = []
     for start, end, kind in math_spans(masked):
         math = mask_text_commands(masked[start:end])
-        for m in VECTOR.finditer(math):
-            if not is_vector(m.group(0)):
+        grids = [(g.start(), g.end()) for g in GRID.finditer(math)] if kind == "display" else []
+        for i, c in enumerate(math):
+            if c != "[" or (i > 0 and INDEXED.search(math[:i])):
                 continue
-            before = masked[:start] + math[:m.start()]
-            if INTERVAL_BEFORE.search(before[-40:]):
+            parsed = parse_list(math, i)
+            if not parsed:
                 continue
-            found.append((start + m.start(), start + m.end(), line_kind(source, start + m.start(), kind)))
+            stop, entries = parsed
+            if not all(entry_ok(math[a:b]) for a, b in entries):
+                continue
+            if all(math[a:b].strip().startswith("\\mathbf") for a, b in entries):
+                continue
+            text = source[start + i:start + stop]
+            before = masked[:start] + math[:i]
+            if len(entries) == 2 and INTERVAL_BEFORE.search(before[-40:]):
+                continue
+            if kind != "display" and is_check_id(text, module, ids_here):
+                continue
+            where = line_kind(source, start + i, kind)
+            if any(a <= i < b for a, b in grids):
+                where = "grid"
+            found.append((start + i, start + stop, where))
     return found
 
 
 def column(vector_text):
     """'[3, -4]' -> '\\begin{bmatrix} 3 \\\\ -4 \\end{bmatrix}'."""
-    entries = [e.strip() for e in vector_text.strip()[1:-1].split(",")]
-    return r"\begin{bmatrix} " + r" \\ ".join(entries) + r" \end{bmatrix}"
+    return r"\begin{bmatrix} " + r" \\ ".join(split_entries(vector_text)) + r" \end{bmatrix}"
 
 
-LANGLE = re.compile(r"(?<!\\left)\\langle")
-RANGLE = re.compile(r"(?<!\\right)\\rangle")
+# A pair of brackets that must grow around a tall column: \langle ... \rangle, \lVert ... \rVert
+BRACKET_PAIRS = [
+    (re.compile(r"(?<!\\left)\\langle"), re.compile(r"(?<!\\right)\\rangle"), r"\left\langle", r"\right\rangle"),
+    (re.compile(r"(?<!\\left)\\lVert"), re.compile(r"(?<!\\right)\\rVert"), r"\left\lVert", r"\right\rVert"),
+]
 
 
 def grow_brackets(math):
-    """\\langle ... \\rangle around a tall column becomes \\left\\langle ... \\right\\rangle."""
-    out = ""
-    i = 0
-    while True:
-        opening = LANGLE.search(math, i)
-        if not opening:
-            return out + math[i:]
-        closing = RANGLE.search(math, opening.end())
-        if not closing:
-            return out + math[i:]
-        inside = math[opening.end():closing.start()]
-        if r"\begin{bmatrix}" in inside:
-            out += math[i:opening.start()] + r"\left\langle" + inside + r"\right\rangle"
-        else:
-            out += math[i:closing.end()]
-        i = closing.end()
+    """\\langle ... \\rangle and \\lVert ... \\rVert around a tall column become
+    \\left\\langle ... \\right\\rangle and \\left\\lVert ... \\right\\rVert."""
+    for opener, closer, new_open, new_close in BRACKET_PAIRS:
+        out = ""
+        i = 0
+        while True:
+            opening = opener.search(math, i)
+            closing = closer.search(math, opening.end()) if opening else None
+            if not closing:
+                out += math[i:]
+                break
+            inside = math[opening.end():closing.start()]
+            if r"\begin{bmatrix}" in inside:
+                out += math[i:opening.start()] + new_open + inside + new_close
+            else:
+                out += math[i:closing.end()]
+            i = closing.end()
+        math = out
+    return math
 
 
-def rewrite_display(source):
-    """The cell's source with display-math vectors made tall; and how many changed."""
-    changes = [(start, end) for start, end, kind in find_vectors(source) if kind == "display"]
+def rewrite_display(source, module=None, guide=False):
+    """The cell's source with display-math vectors made tall; and how many changed.
+    A vector inside a matrix or an array (kind 'grid') may be a row: not rewritten."""
+    changes = [(start, end) for start, end, kind in find_vectors(source, module, guide) if kind == "display"]
     if not changes:
         return source, 0
     # replace from the back, so earlier offsets stay right
     for start, end in reversed(changes):
         source = source[:start] + column(source[start:end]) + source[end:]
-    # then let the angle brackets grow, in display math only
+    # then let the angle brackets and bars grow, in display math only
     masked = mask_not_math(source)
     for start, end, kind in reversed(math_spans(masked)):
         if kind == "display":
@@ -214,14 +328,19 @@ def context(source, start, end, width=30):
     return (left + "«" + source[start:end] + "»" + right).replace("\n", " ")
 
 
+KINDS = ("display", "inline", "heading", "table", "grid")
+
+
 def report(path):
     nb = nbutil.load(path)
-    counts = {"display": 0, "inline": 0, "heading": 0, "table": 0}
+    module = nbutil.module_number(path)
+    guide = nbutil.is_teacher(path)
+    counts = {kind: 0 for kind in KINDS}
     for index, cell in enumerate(nb["cells"]):
         if cell["cell_type"] != "markdown":
             continue
         source = nbutil.text(cell)
-        for start, end, kind in find_vectors(source):
+        for start, end, kind in find_vectors(source, module, guide):
             counts[kind] += 1
             print(f"{Path(path).name}\t{cell.get('id', index)}\t{kind}\t{source[start:end]}\t{context(source, start, end)}")
     total = sum(counts.values())
@@ -232,11 +351,13 @@ def report(path):
 
 def display(path):
     nb = nbutil.load(path)
+    module = nbutil.module_number(path)
+    guide = nbutil.is_teacher(path)
     changed = 0
     for cell in nb["cells"]:
         if cell["cell_type"] != "markdown":
             continue
-        new, n = rewrite_display(nbutil.text(cell))
+        new, n = rewrite_display(nbutil.text(cell), module, guide)
         if n:
             nbutil.set_text(cell, new)
             changed += n
@@ -251,13 +372,22 @@ def main(argv=None):
     parser.add_argument("notebooks", nargs="+", help="notebooks to read")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--report", action="store_true", help="list every sideways vector (the default)")
+    group.add_argument("--check", action="store_true", help="list them, and exit 1 if there are any")
     group.add_argument("--display", action="store_true", help="rewrite display-math vectors as tall columns")
     args = parser.parse_args(argv)
+    total = 0
     for path in args.notebooks:
         if args.display:
             display(path)
         else:
-            report(path)
+            total += report(path)
+    if args.check:
+        if total:
+            print(f"check-columns: {total} sideways vectors left; make each a column"
+                  f" (docs/conventions.md, \"Vectors are columns\"), or start the cell with {ROWS_ON_PURPOSE}",
+                  file=sys.stderr)
+            sys.exit(1)
+        print("check-columns: no sideways vectors.", file=sys.stderr)
 
 
 if __name__ == "__main__":
