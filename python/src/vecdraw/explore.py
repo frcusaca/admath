@@ -40,7 +40,7 @@ def explore_angles(*vectors, names=None):
 
     explore_angles(a, b)                     two vectors, named a and b
     explore_angles(a, b, c, names=["x", "y", "z"])
-    explore_angles(M)                        every row of the matrix M is a vector
+    explore_angles(M)                        a table of data: each row of M is one vector
 
     Each vector has 2 numbers, each between -8 and 8. You can give 2 to 8 vectors.
     """
@@ -124,7 +124,7 @@ def _clean_vectors(vectors):
     """Turn what the caller passed into a list of [x, y] lists of plain floats."""
     if len(vectors) == 1:
         only = np.asarray(vectors[0], dtype=float)
-        if only.ndim == 2:              # a matrix: each row is a vector
+        if only.ndim == 2:              # a table of data: each row is one vector
             vectors = list(only)
     if len(vectors) < 2:
         raise ValueError("explore_angles needs at least 2 vectors, so there is an angle to show.")
