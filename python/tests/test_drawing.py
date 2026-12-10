@@ -276,6 +276,27 @@ def test_draw_product_uses_the_names_it_is_given():
     assert r"$\langle P_{2\cdot}, Q_{\cdot 1} \rangle$" in texts_of(ax)
 
 
+def test_draw_product_stands_a_vector_on_the_right_up_as_a_column():
+    # a plain list is a vector, a column: M v, with the boxes naming v itself, in bold
+    ax = vecdraw.draw_product([[1, 2, -1], [0, 1, 3]], [1, 2, 3], names=("M", "v"))
+    names = []
+    for text in texts_of(ax):
+        if "langle" in text:
+            names.append(text)
+    assert names == [r"$\langle M_{1\cdot}, \mathbf{v} \rangle$", r"$\langle M_{2\cdot}, \mathbf{v} \rangle$"]
+    plt.close("all")
+    ax = vecdraw.draw_product([[1, 2, -1], [0, 1, 3]], [1, 2, 3], entry=(2, 1), names=("M", "v"))
+    shown = texts_of(ax)
+    assert shown[-1].startswith("row 2, column 1:")
+    assert r"$\langle M_{2\cdot}, \mathbf{v} \rangle$" in shown[-1]
+    assert shown[-1].endswith("= (0)(1) + (1)(2) + (3)(3) = 11")
+    plt.close("all")
+    # a plain list on the left still lies down, as a row
+    ax = vecdraw.draw_product([1, 2, 3], [[1, 0], [2, 1], [-1, 3]], numbers=True)
+    shown = texts_of(ax)
+    assert "2" in shown and "11" in shown
+
+
 def test_draw_product_makes_room_for_longer_names():
     short = vecdraw.draw_product([[1, 2]], [[3], [4]])
     long = vecdraw.draw_product([[1, 2]], [[3], [4]], names=("row", "party"))

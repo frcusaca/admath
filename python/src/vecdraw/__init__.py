@@ -333,6 +333,16 @@ def _math_name(name):
     return r"\mathrm{" + name + "}"
 
 
+def _column_math(math_name, j, is_vector):
+    """The math name of column j of a matrix: B with "dot j" below it.
+
+    A vector is its own one column, so its name is just the vector's name.
+    """
+    if is_vector:
+        return math_name
+    return math_name + r"_{\cdot " + str(j) + "}"
+
+
 def _new_matrix_paper(width, height):
     """Start a blank sheet (no graph paper) that is width boxes wide and height boxes high."""
     fig, ax = plt.subplots(figsize=(0.8 * width, 0.8 * height))
@@ -420,17 +430,30 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
     entry=(i, j) picks out row i of A, column j of B and the box they fill,
     indexed from 1 as in math. Boxes up to that one show their numbers.
     numbers=True shows every number of the answer.
-    names=("row", "M") gives the two matrices the names the lesson uses;
+    names=("M", "v") gives the two matrices the names the lesson uses;
     without it, they are called A and B.
+
+    B may be a vector, a plain list such as [1, 2, 3]: a vector is a column,
+    so on the right it stands up, as a matrix with one column, and each box
+    of the answer names the vector itself, in bold: M with "i dot" below it,
+    and v. draw_product(M, v, entry=(1, 1), names=("M", "v")) draws M times v.
     """
     if _got_blank("draw_product", [A, B, entry, names]):
         return None
+    # A plain list on the right is a vector, a column: stand it up.
+    right_is_vector = np.ndim(B) == 1
     A = _as_grid(A)
-    B = _as_grid(B)
+    if right_is_vector:
+        B = np.array(B, dtype=float)
+        B = B.reshape(len(B), 1)            # one number per row: a matrix with one column
+    else:
+        B = _as_grid(B)
     left_name = names[0]                    # the name of the left matrix: A, unless we say
     right_name = names[1]                   # the name of the right matrix: B, unless we say
     left_math = _math_name(left_name)       # the same names, ready for math labels
     right_math = _math_name(right_name)
+    if right_is_vector:
+        right_math = r"\mathbf{" + right_math + "}"     # vectors are bold
     # Row i of A meets column j of B in an inner product, so they need the same length.
     if A.shape[1] != B.shape[0]:
         print("draw_product: the rows of", left_name, "have length", A.shape[1],
@@ -499,7 +522,7 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
             else:
                 # rows and columns are indexed from 1: Python's row 0 is row 1
                 name = (r"$\langle " + left_math + "_{" + str(r + 1) + r"\cdot}, "
-                        + right_math + r"_{\cdot " + str(c + 1) + r"} \rangle$")
+                        + _column_math(right_math, c + 1, right_is_vector) + r" \rangle$")
                 ax.text(middle_x, middle_y, name, fontsize=14, color="dimgray",
                         ha="center", va="center", zorder=3)
     _draw_brackets(ax, answer_left, top, rows, columns * box)
@@ -507,7 +530,7 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
     # Under the picture, the work for the box we are filling: <A_i., B_.j> = (..)(..) + ...
     if entry is not None:
         work = (r"$\langle " + left_math + "_{" + str(i) + r"\cdot}, "
-                + right_math + r"_{\cdot " + str(j) + r"} \rangle$ = ")
+                + _column_math(right_math, j, right_is_vector) + r" \rangle$ = ")
         for k in range(A.shape[1]):
             if k > 0:
                 work = work + " + "
