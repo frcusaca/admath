@@ -16,8 +16,9 @@ quote it. They say what they need in their own words.
 **Status, 2026-12-09.** The user reversed "vectors are rows" (decided 2026-11-26): **a
 vector is a column**, from Module 0 on. This file states the new conventions. Module 0 and
 its guide were converted first, as a pilot; the user read it ("looks quite nice",
-2026-12-09) and the other modules, the bank and the assignments follow it (scratch (194)).
-The rules marked "(pilot, 2026-12-09)" below came out of that pass.
+2026-12-09), and every module, guide, the bank and the assignments now follow it (scratch
+(194), done 2026-12-09). The rules marked "(pilot, 2026-12-09)" came out of that pass, and
+those marked "(packages, 2026-12-09)" out of the others.
 
 ## Vectors are columns
 
@@ -76,6 +77,9 @@ The rules marked "(pilot, 2026-12-09)" below came out of that pass.
   items to a line, `\text{0. } \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \text{1. } ...`,
   not a markdown list. In a markdown list, tall columns touch from one item to the next, and
   blank lines between items make `check-active` count each item as a paragraph.
+- **A practice list that pairs several columns per item** (packages, 2026-12-09) may be one
+  `array` display with a label column and headers, `\begin{array}{lcc} & \text{supply moves} & \text{explorer} \\ \text{0.} & ... \end{array}`
+  (Module 3's "Your turn: dependent or independent?").
 - **A display line inside a list item** (pilot, 2026-12-09): `$$...$$` on its own line,
   indented like the item, with no blank lines around it; that renders in Quarto and
   Jupyter.
@@ -92,7 +96,10 @@ The rules marked "(pilot, 2026-12-09)" below came out of that pass.
   prefix); intervals, $t \in [0, 1]$, "over $[-1, 1]$"; code, `Vector3.new(10, 0, 5)`.
   Letter vectors, $[x, y]$, $[-y, x]$, $[1, 0, \dots, 0]$, and entries with units,
   $[400 \text{ m}, 60 \text{ s}]$, *are* vectors and become columns (pilot, 2026-12-09;
-  `tools/columnize.py` does not find these yet).
+  `tools/columnize.py` does not find these yet). The rows of a table or a matrix written
+  one at a time, $[1, 3]$, are rows: write them as 1-row matrices,
+  `\begin{bmatrix} 1 & 3 \end{bmatrix}`, not columns (`columnize.py --display` turns them
+  into columns by mistake; packages, 2026-12-09).
 - **Lengths grow too:** a tall column inside a length is written
   `\left\lVert \begin{bmatrix} 3 \\ 4 \end{bmatrix} \right\rVert`, like `\left\langle`
   (pilot, 2026-12-09; `columnize.py --display` does not do this yet).
@@ -112,6 +119,12 @@ The rules marked "(pilot, 2026-12-09)" below came out of that pass.
   "the column vector $\mathbf{v} = $ ..." (user, 2026-12-08).
 - In Module 5, in math, **a column vector is an $n$-by-1 matrix** (user, 2026-12-08), and
   its transpose a 1-by-$n$ one; in code it stays a flat array.
+- **Module 5's code** (user, 2026-12-09): a kid types a vector answer as one flat list,
+  `[3, 5]`, read as a column, never `[[3, 5]]`. A row times a column is `np.dot(a, b)`, a
+  number; a column times a row is `np.outer(a, b)`, which names the outer product (the
+  guide says so; the lesson stays silent on the name); the shapes of such products come
+  from the shape rule, not from 2-D arrays. `draw_product(M, v)` draws a flat vector on the
+  right as a column and names it in bold in each box, $\langle M_{1\cdot}, \mathbf{v} \rangle$.
 - `check-latex` (KaTeX, strict) accepts all of these: `\mathbf{v}^\top`, `\left\langle`
   with `bmatrix` columns, `\boxed`, `\underbrace`, `smallmatrix`, `\text{}` entries,
   `\color` (tested 2026-12-08). Colab's MathJax may lack `\colorbox`, one more reason
