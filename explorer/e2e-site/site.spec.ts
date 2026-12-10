@@ -42,6 +42,7 @@ test("the problem bank is on the student site, linked from the front page, and i
 });
 
 test("the worksheet assignments are on the student site, linked from the front page, and their key only on the teacher site", async ({ page }) => {
+  test.setTimeout(90_000);   // reads every page of the site; 30 s timed out under load (2026-12-08)
   const files = htmlFiles(site).map((f) => f.slice(site.length));
   expect(files).toContain("/notebooks/part_0_worksheet_assignments.html");
   expect(existsSync(join(site, "notebooks/part_0_worksheet_assignments_teacher_key.pdf"))).toBe(false);
