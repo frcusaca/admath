@@ -86,7 +86,7 @@ def robot_picture(a, b, charger, c_values, d_values, stop_c=None, stop_d=None):
     else:
         description = ("The robot's map and memory for the charger " + _vector(charger)
                        + ", just as it checks c = " + _number(stop_c) + ", d = " + _number(stop_d)
-                       + " (check number " + str(now) + ", counting from 0).")
+                       + " (check number " + str(now) + ", indexed from 0).")
     return TurnablePicture(description, memory, _plotly_picture, _still_picture,
                            still_size=(12, 12.5), height=1050)
 

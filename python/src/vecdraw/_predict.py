@@ -12,7 +12,7 @@ The setup cell loads them with  %load_ext vecdraw._predict
     ...your code...
         The cell runs only after you change it. 0.5.0 is the exercise's
         name: Module 0, Part 0.5, the first "Your turn" in that part
-        (counting from 0, like the parts).
+        (indexed from 0, like the parts).
 
 Loading them also puts the blank, ___, in the notebook (see _blank.py), and
 check_tool and needs_tool (see _tools.py).

@@ -47,7 +47,7 @@ def test_the_robot_checks_c_first_then_every_d_and_counts_from_0():
         (-2, -2), (-2, -1), (-2, 0), (-2, 1), (-2, 2), (-2, 3), (-1, -2)]
     assert memory["now"] == 22            # the lesson says: check number 22, the 23rd check
     assert len(_checked(memory)) == 22
-    assert "check number 22, counting from 0" in repr(picture)
+    assert "check number 22, indexed from 0" in repr(picture)
 
 
 def test_a_half_hit_is_green_in_one_number_only():
