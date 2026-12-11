@@ -68,11 +68,13 @@ def _next_color():
     return color
 
 
-def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip"):
+def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip", label_prefix=None):
     """Draw the vector v as an arrow that begins at start.
 
     The label goes just past the tip, or beside the middle of the arrow
     if you say label_at="middle".
+    A label_prefix, such as "p +", is written first in a dash-dot box,
+    with the label after it, so "p +" can stand before "q - p".
     Gives back the tip of the arrow (start + v), so the next arrow
     can begin where this one ended.
     """
@@ -90,21 +92,47 @@ def draw_vector(v, start=(0, 0), color=None, label=None, label_at="tip"):
     if label is not None:
         length = np.linalg.norm(v)
         if length == 0:
+            base = tip
             spot = tip + np.array([0.0, _size * 0.07])
         elif label_at == "middle":
+            base = start + v / 2
             sideways = np.array([-v[1], v[0]]) / length   # v turned a quarter turn
-            spot = start + v / 2 + sideways * _size * 0.07
+            spot = base + sideways * _size * 0.07
         else:
+            base = tip
             spot = tip + v / length * _size * 0.07        # just past the tip
-        ax.text(spot[0], spot[1], label, color=color,
-                fontsize=13, fontweight="bold", ha="center", va="center")
+        if label_prefix is None:
+            ax.text(spot[0], spot[1], label, color=color,
+                    fontsize=13, fontweight="bold", ha="center", va="center")
+        else:
+            # the prefix goes in a box with a dash-dot edge
+            box = dict(boxstyle="round,pad=0.2", facecolor="white",
+                       edgecolor=color, linestyle="-.")
+            if spot[0] < base[0]:
+                # the spot is left of the arrow, so the words run to the left from it:
+                # the label ends at the spot and the prefix sits before the label
+                words = ax.text(spot[0], spot[1], label, color=color,
+                                fontsize=13, fontweight="bold", ha="right", va="center")
+                ax.annotate(label_prefix, xy=(0, 0.5), xycoords=words,
+                            xytext=(-8, 0), textcoords="offset points", color=color,
+                            fontsize=13, fontweight="bold", ha="right", va="center",
+                            bbox=box)
+            else:
+                # the words run to the right from the spot: the prefix first, then the label
+                first = ax.text(spot[0], spot[1], label_prefix, color=color,
+                                fontsize=13, fontweight="bold", ha="left", va="center",
+                                bbox=box)
+                ax.annotate(label, xy=(1, 0.5), xycoords=first,
+                            xytext=(8, 0), textcoords="offset points", color=color,
+                            fontsize=13, fontweight="bold", ha="left", va="center")
     return tip
 
 
-def draw_arrow(start, end, color=None, label=None, label_at="tip"):
+def draw_arrow(start, end, color=None, label=None, label_at="tip", label_prefix=None):
     """Draw an arrow from the point start to the point end.
 
     The arrow is the move end - start, drawn from start.
+    A label_prefix goes before the label, as in draw_vector.
     Gives back the tip of the arrow, which is end.
     """
     if _got_blank("draw_arrow", [start, end]):
@@ -112,7 +140,8 @@ def draw_arrow(start, end, color=None, label=None, label_at="tip"):
     start = np.array(start, dtype=float)
     end = np.array(end, dtype=float)
     move = end - start                       # the move that takes you from start to end
-    return draw_vector(move, start=start, color=color, label=label, label_at=label_at)
+    return draw_vector(move, start=start, color=color, label=label, label_at=label_at,
+                       label_prefix=label_prefix)
 
 
 def draw_point(p, label=None, color="black"):

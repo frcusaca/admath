@@ -322,3 +322,44 @@ def test_matrix_pictures_save_as_png_for_the_pdf():
     picture = io.BytesIO()
     plt.savefig(picture, format="png")
     assert picture.getvalue()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_label_prefix_is_a_dash_dot_box_before_the_label():
+    new_grid(6)
+    tip = vecdraw.draw_arrow([-2, 1], [1, 5], label="(q - p)", label_at="middle",
+                             label_prefix="p +")
+    assert np.allclose(tip, [1, 5])
+    ax = plt.gca()
+    prefix = None
+    label = None
+    for t in ax.texts:
+        if t.get_text() == "p +":
+            prefix = t
+        if t.get_text() == "(q - p)":
+            label = t
+    assert prefix is not None and label is not None
+    # the prefix has the dash-dot box, the label has none
+    assert prefix.get_bbox_patch().get_linestyle() == "-."
+    assert label.get_bbox_patch() is None
+    # the prefix comes first: it is to the left of the label
+    fig = plt.gcf()
+    fig.canvas.draw()
+    assert prefix.get_window_extent().x1 <= label.get_window_extent().x0
+
+
+def test_label_prefix_runs_the_other_way_for_an_arrow_pointing_down_and_right():
+    new_grid(6)
+    vecdraw.draw_vector([4, -3], label="move", label_at="middle", label_prefix="a +")
+    ax = plt.gca()
+    plt.gcf().canvas.draw()
+    texts = {}
+    for t in ax.texts:
+        texts[t.get_text()] = t
+    assert texts["a +"].get_window_extent().x1 <= texts["move"].get_window_extent().x0
+
+
+def test_a_label_without_a_prefix_is_a_plain_label():
+    new_grid(6)
+    vecdraw.draw_vector([3, 4], label="a")
+    assert len(plt.gca().texts) == 1
+    assert plt.gca().texts[0].get_bbox_patch() is None
