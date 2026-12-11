@@ -67,15 +67,15 @@ def test_every_old_function_is_still_there():
         assert hasattr(vecdraw, name), name
 
 
-def test_draw_digit_numbers_each_bar_from_1_to_7():
-    # The lesson's labeled digit: every bar shows its entry number, lit or not.
+def test_draw_digit_numbers_each_bar_from_0_to_6():
+    # The lesson's labeled digit: every bar shows its index, lit or not.
     vecdraw.draw_digit([0, 1, 1, 0, 0, 0, 0], numbers=True)
     ax = plt.gca()
     shown = []
     for t in ax.texts:
         shown.append(t.get_text())
-    assert shown == ["1", "2", "3", "4", "5", "6", "7"]
-    # entry 1 (the top bar) is written on the top bar, entry 7 on the middle one
+    assert shown == ["0", "1", "2", "3", "4", "5", "6"]
+    # index 0 (the top bar) is written on the top bar, index 6 on the middle one
     assert np.allclose(ax.texts[0].get_position(), (3.0, 9.6))
     assert np.allclose(ax.texts[6].get_position(), (3.0, 5.1))
 

@@ -189,7 +189,7 @@ def draw_digit(segments, color="#D55E00", numbers=False):
 
     The bars, in order: top, upper right, lower right, bottom,
     lower left, upper left, middle.
-    With numbers=True, each bar also shows its entry number, 1 to 7.
+    With numbers=True, each bar also shows its index, 0 to 6.
     """
     if _got_blank("draw_digit", [segments]):
         return None
@@ -207,8 +207,8 @@ def draw_digit(segments, color="#D55E00", numbers=False):
         shade = color if segments[i] == 1 else "#DDDDDD"    # lit or dark
         ax.add_patch(plt.Rectangle((left, bottom), width, height, color=shade))
         if numbers:
-            # write the bar's entry number in its middle: entries are indexed from 1
-            ax.text(left + width / 2, bottom + height / 2, str(i + 1),
+            # write the bar's index in its middle: indices start at 0, as in Python
+            ax.text(left + width / 2, bottom + height / 2, str(i),
                     color="black", fontsize=8, fontweight="bold",
                     ha="center", va="center")
     ax.set_xlim(0, 6)
