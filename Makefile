@@ -30,7 +30,7 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
         notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-columns check-copyright check-agents check-gitignore check-security audit copyright \
-        stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments sync-setup strip check clean distclean
+        version stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments sync-setup strip check clean distclean
 
 help: ## Show this list
 	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-zA-Z0-9_-]+):.*## (.*)$$/  make \1|\2/' | awk -F'|' '{printf "%-24s %s\n", $$1, $$2}'
@@ -137,6 +137,9 @@ check-columns: ## Vectors stay columns: no sideways vector [3, 4] in any noteboo
 
 STAGE := .build/site
 
+version: ## Print the course version, vMAJOR.MINOR.PATCH (course.toml and the commit count)
+	@$(PY) tools/version.py
+
 stage: ## Copy the project to .build/site/ and execute every notebook there
 	cd tools && $(PY) stage_site.py 2>&1 | $(QUIET)
 
@@ -169,9 +172,11 @@ LIVE := PYTHONPATH=$(ROOT)/notebook-live-preview/src $(PY) -m notebook_live_prev
 QUIET_LIVE := { trap '' INT; grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 preview-watch: ## Live student preview: re-executes a notebook when it changes (in .build/preview/)
+	$(PY) tools/version.py --write >/dev/null
 	$(LIVE) -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
 preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
+	$(PY) tools/version.py --write >/dev/null
 	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
 
 colab: ## Bundle the student notebooks, the problem bank and the worksheet assignments for Colab into dist/colab/

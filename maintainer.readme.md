@@ -100,6 +100,7 @@ by itself.
 | `make explorer` | Rebuild the explorer (and the copy in `python/`). |
 | `make test` | Unit and browser tests only (no notebooks, no Quarto). |
 | `make colab` | Zip the student notebooks into `dist/colab/`. |
+| `make version` | Print the course version, `v0.6.3` (see "The version number" below). |
 | `make copyright` | Add or correct copyright and license lines in any file. |
 
 What `make check` runs, in order:
@@ -289,6 +290,22 @@ Public License 3.0.0 (see `LICENSE.md` and §13). The Prosperity license names
 the repository in its "Source Code:" line; `make sync-setup` writes the URL from
 `course.toml` there too. The explorer bundles two OFL-licensed fonts, credited
 in `explorer/THIRD_PARTY_NOTICES.md`.
+
+### The version number
+
+The course shows a version, `vMAJOR.MINOR.PATCH`, in the footer of every site page
+(right side) and every PDF page (center). `[version]` in `course.toml` holds the
+major and minor numbers (`version = "0.6"`), `since` (a commit's full hash) and
+`patch_base` (the patch at that commit). The patch is **computed**, `patch_base` plus
+`git rev-list --count <since>..HEAD`, so a commit never edits a file to bump it
+(history on `jia` stays linear). `make version` prints it; `make stage` writes it into the
+staged site (through `_version.yml`, generated and ignored by git). Without git or the
+`since` commit (a tarball, a shallow clone) it reads `v0.6+unknown`.
+
+To bump the minor or major number (a milestone; the main session suggests them): in
+`course.toml` set `version` (`"0.7"` or `"1.0"`), set `since` to the full hash of the
+current commit (`git rev-parse HEAD`) and `patch_base` to `0`, and commit that. The
+bump commit itself then shows the new number with patch 0.
 
 ## 9. Deploy the site
 

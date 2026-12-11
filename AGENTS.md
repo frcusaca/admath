@@ -422,6 +422,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
 | `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Quarto arguments: `ARGS="--port 4444 --no-browser"`. |
 | `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` (re-run after an edit; collides with a running `make check`). |
+| `make version` | Print the course version, `v0.6.3` ("The version number"). `make stage` and `make preview-watch` write it into the footers. |
 | `make colab` | Zip the student notebooks, the problem bank and the worksheet assignments into `dist/colab/`. |
 | `make assignments` | Generate the worksheet assignments and their keys from the problem bank; run it after any change to the bank (`make check-assignments` fails until you do). |
 | `make sync-setup` | Write `course.toml` into every setup cell, the chapter navigation and the Prosperity license. |
@@ -454,7 +455,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `notebook-live-preview/` | A live `quarto preview` for projects whose notebooks stay output-free (generic, not course-specific): package in `src/notebook_live_preview/`, tests in `tests/`, `README.md`, and `docs/` (specification, use cases, design with the Quarto experiments, execution plan, a drafted, **unposted** Quarto feature request). The course's settings are `tools/live_preview.toml`. Internal like `docs/`: never published (a site test checks). |
 | `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
 | `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`), sometimes whole folders of research. **Costly research stays out of this public repository** (user, 2026-11-28): The CAheius Matrix Problems (two LaTeX volumes of problems with solutions, and their research) live in the user's private CAeHius repository, `math/the_caheius_matrix_problems/`, and `docs/research/2026-11-28-the-caheius-matrix-problems.md` catalogs them. **Only chapters 1 to 3 may be used, cited or discussed** (user, 2026-11-29): the rest awaits the user's inspection. Ask the user before adding anything large or costly here. Every file carries the notice in its own comment lines (`%` in `.tex`), except tables (`.tsv`) and PDFs, which cannot: a `COPYRIGHT.md` in their folder or a parent folder up to `inputs/YYYY/MM/DD/` covers them (`make copyright` writes it). License: the CAehi.us Property License 1.0 (`LicenseRef-CAehi-Property-1.0`, decided 2026-11-28): all rights reserved except non-commercial research with citation; problems quoted from other sources stay their authors'. Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
-| `course.toml` | The one course-wide setting: repository URL and ref Colab installs from. |
+| `course.toml` | The one course-wide setting file: repository URL and ref Colab installs from, and the course version's major and minor numbers (`[version]`). |
 | `Makefile` | The single entry point. |
 | `_quarto.yml` | Shared Quarto settings; **holds no file lists** (profiles append to lists). |
 | `_quarto-student.yml` | Default profile `student`: student site → `_site/`, the modules, the problem bank and the worksheet assignments, never teacher guides or any key (`!notebooks/*teacher*.ipynb`). |
@@ -472,7 +473,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `AGENTS.md` | This file. `CLAUDE.md` only imports it. |
 | `LICENSE.md` | Which license covers what. `LICENSES/` holds the texts (never edit by hand). |
 
-Generated and ignored (never commit): `.venv/`, `node_modules/`, `.tools/`,
+Generated and ignored (never commit): `_version.yml` (the footers' version), `.venv/`, `node_modules/`, `.tools/`,
 `.build/`, `_site/`, `_site-teacher/`, `dist/`, `explorer/dist/`, caches.
 
 ### `python/` (vecdraw and plot_tool)
@@ -531,6 +532,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `copyright.py` | Copyright + SPDX license line in every file, in its comment syntax (`.tex` too); `.tsv` and `.pdf` files, allowed only under `inputs/YYYY/MM/DD/`, are covered by the nearest `COPYRIGHT.md` up to that folder (`--fix` writes it); `inputs/` gets `LicenseRef-CAehi-Property-1.0` (`PROPERTY`); syncs license copies with `course.toml`. | `copyright`, `check-copyright` |
 | `check_gitignore.py` | Junk is ignored, source is not, nothing committed is ignored. | `check-gitignore` |
 | `check_security.py` | `npm audit` + `pip-audit` advisories must all be tracked in `SECURITY.md`. | `check-security` |
+| `version.py` | The course version `vMAJOR.MINOR.PATCH`: major and minor from `course.toml`, patch = `patch_base` + commits since `since`; `--write` writes `_version.yml`, which Quarto reads for the footers. | `version`, `stage`, `preview-watch` |
 | `check_agents.py` | This file mentions every top-level entry, tool script and `make` target. | `check-agents` |
 | `bundle_colab.py` | Student notebooks, the problem bank and the worksheet assignments (never keys) → `dist/colab/admath-notebooks.zip`. | `colab` |
 | `install_quarto.sh`, `install_tinytex.sh` | Pinned Quarto and TinyTeX into `.tools/`. | `setup-quarto` |
@@ -638,6 +640,7 @@ planned, not built yet (scratch list).
   non-interactive" and **no figures** reach the executed notebooks or the site.
   `run_notebooks.py` removes it from the kernel's environment; any new code that
   starts a kernel must do the same. A site test fails if lesson pages lose their figures.
+- **A `metadata-files` file replaces a list it sets; `header-includes` is the key that adds.** `_version.yml`'s PDF footer first used `include-in-header` and wiped `_quarto.yml`'s own (copyright footer); it uses `header-includes` with `\AtBeginDocument{\cfoot*{...}}` (the order of the preamble parts is not ours to rely on). `metadata-files` is a top-level key, not under `project:`.
 - **Quarto profiles append to the base config's lists.** Keep file lists in the profiles only.
 - **In a sidebar's `contents` list, a bare `- auto` is a page named "auto".** Write `- auto: "*"` to list every page after the Home link (each profile starts its sidebar with its own Home link; 2026-12-06). A site test checks every page's sidebar starts with it.
 - **Quarto rewrote `<table>` markup inside the explorer's embedded `<script>`.**
@@ -691,6 +694,22 @@ planned, not built yet (scratch list).
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
   `set_custom_exc` call would replace it.
+
+## The version number
+
+The course has a visible version, `vMAJOR.MINOR.PATCH` (user, 2026-12-10; scratch (198)),
+shown in the footer of every site page (right) and every PDF page (center). `course.toml`'s
+`[version]` holds `version = "0.6"` (major.minor), `since` (a commit's full hash) and
+`patch_base`; **the patch is computed**, `patch_base` plus `git rev-list --count <since>..HEAD`
+(`tools/version.py`, `make version`), so no commit edits a file to bump it. Never write a
+patch number by hand. Only the user decides a minor or major bump (the main session
+suggests them at milestones); it is one commit that sets `version`, `since` to the
+current commit's full hash and `patch_base` to 0 (`maintainer.readme.md`). History on `jia`
+must stay linear (fast-forward merges or cherry-picks), or the count differs between
+machines. Without git or the commit it reads `v0.6+unknown`. The footers get it at build
+time only: `make stage` and `make preview-watch` run `tools/version.py --write`, which writes
+the generated, ignored `_version.yml`, listed under `metadata-files` in `_quarto.yml`.
+`make test-site` checks the rendered pages show what `tools/version.py` computes.
 
 ## Keep this file up to date
 

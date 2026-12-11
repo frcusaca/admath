@@ -12,3 +12,12 @@ url = "https://github.com/frcusaca/admath"
 # Branch or tag. "jia" is the repository's default branch. Pin a tag
 # (e.g. "v0.4.0") during a school year so the library cannot change under the kids.
 ref = "jia"
+
+[version]
+# The course's version, vMAJOR.MINOR.PATCH (tools/version.py; AGENTS.md, "The version number").
+# The patch is computed: patch_base plus the commits since `since` (git rev-list --count).
+# To bump the minor or major number, change `version`, set `since` to the current
+# commit's full hash and `patch_base` to 0 (maintainer.readme.md).
+version = "0.6"
+patch_base = 0
+since = "ab8d5bb771838ea0adb91a895c1adc42e45304b6"
