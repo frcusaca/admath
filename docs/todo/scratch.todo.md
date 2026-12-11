@@ -126,21 +126,20 @@ Structure and fixes:
 
 Column vectors and indexing (2026-12-08):
 - (193) Questions from comparing the course's notation with the exams'. Kept privately; waits on the user.
-- (195) "Indexing", not "counting", in the lessons. Done in every module, guide, bank and vecdraw docstring with (194) (2026-12-09); left: `plot_tool`'s robot picture says "check number 22, counting from 0", and Module 1's guide asserts that string, so both change together.
 - (196) Exam-style versions of the questions. Specified privately; nothing here.
 - (197) Lesson additions for exam topics the course does not teach yet. To list with the user.
 
 Version number (2026-12-08):
-- (198) A visible version number, from v0.5.6; the patch number goes up with every commit; major and minor bumps suggested to the user.
+- (198) A visible version number. Design agreed 2026-12-10, starting at v0.6.0; being built.
 
 Seven-segment display (2026-12-08):
-- (199) The digit picture's top bar is index 0, not entry 1: bars numbered 0 to 6, Python's way. Logged only; not changed yet.
+- (199) The digit picture's top bar is index 0, not entry 1: bars numbered 0 to 6, Python's way. Being built (user, 2026-12-10: "Build all five").
 
 Part 0.1 wording (2026-12-08):
-- (200) Part 0.1's q - p should say "This is element-wise subtraction". Logged only; not changed yet.
-- (201) Part 0.1's picture of q - p drawn twice: label the copy from p to q "p + (q - p)", with "p +" dot-dashed, so only the copy from the origin is plainly "q - p". Logged only; not changed yet.
-- (203) Part 0.1, "my house plus the school": more words advising kids to add vectors carefully, so that every sum means something. Logged only; not changed yet.
-- (204) Part 0.1's picture under "The same move can start anywhere. It is still the same vector.": draw a few more red copies of the move, one starting at the tip of another. Logged only; not changed yet.
+- (200) Part 0.1's q - p should say "This is element-wise subtraction". Being built (user, 2026-12-10: "Build all five").
+- (201) Part 0.1's picture of q - p drawn twice: label the copy from p to q "p + (q - p)", with "p +" dot-dashed, so only the copy from the origin is plainly "q - p". Being built (user, 2026-12-10: "Build all five").
+- (203) Part 0.1, "my house plus the school": more words advising kids to add vectors carefully, so that every sum means something. Being built (user, 2026-12-10: "Build all five").
+- (204) Part 0.1's picture under "The same move can start anywhere. It is still the same vector.": draw a few more red copies of the move, one starting at the tip of another. Being built (user, 2026-12-10: "Build all five").
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 
 ### Problem Catalog
@@ -411,8 +410,6 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
 #### Column vectors and indexing
 
 - [ ] (193) Added 2026-12-08: questions from comparing the course's notation with the notation of the exams the course prepares for. The exam material is private, so the comparison and the questions stay out of this repository; the user answers them privately. Done when: the user has answered, and each answer that changes the course is written into `docs/conventions.md` (and, where it changes lessons, into a (194) package).
-- [ ] (195) Added 2026-12-08: "indexing", not "counting" (user, 2026-12-08): an ordinal that starts at 0 (Modules, Parts, coins, Python's `[0]`) or at 1 (entries) is an index; "count" means how many. Module 0's section becomes "Indexing from 0 or from 1, counting from 1" (renamed again by the user, 2026-12-08, with a table of index, entry and count), with the memory hook "If we say *Part*, that is indexing from 0. If we say *entry*, that is indexing from 1. Python indexes from 0.", and the lessons say often that two ways of indexing exist and that indexing from 0 is the more common one. "Count(ing) from 0/1" also appears in Module 1 and its guide, Module 5 and its guide, the bank and its key, and vecdraw's docstrings.
-  - Status 2026-12-08: AGENTS.md, `docs/conventions.md` and the tools (with the text the assignments generator writes) say "indexed from" (Task 0). The lessons change with their (194) package. Done when: no lesson, guide, bank or docstring says "count(ing) from 0" or "from 1" for an ordinal.
 - [ ] (196) Added 2026-12-08: exam-style versions of the course's questions. Specified privately; nothing about them goes into this repository. Done when the user says so.
 - [ ] (197) Added 2026-12-08: lesson additions for topics the exams expect that the course does not teach yet. To list with the user, naming only course topics here; each addition follows `docs/COURSE_DESIGN.md` and finds its place in the road after Module 5 ((184), decision 30). Done when: the list is agreed and each item is built or has its own id.
 - [ ] (198) Added 2026-12-08: a visible version number (user, 2026-12-08: "put a visible version number start with v0.5.6, make it a configuration where the 3rd patch number is bumped anytime a commit is made. suggest major and minor version bumps along the way").
@@ -523,6 +520,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (195) done; `make check-columns` keeps vectors columns; (198) to (204) go ahead
+*2026-12-10* done | decided
+
+`tools/columnize.py` now finds letter, `\dots` and unit vectors, knows intervals by their words, exempts Check yourself ids, writes tall `\left\lVert` bars and leaves the rows of a matrix or table alone; `make check-columns` (`--check`) runs in `make check`, with the allow marker `<!-- check-columns: rows on purpose -->` (Sonnet agent). Its one finding, P 0.1.1.18's "slots are $[x, y, z]$", now says "$x$, $y$ and $z$, top to bottom". With it (194)'s "Done when" is met. (195) is done: the last "counting from 0", in `plot_tool`'s robot picture, became "indexed from 0" (e2215e2). Decided by the user: build the Part 0.1 items (199), (200), (201), (203) and (204) ("Build all five"); build (198) with the proposed design, starting at v0.6.0 for the column switch; don't push jia yet.
 
 ## (194) done: every module, guide, bank and assignment writes vectors as columns; (202) the right-hand rule
 *2026-12-09* done
@@ -1376,6 +1378,12 @@ Each is one question; the ids say where the details are.
 ## Done items
 
 Every finished item, checked off, under the aspects of the open list. Items finished after 2026-11-24 carry a "Done" line naming the commits.
+
+### Column vectors and indexing
+
+- [x] (195) Added 2026-12-08: "indexing", not "counting" (user, 2026-12-08): an ordinal that starts at 0 (Modules, Parts, coins, Python's `[0]`) or at 1 (entries) is an index; "count" means how many. Module 0's section becomes "Indexing from 0 or from 1, counting from 1" (renamed again by the user, 2026-12-08, with a table of index, entry and count), with the memory hook "If we say *Part*, that is indexing from 0. If we say *entry*, that is indexing from 1. Python indexes from 0.", and the lessons say often that two ways of indexing exist and that indexing from 0 is the more common one. "Count(ing) from 0/1" also appears in Module 1 and its guide, Module 5 and its guide, the bank and its key, and vecdraw's docstrings.
+  - Status 2026-12-08: AGENTS.md, `docs/conventions.md` and the tools (with the text the assignments generator writes) say "indexed from" (Task 0). The lessons change with their (194) package. Done when: no lesson, guide, bank or docstring says "count(ing) from 0" or "from 1" for an ordinal.
+  - Done 2026-12-10: every lesson with (194); the last ordinal, `plot_tool`'s "check number 22", in e2215e2.
 
 
 ### Content
