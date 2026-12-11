@@ -21,6 +21,7 @@ copy = [
     "_quarto.yml",
     "_quarto-student.yml",
     "_quarto-teacher.yml",
+    "_version.yml",       # written by `make preview-watch` (tools/version.py), the footers' version
     "course.toml",
     "site.css",
     "*.qmd",

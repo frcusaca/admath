@@ -33,7 +33,7 @@ JUNK = [
     "node_modules/vite/package.json", "explorer/node_modules/x", "explorer/dist/lib/angle-explorer.js",
     "explorer/test-results/x.png", "explorer/playwright-report/index.html", ".playwright-mcp/page-x.png",
     # Quarto, LaTeX, the site and the bundles
-    "_site/index.html", "_site-teacher/index.html", ".build/site/_quarto.yml",
+    "_site/index.html", "_version.yml", "_site-teacher/index.html", ".build/site/_quarto.yml",
     ".build/preview/_quarto.yml", ".build/preview.work/state.json", ".build/preview-teacher/notebooks/x.ipynb", ".quarto/x",
     "index.quarto_ipynb", "notebooks/00_x.quarto_ipynb", "angle-explorer.tex", "angle-explorer.log",
     "notebooks/00_teacher_guide.tex", "_freeze/x", "dist/colab/admath-notebooks.zip",

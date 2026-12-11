@@ -11,6 +11,9 @@ project into .build/site/, executes every notebook there with
 run_notebooks.py (which fails on any cell error, and checks each teacher
 guide's answer key), and `make site` / `make teacher` render that copy.
 
+The course version (tools/version.py) goes into _version.yml, which the staged project
+reads for every page's footer (the site) and every PDF page's footer.
+
 Three rewrites happen in the copy only: the << / >> links (and a problem bank's
 or assignments notebook's link back to its book) point at the site's pages instead of Colab, hover hints (<span title="...">) become footnotes, and
 "Remember..." boxes (<div class="remember">) become Quarto callouts.
@@ -29,12 +32,13 @@ import sys
 from pathlib import Path
 
 from nbutil import NOTEBOOKS, ROOT, assignment_notebooks, load, save, set_text, text, problem_bank_notebooks
+from version import write_footer_file
 from sync_setup import NAV_IDS, bank_nav_html, book_of, chapter_neighbors, nav_html, practice_what
 
 STAGE = ROOT / ".build" / "site"
 
 # Everything the Quarto project needs, relative to the repo root.
-FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "course.toml", "site.css"]
+FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "_version.yml", "course.toml", "site.css"]
 GLOBS = ["*.qmd"]
 TREES = {"tools": ["tests", "__pycache__"]}
 RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
@@ -183,6 +187,7 @@ def main():
             if child.name != ".quarto":
                 shutil.rmtree(child) if child.is_dir() else child.unlink()
     STAGE.mkdir(parents=True, exist_ok=True)
+    print(f"course version {write_footer_file()}")   # _version.yml: the footers of the site and the PDFs
     for name in FILES:
         shutil.copy2(ROOT / name, STAGE / name)
     for pattern in GLOBS:

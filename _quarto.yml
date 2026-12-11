@@ -15,6 +15,10 @@
 project:
   type: website
 
+# _version.yml is generated (tools/version.py, written by make stage): the course version in every footer
+metadata-files:
+  - _version.yml
+
 profile:
   default: student
   group:

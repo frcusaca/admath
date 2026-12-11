@@ -1,5 +1,6 @@
 // Copyright © 2026-present CAehi.us
 // SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
+import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -77,6 +78,21 @@ test("every page's sidebar starts with a link home, on both sites, and still lis
       expect(links[0], file).toMatch(new RegExp(`(^|/)${home.replace(".", "\\.")}$`));
       expect(links.length, file).toBeGreaterThan(2);
       expect(sidebar[0], file).not.toMatch(/menu-text">auto</);
+    }
+  }
+});
+
+test("every page of both sites shows the course version that tools/version.py computes, and the PDFs' footer code carries it", () => {
+  const root = resolve(import.meta.dirname, "../..");
+  const number = execFileSync(join(root, ".venv/bin/python"), [join(root, "tools/version.py")], { encoding: "utf-8" }).trim();
+  expect(number).toMatch(/^v\d+\.\d+(\.\d+|\+unknown)$/);
+  for (const dir of [site, resolve(root, "_site-teacher")]) {
+    const pages = htmlFiles(dir).filter((f) => readFileSync(f, "utf-8").includes('id="quarto-sidebar"'));
+    expect(pages.length, dir).toBeGreaterThan(0);
+    for (const file of pages) {
+      const footer = readFileSync(file, "utf-8").match(/<footer class="footer">[\s\S]*?<\/footer>/);
+      expect(footer, file).not.toBeNull();
+      expect(footer![0], file).toContain(`>${number}<`);
     }
   }
 });

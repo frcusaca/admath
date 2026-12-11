@@ -18,6 +18,8 @@
 node_modules/
 /_site/
 /_site-teacher/
+# The course version for Quarto's footers (tools/version.py; make stage)
+/_version.yml
 /.quarto/
 # Colab bundle (make colab)
 /dist/
