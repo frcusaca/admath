@@ -99,7 +99,7 @@ def test_reuse_when_pool_small():
 def test_read_bank_part0():
     sections = asg.read_bank(ROOT / "notebooks/part_0_problem_bank.ipynb", ROOT / "notebooks/part_0_problem_bank_teacher_key.ipynb")
     assert len(sections) == 27
-    assert sum(len(s.problems) for s in sections) == 495
+    assert sum(len(s.problems) for s in sections) == 501
     optional = {s.sid: s.optional for s in sections}
     assert optional[(0, 3, 1)] and not optional[(0, 3, 0)]
     assert [s.sid for s in sections] == sorted(s.sid for s in sections)
