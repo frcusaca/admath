@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 208)
+# Current (next id 209)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -138,6 +138,7 @@ Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 - (206) Part 0.1's right-hand rule: bring in the user's animated 3D hand (three.js; `inputs/2026/12/11/`), in the notebook and on the site. Questions answered 2026-12-11; being built.
 - (207) Slot-name lists written sideways in plain prose, such as P 0.0.0.0's "[goldfish, snails, plants]": stack them like their columns or say them in words; `check-columns` to see prose too. Queued; not changed yet.
+- (208) Sentences split across display math: the first label in prose, the next ones as `\text{}` inside the display, in another font and size (A 0.0.1.5; fixed there and in P 0.0.7.5). Queued for the rest of the bank.
 
 ### Problem Catalog
 
@@ -440,7 +441,12 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - The change, per list: two or three names next to a written-out column become a labeled display line (the column with `\leftarrow \text{goldfish}` arrow labels, as in `good-for`), or a stacked `\text{}` column; four or more, or a list with no column nearby, said in words ("the slots, from the top: goldfish, snails, plants"); a list that names slots in a different order on purpose (P 0.0.5.1's [cars, dolls, blocks] and [blocks, cars, dolls], 0.0.5.9, 0.0.5.10, 0.0.7.14) needs both orders shown the same way. Code comments keep `# [goldfish, snails, plants]` on one line (they describe the flat array). Mind the Markdown-link rule: never put a bracket list right before `(` or `[`.
   - The check: `tools/columnize.py --check` (or `check-columns`) also reports a prose list of two or more words in square brackets outside math, code and hover titles, with the same allow marker; tests for the cases above (a link's `[text](url)` is not a list).
   - Package: a Sonnet agent, Module 0 and its bank and key, `make assignments`, then the full check; the user reads a few converted problems first (P 0.0.0.0 and a long list) before the rest.
+  - Later, for readability (user, 2026-12-11: "if we introduced np.array([...]), then we can write `np.array(['goldfish','snail'...` without breaking any rules ... no, it's not introduced yet unfortunately. Later we can use that trick to improve readability"): once a section has taught `np.array`, a problem may name its slots in code, `np.array(["goldfish", "snails", "plants"])`, a flat array, which stays on one line like any code. Not in section 0.0.0, where NumPy is not introduced yet.
   - Done when: no slot-name list stands sideways in prose in any notebook, and `check-columns` fails on a new one.
+- [ ] (208) Added 2026-12-11: a sentence split across a display line reads in two fonts (user, 2026-12-11: "in part A 0.0.1.5, the number 0 is on the line above and not same font as the other "number 1" and "number 2" can we make this uniform? I think "number 1/2" are wrong font/size ???"). The column conversion left sentences like "are number 0, $$[col] \quad \text{number 1,} \quad [col] \quad \text{and number 2,} \quad [col]$$": the first label is prose, the others are KaTeX's `\text{}`, which has its own font and size.
+  - Fixed 2026-12-11 in P 0.0.0.12 (A 0.0.1.5) and P 0.0.7.5: the prose names all the labels once ("are numbered 0, 1 and 2:", "Here is what Monday, Tuesday and Wednesday gave:") and each column gets an underbrace label, `\underbrace{[col]}_{\text{number 0}}`, so all labels share one font ("Unnamed vectors with a role" in `docs/conventions.md`).
+  - Left: the bank has about 90 displays with words in `\text{}` between columns. Short joiners ("and", "to", "with velocity") between named vectors, $\mathbf{u} = \dots \quad \text{and} \quad \mathbf{v} = \dots$, are ordinary math style and stay. Change the ones where a sentence runs through the display, mostly a label in prose followed by `\text{}` labels (P 0.5.0.9 "with robot 3,", P 0.5.0.11 and 0.5.0.14 "Ben is ... and Zoe is", P 0.5.0.16 "and with song c,") or a long clause inside the display ("is heading toward a tree at", "and after a level-up they are", "every minute, and the river pushes it"): underbrace labels, or the clause back in prose with the columns named. A list is in the session's search of 2026-12-11 (`\end{bmatrix} \quad \text{...} \quad`); `check-latex` or `check-columns` could warn on a `\text{}` of four words or more inside a display.
+  - Done when: no display carries a sentence's words in `\text{}`, and the user has looked at a few.
 
 ### Problem Catalog
 
@@ -511,6 +517,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (208) queued: sentences split across display math; A 0.0.1.5 fixed
+*2026-12-11* added | done
+
+The user saw "number 0" in prose and "number 1", "number 2" in `\text{}` inside the display (A 0.0.1.5). P 0.0.0.12 and P 0.0.7.5 now label each column with an underbrace; the rest of the bank's split sentences are queued as (208). (207) gains the user's later idea: name slots with `np.array(["goldfish", ...])` once a section has taught NumPy.
 
 ## (207) queued: slot-name lists written sideways in prose
 *2026-12-11* added
