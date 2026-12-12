@@ -136,7 +136,7 @@ Seven-segment display (2026-12-08):
 
 Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
-- (206) Part 0.1's right-hand rule: bring in the user's animated 3D hand (three.js; `inputs/2026/12/11/`), in the notebook and on the site. Planned; questions for the user below.
+- (206) Part 0.1's right-hand rule: bring in the user's animated 3D hand (three.js; `inputs/2026/12/11/`), in the notebook and on the site. Questions answered 2026-12-11; being built.
 
 ### Problem Catalog
 
@@ -431,6 +431,7 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - On the site: the executed notebook's output carries the model, so the Part 0.1 page shows it; a site test checks it renders (a canvas inside the iframe) and the PDF shows the still. Perhaps also a standalone page next to `angle-explorer.qmd` (`save()`'s HTML), linked from Part 0.1.
   - Colors and words: the axes' colors should match `right_hand_rule()`'s and say the axis by name too (Color: never the only signal); the widget's captions in kid words, American spelling ("colours" in the input's comments becomes "colors"); "point rule" and "curl rule" are new names, to add to the Words table if the lesson uses them.
   - Before building, ask the user: (1) the code moves from `inputs/` (Property License) into `python/src/plot_tool/` (Prosperity 3.0) and the lesson (CC BY-NC-SA): is that relicensing all right (rule 6)? (2) the left hand flips y in the model but `right_hand_rule()` flips z: which one, or both? (3) the PNG still: is it ours to publish (where did it come from), and is it the PDF's picture? (4) three.js: ship it in the wheel, or the CDN?
+  - Status 2026-12-11, the user's answers: (1) relicensing the model's code into `plot_tool` (Prosperity 3.0) and the lesson (CC BY-NC-SA) is all right ("yes"); (2) the model is correct as it is ("I've validated the picture, I believe the input is correct just from apparent inspection"): its left hand flips y, `right_hand_rule()` flips z, and both stay (flipping any one axis makes a left-handed set, worth saying); (3) the PNG still is gone ("I deleted the png file"), so the PDF's still is drawn by plot_tool; (4) vendor three.js ("Yes let's vendor three.js").
   - Done when: Part 0.1 shows the model in Jupyter, Colab and on the site (turnable, animated), the PDF shows a still, a site test checks it, and the guide's notes say what to do with it.
 
 ### Problem Catalog
@@ -502,6 +503,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (206) answered: relicense the model, keep its y flip, no PNG, vendor three.js
+*2026-12-11* decided
+
+The user's answers to (206)'s four questions: the model's code may move into `plot_tool` and the lesson under their licenses; the model is correct (its left hand flips y; `right_hand_rule()`'s flipped set keeps z); the PNG still was deleted by the user (the commit that added it, b9a2b4e, still holds it until jia's unpushed history is rewritten or pushed); three.js is vendored into the package.
 
 ## (206) planned: the user's animated right-hand model in Part 0.1
 *2026-12-11* added
