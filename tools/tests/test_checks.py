@@ -689,6 +689,26 @@ class TestCopyright:
         ]
         assert run(repo, "copyright.py").returncode == 0
 
+    def test_an_input_notebook_names_the_property_license_and_a_picture_is_covered(self, repo):
+        day = repo / "inputs" / "2026" / "12" / "11"
+        day.mkdir(parents=True)
+        write(repo, "x.ipynb", notebook(("markdown", "# Demo"), ("code", "show()")))
+        shutil.move(repo / "notebooks" / "x.ipynb", day / "demo.ipynb")
+        (day / "picture.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1
+        assert "demo.ipynb" in result.stderr and "picture.png: cannot hold a comment" in result.stderr
+        assert run(repo, "copyright.py", "--fix").returncode == 0
+        assert run(repo, "copyright.py").returncode == 0
+        nb = json.loads((day / "demo.ipynb").read_text())
+        assert nb["metadata"]["license"] == "LicenseRef-CAehi-Property-1.0"
+        title = "".join(nb["cells"][0]["source"])
+        footer = "".join(nb["cells"][-1]["source"])
+        for line in (title, footer):
+            assert "CAehi.us Property License 1.0" in line and "CC BY-NC-SA" not in line
+        assert "SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0" in (day / "COPYRIGHT.md").read_text()
+        assert "pictures (.png" in (day / "COPYRIGHT.md").read_text()
+
     def test_an_input_with_the_prosperity_line_fails(self, repo):
         day = repo / "inputs" / "2026" / "11" / "28"
         day.mkdir(parents=True)

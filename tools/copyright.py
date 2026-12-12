@@ -20,7 +20,8 @@ Each file gets two comment lines near the top, in its own comment syntax:
   % ...           LaTeX (.tex), at the very top
   YAML comment    .qmd front matter
 Files that cannot hold a comment, tables (.tsv: a comment line would break the
-header row that scripts read) and documents (.pdf, binary), are allowed only
+header row that scripts read), documents (.pdf, binary) and pictures (.png,
+.jpg, .jpeg, .gif, binary), are allowed only
 under inputs/YYYY/MM/DD/. Each is covered by a folder-level notice, as REUSE
 does with its .license sidecars but one per folder: a COPYRIGHT.md (itself a
 Markdown file with the two comment lines) in the file's own folder or in a
@@ -30,6 +31,8 @@ COPYRIGHT.md counts, and it must name the license the file itself would get.
 Notebooks get "copyright" and "license" in their metadata, a small line at the
 end of their first cell (the title) covering the whole notebook, and a small
 last cell, so the notice shows in Jupyter, Colab, on the site and in the PDFs.
+Both lines name the notebook's own license: CC BY-NC-SA 4.0 for the lessons,
+the CAehi.us Property License for a notebook under inputs/.
 package.json cannot hold comments: it gets "author" and "license" fields.
 
 Also kept in sync (--fix writes them):
@@ -58,6 +61,25 @@ PROPERTY = "LicenseRef-CAehi-Property-1.0"
 CONTENT_URL = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 FOOTER_CELL = f"<small>{NOTICE}. Licensed under [CC BY-NC-SA 4.0]({CONTENT_URL}).</small>"
 HEADER_LINE = f"<small>{NOTICE}. This whole notebook, text, code and pictures, is licensed under [CC BY-NC-SA 4.0]({CONTENT_URL}).</small>"
+# How a notebook's notice names each license (no link: the text is in LICENSES/)
+LICENSE_NAMES = {
+    "LicenseRef-CAehi-Property-1.0": "the CAehi.us Property License 1.0 (LICENSES/LicenseRef-CAehi-Property-1.0.md)",
+    "LicenseRef-Prosperity-3.0.0": "the Prosperity Public License 3.0.0 (LICENSES/LicenseRef-Prosperity-3.0.0.md)",
+}
+
+
+def footer_cell(license_id):
+    """The notebook's last cell: the notice and its license."""
+    if license_id == CONTENT:
+        return FOOTER_CELL
+    return f"<small>{NOTICE}. Licensed under {LICENSE_NAMES[license_id]}.</small>"
+
+
+def header_line(license_id):
+    """The line that ends a notebook's first cell and covers the whole notebook."""
+    if license_id == CONTENT:
+        return HEADER_LINE
+    return f"<small>{NOTICE}. This whole notebook, text, code and pictures, is licensed under {LICENSE_NAMES[license_id]}.</small>"
 
 PROSPERITY = ROOT / "LICENSES" / f"{CODE}.md"
 PYTHON_LICENSE = ROOT / "python" / "LICENSE.md"
@@ -66,7 +88,7 @@ EXEMPT_NAMES = {"package-lock.json", ".nvmrc"}
 EXEMPT_DIRS = ("LICENSES/",)
 GENERATED = {"python/src/vecdraw/static/angle-explorer.iife.js", "python/LICENSE.md"}
 
-COVERED = {".tsv", ".pdf"}   # covered by a folder's COPYRIGHT.md (see above)
+COVERED = {".tsv", ".pdf", ".png", ".jpg", ".jpeg", ".gif"}   # covered by a folder's COPYRIGHT.md (see above)
 FOLDER_NOTICE = "COPYRIGHT.md"
 INPUTS_DAY = re.compile(r"^inputs/\d{4}/\d{2}/\d{2}/")
 
@@ -165,9 +187,10 @@ def folder_notice_text(license_id):
         "# Copyright\n\n"
         "The copyright notice and the license named in the two comment lines at the\n"
         "top of this file cover the files in this folder, and in every folder below\n"
-        "it, that cannot hold a comment of their own: tables (.tsv) and documents\n"
-        "(.pdf). Every other file carries the notice in its own first lines. The\n"
-        "license texts are in LICENSES/ at the top of the repository.\n"
+        "it, that cannot hold a comment of their own: tables (.tsv), documents\n"
+        "(.pdf) and pictures (.png, .jpg, .gif). Every other file carries the\n"
+        "notice in its own first lines. The license texts are in LICENSES/ at\n"
+        "the top of the repository.\n"
     )
 
 
@@ -186,10 +209,10 @@ def problem(rel, k):
         last = nb["cells"][-1] if nb["cells"] else None
         if meta.get("copyright") != NOTICE or meta.get("license") != want:
             return "notebook metadata needs copyright and license"
-        if last is None or last["cell_type"] != "markdown" or text(last) != FOOTER_CELL:
+        if last is None or last["cell_type"] != "markdown" or text(last) != footer_cell(want):
             return "the last cell must be the copyright footer"
         first = nb["cells"][0]
-        if first["cell_type"] != "markdown" or not text(first).endswith("\n\n" + HEADER_LINE):
+        if first["cell_type"] != "markdown" or not text(first).endswith("\n\n" + header_line(want)):
             return "the first cell must end with the copyright line"
         return None
     head = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()[:8]]
@@ -229,14 +252,14 @@ def fix(rel, k):
         meta["license"] = want
         cells = nb["cells"]
         if cells and cells[-1]["cell_type"] == "markdown" and "Copyright" in text(cells[-1]):
-            set_text(cells[-1], FOOTER_CELL)
+            set_text(cells[-1], footer_cell(want))
         else:
-            cells.append({"cell_type": "markdown", "id": "copyright", "metadata": {}, "source": [FOOTER_CELL]})
+            cells.append({"cell_type": "markdown", "id": "copyright", "metadata": {}, "source": [footer_cell(want)]})
         if cells[0]["cell_type"] == "markdown":
             body = text(cells[0]).rstrip()
             if body.splitlines()[-1].startswith(f"<small>{NOTICE}"):
                 body = "\n".join(body.splitlines()[:-1]).rstrip()
-            set_text(cells[0], body + "\n\n" + HEADER_LINE)
+            set_text(cells[0], body + "\n\n" + header_line(want))
         save(path, nb)
         return
 
