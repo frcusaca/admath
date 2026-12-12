@@ -642,7 +642,7 @@ planned, not built yet (scratch list).
   non-interactive" and **no figures** reach the executed notebooks or the site.
   `run_notebooks.py` removes it from the kernel's environment; any new code that
   starts a kernel must do the same. A site test fails if lesson pages lose their figures.
-- **A `metadata-files` file replaces a list it sets; `header-includes` is the key that adds.** `_version.yml`'s PDF footer first used `include-in-header` and wiped `_quarto.yml`'s own (copyright footer); it uses `header-includes` with `\AtBeginDocument{\cfoot*{...}}` (the order of the preamble parts is not ours to rely on). `metadata-files` is a top-level key, not under `project:`.
+- **A `metadata-files` file replaces a list it sets; `header-includes` is the key that adds.** `_version.yml`'s PDF footer first used `include-in-header` and wiped `_quarto.yml`'s own (copyright footer); it uses `header-includes` with `\AtBeginDocument{\ofoot*{...}}`, the version beside the page number (in the center it overlapped the long copyright line, 2026-12-11) (the order of the preamble parts is not ours to rely on). `metadata-files` is a top-level key, not under `project:`.
 - **Quarto profiles append to the base config's lists.** Keep file lists in the profiles only.
 - **In a sidebar's `contents` list, a bare `- auto` is a page named "auto".** Write `- auto: "*"` to list every page after the Home link (each profile starts its sidebar with its own Home link; 2026-12-06). A site test checks every page's sidebar starts with it.
 - **Quarto rewrote `<table>` markup inside the explorer's embedded `<script>`.**
@@ -701,7 +701,7 @@ planned, not built yet (scratch list).
 ## The version number
 
 The course has a visible version, `vMAJOR.MINOR.PATCH` (user, 2026-12-10; scratch (198)),
-shown in the footer of every site page (right) and every PDF page (center). `course.toml`'s
+shown in the footer of every site page (right) and every PDF page (right, beside the page number). `course.toml`'s
 `[version]` holds `version = "0.6"` (major.minor), `since` (a commit's full hash) and
 `patch_base`; **the patch is computed**, `patch_base` plus `git rev-list --count <since>..HEAD`
 (`tools/version.py`, `make version`), so no commit edits a file to bump it. Never write a

@@ -58,5 +58,6 @@ def test_the_real_course_has_a_version():
 def test_the_footer_file_shows_the_number_on_the_site_and_in_the_pdf():
     text = v.footer_yaml("v1.2.3")
     assert 'right: "v1.2.3"' in text
-    assert "\\cfoot*{\\small v1.2.3}" in text
+    assert "\\ofoot*{\\small v1.2.3 \\textperiodcentered{} \\pagemark}" in text
+    assert "cfoot" not in text      # the center would overlap the long copyright line
     assert "include-in-header" not in text     # it would replace _quarto.yml's own list

@@ -56,8 +56,9 @@ def footer_yaml(number):
         "format:\n"
         "  pdf:\n"
         "    header-includes: |\n"
-        "      % at the start of the document, so scrlayer-scrpage (loaded in _quarto.yml) is there\n"
-        f"      \\AtBeginDocument{{\\cfoot*{{\\small {number}}}}}\n"
+        "      % at the start of the document, so scrlayer-scrpage (loaded in _quarto.yml) is there;\n"
+        "      % beside the page number, since the copyright line on the left reaches the center\n"
+        f"      \\AtBeginDocument{{\\ofoot*{{\\small {number} \\textperiodcentered{{}} \\pagemark}}}}\n"
     )
 
 
