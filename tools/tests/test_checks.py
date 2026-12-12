@@ -543,6 +543,24 @@ class TestLatex:
         assert "1 cell showing product signs on purpose" in result.stdout
 
 
+class TestLatexHat:
+    def test_a_hat_on_a_vector_fails_except_in_a_marked_cell(self, course):
+        marker = "<!-- check-latex: hat shown on purpose -->"
+        write(course, "01_x.ipynb", notebook(
+            ("markdown", marker + "\nOther books write $\\hat{\\mathbf{v}}$ for it."),
+            ("markdown", "But here $\\hat{\\mathbf{a}}$ is wrong."),
+            ("markdown", "Not first line:\n" + marker + "\n$\\hat{\\mathbf{b}}$"),
+            ("markdown", "An estimate $\\hat y$ is fine, and so is $\\mathbf{1}_{\\mathbf{a}}$."),
+        ))
+        result = subprocess.run(
+            ["node", str(ROOT / "tools" / "check_latex.mjs"), str(course / "notebooks" / "01_x.ipynb")],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        assert result.returncode == 1
+        assert result.stdout.count("HAT on a vector") == 2
+        assert "1 cell showing a hat on purpose" in result.stdout
+
+
 class TestQuartoYamlLookalike:
     def test_rule_followed_by_text_is_reported_and_fixed(self, course):
         write(course, "01_x.ipynb", notebook(("markdown", "---\n## Part 1\ntext"), ("markdown", "---\n\n## Part 2")))

@@ -143,7 +143,7 @@ those marked "(packages, 2026-12-09)" out of the others.
 | What | Written | Looks like |
 | --- | --- | --- |
 | A vector or a point | `\mathbf{a}`, `\mathbf{p}` | bold upright, lowercase; a column vector. Points are vectors and use bold lowercase letters too; capitals are for matrices (user, 2026-12-08) |
-| Its unit vector (length 1) | `\hat{\mathbf{a}}` | bold with a hat |
+| Its unit vector (length 1) | `\mathbf{1}_{\mathbf{a}}` | a bold 1 with the vector below it as a subscript: $\mathbf{1}_{\mathbf{a}}$ for $\mathbf{a}$, $\mathbf{1}_{\mathbf{b}}$ for $\mathbf{b}$; a written-out column may be the subscript, `\mathbf{1}_{\left[\begin{smallmatrix} 3 \\ 4 \end{smallmatrix}\right]}`. Never a hat (user, 2026-12-11; scratch (210)). In pictures a label is math, `label=r"$\mathbf{1}_{\mathbf{a}}$"`; in code `unit_a` |
 | A number (a scalar), a scale factor, time | `c`, `d`, `t` | thin italics |
 | A coordinate or an axis | `x`, `y`, `z`, the entries of a vector | thin italics, never bold |
 | A written-out vector or point | `\begin{bmatrix} 3 \\ 4 \end{bmatrix}` | a column: numbers stacked in tall square brackets, no commas; in code the flat array `np.array([3, 4])`, read as a column |
@@ -217,11 +217,18 @@ those marked "(packages, 2026-12-09)" out of the others.
 - The explorer writes products the same way: `⟨a, b⟩ = (4)(3) + (0)(3)`,
   `12 ÷ ((4)(4.24))`. Its readout keeps plain-text sideways vectors, Python's way of
   printing them, and "Copy as NumPy" gives one flat array per vector (user, 2026-12-08).
-- **The hat means a unit vector, and only that**, here. Other books, statistics and
-  machine learning also put a hat on a prediction or an estimate ($\hat y$) or on a best
-  value, theoretical or approximated, and a tilde on an estimate or a noisy version
-  ($\tilde y$); a bar and a star also appear ($\bar\alpha$, $w^\star$). Where a lesson
-  meets those, it says which meaning is in play.
+- **The course writes no hats for unit vectors** (user, 2026-12-11; scratch (210); until then the hat
+  meant a unit vector, and only that). The unit vector of $\mathbf{v}$ is $\mathbf{1}_{\mathbf{v}}$
+  (`\mathbf{1}_{\mathbf{v}}`, read "one sub v"), a bold 1 with the vector it points along as its
+  subscript; `check-latex` fails on a hat over a bold vector. Part 0.3 says once that physics books
+  and many others write $\hat{\mathbf{v}}$, and others $\mathbf{u}_{\mathbf{v}}$,
+  $\mathbf{e}_{\mathbf{v}}$ or "the normalized $\mathbf{v}$" (its cell starts with
+  `<!-- check-latex: hat shown on purpose -->`; use that marker nowhere else). In other books a hat
+  may mean a unit vector or a prediction or an estimate ($\hat y$); statistics and machine learning
+  also put a tilde on an estimate or a noisy version ($\tilde y$), a bar and a star ($\bar\alpha$,
+  $w^\star$). Where a lesson meets those, it says which meaning is in play. Other books also write a
+  bare bold $\mathbf{1}$ for the vector of all ones; ours always has a subscript, so the two never
+  meet, and only the teacher guide says so.
 
 ## Words
 
@@ -242,7 +249,7 @@ conversion pass may move it.
 | identity (not yet) | the zero vector changes nothing when added, $\mathbf{a} + \mathbf{0} = \mathbf{a}$, and Module 0 says so without a name. "Identity" gets a whole section of its own that introduces the name, in Module 0 or, more formally, with the inverse (user, 2026-11-27; scratch (184), (159)); until then no lesson names it | not yet |
 | parallelogram | a shape with four sides in which opposite sides point the same way and are just as long; the trips $\mathbf{a}$ then $\mathbf{b}$ and $\mathbf{b}$ then $\mathbf{a}$ run along its sides and meet at $\mathbf{a} + \mathbf{b}$ (the kids' "slanted box") | Part 0.2, under the order picture |
 | length, norm | $\lVert \mathbf{a} \rVert$, read "the length of a" or "the norm of a": square, add, square root. **Norm** is the math word (NumPy's `np.linalg.norm`, Roblox's `Magnitude`); say it again next to length, as with orthogonal and perpendicular (scratch (165)). The $L_p$ norms are its family | Part 0.3 |
-| unit vector, normalize | a vector of length 1, written $\hat{\mathbf{a}}$ ("a hat"); dividing a vector by its length to get one is normalizing it. Say "unit vector", not "length-1 vector" or "hat version" | Part 0.3 |
+| unit vector, normalize | a vector of length 1, written $\mathbf{1}_{\mathbf{a}}$ ("one sub a"; never a hat, Symbols); dividing a vector by its length to get one is normalizing it. Say "unit vector", not "length-1 vector", "hat version" or "a hat" | Part 0.3 |
 | origin | the point $[0, 0]$ (or $[0, 0, 0]$) where the axes cross, the kids' "home"; in code `np.array([0, 0])`, in Roblox Studio `Vector3.new(0, 0, 0)`. "Home" stays in captions, code comments and stories; reasoning says "the origin". Module 3's robots call their home the **base** | Part 0.1, "Where is a spot?", with the axes and the coordinates |
 | column vector, row vector | a vector written top to bottom is a **column vector**; written sideways it is a **row vector**. The course's vectors are columns (rule 2, "Vectors are columns"); a row is the transpose $\mathbf{v}^\top$. Python prints a flat array on one line to save room, and we read it as a column | Part 0.0, "Names matter because the order matters" |
 | transpose | $\mathbf{v}^\top$, read "v transpose": the column $\mathbf{v}$ written sideways, as a row; for a matrix, $A^\top$ turns its rows into columns. In code `.T` (Symbols) | Part 0.0 for vectors, with the column-vector conversion (scratch (194)); matrices with the special matrices (scratch (159)) |

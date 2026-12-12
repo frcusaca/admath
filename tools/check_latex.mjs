@@ -13,6 +13,10 @@
 // The only \\cdot allowed is the row and column placeholder, M_{i\\cdot} and M_{\\cdot j}.
 // One exception, on purpose: a markdown cell whose first line is SHOWN_ON_PURPOSE
 // may show the signs (Module 0's note on how other books write the inner product).
+// Also rejects a hat on a bold vector: this course writes the unit vector as a bold 1 with
+// the vector as subscript (docs/conventions.md, Fonts; scratch (210)). The hat stays for
+// estimates (a hat on y). A cell whose first line is HAT_ON_PURPOSE may show it (Part 0.3's
+// one sentence on what other books write).
 // Exit status 1 if anything is wrong.
 //
 // Ported from the original tools/check_latex.js; the checks are the same, and
@@ -47,7 +51,10 @@ const NO_PRODUCT_SIGNS = /\\(cdot|times|cdotp|ast)(?![A-Za-z])|[×·∙⋅]/;
 // (docs/conventions.md, Symbols). Exactly these two shapes, in math only, are allowed.
 const ROW_OR_COLUMN = /_\{\s*(?:[A-Za-z]|\d+)\s*\\cdot\s*\}|_\{\s*\\cdot\s*(?:[A-Za-z]|\d+)\s*\}/g;
 const SHOWN_ON_PURPOSE = "<!-- check-latex: product signs shown on purpose -->";
+const HAT_ON_VECTOR = /\\(?:hat|widehat)\s*\{\s*\\(?:mathbf|bf|boldsymbol)/;
+const HAT_ON_PURPOSE = "<!-- check-latex: hat shown on purpose -->";
 let shown = 0;
+let hatsShown = 0;
 const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 for (const f of args) {
@@ -84,6 +91,16 @@ for (const f of args) {
       if (hit) {
         bad++;
         console.log("PRODUCT SIGN in", f, ":", JSON.stringify(hit[0]), "in", piece.slice(Math.max(0, hit.index - 40), hit.index + 30).replace(/\n/g, " "));
+      }
+    }
+    // no hat on a bold vector, except in a cell marked as showing it on purpose
+    const hatOk = src.split("\n")[0].trim() === HAT_ON_PURPOSE;
+    if (hatOk) hatsShown++;
+    for (const piece of math) {
+      const hit = hatOk ? null : piece.match(HAT_ON_VECTOR);
+      if (hit) {
+        bad++;
+        console.log("HAT on a vector in", f, ":", piece.slice(Math.max(0, hit.index - 30), hit.index + 30).replace(/\n/g, " "), "(write the unit vector as a bold 1 with the vector as subscript)");
       }
     }
     // pipes inside inline math within a table row would break the table
@@ -125,5 +142,6 @@ for (const f of args) {
   }
 }
 const note = shown ? `, ${shown} cell${shown === 1 ? "" : "s"} showing product signs on purpose` : "";
-console.log(`latex: ${total} math snippets in ${args.length} notebooks, ${bad} problems${note}`);
+const hatNote = hatsShown ? `, ${hatsShown} cell${hatsShown === 1 ? "" : "s"} showing a hat on purpose` : "";
+console.log(`latex: ${total} math snippets in ${args.length} notebooks, ${bad} problems${note}${hatNote}`);
 process.exit(bad ? 1 : 0);
