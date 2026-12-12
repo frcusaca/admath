@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 207)
+# Current (next id 208)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -137,6 +137,7 @@ Seven-segment display (2026-12-08):
 Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 - (206) Part 0.1's right-hand rule: bring in the user's animated 3D hand (three.js; `inputs/2026/12/11/`), in the notebook and on the site. Questions answered 2026-12-11; being built.
+- (207) Slot-name lists written sideways in plain prose, such as P 0.0.0.0's "[goldfish, snails, plants]": stack them like their columns or say them in words; `check-columns` to see prose too. Queued; not changed yet.
 
 ### Problem Catalog
 
@@ -433,6 +434,13 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Before building, ask the user: (1) the code moves from `inputs/` (Property License) into `python/src/plot_tool/` (Prosperity 3.0) and the lesson (CC BY-NC-SA): is that relicensing all right (rule 6)? (2) the left hand flips y in the model but `right_hand_rule()` flips z: which one, or both? (3) the PNG still: is it ours to publish (where did it come from), and is it the PDF's picture? (4) three.js: ship it in the wheel, or the CDN?
   - Status 2026-12-11, the user's answers: (1) relicensing the model's code into `plot_tool` (Prosperity 3.0) and the lesson (CC BY-NC-SA) is all right ("yes"); (2) the model is correct as it is ("I've validated the picture, I believe the input is correct just from apparent inspection"): its left hand flips y, `right_hand_rule()` flips z, and both stay (flipping any one axis makes a left-handed set, worth saying); (3) the PNG still is gone ("I deleted the png file"), so the PDF's still is drawn by plot_tool; (4) vendor three.js ("Yes let's vendor three.js").
   - Done when: Part 0.1 shows the model in Jupyter, Colab and on the site (turnable, animated), the PDF shows a still, a site test checks it, and the guide's notes say what to do with it.
+- [ ] (207) Added 2026-12-11: slot-name lists in plain prose stand sideways next to column vectors (user, 2026-12-11: "part 0 first sentence "(on paper) A fish tank is written as [goldfish, snails, plants]. Ms. " did we mean to put goldfish/snail name vector vertically? lmk which way, enqueue todo if change is needed."). Answer given: vertical; `docs/conventions.md` says "Slot names stand the same way as the numbers they name" (user, 2026-12-08): a short list is stacked next to its vector in display math with `\text{}` entries, as Module 0's pizza order is; a long one may be said in words ("in the order strength, stealth, armor, magic, luck"). Queued only: nothing changes until the user asks.
+  - Why it was missed: the column switch (194) and `check-columns` look only inside math; these lists are plain Markdown text.
+  - How many (2026-12-11, outside math, code spans and hover titles): 93. Module 0: 7 (`how-many-slots` [pencils, books, snacks, water bottles]; `keep-an-eye`; coins M 0.0.8's carts and light, M 0.0.9's doctor's charts; `863d08da` [I like pizza, I have a pet, I play Roblox]); the bank: 85, nearly all of section 0.0 (P 0.0.0.0 to 0.0.8.10) and a few in 0.1 to 0.5 (the Knight's five stats come back often); the bank key: 1 (`key-section-0-0-0`); the assignments copy the bank's (`make assignments`). Modules 1 to 5 have none in prose.
+  - The change, per list: two or three names next to a written-out column become a labeled display line (the column with `\leftarrow \text{goldfish}` arrow labels, as in `good-for`), or a stacked `\text{}` column; four or more, or a list with no column nearby, said in words ("the slots, from the top: goldfish, snails, plants"); a list that names slots in a different order on purpose (P 0.0.5.1's [cars, dolls, blocks] and [blocks, cars, dolls], 0.0.5.9, 0.0.5.10, 0.0.7.14) needs both orders shown the same way. Code comments keep `# [goldfish, snails, plants]` on one line (they describe the flat array). Mind the Markdown-link rule: never put a bracket list right before `(` or `[`.
+  - The check: `tools/columnize.py --check` (or `check-columns`) also reports a prose list of two or more words in square brackets outside math, code and hover titles, with the same allow marker; tests for the cases above (a link's `[text](url)` is not a list).
+  - Package: a Sonnet agent, Module 0 and its bank and key, `make assignments`, then the full check; the user reads a few converted problems first (P 0.0.0.0 and a long list) before the rest.
+  - Done when: no slot-name list stands sideways in prose in any notebook, and `check-columns` fails on a new one.
 
 ### Problem Catalog
 
@@ -503,6 +511,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (207) queued: slot-name lists written sideways in prose
+*2026-12-11* added
+
+The user asked whether P 0.0.0.0's "[goldfish, snails, plants]" should stand vertically. Yes, by the slot-name rule in `docs/conventions.md`; 93 such lists in plain prose (Module 0, its bank and key) escaped the column switch, since `check-columns` reads only math. Queued as (207), with a prose check to add; nothing changed yet.
 
 ## (206) answered: relicense the model, keep its y flip, no PNG, vendor three.js
 *2026-12-11* decided
