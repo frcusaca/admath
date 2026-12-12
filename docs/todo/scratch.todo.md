@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 206)
+# Current (next id 207)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -136,6 +136,7 @@ Seven-segment display (2026-12-08):
 
 Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
+- (206) Part 0.1's right-hand rule: bring in the user's animated 3D hand (three.js; `inputs/2026/12/11/`), in the notebook and on the site. Planned; questions for the user below.
 
 ### Problem Catalog
 
@@ -422,6 +423,15 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Status 2026-12-08: decided; ready to build (passed to the admath session).
   - Status 2026-12-09: built on jia (the session it was passed to ended with a reboot); `make check` passed. Left: look at the rendered table on the site and in Colab.
   - Done when: the unit-vector row shows $\hat{\mathbf{a}} = \mathbf{a} / \lVert \mathbf{a} \rVert$, the inner-product row shows the subscript form on paper and the 0-indexed code under `np.dot(a, b)`, and the rendered table stays readable on the site and in Colab.
+- [ ] (206) Added 2026-12-11: the user's animated right-hand model in Part 0.1 (user, 2026-12-11: "We had talked about right ahnded axis in one of the examples/exercise/sections.... This animation shows the handedness of axial system (and it's animated) Let's add to the plan to incorporate it into both the notebook and the website.").
+  - The input, `inputs/2026/12/11/` (the user's, the CAehi.us Property License): `right_hand_rule.py` (`show()`, `to_html()`, `save()`: a three.js r128 model of a hand on the axes, drawn in an `<iframe srcdoc>`, three.js from cdnjs; options `mode` "fingers" (point rule: index +x, other fingers +y, thumb +z) or "curl", `hand` "right" or "left" (the left hand flips y), `view` "iso", "top", ...; buttons in the widget; z up, as our convention), `right_hand_rule_demo.ipynb` (its demo) and `right_hand_rule_corrected.png` (a still: a right hand, curl from +x toward +y, thumb +z; x green, y red, z blue).
+  - Where it goes: Part 0.1's right-hand-rule cells (`right-hand-rule`, `right-hand-rule-picture`, `right-hand-rule-talk`, from (202)), next to or in place of `plot_tool`'s `right_hand_rule()` (ours, Roblox's and a flipped set; no hand). Likely: the hand first, to learn the rule (point, then curl, then the left hand), and then `right_hand_rule()`'s three axis sets, to apply it; gold coin M 0.1.10 and bank problems P 0.1.1.20 to 25 stay.
+  - How: a `plot_tool` function (say `plot_tool.module0.part1.right_hand_model(mode, hand, view)`) whose value has the mimebundle plot_tool's pictures have: `text/html` (the iframe), `image/png` (a still for the PDF, the PNG above or one rendered from the model), `text/plain` (one sentence). Rule 4 does not bind plot_tool, but its code stays plain and commented.
+  - three.js: the input loads r128 from cdnjs, so the model needs the internet (Colab has it; the site does too, but a CDN outage or a school filter blanks it). Better: ship three.js's minified file in the wheel next to the explorer's bundle (MIT, permissive, rule 10: its notice in `LICENSE.md`'s Third-party material and next to the file), inline it the way plot_tool inlines plotly (once per session), or keep the CDN with a still as fallback. Check that Quarto leaves the iframe and the script alone (`html-table-processing`, the plotly gotcha) and that the site's page does not jump to it.
+  - On the site: the executed notebook's output carries the model, so the Part 0.1 page shows it; a site test checks it renders (a canvas inside the iframe) and the PDF shows the still. Perhaps also a standalone page next to `angle-explorer.qmd` (`save()`'s HTML), linked from Part 0.1.
+  - Colors and words: the axes' colors should match `right_hand_rule()`'s and say the axis by name too (Color: never the only signal); the widget's captions in kid words, American spelling ("colours" in the input's comments becomes "colors"); "point rule" and "curl rule" are new names, to add to the Words table if the lesson uses them.
+  - Before building, ask the user: (1) the code moves from `inputs/` (Property License) into `python/src/plot_tool/` (Prosperity 3.0) and the lesson (CC BY-NC-SA): is that relicensing all right (rule 6)? (2) the left hand flips y in the model but `right_hand_rule()` flips z: which one, or both? (3) the PNG still: is it ours to publish (where did it come from), and is it the PDF's picture? (4) three.js: ship it in the wheel, or the CDN?
+  - Done when: Part 0.1 shows the model in Jupyter, Colab and on the site (turnable, animated), the PDF shows a still, a site test checks it, and the guide's notes say what to do with it.
 
 ### Problem Catalog
 
@@ -492,6 +502,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (206) planned: the user's animated right-hand model in Part 0.1
+*2026-12-11* added
+
+The user added `inputs/2026/12/11/right_hand_rule.py`, its demo notebook and a still (`right_hand_rule_corrected.png`): a three.js hand on the axes, point and curl rules, right and left hands. Committed with the CAehi.us Property License; `tools/copyright.py` now covers pictures in `inputs/` with the folder's COPYRIGHT.md and gives a notebook in `inputs/` the Property License in its title and footer lines (it gave every notebook the lessons' CC line). (206) plans the model for the notebook and the site, with four questions for the user first.
 
 ## (199), (200), (201), (203), (204) done; (198) built for the site and PDFs
 *2026-12-11* done
