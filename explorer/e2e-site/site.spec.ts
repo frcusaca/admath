@@ -223,3 +223,36 @@ test("plot_tool's pictures turn with the mouse, and plotly.js is on each page on
   expect(eye).not.toEqual({ x: 1.55, y: -2.15, z: 0.85 });
   expect(errors).toEqual([]);
 });
+
+test("Part 0.1's right-hand hand model renders below the title, turns, and asks no CDN for three.js", async ({ page }) => {
+  const requests: string[] = [];
+  const errors: string[] = [];
+  page.on("request", (r) => requests.push(r.url()));
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/notebooks/00_vectors_and_inner_product.html");
+  const frames = page.locator("iframe.plot-tool-hand");
+  await expect(frames).toHaveCount(1);
+  // the model stays in its lesson, below the title (Quarto moves outputs that look like libraries up)
+  const aboveTitle = await frames.evaluateAll((els) => {
+    const title = document.querySelector("h1")!;
+    return els.filter((el) => title.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING).length;
+  });
+  expect(aboveTitle).toBe(0);
+  // Quarto left the inlined three.js and the model's program whole inside the srcdoc
+  const srcdoc = (await frames.first().getAttribute("srcdoc"))!;
+  expect(srcdoc).toContain("SPDX-License-Identifier: MIT");
+  expect(srcdoc).toContain("createRightHandModel(document.getElementById('app')");
+  expect(srcdoc).not.toMatch(/cdnjs|<script[^>]*\ssrc=/);
+  // a canvas is drawn inside the iframe, and the buttons change the picture
+  await frames.first().evaluate((el) => el.scrollIntoView({ block: "center" }));
+  const model = page.frameLocator("iframe.plot-tool-hand").first();
+  await expect(model.locator("canvas")).toBeVisible();
+  await expect(model.locator(".rhr-sys")).toHaveText("Right-handed axes");
+  await model.locator('button[data-v="left"]').click();
+  await expect(model.locator(".rhr-sys")).toHaveText("Left-handed axes");
+  await expect(model.locator(".rhr-cap")).toContainText("Left hand");
+  // no request went to a CDN for it, (the site's own KaTeX fonts come from jsDelivr, which is not ours to judge here)
+  const outside = requests.filter((u) => /^https?:/.test(u) && !u.startsWith("http://127.0.0.1") && !u.startsWith("http://localhost"));
+  expect(outside.filter((u) => /three|cdnjs|unpkg/i.test(u))).toEqual([]);
+  expect(errors).toEqual([]);
+});

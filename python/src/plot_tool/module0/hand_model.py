@@ -125,9 +125,9 @@ class HandModel:
         )
 
     def html(self):
-        """An <iframe> that holds the model's page (srcdoc), tall enough for the caption and buttons."""
+        """An <iframe> that holds the model's page (srcdoc), tall enough for a caption of three lines and two rows of buttons (a narrow page wraps them)."""
         o = self.options
-        frame_height = o["height"] + 24 + (96 if o["caption"] else 0) + (64 if o["controls"] else 0)
+        frame_height = o["height"] + 24 + (120 if o["caption"] else 0) + (120 if o["controls"] else 0)
         # Only & and " need escaping inside a double-quoted attribute; < and > are fine there.
         srcdoc = self.page().replace("&", "&amp;").replace('"', "&quot;")
         return ('<iframe class="plot-tool-hand" srcdoc="' + srcdoc + '" style="width: 100%; height: '

@@ -693,6 +693,7 @@ planned, not built yet (scratch list).
   box taller than TeX can measure; seen 2026-12-07 with the problem bank key's one big check cell).
   Split long generated cells, as the bank's key splits its data by Part.
 
+- **A model in an `<iframe srcdoc>` is a page of its own,** so `right_hand_model()` cannot share the notebook's three.js and carries a copy (0.6 MB; the Part 0.1 page grew to 6.3 MB). Keep one model per lesson part. The iframe's height is fixed, so it must leave room for a caption of three lines and two rows of buttons: on the site's narrow column the first guess (96 + 64 px) cut the buttons off (seen 2026-12-11). Escape only `&` and `"` in `srcdoc`; Quarto leaves the inlined scripts whole (a site test checks). Never read the site test's "no CDN" as "no network": the site's own KaTeX fonts come from jsDelivr.
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
   `set_custom_exc` call would replace it.
