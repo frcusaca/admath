@@ -15,10 +15,14 @@ Each world says where its x, y and z go in that room.
 right_hand_rule() - the same two worlds, and a third one, with the right-hand rule on each:
 curl the fingers of your right hand from x toward y, and your thumb points along z
 if the axes are right-handed. Both worlds above are. The third world has z the other way.
+
+right_hand_model() - a 3D hand on the axes (module0/hand_model.py), to learn the rule first:
+the point rule, the curl rule, a right and a left hand.
 """
 import numpy as np
 
 from plot_tool._figure import TurnablePicture
+from plot_tool.module0.hand_model import right_hand_model  # noqa: F401  (a lesson imports it from here, with the other Part 0.1 pictures)
 
 ARROW = "#009E73"       # green (Okabe-Ito): the vector
 INK = "#17242b"         # black-ish: the axes

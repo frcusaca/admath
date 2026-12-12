@@ -11,7 +11,8 @@ import numpy as np
 import pytest
 
 from plot_tool import _figure
-from plot_tool.module0.part1 import MIRROR, OURS, ROBLOX, _tip, handedness, right_hand_rule, which_way_is_up
+from plot_tool.module0.part1 import (MIRROR, OURS, ROBLOX, _tip, handedness, right_hand_model, right_hand_rule,
+                                     which_way_is_up)
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
 from plot_tool.module3.part6 import supply_range
 
@@ -214,6 +215,69 @@ def test_the_wheel_ships_plot_tool_next_to_vecdraw():
     assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/vecdraw", "src/plot_tool"]
     assert "src/plot_tool" in pyproject["tool"]["hatch"]["build"]["targets"]["sdist"]["include"]
     assert any(d.startswith("plotly") for d in pyproject["project"]["dependencies"])
+
+
+# ---- Module 0, Part 0.1: the hand model (three.js) ---------------------------------
+
+STATIC = Path(__file__).parents[1] / "src" / "plot_tool" / "static"
+
+
+def test_the_hand_model_bundle_has_html_png_and_text():
+    bundle = right_hand_model()._repr_mimebundle_()
+    assert set(bundle) == {"text/plain", "text/html", "image/png"}
+    assert "right hand" in bundle["text/plain"].lower() and "right-handed" in bundle["text/plain"]
+    assert base64.b64decode(bundle["image/png"])[:4] == b"\x89PNG"
+    assert bundle["text/html"].startswith("<iframe ") and "srcdoc=" in bundle["text/html"]
+
+
+def test_the_hand_model_carries_three_js_and_asks_the_network_for_nothing():
+    model = right_hand_model(mode="curl", hand="left", view="top")
+    page = model.page()
+    assert (STATIC / "three.min.js").read_text(encoding="utf-8") in page      # three.js itself is inside
+    assert "createRightHandModel(document.getElementById('app'), " in page
+    html = model.html()
+    assert '"mode": "curl", "hand": "left", "view": "top"' in html.replace("&quot;", '"')
+    for outside in ("cdnjs", "cdn.", "unpkg", "jsdelivr"):
+        assert outside not in html
+    assert re.search(r"<script[^>]*\ssrc=", page) is None                       # no <script src=...> at all
+    assert page.lower().count("</script") == 3                                  # three, the model, the start line
+
+
+def test_the_hand_model_html_stays_one_attribute():
+    html = right_hand_model().html()
+    srcdoc = re.search(r'srcdoc="([^"]*)"', html).group(1)                      # no stray " inside the attribute
+    assert "&quot;" in srcdoc and "<!DOCTYPE html>" in srcdoc
+
+
+def test_the_hand_model_does_not_touch_plotly():
+    right_hand_model()._repr_mimebundle_()
+    assert _figure._plotly_program_sent is False
+
+
+def test_the_hand_model_still_draws_for_every_rule_hand_and_view():
+    for mode in ("fingers", "curl"):
+        for hand in ("right", "left"):
+            for view in ("iso", "top", "front"):
+                assert right_hand_model(mode, hand, view).figure_png()[:4] == b"\x89PNG"
+
+
+def test_the_hand_model_colors_are_right_hand_rules_ink_and_reddish_purple():
+    program = (STATIC / "right_hand_model.js").read_text(encoding="utf-8").lower()
+    colors = re.search(r"var axis_color = \{(.*?)\};", program, re.S).group(1)
+    assert colors.count("0x17242b") == 3                                        # ink, as right_hand_rule()'s axes
+    assert "0xcc79a7" in program                                                # its reddish purple
+
+
+@pytest.mark.parametrize("kwargs, message", [
+    ({"mode": "point"}, "mode must be one of 'fingers', 'curl'"),
+    ({"hand": "both"}, "hand must be one of 'right', 'left'"),
+    ({"view": "side"}, "view must be one of 'iso', 'top', 'front'"),
+    ({"height": 20}, "height must be a whole number of pixels"),
+    ({"height": "tall"}, "height must be a whole number of pixels"),
+])
+def test_the_hand_model_friendly_errors(kwargs, message):
+    with pytest.raises(ValueError, match=message):
+        right_hand_model(**kwargs)
 
 
 # ---- Module 3, Part 3.6: the supply robot's range ----------------------------------
