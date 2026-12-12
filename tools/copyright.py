@@ -87,6 +87,9 @@ PYTHON_LICENSE = ROOT / "python" / "LICENSE.md"
 EXEMPT_NAMES = {"package-lock.json", ".nvmrc"}
 EXEMPT_DIRS = ("LICENSES/",)
 GENERATED = {"python/src/vecdraw/static/angle-explorer.iife.js", "python/LICENSE.md"}
+# Other people's files, copied in whole (rule 10): never rewritten, and they must keep their own
+# license line near the top. The notice and the credit are in the folder's THIRD_PARTY_NOTICES.md.
+VENDORED = {"python/src/plot_tool/static/three.min.js": "SPDX-License-Identifier: MIT"}
 
 COVERED = {".tsv", ".pdf", ".png", ".jpg", ".jpeg", ".gif"}   # covered by a folder's COPYRIGHT.md (see above)
 FOLDER_NOTICE = "COPYRIGHT.md"
@@ -122,6 +125,8 @@ def kind(rel):
         return "exempt"
     if rel in GENERATED:
         return "generated"
+    if rel in VENDORED:
+        return "vendored"
     if name in ("Makefile", ".gitignore"):
         return "hash"
     if name == "package.json":
@@ -342,6 +347,10 @@ def main():
             problems.append(f"{rel}: no copyright rule for this kind of file (add one to tools/copyright.py)")
             continue
         checked += 1
+        if k == "vendored":
+            if VENDORED[rel] not in (ROOT / rel).read_text(encoding="utf-8")[:300]:
+                problems.append(f"{rel}: the vendored file lost its own license line ({VENDORED[rel]})")
+            continue
         if k == "generated":
             if rel.endswith(".js"):
                 head = (ROOT / rel).read_text(encoding="utf-8")[:300]

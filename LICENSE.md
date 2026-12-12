@@ -55,6 +55,13 @@ repository. Executed notebooks and the rendered website carry plotly.js inside
 the output of their first turnable picture, under plotly.js's own header,
 which names its MIT license.
 
+`plot_tool` ships [three.js](https://threejs.org) r128 (MIT license, Copyright
+2010-2021 three.js authors) whole, as `python/src/plot_tool/static/three.min.js`,
+from the npm package `three` 0.128.0; its license text is in
+[`python/src/plot_tool/static/THIRD_PARTY_NOTICES.md`](python/src/plot_tool/static/THIRD_PARTY_NOTICES.md).
+Executed notebooks and the rendered website carry it inside the page of each
+right-hand-rule model, under its own header, which names its MIT license.
+
 The lessons use [tqdm](https://github.com/tqdm/tqdm) (MPL 2.0 and MIT
 licenses) as an installed dependency for progress bars; none of its code is
 copied into this repository.

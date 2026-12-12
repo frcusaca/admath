@@ -24,6 +24,7 @@ export MPLBACKEND := Agg
 NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb notebooks/part_*_worksheet_assignments*.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
+THREE     := python/src/plot_tool/static/three.min.js
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
 QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
@@ -84,10 +85,12 @@ test-site: ## Playwright smoke tests of the rendered sites (needs `make site tea
 notebooks: ## Execute every notebook end to end; teacher guides must pass "Check the key"
 	cd tools && $(PY) run_notebooks.py 2>&1 | $(QUIET)
 
-check-static: explorer ## The explorer copy committed in python/ matches a fresh build
+check-static: explorer ## The explorer copy committed in python/ matches a fresh build; plot_tool's three.js is the pinned npm one
 	@git show :$(STATIC) 2>/dev/null | cmp -s - $(IIFE) || { \
 	  echo "FAIL: $(STATIC) in git differs from a fresh build. Stage or commit the rebuilt file."; exit 1; }
-	@echo "static: $(STATIC) is up to date"
+	@cmp -s $(THREE) node_modules/three/build/three.min.js || { \
+	  echo "FAIL: $(THREE) differs from node_modules/three (the pinned three 0.128.0). Run npm install, then copy it again."; exit 1; }
+	@echo "static: $(STATIC) is up to date, and $(THREE) is the pinned three.js"
 
 check-clean: ## Notebooks have no outputs and nothing Quarto would misread
 	cd tools && $(PY) check_clean.py

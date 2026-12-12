@@ -640,6 +640,19 @@ class TestCopyright:
         ]
         assert not (day / "research" / "COPYRIGHT.md").exists()
 
+    def test_a_vendored_file_keeps_its_own_license_and_is_never_rewritten(self, repo):
+        static = repo / "python" / "src" / "plot_tool" / "static"
+        static.mkdir(parents=True)
+        three = static / "three.min.js"
+        three.write_text("/**\n * @license\n * Copyright 2010-2021 Three.js Authors\n * SPDX-License-Identifier: MIT\n */\n!function(){}();\n")
+        before = three.read_text()
+        assert run(repo, "copyright.py", "--fix").returncode == 0      # fixes the repo's other files
+        assert run(repo, "copyright.py").returncode == 0
+        assert three.read_text() == before                      # no notice of ours was added
+        three.write_text("!function(){}();\n")
+        result = run(repo, "copyright.py")
+        assert result.returncode == 1 and "lost its own license line" in result.stderr
+
     def test_the_nearest_folder_notice_counts_and_must_be_right(self, repo):
         day = repo / "inputs" / "2026" / "11" / "28"
         (day / "research").mkdir(parents=True)
