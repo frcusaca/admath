@@ -111,7 +111,7 @@ notebook installs `vecdraw`, and Colab already has the rest.
 | Quarto | 1.11.9 | `tools/install_quarto.sh` |
 | TinyTeX (PDFs) | v2026.11 | `tools/install_tinytex.sh` |
 | Python for the tools (`.venv`) | ≥ 3.13 | `Makefile` (`setup-python`; uv finds or fetches it) |
-| uv, Google Chrome, make, curl, git | any recent | install yourself |
+| uv, Google Chrome (or Chrome for Testing's `chrome-headless-shell` on a server), make, curl, git | any recent | install yourself |
 
 `make setup` installs everything in the first five rows into the repository
 (`.venv/`, `node_modules/`, `.tools/`). The built explorer has no runtime

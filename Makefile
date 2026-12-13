@@ -20,6 +20,14 @@ TEXBIN  := $(firstword $(wildcard $(ROOT)/.tools/TinyTeX/bin/*))
 export QUARTO_PYTHON := $(PY)
 export PATH := $(if $(TEXBIN),$(TEXBIN):)$(PATH)
 export MPLBACKEND := Agg
+# The browser tests use the installed Google Chrome; without it, Chrome for
+# Testing's chrome-headless-shell, if it is on PATH (a server with no desktop).
+ifeq ($(wildcard /opt/google/chrome/chrome),)
+CHROME_PATH ?= $(shell command -v chrome-headless-shell 2>/dev/null)
+endif
+ifneq ($(CHROME_PATH),)
+export CHROME_PATH
+endif
 
 NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb notebooks/part_*_worksheet_assignments*.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js

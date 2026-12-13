@@ -71,6 +71,10 @@ admath/
 Prerequisites: `uv` (<https://docs.astral.sh/uv/>), Node.js ≥ 22.12 (26 LTS
 recommended: `nvm use` reads `.nvmrc`), Google Chrome, `make`, `curl`, `git`.
 The tools' `.venv` uses Python 3.13 or newer (`make setup` asks uv for one).
+On a server with no desktop, Chrome for Testing's `chrome-headless-shell` on
+`PATH` does instead of Google Chrome: the Makefile passes it to Playwright as
+`CHROME_PATH` when `/opt/google/chrome/chrome` is missing (set `CHROME_PATH`
+yourself to use another Chrome).
 
 ```bash
 make setup

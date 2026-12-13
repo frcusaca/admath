@@ -4,9 +4,15 @@ import { defineConfig } from "@playwright/test";
 
 // Uses the Chrome already installed on the machine (channel "chrome"),
 // so `npx playwright install` is not needed. Run `make explorer` first.
+// CHROME_PATH, if set, names another Chrome to use instead, such as Chrome for
+// Testing's chrome-headless-shell on a server (the Makefile sets it).
+const chrome = process.env.CHROME_PATH
+  ? { launchOptions: { executablePath: process.env.CHROME_PATH } }
+  : { channel: "chrome" };
+
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
   reporter: [["list"]],
-  use: { channel: "chrome", viewport: { width: 1200, height: 900 } },
+  use: { ...chrome, viewport: { width: 1200, height: 900 } },
 });

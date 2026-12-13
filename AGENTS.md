@@ -415,7 +415,7 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | Command | What it does |
 | --- | --- |
 | `make setup` | Create `.venv/`, `node_modules/`, `.tools/` (Quarto, TinyTeX) and build the explorer. Idempotent. |
-| `make check` | **Everything that can fail.** Run before every commit (~80 s, needs Chrome). |
+| `make check` | **Everything that can fail.** Run before every commit (~80 s, needs Chrome, or `chrome-headless-shell` on `PATH`). |
 | `make test` | Unit and browser tests only: `test-python`, `test-tools`, `test-live-preview`, `test-explorer`, `test-e2e`. |
 | `make explorer` | Typecheck and build the explorer; copies the IIFE into `python/`. |
 | `make notebooks` | Execute every notebook (nothing written back). |
@@ -699,6 +699,7 @@ planned, not built yet (scratch list).
 - **`quarto render --to pdf` run by hand** fails to load fonts with the system TeX: put TinyTeX first, `PATH="$PWD/.tools/TinyTeX/bin/x86_64-linux:$PATH"` (the Makefile does).
 - **A Playwright MCP browser, if your harness has one,** opens only files under the repository and blocks `file:` URLs: serve the page with `python -m http.server` from `.playwright-mcp/` (ignored), look, then delete it.
 - **The tools need Python 3.13 or newer** (`notebook-live-preview` uses `PurePath.full_match`; on 3.12, 16 of its tests fail). `uv venv --allow-existing` swaps in uv's default interpreter on every `make setup`, so a `.venv` rebuilt by hand with another Python does not stay: `setup-python` asks for `--python ">=3.13"`. uv's own downloaded Pythons live in the home folder and may vanish with it; a system Python 3.13+ survives (2026-12-13).
+- **On a server, the browser tests run on `chrome-headless-shell`** (Chrome for Testing): the Playwright configs use `CHROME_PATH` when it is set, else `channel: "chrome"`, and the Makefile sets it from `PATH` when `/opt/google/chrome/chrome` is missing. No X server is needed (2026-12-13).
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
   `set_custom_exc` call would replace it.
