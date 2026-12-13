@@ -70,6 +70,7 @@ admath/
 
 Prerequisites: `uv` (<https://docs.astral.sh/uv/>), Node.js ≥ 22.12 (26 LTS
 recommended: `nvm use` reads `.nvmrc`), Google Chrome, `make`, `curl`, `git`.
+The tools' `.venv` uses Python 3.13 or newer (`make setup` asks uv for one).
 
 ```bash
 make setup

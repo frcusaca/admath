@@ -698,6 +698,7 @@ planned, not built yet (scratch list).
 - **A network drop fails `test-site`** with "katex is not defined" (KaTeX comes from jsDelivr). Rerun `make test-site`, then `make check-clean`; it is not a code bug.
 - **`quarto render --to pdf` run by hand** fails to load fonts with the system TeX: put TinyTeX first, `PATH="$PWD/.tools/TinyTeX/bin/x86_64-linux:$PATH"` (the Makefile does).
 - **A Playwright MCP browser, if your harness has one,** opens only files under the repository and blocks `file:` URLs: serve the page with `python -m http.server` from `.playwright-mcp/` (ignored), look, then delete it.
+- **The tools need Python 3.13 or newer** (`notebook-live-preview` uses `PurePath.full_match`; on 3.12, 16 of its tests fail). `uv venv --allow-existing` swaps in uv's default interpreter on every `make setup`, so a `.venv` rebuilt by hand with another Python does not stay: `setup-python` asks for `--python ">=3.13"`. uv's own downloaded Pythons live in the home folder and may vanish with it; a system Python 3.13+ survives (2026-12-13).
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
   `set_custom_exc` call would replace it.

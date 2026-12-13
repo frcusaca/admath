@@ -42,7 +42,7 @@ setup: setup-python setup-node setup-quarto explorer ## Create .venv, node_modul
 
 setup-python: ## Python venv with the package (editable), Jupyter tools and a kernel
 	@command -v uv >/dev/null || { echo "Install uv first: https://docs.astral.sh/uv/"; exit 1; }
-	uv venv --allow-existing .venv
+	uv venv --allow-existing --python ">=3.13" .venv  # notebook-live-preview needs 3.13+ (PurePath.full_match)
 	uv pip install --python $(PY) -r requirements-dev.txt
 	$(PY) -m ipykernel install --sys-prefix --name python3 --display-name "Python 3 (admath .venv)" >/dev/null
 
