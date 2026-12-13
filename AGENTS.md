@@ -420,8 +420,8 @@ box; Colab is untested (it may drop `style`, leaving plain text, which still rea
 | `make explorer` | Typecheck and build the explorer; copies the IIFE into `python/`. |
 | `make notebooks` | Execute every notebook (nothing written back). |
 | `make stage` / `make site` / `make teacher` / `make pdf` | Stage executed copies in `.build/site/`, render `_site/`, `_site-teacher/`, PDFs. |
-| `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Quarto arguments: `ARGS="--port 4444 --no-browser"`. |
-| `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` (re-run after an edit; collides with a running `make check`). |
+| `make preview-watch` / `make preview-watch-teacher` | **Live preview** (`notebook-live-preview/`): stages into `.build/preview/` (teacher: `.build/preview-teacher/`), re-executes each notebook that changes, keeps `quarto preview` running there. Safe beside `make check`. Fixed ports: student 34961, teacher 34962 (`PREVIEW_PORT=`, `PREVIEW_TEACHER_PORT=`); more Quarto arguments: `ARGS="--no-browser"`. |
+| `make preview` / `make preview-teacher` | One-shot Quarto preview of `.build/site/` on the same ports (re-run after an edit; collides with a running `make check`). |
 | `make version` | Print the course version, `v0.6.3` ("The version number"). `make stage` and `make preview-watch` write it into the footers. |
 | `make colab` | Zip the student notebooks, the problem bank and the worksheet assignments into `dist/colab/`. |
 | `make assignments` | Generate the worksheet assignments and their keys from the problem bank; run it after any change to the bank (`make check-assignments` fails until you do). |

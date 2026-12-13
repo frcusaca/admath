@@ -97,7 +97,7 @@ by itself.
 | Command | What it does |
 | --- | --- |
 | `make check` | **Run before every commit.** Every check, every test, both sites (about 1.5 minutes). |
-| `make preview-watch` | Student site in the browser, live: a notebook you (or an agent) save is executed again and its page reloads (see §12). `make preview-watch-teacher` for the teacher guides. |
+| `make preview-watch` | Student site in the browser, live: a notebook you (or an agent) save is executed again and its page reloads (see §12). `make preview-watch-teacher` for the teacher guides. Always on port 34961 (teacher: 34962); `PREVIEW_PORT=` / `PREVIEW_TEACHER_PORT=` choose others. |
 | `make preview` | Student site in the browser, one-shot (from `.build/site/`, see §12). |
 | `make strip` | Remove outputs from notebooks (and fix `---` rules Quarto would misread). |
 | `make notebooks` | Execute every notebook top to bottom. |

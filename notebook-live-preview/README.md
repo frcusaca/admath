@@ -22,9 +22,9 @@ library only; the built-in executor also needs `nbclient` and `nbformat`.
 In this repository:
 
 ```sh
-make preview-watch                              # student site, staged in .build/preview/
-make preview-watch-teacher                      # teacher guides, in .build/preview-teacher/
-make preview-watch ARGS="--port 4444 --no-browser"   # arguments for quarto preview
+make preview-watch                              # student site, staged in .build/preview/, port 34961
+make preview-watch-teacher                      # teacher guides, in .build/preview-teacher/, port 34962
+make preview-watch PREVIEW_PORT=4444 ARGS="--no-browser"   # another port; more arguments for quarto preview
 ```
 
 Anywhere else:

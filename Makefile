@@ -172,27 +172,34 @@ pdf: stage ## Render only the PDFs (into _site/)
 	cd $(STAGE) && $(QUARTO) render --to pdf 2>&1 | $(QUIET)
 	mkdir -p _site && cp -R $(STAGE)/_site/. _site/
 
+# Fixed ports, so a browser tab or a tunnel keeps working across restarts: the
+# student site on 34961, the teacher site on 34962, for the live and the one-shot
+# preview alike. Override with make preview-watch PREVIEW_PORT=4444.
+PREVIEW_PORT ?= 34961
+PREVIEW_TEACHER_PORT ?= 34962
+
 preview: stage ## One-shot preview of the student site (from .build/site/; re-run after editing a notebook)
-	cd $(STAGE) && $(QUARTO) preview
+	cd $(STAGE) && $(QUARTO) preview --port $(PREVIEW_PORT) $(ARGS)
 
 preview-teacher: stage ## One-shot preview of the teacher site (from .build/site/)
-	cd $(STAGE) && $(QUARTO) preview --profile teacher
+	cd $(STAGE) && $(QUARTO) preview --profile teacher --port $(PREVIEW_TEACHER_PORT) $(ARGS)
 
 # A live preview: notebook-live-preview stages into .build/preview/ (never
 # .build/site/, so `make check` can run beside it), re-executes each notebook
 # that changes and keeps `quarto preview` running on the stage.
-# Arguments for quarto preview: make preview-watch ARGS="--port 4444 --no-browser"
+# More arguments for quarto preview: make preview-watch ARGS="--no-browser"
+# (the port is PREVIEW_PORT or PREVIEW_TEACHER_PORT, above)
 LIVE := PYTHONPATH=$(ROOT)/notebook-live-preview/src $(PY) -m notebook_live_preview --config tools/live_preview.toml --quarto $(QUARTO)
 # like QUIET, but it outlives Ctrl-C, so the tool can still say goodbye and stop Quarto
 QUIET_LIVE := { trap '' INT; grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 preview-watch: ## Live student preview: re-executes a notebook when it changes (in .build/preview/)
 	$(PY) tools/version.py --write >/dev/null
-	$(LIVE) -- $(ARGS) 2>&1 | $(QUIET_LIVE)
+	$(LIVE) -- --port $(PREVIEW_PORT) $(ARGS) 2>&1 | $(QUIET_LIVE)
 
 preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
 	$(PY) tools/version.py --write >/dev/null
-	$(LIVE) --variant teacher -- $(ARGS) 2>&1 | $(QUIET_LIVE)
+	$(LIVE) --variant teacher -- --port $(PREVIEW_TEACHER_PORT) $(ARGS) 2>&1 | $(QUIET_LIVE)
 
 colab: ## Bundle the student notebooks, the problem bank and the worksheet assignments for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py
