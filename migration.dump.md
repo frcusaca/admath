@@ -15,30 +15,6 @@ You are the new main session. Work down this file until it is empty, so it shrin
 
 Push only when the user says so (rule 6). Pushing this file was the user's request of 2026-12-12; later pushes need their word again.
 
-## 1. Bring up the new machine
-
-- Clone `git@github.com:frcusaca/admath.git` and check out `jia`, the working branch and the remote's default. The other branch on the remote, `copilot/fix-...`, is not ours; leave it alone.
-- `git config user.name` "Hc Busy" and `git config user.email` the repository's noreply address, `22866129+frcusaca@users.noreply.github.com` (SECURITY.md SEC-006). Never a personal address.
-- `make setup` (Python `.venv/`, `node_modules/`, `.tools/` with Quarto and TinyTeX, the explorer), then `make check`. It needs Chrome and the network: the site tests load KaTeX from jsDelivr.
-- `make version` should print `v0.6.N`, with N one more than on the old machine for every commit since `939ebdc` (v0.6.25). If it prints `v0.6+unknown`, the clone is shallow; fetch the full history.
-- Left behind on purpose, never pushed:
-  - three local branches, `backup/pre-chapters-rewrite`, `backup/pre-email-rewrite` and `backup/pre-inputs-rewrite`. They are copies made before earlier rewrites of unpushed history, which removed private material from it. They must never reach the public remote.
-  - `.claude/` (the old machine's Claude Code settings).
-  - `.remember/` (plugin logs).
-  - The user's private repositories, the CAeHius repository with The CAheius Matrix Problems and the private exam material behind scratch (193) and (196). The user moves those; nothing about them goes into this repository beyond what `AGENTS.md` and `docs/research/` already say.
-
-## 2. Memories to recreate
-
-The old session kept four memories outside the repository. Write each one into your own memory store (for Claude Code: one file per memory plus a line in `MEMORY.md`), in your own words if you like, then delete it here.
-
-- **Profit-motive reminders** (feedback, user 2026-11-28). The user wants frequent reminders that the more of `inputs/` the course uses, the more money is given away for free, and wants to be asked often how the profit motive is being served. Everything in `inputs/` is under the CAehi.us Property License 1.0: all rights reserved except non-commercial research with citation. The user made those inputs at high cost. The course is under Prosperity 3.0 (code, docs) and CC BY-NC-SA 4.0 (lessons) "for now".
-  - *How to apply:* when work draws on `inputs/`, say so and say roughly how much moves into the open course. At checkpoints (end of a package, before a push or a publish), ask about the plan: licensing, paid tiers, keeping the catalogs and FOE private, a commercial license for schools.
-  - Ideas offered so far: exam-style versions (scratch (196)) as a paid tier; costly inputs kept in the private CAeHius repository, not in `inputs/`.
-  - Remember that this repository is **public**: a push publishes `inputs/` too.
-- **The CAheius Matrix Problems** (reference, user 2026-11-29). The user's problem collection lives in their private CAeHius repository, under `math/the_caheius_matrix_problems/`. This repository's catalog of it is `docs/research/2026-11-28-the-caheius-matrix-problems.md`. Only **chapters 1 to 3** (foundations, factorizations, special matrices) may be used, cited or discussed until the user says otherwise. Use ideas only, restated, never wording or numbers, and give no counts or names from beyond chapter 3. Never copy it into this repository, and never write its local path (it names the user's home folder).
-- **Suggest version bumps** (feedback, user 2026-12-08). The major and minor numbers are the user's call, but the user wants them proposed at milestones: a minor bump when a convention switch lands or a module's bank and assignments are done, and 1.0 when Modules 0 to 5 with banks and assignments are ready for a school year. Never bump without the user's yes. How a bump is made: `AGENTS.md`, "The version number".
-- **Subagent model choice** (feedback, user 2026-12-09: "switch to sonnet for all but module 5, keep opus for module 5 it requires more advanced thinking and interact with me as you need it"). Give subagents Sonnet for mechanical or well-specified work, and Opus only where a package needs advanced mathematical or teaching judgment, such as Module 5's rework. Such an Opus agent stops and reports proposals, so the main session can relay the user's decisions.
-
 ## 3. How the main session works
 
 - **Small work inline, big work in subagents.** A subagent gets its own git worktree (Claude Code: `isolation: "worktree"`), starts with `git reset --hard <jia's commit>`, and links the main checkout's `.venv`, `node_modules` and `.tools` (see the worktree gotcha in `AGENTS.md`).
