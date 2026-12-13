@@ -12,9 +12,6 @@ Jupyter notebooks, mostly in Google Colab, and draw with a small library,
 `vecdraw`, that ships an interactive "Angle Explorer". The notebooks also
 render to a website and PDFs with Quarto.
 
-**Migration in progress (2026-12-12):** the work moved to a new machine. Read
-`migration.dump.md` first and work it down until it is gone (its first section says how).
-
 ## Main threads
 
 Work in this repository runs in three named threads (decided 2026-11-27). Every
@@ -458,7 +455,6 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `notebook-live-preview/` | A live `quarto preview` for projects whose notebooks stay output-free (generic, not course-specific): package in `src/notebook_live_preview/`, tests in `tests/`, `README.md`, and `docs/` (specification, use cases, design with the Quarto experiments, execution plan, a drafted, **unposted** Quarto feature request). The course's settings are `tools/live_preview.toml`. Internal like `docs/`: never published (a site test checks). |
 | `notebook-i18n/` | The planned translation tool for notebooks (generic, not course-specific; no code yet): `README.md`, and its research and design documents in `docs/`. Generated documents for the project go there. See "Other versions of the lessons (i18n)". |
 | `inputs/` | The user's notes and inputs, filed by date: `inputs/YYYY/MM/DD/descriptive_name.md` (e.g. `inputs/2026/11/20/alt-lingo-comics.md`), sometimes whole folders of research. **Costly research stays out of this public repository** (user, 2026-11-28): The CAheius Matrix Problems (two LaTeX volumes of problems with solutions, and their research) live in the user's private CAeHius repository, `math/the_caheius_matrix_problems/`, and `docs/research/2026-11-28-the-caheius-matrix-problems.md` catalogs them. **Only chapters 1 to 3 may be used, cited or discussed** (user, 2026-11-29): the rest awaits the user's inspection. Ask the user before adding anything large or costly here. Every file carries the notice in its own comment lines (`%` in `.tex`), except tables (`.tsv`), PDFs and pictures (`.png`, `.jpg`, `.gif`), which cannot: a `COPYRIGHT.md` in their folder or a parent folder up to `inputs/YYYY/MM/DD/` covers them (`make copyright` writes it). License: the CAehi.us Property License 1.0 (`LicenseRef-CAehi-Property-1.0`, decided 2026-11-28): all rights reserved except non-commercial research with citation; problems quoted from other sources stay their authors'. Internal like `docs/`: never linked from, copied into or quoted in student or teacher material, and never published (a site test checks). |
-| `migration.dump.md` | The main session's working state, carried to a new machine through git (2026-12-12): memories, ways of working, where things stand. The next main session absorbs it section by section and deletes it. Internal like `docs/`. |
 | `course.toml` | The one course-wide setting file: repository URL and ref Colab installs from, and the course version's major and minor numbers (`[version]`). |
 | `Makefile` | The single entry point. |
 | `_quarto.yml` | Shared Quarto settings; **holds no file lists** (profiles append to lists). |

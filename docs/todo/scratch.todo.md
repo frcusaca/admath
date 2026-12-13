@@ -143,7 +143,7 @@ Part 0.1 wording (2026-12-08):
 - (211) The site's pages are too narrow: Python output overflows. A text column almost twice as wide (user), a slightly smaller code font, higher-contrast code colors. Queued; not changed yet.
 - (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Queued; after (206) merges.
 - (213) A "skip the setup" link near the top of most pages, straight to the Warm-up or Part $m$.0. Queued; not built.
-- (214) Older open items carried by `migration.dump.md` (2026-12-12), not found elsewhere in this list. To be written up with the user.
+- (214) Older open items carried by the migration notes of 2026-12-12, not found elsewhere in this list. To be written up with the user.
 
 ### Problem Catalog
 
@@ -469,7 +469,7 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Which pages: "most pages" (user): the six modules, the banks and the assignments; not the teacher guides and keys unless they have the same setup block; not `index.qmd` or the explorer page.
   - Done when: the link sits near the top of those pages, lands on the first section on the site, in Jupyter and (if Colab allows) in Colab, and `check-setup` keeps it correct.
 
-- [ ] (214) Added 2026-12-12: open items the old main session carried in its own notes and listed in `migration.dump.md`, section 5, as "Older open items carried from before"; this list had no entry for them. Its words, verbatim: "block back-to-back reuse in the assignments; the sub-section-0 hint wording; tighten the bank key's check cell; Open in Colab links; LICENSE wording ("analyse"); backups."
+- [ ] (214) Added 2026-12-12: open items the old main session carried in its own notes and listed in the migration notes (`migration.dump.md`, section 5; deleted 2026-12-12, in git history), as "Older open items carried from before"; this list had no entry for them. Its words, verbatim: "block back-to-back reuse in the assignments; the sub-section-0 hint wording; tighten the bank key's check cell; Open in Colab links; LICENSE wording ("analyse"); backups."
   - Each still needs its full text from the user before it is built (what "backups" covers, which hint, which Colab links). Split into its own id when it is.
   - Done when: each is its own item with the user's words, or dropped by the user.
 
@@ -542,6 +542,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Migration to the new machine absorbed; (214) and decision 31 added
+*2026-12-12* done
+
+The main session moved to a new machine through git. `migration.dump.md` was worked down section by section and deleted: its memories and ways of working went into the new session's own memory, its lessons learned into AGENTS.md's Gotchas, and two things this list did not hold yet came here: decision 31 (the hand model's axis colors) and (214) (older open items in the old session's words). `make setup` works on the new machine (its `.venv` now needs Python 3.13 or newer), and every step of `make check` passes except the browser tests, which wait for Google Chrome to be installed (no root for the session). Still waiting on the user: (212) to build, decision 31, (209), and the full text of (214)'s items.
 
 ## (206) and (210) done: the 3D hand in Part 0.1; unit vectors as a bold 1 with the vector below
 *2026-12-11* done
