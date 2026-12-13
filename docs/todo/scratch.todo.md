@@ -48,7 +48,6 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 - **Decision 26** ((185)): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill? And how do the grades (their order and meanings are settled) map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End?
 - **Decision 27** ((187)): The shallow hierarchy (the user will show it), the problem record's file format and folder, and whether the catalog (without solutions) is published.
 - **Decision 28** ((188)): The scheduling algorithm (Leitner, SM-2, FSRS), where a kid's record lives (privacy), the package name (`foe`), and what a teacher sees.
-- **Decision 31** ((206), (212)): The right-hand model's axes are ink-black with their names, like `right_hand_rule()`'s; the user's original had red, green and blue. Keep black or bring the colors back (with the names, so color is not the only signal)?
 
 ## Open items, by thread
 
@@ -141,7 +140,7 @@ Part 0.1 wording (2026-12-08):
 - (208) Sentences split across display math: the first label in prose, the next ones as `\text{}` inside the display, in another font and size (A 0.0.1.5; fixed there and in P 0.0.7.5). Queued for the rest of the bank.
 - (209) Module 0's indexing section: a coin with a Python list's `index()`, `count()`, `sort()` and `reverse()`. Planned; not built.
 - (211) The site's pages are too narrow: Python output overflows. A text column almost twice as wide (user), a slightly smaller code font, higher-contrast code colors. Queued; not changed yet.
-- (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Queued; after (206) merges.
+- (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Built 2026-12-13 (fd757e6), with CAD-colored axes (decision 31); waits on the user's look.
 - (213) A "skip the setup" link near the top of most pages, straight to the Warm-up or Part $m$.0. Queued; not built.
 - (214) Older open items carried by the migration notes of 2026-12-12, not found elsewhere in this list. To be written up with the user.
 
@@ -461,6 +460,7 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - The default, exactly (user, 2026-12-11: "that right handed, default starting view is "right handed rule, Point rule, 3d view should look from (-x,+y, +z) that's the octant where x takes on negative values."): right hand, point rule, the 3D view, with the camera where x is negative and y and z are positive. As merged (2026-12-11) the model opens from the +x side: the +x arrow points toward the viewer.
   - Fix in the same pass: today's still cuts off "y (other fingers)" at the right edge and writes "right thumb" over the z axis.
   - After (206) merges (its agent is building the model now). Touches `plot_tool`'s model function, its still, its tests, and the site test's screenshot if it checks the view.
+  - Status 2026-12-13: built in fd757e6 (user, 2026-12-13: "build everything. we can use colored axic per CAD convention."). The 3D view is azimuth 135, elevation 35.26 degrees in the model and the still; the left hand's palm faces -y, so its 3D view is the mirrored octant (-x, -y, +z), checked in screenshots of all four rule-and-hand pairs. The still's labels fixed (thumb beside z, y not cut off, centered, "fingers curl" outside the arc). Axes x red, y green, z blue (the user's shades). Left: the user looks at the page and the PDF; "+x", the farthest label, renders small and pale in the model.
   - Done when: the model opens on the palm from (-x, +y, +z), the PDF's still shows the same view, and the user has looked at both.
 - [ ] (213) Added 2026-12-11: a link that jumps past the setup (user, 2026-12-11: "queue up a link at top of most pages to jump directly past the "setup" block to "warmup" or section ?.0").
   - Today every notebook opens with the title cell, the `nav-top` strip (`<<` / `>>`, written by `sync_setup.py`), the **Setup.** paragraph and its two code cells, and then: Module 0 "About this notebook"; Modules 1 to 5 "## Warm-up: ..." or "## Part m.0"; a problem bank "How to use ..." and "## Part m.0"; the assignments their first "## Assignment".
@@ -542,6 +542,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (212) built; decision 31 settled: CAD-colored axes in the hand model
+*2026-12-13* decided
+
+User, 2026-12-13: "build everything. we can use colored axic per CAD convention." Decision 31 (the hand model's axes, ink-black or the original's red, green and blue) is settled: x red, y green, z blue, the user's own shades from their original (#E24B4A, #2F9A3E, #378ADD), names still written; AGENTS.md's Color section records it, and `right_hand_rule()`'s axes stay ink for now. (212) built in fd757e6: the model and its PDF still open on the palm from (-x, +y, +z) (the left hand from (-x, -y, +z)); it waits on the user's look. (209) is being built by a subagent.
 
 ## Migration to the new machine absorbed; (214) and decision 31 added
 *2026-12-12* done
