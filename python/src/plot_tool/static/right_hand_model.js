@@ -61,20 +61,23 @@
    * 1. Constants
    * ------------------------------------------------------------------- */
 
-  // The axes are ink-black, as in plot_tool's right_hand_rule() pictures, and the
-  // curl arrow is that picture's reddish purple. Color is never the only signal:
-  // each axis has its name written at its tip.
-  var AXIS_COLOR = { x: 0x17242B, y: 0x17242B, z: 0x17242B };
+  // The axes in the CAD colors, x red, y green, z blue (the user's shades,
+  // decided 2026-12-13), and the curl arrow in right_hand_rule()'s reddish
+  // purple. Color is never the only signal: each axis has its name at its tip.
+  var AXIS_COLOR = { x: 0xE24B4A, y: 0x2F9A3E, z: 0x378ADD };
   var SKIN = 0xE9B795;        // flat skin tone
   var CREASE = 0xB9805F;      // darker skin for knuckle creases
   var NAIL = 0xFFF1EC;        // pale nail color
   var CURL_ARROW = 0xCC79A7;  // the reddish purple "curl" arrow
 
   // Camera presets: [azimuth, elevation] in degrees, measured around the z axis.
-  //   iso   three-quarter view that shows every finger
+  //   iso   the 3D view, from the octant where x is negative and y and z are
+  //         positive, the direction (-1, 1, 1), facing the palm (user, 2026-12-11);
+  //         the left hand's palm faces -y, so its 3D view comes from (-1, -1, 1)
   //   top   looking straight down -z: x right, y up (the textbook xy-plane)
   //   front looking along +y
-  var VIEWS = { iso: [28, 24], top: [-90, 88], front: [-90, 6] };
+  var ISO_ELEVATION = Math.atan(1 / Math.SQRT2) * 180 / Math.PI;   // 35.26 degrees
+  var VIEWS = { iso: [135, ISO_ELEVATION], top: [-90, 88], front: [-90, 6] };
 
   // Caption text for each (mode, hand) pair, in words a kid can follow.
   var CAPTIONS = {
@@ -411,7 +414,7 @@
     scene.add(hands.fingers, hands.curl);
 
     /* 2f. State, controls, interaction, render loop ------------------ */
-    var state = { mode: opts.mode, hand: opts.hand };
+    var state = { mode: opts.mode, hand: opts.hand, view: opts.view };
     var az, el, taz, tel;   // current and target camera angles (degrees)
 
     function markButtons(k, v) {
@@ -435,8 +438,18 @@
       markButtons('hand', state.hand);
     }
     function setMode(m) { if (m === 'fingers' || m === 'curl') { state.mode = m; apply(); } }
-    function setHand(h) { if (h === 'right' || h === 'left') { state.hand = h; apply(); } }
-    function setView(v) { if (VIEWS[v]) { taz = VIEWS[v][0]; tel = VIEWS[v][1]; markButtons('view', v); } }
+    function setHand(h) {
+      if (h === 'right' || h === 'left') {
+        state.hand = h; apply();
+        if (state.view === 'iso') setView('iso');   // the 3D view follows the palm
+      }
+    }
+    function setView(v) {
+      if (!VIEWS[v]) return;
+      taz = VIEWS[v][0]; tel = VIEWS[v][1];
+      if (v === 'iso' && state.hand === 'left') taz = -taz;   // the mirrored octant
+      state.view = v; markButtons('view', v);
+    }
 
     root.querySelectorAll('button[data-k]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -455,7 +468,7 @@
       taz -= (e.clientX - drag[0]) * 0.5;
       tel = Math.max(-88, Math.min(88, tel + (e.clientY - drag[1]) * 0.5));
       az = taz; el = tel; drag = [e.clientX, e.clientY];
-      markButtons('view', null);
+      state.view = null; markButtons('view', null);
     });
     function endDrag() { drag = null; stage.style.cursor = 'grab'; }
     stage.addEventListener('pointerup', endDrag);

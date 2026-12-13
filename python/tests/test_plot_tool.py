@@ -11,6 +11,7 @@ import numpy as np
 import pytest
 
 from plot_tool import _figure
+from plot_tool.module0 import hand_model
 from plot_tool.module0.part1 import (MIRROR, OURS, ROBLOX, _tip, handedness, right_hand_model, right_hand_rule,
                                      which_way_is_up)
 from plot_tool.module1.part5 import _checked, _compare, robot_picture
@@ -261,11 +262,26 @@ def test_the_hand_model_still_draws_for_every_rule_hand_and_view():
                 assert right_hand_model(mode, hand, view).figure_png()[:4] == b"\x89PNG"
 
 
-def test_the_hand_model_colors_are_right_hand_rules_ink_and_reddish_purple():
+def test_the_hand_model_axes_are_cad_colored_in_the_model_and_the_still():
     program = (STATIC / "right_hand_model.js").read_text(encoding="utf-8").lower()
     colors = re.search(r"var axis_color = \{(.*?)\};", program, re.S).group(1)
-    assert colors.count("0x17242b") == 3                                        # ink, as right_hand_rule()'s axes
-    assert "0xcc79a7" in program                                                # its reddish purple
+    assert "x: 0xe24b4a" in colors and "y: 0x2f9a3e" in colors and "z: 0x378add" in colors   # red, green, blue
+    assert hand_model.AXIS_COLORS == {"x": "#E24B4A", "y": "#2F9A3E", "z": "#378ADD"}       # the still agrees
+    assert "0xcc79a7" in program                                                # right_hand_rule()'s reddish purple
+
+
+def test_the_hand_models_3d_view_looks_at_the_palm_from_minus_x_plus_y_plus_z():
+    def direction(elevation, azimuth):
+        e, a = np.radians(elevation), np.radians(azimuth)
+        return np.array([np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)])
+    right = direction(*hand_model._camera("iso", "right"))
+    left = direction(*hand_model._camera("iso", "left"))
+    assert np.allclose(right, np.array([-1, 1, 1]) / np.sqrt(3))       # the still, right hand
+    assert np.allclose(left, np.array([-1, -1, 1]) / np.sqrt(3))       # the left hand's palm faces -y
+    program = (STATIC / "right_hand_model.js").read_text(encoding="utf-8")
+    assert "iso: [135, ISO_ELEVATION]" in program                        # the model uses the same angles
+    assert "if (v === 'iso' && state.hand === 'left') taz = -taz;" in program
+    assert right_hand_model().options["view"] == "iso"                  # and opens on it
 
 
 @pytest.mark.parametrize("kwargs, message", [
