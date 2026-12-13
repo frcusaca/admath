@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 214)
+# Current (next id 215)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -48,6 +48,7 @@ Each is one question; the ids say where the details are. Numbers are kept from t
 - **Decision 26** ((185)): The package name for problem generators, how a kid gets a fresh set (a number or a button), printable sheets with keys in the teacher site, and how many sets per skill? And how do the grades (their order and meanings are settled) map onto the coins' bronze, silver and gold, "Beyond the coins" and the Deep End?
 - **Decision 27** ((187)): The shallow hierarchy (the user will show it), the problem record's file format and folder, and whether the catalog (without solutions) is published.
 - **Decision 28** ((188)): The scheduling algorithm (Leitner, SM-2, FSRS), where a kid's record lives (privacy), the package name (`foe`), and what a teacher sees.
+- **Decision 31** ((206), (212)): The right-hand model's axes are ink-black with their names, like `right_hand_rule()`'s; the user's original had red, green and blue. Keep black or bring the colors back (with the names, so color is not the only signal)?
 
 ## Open items, by thread
 
@@ -142,6 +143,7 @@ Part 0.1 wording (2026-12-08):
 - (211) The site's pages are too narrow: Python output overflows. A text column almost twice as wide (user), a slightly smaller code font, higher-contrast code colors. Queued; not changed yet.
 - (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Queued; after (206) merges.
 - (213) A "skip the setup" link near the top of most pages, straight to the Warm-up or Part $m$.0. Queued; not built.
+- (214) Older open items carried by `migration.dump.md` (2026-12-12), not found elsewhere in this list. To be written up with the user.
 
 ### Problem Catalog
 
@@ -466,6 +468,10 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Where each target lives: on the site and in the PDF, a heading's id (`#warm-up-same-skills-new-numbers`; Quarto makes ids from the heading's words; `stage_site.py` already rewrites the strip's links and can rewrite this one; the PDF can drop it or keep an internal link); in Jupyter, a heading anchor (`#Warm-up:-same-skills,-new-numbers`); in Colab, headings show in the table of contents but a link to a heading in the same notebook may not scroll (to test, like (61)'s `run-a-cell` anchor). A stable anchor (an explicit `<a id="start"></a>` in the first section's cell) would make one target for all three, if each viewer honors it.
   - Which pages: "most pages" (user): the six modules, the banks and the assignments; not the teacher guides and keys unless they have the same setup block; not `index.qmd` or the explorer page.
   - Done when: the link sits near the top of those pages, lands on the first section on the site, in Jupyter and (if Colab allows) in Colab, and `check-setup` keeps it correct.
+
+- [ ] (214) Added 2026-12-12: open items the old main session carried in its own notes and listed in `migration.dump.md`, section 5, as "Older open items carried from before"; this list had no entry for them. Its words, verbatim: "block back-to-back reuse in the assignments; the sub-section-0 hint wording; tighten the bank key's check cell; Open in Colab links; LICENSE wording ("analyse"); backups."
+  - Each still needs its full text from the user before it is built (what "backups" covers, which hint, which Colab links). Split into its own id when it is.
+  - Done when: each is its own item with the user's words, or dropped by the user.
 
 ### Problem Catalog
 
