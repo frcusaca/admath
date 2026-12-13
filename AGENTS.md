@@ -698,6 +698,10 @@ planned, not built yet (scratch list).
   Split long generated cells, as the bank's key splits its data by Part.
 
 - **A model in an `<iframe srcdoc>` is a page of its own,** so `right_hand_model()` cannot share the notebook's three.js and carries a copy (0.6 MB; the Part 0.1 page grew to 6.3 MB). Keep one model per lesson part. The iframe's height is fixed, so it must leave room for a caption of three lines and two rows of buttons: on the site's narrow column the first guess (96 + 64 px) cut the buttons off (seen 2026-12-11). Escape only `&` and `"` in `srcdoc`; Quarto leaves the inlined scripts whole (a site test checks). Never read the site test's "no CDN" as "no network": the site's own KaTeX fonts come from jsDelivr.
+- **`pkill -f <pattern>` kills its own shell** when the pattern also appears in that shell's command line. Use `ps -eo pid,args | grep "[h]ttp.server 8765" | awk '{print $1}' | xargs -r kill`. Stop only processes you started: the machine may run other people's jobs.
+- **A network drop fails `test-site`** with "katex is not defined" (KaTeX comes from jsDelivr). Rerun `make test-site`, then `make check-clean`; it is not a code bug.
+- **`quarto render --to pdf` run by hand** fails to load fonts with the system TeX: put TinyTeX first, `PATH="$PWD/.tools/TinyTeX/bin/x86_64-linux:$PATH"` (the Makefile does).
+- **A Playwright MCP browser, if your harness has one,** opens only files under the repository and blocks `file:` URLs: serve the page with `python -m http.server` from `.playwright-mcp/` (ignored), look, then delete it.
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
   per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
   `set_custom_exc` call would replace it.

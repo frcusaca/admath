@@ -59,16 +59,6 @@ All of it is in `docs/todo/scratch.todo.md`: the decisions in "Decisions waiting
   - LICENSE wording ("analyse");
   - backups.
 
-## 6. Learned the hard way, not yet in AGENTS.md
-
-Move each one into `AGENTS.md`'s Gotchas (or the maintainer manual) if it still holds on this machine, then delete it here.
-
-- **`pkill -f <pattern>` kills its own shell** when the pattern also appears in that shell's command line. Find the process id with `ps -eo pid,args | grep "[h]ttp.server 8765" | awk '{print $1}' | xargs -r kill` instead.
-- **Never touch other projects' processes.** The old machine ran other people's jobs (a `make test` of another project, a jupyter-lab). Stop only what you started.
-- **A network drop fails `test-site`** with "katex is not defined" (KaTeX comes from jsDelivr). Rerun `make test-site`, then `make check-clean`; it is not a code bug.
-- **`quarto render --to pdf` run by hand** fails to load fonts with the system TeX. Put TinyTeX first: `PATH="$PWD/.tools/TinyTeX/bin/x86_64-linux:$PATH"`. The Makefile already does this.
-- **Playwright's MCP browser** opens only files under the repository and blocks `file:` URLs. Serve the page with `python -m http.server` from `.playwright-mcp/` (ignored), look at it, then delete it.
-
 ## 7. Standing wishes of the user
 
 Most are rules in `AGENTS.md`. These were said in conversation:
