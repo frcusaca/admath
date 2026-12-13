@@ -15,25 +15,6 @@ You are the new main session. Work down this file until it is empty, so it shrin
 
 Push only when the user says so (rule 6). Pushing this file was the user's request of 2026-12-12; later pushes need their word again.
 
-## 3. How the main session works
-
-- **Small work inline, big work in subagents.** A subagent gets its own git worktree (Claude Code: `isolation: "worktree"`), starts with `git reset --hard <jia's commit>`, and links the main checkout's `.venv`, `node_modules` and `.tools` (see the worktree gotcha in `AGENTS.md`).
-  - A brief names the scratch item, quotes the user's words, lists the files, and says the agent commits with its own model's trailers (Sonnet: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`, `Model: claude-sonnet-5-5`), never pushes, never touches `docs/`-internal or private material in lessons, and never kills processes it did not start.
-- **Merging an agent's work:**
-  1. Audit its commits: author and committer are the noreply address, the trailers are there, and no private email, home path or private material appears (`git diff | grep`).
-  2. Cherry-pick them onto a temporary branch off `jia`.
-  3. Run the full `make check`.
-  4. `git merge --ff-only` into `jia`. History on `jia` stays linear, or the version's patch count drifts.
-  5. Remove the worktree after `git cherry` shows nothing unmerged.
-  - When an agent's commits only pass together (a book change whose guide key fails without the next commit), squash them with `git cherry-pick -n` and one commit.
-- **One `make check` at a time.** Several worktrees running it at once collide (Chrome, ports). The old session serialized them with `flock <lockfile> make check > log 2>&1; echo "make exit=$?" >> log` and a lock file in its scratch folder.
-- **Every commit:** after a passing `make check`, with the noreply address and the main session's own trailers (AGENTS.md rule 9), one concern each. The subject ends with the scratch id and thread, such as `(scratch (210), LA course)`.
-- **The scratch list is the queue.**
-  - The user often says "queue up" or "enqueue". That means: write the item with the user's words verbatim, and change nothing until the user asks ("that width adjustment is also a project to queue up, don't change yet").
-  - When an item is done, move its text to the Log with a "Done" line naming the commits.
-  - Offer choices with a recommended option first; the user often answers "(Recommended)".
-- **Reports to the user:** short, what was done and verified, what waits on them, nothing pushed unless they said so. Remind them about the profit motive at checkpoints (section 2).
-
 ## 4. Where the work stands (2026-12-12)
 
 - `jia` at `939ebdc` (v0.6.25) plus this file's commit. `make check` passed. This push (user, 2026-12-12) sends the 17 commits that were waiting, including the user's right-hand model in `inputs/2026/12/11/` and the still they later deleted (in commit `b9a2b4e`, removed again in `8d5d2e7`). Pushing settled the open question of scrubbing that still from the history: it is public now.
@@ -58,17 +39,3 @@ All of it is in `docs/todo/scratch.todo.md`: the decisions in "Decisions waiting
   - Open in Colab links;
   - LICENSE wording ("analyse");
   - backups.
-
-## 7. Standing wishes of the user
-
-Most are rules in `AGENTS.md`. These were said in conversation:
-
-- **Private things stay private.**
-  - The user's personal email: commits use only the noreply address.
-  - Kids' data (FOE).
-  - The CAheius Matrix Problems (section 2).
-  - The exam material, ideas only.
-  - Paths of the user's home folder never go into files here.
-- **`docs/`, `inputs/` and this file are internal:** never quoted in or linked from student or teacher material.
-- **Ask before pushing, publishing, changing remotes or licenses, or rewriting pushed history** (rule 6).
-- **Network and power drops are common.** After one, check which background jobs died, resume or restart the subagents, and rerun what failed.
