@@ -546,7 +546,7 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
 ## Migration to the new machine absorbed; (214) and decision 31 added
 *2026-12-12* done
 
-The main session moved to a new machine through git. `migration.dump.md` was worked down section by section and deleted: its memories and ways of working went into the new session's own memory, its lessons learned into AGENTS.md's Gotchas, and two things this list did not hold yet came here: decision 31 (the hand model's axis colors) and (214) (older open items in the old session's words). `make setup` works on the new machine (its `.venv` now needs Python 3.13 or newer), and every step of `make check` passes except the browser tests, which wait for Google Chrome to be installed (no root for the session). Still waiting on the user: (212) to build, decision 31, (209), and the full text of (214)'s items.
+The main session moved to a new machine through git. `migration.dump.md` was worked down section by section and deleted: its memories and ways of working went into the new session's own memory, its lessons learned into AGENTS.md's Gotchas, and two things this list did not hold yet came here: decision 31 (the hand model's axis colors) and (214) (older open items in the old session's words). `make setup` and `make check` work on the new machine: its `.venv` needs Python 3.13 or newer, the browser tests run on Chrome for Testing's `chrome-headless-shell` (`CHROME_PATH`), and OpenBLAS keeps to one thread. Still waiting on the user: (212) to build, decision 31, (209), and the full text of (214)'s items.
 
 ## (206) and (210) done: the 3D hand in Part 0.1; unit vectors as a bold 1 with the vector below
 *2026-12-11* done

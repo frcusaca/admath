@@ -20,6 +20,10 @@ TEXBIN  := $(firstword $(wildcard $(ROOT)/.tools/TinyTeX/bin/*))
 export QUARTO_PYTHON := $(PY)
 export PATH := $(if $(TEXBIN),$(TEXBIN):)$(PATH)
 export MPLBACKEND := Agg
+# OpenBLAS starts a thread per core in every Python that imports numpy; parallel
+# tests on a many-core machine with a process limit run out (the course's
+# matrices are tiny, so one thread is plenty).
+export OPENBLAS_NUM_THREADS ?= 1
 # The browser tests use the installed Google Chrome; without it, Chrome for
 # Testing's chrome-headless-shell, if it is on PATH (a server with no desktop).
 ifeq ($(wildcard /opt/google/chrome/chrome),)
