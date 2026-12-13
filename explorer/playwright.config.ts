@@ -13,6 +13,9 @@ const chrome = process.env.CHROME_PATH
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
+  // At most 4 browsers at once: a many-core machine with a process limit runs
+  // out of threads with Playwright's default of one worker per two cores.
+  workers: 4,
   reporter: [["list"]],
   use: { ...chrome, viewport: { width: 1200, height: 900 } },
 });
