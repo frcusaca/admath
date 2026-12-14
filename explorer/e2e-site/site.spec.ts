@@ -174,6 +174,28 @@ test("<< and >> link the neighboring pages in a new tab, top and bottom", async 
   await expect(page.getByText("This whole notebook, text, code and pictures, is licensed")).toBeVisible();
 });
 
+test("every module, bank and assignments page has a skip-the-setup link whose target is on the page", async ({ page }) => {
+  const pages = [
+    "00_vectors_and_inner_product", "01_rover_moves_linear_combinations", "02_span_everywhere_the_rover_can_reach",
+    "03_getting_back_home_dependence", "04_basis_and_dimension", "05_matrix_arithmetic",
+    "part_0_problem_bank", "part_0_worksheet_assignments",
+  ];
+  for (const name of pages) {
+    await page.goto(`/notebooks/${name}.html`);
+    const skip = page.locator('a[href$="#start"]');
+    await expect(skip, name).toHaveCount(1);
+    await expect(skip, name).toContainText("Skip the setup: jump to");
+    expect(await page.locator("#start").count(), name).toBe(1);
+    // the anchor sits below the setup paragraph and above the first section after it
+    const order = await page.evaluate(() => {
+      const setup = [...document.querySelectorAll("p")].find((p) => p.textContent?.startsWith("Setup."));
+      const start = document.getElementById("start");
+      return setup && start ? setup.compareDocumentPosition(start) & Node.DOCUMENT_POSITION_FOLLOWING : 0;
+    });
+    expect(order, name).toBeTruthy();
+  }
+});
+
 test("a hover hint becomes a footnote that pops up on hover", async ({ page }) => {
   await page.goto("/notebooks/00_vectors_and_inner_product.html");
   const ref = page.locator("a.footnote-ref").first();

@@ -365,6 +365,31 @@ class TestSyncSetup:
         nb = json.loads((course / "notebooks" / "01_x.ipynb").read_text())
         assert [c["id"] for c in nb["cells"]].count("nav-top") == 1
 
+    def test_skip_link_and_anchor(self, course):
+        nb = self.chapter("Notebook 1: X")
+        nb["cells"].insert(4, {"cell_type": "markdown", "id": "w", "metadata": {}, "source": ["## Warm-up: same skills\n\nGo."]})
+        write(course, "01_x.ipynb", nb)
+        assert run(course, "sync_setup.py").returncode == 0
+        assert run(course, "sync_setup.py", "--check").returncode == 0
+        cells = json.loads((course / "notebooks" / "01_x.ipynb").read_text())["cells"]
+        ids = [c["id"] for c in cells]
+        assert ids.index("start") + 1 == ids.index("w")                 # the anchor sits right before the first section
+        assert "".join(cells[ids.index("start")]["source"]) == '<a id="start"></a>'
+        top = "".join(cells[ids.index("nav-top")]["source"])
+        assert 'href="#start">Skip the setup: jump to the Warm-up</a>' in top
+        assert "skip" not in "".join(cells[ids.index("nav-bottom")]["source"]).lower()
+        # a renamed first section: the check fails until sync-setup rewrites the line
+        cells[ids.index("w")]["source"] = ["## Part 1.0: Other\n\nGo."]
+        write(course, "01_x.ipynb", {"cells": cells, "metadata": {}, "nbformat": 4, "nbformat_minor": 5})
+        assert run(course, "sync_setup.py", "--check").returncode == 1
+        assert run(course, "sync_setup.py").returncode == 0
+        top = "".join(next(c for c in json.loads((course / "notebooks" / "01_x.ipynb").read_text())["cells"] if c["id"] == "nav-top")["source"])
+        assert "jump to Part 1.0</a>" in top and top.count("skip-setup") == 1
+        # a deleted anchor cell is caught too
+        cells = [c for c in json.loads((course / "notebooks" / "01_x.ipynb").read_text())["cells"] if c["id"] != "start"]
+        write(course, "01_x.ipynb", {"cells": cells, "metadata": {}, "nbformat": 4, "nbformat_minor": 5})
+        assert run(course, "sync_setup.py", "--check").returncode == 1
+
 
 class TestHintsToFootnotes:
     def test_hint_becomes_a_numbered_footnote(self):

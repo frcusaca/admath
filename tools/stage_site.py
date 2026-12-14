@@ -33,7 +33,7 @@ from pathlib import Path
 
 from nbutil import NOTEBOOKS, ROOT, assignment_notebooks, load, save, set_text, text, problem_bank_notebooks
 from version import write_footer_file
-from sync_setup import NAV_IDS, bank_nav_html, book_of, chapter_neighbors, nav_html, practice_what
+from sync_setup import NAV_IDS, bank_nav_html, book_of, chapter_neighbors, nav_html, practice_what, skip_html
 
 STAGE = ROOT / ".build" / "site"
 
@@ -144,8 +144,11 @@ def rewrite_for_site(staged):
         if path.name == staged.name:
             strip = bank_nav_html(book_of(path), link=lambda q: q.with_suffix(".html").name, what=practice_what(path))
     if strip is not None:
+        skip = skip_html(nb)   # "Skip the setup" stays under the top strip (its #start anchor cell is kept as it is)
         for cell in nb["cells"]:
-            if cell.get("id") in NAV_IDS:
+            if cell.get("id") == "nav-top":
+                set_text(cell, strip + ("\n" + skip if skip else ""))
+            elif cell.get("id") in NAV_IDS:
                 set_text(cell, strip)
     # "Remember..." boxes become callouts, and hover hints footnotes
     # (Jupyter and Colab keep the styled box and the hover version).

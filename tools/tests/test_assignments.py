@@ -345,6 +345,17 @@ def test_tools_agree_after_generation(tmp_path):
     assert again.returncode == 0, again.stderr
 
 
+def test_skip_link_in_the_generated_assignments(tmp_path):
+    course = course_copy(tmp_path)
+    run_tool(course, "make_assignments.py")
+    cells = json.loads((course / "notebooks/part_0_worksheet_assignments.ipynb").read_text())["cells"]
+    ids = [c["id"] for c in cells]
+    assert ids[ids.index("imports") + 1:ids.index("imports") + 3] == ["start", "how-to"]
+    top = "".join(next(c for c in cells if c["id"] == "nav-top")["source"])
+    assert 'href="#start">Skip the setup: jump to' in top and "How to use these assignments" in top
+    assert "skip" not in "".join(next(c for c in cells if c["id"] == "nav-bottom")["source"]).lower()
+
+
 def test_strip_names_the_assignments(tmp_path):
     course = course_copy(tmp_path)
     run_tool(course, "make_assignments.py")

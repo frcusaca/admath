@@ -25,7 +25,7 @@ from pathlib import Path
 
 import assignments as asg
 from nbutil import NOTEBOOKS, course_config, fail, load, save, text
-from sync_setup import bank_nav_html, colab_link, practice_what
+from sync_setup import bank_nav_html, colab_link, place_skip, practice_what
 
 
 def module_of(path, kind):
@@ -93,6 +93,7 @@ def generate(notebooks=NOTEBOOKS, drawn=None):
         bank = load(notebooks / f"part_{module}_problem_bank.ipynb")
         bank_key = load(notebooks / f"part_{module}_problem_bank_teacher_key.ipynb")
         out[sheet] = asg.render_assignments(module, title, mine, bank, every, strip)
+        place_skip(out[sheet])   # the skip-the-setup line and its anchor, as sync_setup.py writes them
         out[key] = asg.render_key(module, title, mine, asg.summary_text(asg.summary(mine)), bank_key, every)
     return out
 
