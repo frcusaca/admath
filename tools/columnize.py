@@ -9,7 +9,9 @@
 Since 2026-12-08 a vector is a column (docs/conventions.md, "Vectors are columns"),
 and the lessons used to write many vectors sideways, $[3, 4]$. The conversion is done
 (scratch (194), 2026-12-09); with --check this tool is the guard that keeps it so.
-It reads only markdown cells, and only the math in them ($...$ and $$...$$). A
+It reads only markdown cells: the math in them ($...$ and $$...$$), and the plain text
+for a list of slot names in square brackets, [goldfish, snails, plants] (kind prose; slot
+names stand the same way as the numbers they name, docs/conventions.md). A
 written-out vector is a list in square brackets of two or more entries, where an
 entry is a number, a letter or a little arithmetic on them: 3, -2, 0.5, \\frac{1}{2},
 \\sqrt{2}, 0 + 3, x, -y, c + d, 2k, \\dots, and numbers with units, 400 \\text{ m}.
@@ -21,6 +23,7 @@ of the text around it. The kinds are:
     heading   in a heading line (# ...)
     table     in a markdown table row (| ... |)
     grid      in display math inside a matrix or an array, where it may be a row
+    prose     a list of slot names in square brackets in plain text, [goldfish, snails, plants]
 --check does the same and exits 1 when there is any (`make check-columns`).
 A cell can switch it off for itself with a first line,
 <!-- check-columns: rows on purpose -->, for rows written sideways on purpose.
@@ -234,6 +237,34 @@ def is_rows_on_purpose(source):
     return source.lstrip().startswith(ROWS_ON_PURPOSE)
 
 
+# A list of slot names in square brackets in plain prose, [goldfish, snails, plants]:
+# two or more entries, each made of words (letters, digits, spaces, hyphens, apostrophes,
+# periods, degree signs), at least two of them with a letter in them.
+PROSE_LIST = re.compile(r"\[([^\[\]\n,]+(?:,[^\[\]\n,]+)+)\]")
+PROSE_ENTRY = re.compile(r"[\w\s'.\-\u00b0]+")
+
+
+def find_prose_lists(source):
+    """Every slot-name list in square brackets in plain prose, outside math, code,
+    hover-hint titles, links and comments: (start, end, 'prose'). Slot names stand
+    the same way as the numbers they name (docs/conventions.md), so such a list is
+    stacked in display math, or said in words."""
+    if ON_PURPOSE in source or is_rows_on_purpose(source):
+        return []
+    masked = mask_not_math(source)
+    for start, end, kind in math_spans(masked):
+        pad = 2 if kind == "display" else 1
+        masked = blank_out(masked, start - pad, end + pad)
+    found = []
+    for m in PROSE_LIST.finditer(masked):
+        entries = [e.strip() for e in m.group(1).split(",")]
+        if not all(PROSE_ENTRY.fullmatch(e) or e == "..." for e in entries):
+            continue
+        if sum(1 for e in entries if re.search(r"[^\W\d_]", e)) >= 2:
+            found.append((m.start(), m.end(), "prose"))
+    return found
+
+
 def find_vectors(source, module=None, guide=False):
     """Every written-out sideways vector in a markdown cell: (start, end, kind).
     module is the notebook's module number (None: no Check yourself id is exempt);
@@ -267,7 +298,7 @@ def find_vectors(source, module=None, guide=False):
             if any(a <= i < b for a, b in grids):
                 where = "grid"
             found.append((start + i, start + stop, where))
-    return found
+    return sorted(found + find_prose_lists(source))
 
 
 def column(vector_text):
@@ -328,7 +359,7 @@ def context(source, start, end, width=30):
     return (left + "«" + source[start:end] + "»" + right).replace("\n", " ")
 
 
-KINDS = ("display", "inline", "heading", "table", "grid")
+KINDS = ("display", "inline", "heading", "table", "grid", "prose")
 
 
 def report(path):

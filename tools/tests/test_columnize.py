@@ -227,3 +227,50 @@ def test_command_line(tmp_path, capsys):
     after = json.loads(path.read_text(encoding="utf-8"))
     assert "".join(after["cells"][0]["source"]) == "Inline $[3, 4]$.\n\n$$\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}$$\n"
     assert after["cells"][1]["source"] == "a = np.array([1, 2])  # [x, y]\nprint(a)"
+
+
+# Slot-name lists in plain prose (scratch (207))
+
+def prose(source):
+    return [source[start:end] for start, end, kind in columnize.find_vectors(source) if kind == "prose"]
+
+
+def test_a_slot_name_list_in_prose_is_found():
+    source = "A fish tank is written as [goldfish, snails, plants]. Ms. Rivera's tank is $x$."
+    assert prose(source) == ["[goldfish, snails, plants]"]
+    assert prose("A snack bar: [calories, grams of sugar] and [high in °F, low in °F].") == [
+        "[calories, grams of sugar]", "[high in °F, low in °F]"]
+
+
+def test_a_prose_list_is_reported_as_kind_prose(tmp_path, capsys):
+    bad = tmp_path / "00_bad.ipynb"
+    bad.write_text(json.dumps(notebook(("markdown", "Slots [red, green, blue] here."))), encoding="utf-8")
+    with pytest.raises(SystemExit) as stop:
+        columnize.main(["--check", str(bad)])
+    assert stop.value.code == 1
+    assert capsys.readouterr().out.splitlines()[0].split("\t")[:4] == ["00_bad.ipynb", "c0", "prose", "[red, green, blue]"]
+
+
+def test_links_code_titles_math_and_numbers_are_not_prose_lists():
+    assert prose("See [the lesson, part 2](https://example.com/a) for more.") == []
+    assert prose("See [Part 0.1, the slots](notes.md) and [Part 0.2, more](b.md).") == []
+    assert prose("Use `names = [goldfish, snails]` here.") == []
+    assert prose('<span title="A pizza order is [pepperoni, mushroom, olive].">orders</span>') == []
+    assert prose("Names $\\begin{bmatrix} \\text{red} \\\\ \\text{blue} \\end{bmatrix}$ and $t \\in [a, b]$.") == []
+    assert prose("**Check yourself $[0, 1, 0]$.** The ids [0, 1, 0] and [1, 2, 3] are numbers.") == []
+    assert prose("Only one name [goldfish] or a checkbox [x] is no list.") == []
+
+
+def test_a_fenced_code_block_and_a_code_cell_are_not_prose(tmp_path, capsys):
+    assert prose("```\nnames = [goldfish, snails, plants]\n```\n") == []
+    path = tmp_path / "00_code.ipynb"
+    path.write_text(json.dumps(notebook(("code", "# [goldfish, snails, plants]\nprint(1)"))), encoding="utf-8")
+    columnize.main(["--check", str(path)])
+    assert "no sideways vectors" in capsys.readouterr().err
+
+
+def test_the_rows_on_purpose_marker_also_covers_prose_lists():
+    marked = "<!-- check-columns: rows on purpose -->\nSlots [red, green, blue] here."
+    assert prose(marked) == []
+    late = "Slots [red, green, blue].\n<!-- check-columns: rows on purpose -->"
+    assert prose(late) == ["[red, green, blue]"]

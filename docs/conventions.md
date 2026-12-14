@@ -105,7 +105,9 @@ those marked "(packages, 2026-12-09)" out of the others.
   (`columnize.py --display` writes both).
 - **`make check-columns` keeps it so** (`tools/columnize.py --check`, 2026-12-10): it fails
   on every sideways vector left in a notebook's math (numbers, letters, `\dots`, units),
-  except intervals, Check yourself ids, indexes, lists of bold vectors and code. A cell that
+  except intervals, Check yourself ids, indexes, lists of bold vectors and code. It also fails
+  on a list of slot names in square brackets in plain prose, `[goldfish, snails, plants]`: stack
+  it (below) or say it in words. A cell that
   writes rows sideways on purpose starts with `<!-- check-columns: rows on purpose -->`,
   which the check honors for that cell only (like `check-latex`'s marker, which stays
   Part 0.4's alone: use the new one only for real rows, and say why in the cell). Check
