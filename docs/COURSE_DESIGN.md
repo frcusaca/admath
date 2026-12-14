@@ -153,6 +153,52 @@ when it has been explained once. It is done when kids do it without thinking.
 - **Before the next layer.** A unit that builds on a skill makes sure an earlier
   unit gave this practice, and adds it if not, before the new idea arrives.
 
+## Precision grows on purpose
+
+In the course author's words (2026-12-14), on a bank problem that asks for a
+closet vector with a slot for shoes, given "2 pairs of shoes" (the slot wants 4):
+
+> testing precision, insisting on precision is important, gradually growing a
+> student who can consider more and more complete aspects of each problem from
+> all perspectives, while being very precise at each. This is a good thing, we
+> want to make sure to document we want these.
+
+and on units (2026-12-14):
+
+> These units related questions is important, let's have a few more of them in
+> the bank especially in this early section, to alert the learner the units is
+> an issue.
+
+So the problems ask for more and more care as a kid goes on, and that is a goal,
+not an accident:
+
+- **Precision traps, on purpose.** A problem may hide one honest detail that a
+  careless reading gets wrong: pairs against single things, dozens, a slot named
+  in one unit and a number given in another (centimeters against meters, minutes
+  against hours, grams against kilograms), an order that differs from the slot
+  names'. The trap is fair: everything needed is in the problem's words. The key
+  names it in its Notes ("A precision trap on purpose: ...") and says what to ask
+  a kid who falls in. Early sections, Module 0 above all, carry several units
+  problems, so kids learn that a number without its unit is not yet an answer.
+  Later work deals with different units and scales on purpose (normalizing,
+  log and cube-root transforms, other statistics and ML tools); those come once
+  kids are aware of the problem (scratch list).
+- **Slightly tricky problems** that train good mathematicians are welcome
+  (user, 2026-12-14: "I like these slightly tricky math problems ... it helps to
+  train good math students"), as long as every kid can understand the question.
+- **A staircase of number kinds.** Each skill's problems start with whole numbers
+  and climb: fractions (rationals), then square roots and other radicals, then
+  polynomials in a letter with whole, fraction or radical coefficients, with some
+  exponent gymnastics, and the sizes grow slowly too (never a first problem that
+  multiplies a 5-by-10 and a 10-by-3 matrix of polynomials with radicals and
+  fractions in them). This starts as early as adding, subtracting and scaling
+  vectors (user, 2026-12-14: "vectors with rationals, radicals, and polynomial
+  entries should appear as early as vector addition/subtraction, show
+  x*Array([1,2,3]) type, permute possibilities"), and reaches the matrix product,
+  whose results may be whole, rational or radical, and may come out as the
+  identity, triangular, banded or all-0 matrices. How kids type exact answers,
+  and how keys check them exactly, is decided per module (scratch list).
+
 ## How the pattern fits the existing conventions
 
 - **Predict, then run.** Text before a code cell asks for a prediction

@@ -214,7 +214,10 @@ for the generated homework that draws its problems from the bank, the Admath wor
 - The bank teaches nothing new. Every problem is new: its numbers and its situation differ from
   the book's and from every other problem's. It needs only what the book has taught by its
   section (a problem in section a.b.c may use anything taught up to and including a.b.c, never
-  later), with friendly numbers (whole numbers first; lengths that come out whole).
+  later). Numbers climb a staircase: friendly whole numbers first (lengths that come out
+  whole), then fractions, radicals and polynomials as a section goes on, and precision traps on
+  purpose, units above all in the early sections, each named in the key's Notes (user,
+  2026-12-14; `docs/COURSE_DESIGN.md`, "Precision grows on purpose").
 - **Every problem stands on its own**, so a generator can lift it alone into a worksheet: no
   "the previous problem", "the same vectors as above" or a setup shared by several problems; its
   text names all its numbers, and its code cell defines everything it uses.
