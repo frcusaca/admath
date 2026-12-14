@@ -198,6 +198,30 @@ not an accident:
   whose results may be whole, rational or radical, and may come out as the
   identity, triangular, banded or all-0 matrices. How kids type exact answers,
   and how keys check them exactly, is decided per module (scratch list).
+- **Other math inside linear algebra.** The course sits at the low end of the
+  assumed-knowledge scale, but a linear algebra problem may carry a higher idea
+  inside it and get a neat result (user, 2026-12-14: "we're sitting at the lower
+  end, but the interesting about LA is sometimes you can put an interesting thing
+  like modulo math inside it, and get neat results."): check digits as an inner
+  product mod 10 or 11, Lights Out and parity bits as vectors mod 2, the Hill
+  cipher as a matrix product mod 26, clock and calendar vectors mod 12 and mod 7.
+  Such a problem cites what it carries ("Assumes: K ≤ ...") and stays a linear
+  algebra exercise for a kid who has it (scratch (219)).
+- **School algebra is assumed, not taught.** The course does not teach the
+  arithmetic underneath (user, 2026-12-14: "assume the kid knows how to do
+  fraction multiplication to fractions and variables, exponentiation and related
+  arithematic rules, assume they can deal with square roots/cuberoots of numbers
+  and work with polynomials combining like terms, distributing, factoring. Again,
+  we can pile on these eleemnts up to advanced highschool algebra as we progress
+  later into each problem bank."). So a problem may use fractions with letters,
+  exponents, square and cube roots and polynomial algebra wherever it helps, from
+  the first sections on, and each bank piles more of it on as it goes, up to
+  advanced high-school algebra; the bank's "nothing new" rule is about the
+  course's linear algebra, not this arithmetic. The list of what is assumed is
+  `docs/assumed-knowledge.md`: one numbered line of skills in rough order of
+  introduction, contest math mixed in (below 10000: up to AMC 8; below 12000: AMC 10; up to 1000000 for a college math major; milestones such as `K 11999`, everything through grade 10 and AMC 10).
+  A harder problem's key cites one number, "Assumes: K ≤ 11800.": everything up to
+  it is known (user, 2026-12-14).
 
 ## How the pattern fits the existing conventions
 

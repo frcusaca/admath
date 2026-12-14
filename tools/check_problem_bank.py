@@ -35,13 +35,16 @@ indexed from 0. This fails when:
    with that line too;
 4. a key row's last cell says "Also uses: ..." with anything but ids of
    sections of the bank that come before the problem's own section
-   ("Also uses: 0.2.0, 0.3.0."): the worksheets drawn from the bank rely on it.
+   ("Also uses: 0.2.0, 0.3.0."): the worksheets drawn from the bank rely on it;
+5. a key row's last cell says "Assumes: ..." with anything but one code of
+   docs/assumed-knowledge.md, "Assumes: K ≤ 11800.": the kid knows everything
+   that list numbers up to that code (scratch (216)).
 """
 import ast
 import re
 from collections import Counter
 
-from nbutil import fail, load, module_number, problem_bank_keys, problem_bank_module, problem_bank_notebooks, student_notebooks, text
+from nbutil import ROOT, fail, load, module_number, problem_bank_keys, problem_bank_module, problem_bank_notebooks, student_notebooks, text
 
 HEADING = re.compile(r"^(#{1,6}) +(.*?)\s*$")
 SECTION = re.compile(r"^(\d+)\.(\d+)\.(\d+): ")
@@ -50,6 +53,15 @@ KEY_ROW = re.compile(r"^\s*\|\s*(P [0-9.]+)(?: (?:\\\*)+)?\s*\|(.*)\|\s*$", re.M
 KINDS = ("**(on paper)**", "**(code)**", "**Explore.**")
 FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
+ASSUMED = ROOT / "docs" / "assumed-knowledge.md"
+CODE = re.compile(r"\*\*K (\d+)\*\*")
+
+
+def assumed_codes():
+    """The codes of docs/assumed-knowledge.md, the school math the course assumes, as numbers."""
+    if not ASSUMED.exists():
+        return set()
+    return {int(c) for c in CODE.findall(ASSUMED.read_text(encoding="utf-8"))}
 
 
 def headings(cells):
@@ -211,8 +223,8 @@ def order(section):
     return tuple(int(x) for x in section.split("."))
 
 
-def key_problems(key_name, rows, ids, sections):
-    """Rules 2 and 4 for the key's rows: [(id, the rest of the row)]."""
+def key_problems(key_name, rows, ids, sections, codes=frozenset()):
+    """Rules 2, 4 and 5 for the key's rows: [(id, the rest of the row)]."""
     out = []
     count = Counter(pid for pid, _ in rows)
     for pid in ids:
@@ -237,6 +249,12 @@ def key_problems(key_name, rows, ids, sections):
                     out.append(f"{key_name}: {pid} also uses {other}, which is not a section of the bank")
                 elif order(other) >= order(ids[pid]):
                     out.append(f"{key_name}: {pid} also uses {other}, which does not come before its own section {ids[pid]}")
+        for m in re.finditer(r"Assumes: ([^|]*)", notes):
+            cited = re.match(r"K ≤ (\d+)\.", m.group(1))
+            if not cited:
+                out.append(f"{key_name}: {pid}: write 'Assumes: K ≤ 11800.' (one code of docs/assumed-knowledge.md, a period at the end)")
+            elif int(cited.group(1)) not in codes:
+                out.append(f"{key_name}: {pid} assumes K ≤ {cited.group(1)}, which is not a code of docs/assumed-knowledge.md")
     return out
 
 
@@ -265,7 +283,7 @@ def main():
         problems += compare_sections(key.name, mine, current_sections(key_cells, stop="Check the key"), path.name)
         rows = KEY_ROW.findall("\n".join(text(c) for c in key_cells if c["cell_type"] == "markdown"))
         sections = {SECTION.match(title).group(0)[:-2] for level, title in mine if level == 3 and SECTION.match(title)}
-        problems += key_problems(key.name, rows, ids, sections)
+        problems += key_problems(key.name, rows, ids, sections, assumed_codes())
     for module, key in keys.items():
         if module not in {problem_bank_module(p) for p in banks}:
             problems.append(f"{key.name}: a key without its problem bank, part_{module}_problem_bank.ipynb")
