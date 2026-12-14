@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 215)
+# Current (next id 218)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -138,6 +138,9 @@ Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 - (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Built 2026-12-13 (fd757e6), with CAD-colored axes (decision 31); waits on the user's look.
 - (214) Older open items carried by the migration notes of 2026-12-12, not found elsewhere in this list. To be written up with the user.
+- (215) More units and precision problems in Module 0's early bank sections. Being built (agent).
+- (216) The staircase of number kinds (whole, rational, radical, polynomial) in every bank, per module; Module 5's matrix products. Planned; waits on the user's answers (exact arithmetic in Python, the book's part, the user's problem set).
+- (217) Later: tools for different units and scales (normalizing, log and cube-root transforms, more from statistics and ML). Queued only.
 
 ### Problem Catalog
 
@@ -436,6 +439,19 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
 - [ ] (214) Added 2026-12-12: open items the old main session carried in its own notes and listed in the migration notes (`migration.dump.md`, section 5; deleted 2026-12-12, in git history), as "Older open items carried from before"; this list had no entry for them. Its words, verbatim: "block back-to-back reuse in the assignments; the sub-section-0 hint wording; tighten the bank key's check cell; Open in Colab links; LICENSE wording ("analyse"); backups."
   - Each still needs its full text from the user before it is built (what "backups" covers, which hint, which Colab links). Split into its own id when it is.
   - Done when: each is its own item with the user's words, or dropped by the user.
+
+- [ ] (215) Added 2026-12-14: units and precision problems in the early bank (user, 2026-12-14, on P 0.0.0.6's "2 pairs of shoes" in a slot for shoes: "very good. testing precision, insisting on precision is important, gradually growing a student who can consider more and more complete aspects of each problem from all perspectives, while being very precise at each. This is a good thing, we want to make sure to document we want these."; then: "These units related questions is important, let's have a few more of them in the bank especially in this early section, to alert the learner the units is an issue.").
+  - P 0.0.0.6's trap was an accident (its key said 2); fixed 2026-12-14 to 4 shoes with a Notes line, and the principle is in `docs/COURSE_DESIGN.md`, "Precision grows on purpose", and AGENTS.md's bank rules.
+  - What: a few new problems per early section of Module 0's bank (0.0.0 to 0.0.8 first, then 0.1 and 0.2), appended after each section's last id: a slot in one unit and a number in another, pairs and dozens, minutes and hours, two vectors whose slots use different units so adding them is wrong until converted, a sum whose units do not match; each fair (everything is in the words), each named in the key's Notes ("A precision trap on purpose: ..."), staying within 36 per section; then `make assignments`.
+  - Done when: the early sections each carry a few units problems with keys that check them, and the user has looked at some.
+
+- [ ] (216) Added 2026-12-14: a staircase of number kinds in every bank (user, 2026-12-14: "can you tell me if you have matrix multiplication questions that: 1.) have integer results, 2) has rational results, 3.) has rational with some radicals. I have a set of problems here that produce I (matrix inverse multiplication as practice), some produce upper triangular, lower triangular, banded matrices., matrix multiplication resulting in a matrix of 0's... (all using either integer, rationals, radicals, or polynomial with integer/rational/radical coeficcients). Problems should get harder and harder, not start with a 5x10x3 matrix multiplication of polymials with radicals and fractions in the coeficients. vectors with rationals, radicals, and polynomial entries should appear as early as vector addition/subtraction, show x*Array([1,2,3]) type, permute possibilities. So, generally extend problem sets so they increasingly requires student to be mroe meticulous. some exponential gymnastics is fine too. You may have to break this taks down, and do them per module").
+  - Today (2026-12-14): only Module 0 has a bank. Module 5's book has about 139 products in code, whole-number entries (a few fractions in the text, no radicals); its gallery has products giving 1s on the diagonal, 0s below the diagonal and all 0s, all silent (the book never says identity, inverse or triangular); nothing banded. In Module 0, square roots and letters as entries appear from Part 0.0, fractions as entries from Part 0.3; polynomial arithmetic (combining 2x and 3x) is taught nowhere.
+  - Open questions for the user: (a) exact arithmetic in Python: SymPy (`Rational`, `sqrt`, `symbols`, `Matrix`, `Array`; a new dependency, preinstalled in Colab) or the standard library's `Fraction` for rationals only; (b) the bank teaches nothing new, so radicals and polynomials as entries in Part 0.2's problems need a short book section first (a "Beyond the coins" in Part 0.2?), or the rule bends; (c) where the user's own set of problems is, and whether it is private (ideas only, credited, chapters 1 to 3 if it is The CAheius Matrix Problems).
+  - Steps: (216.0) Module 0's bank: adding, subtracting and scaling with fractions, radicals and polynomial entries, `x * Array([1, 2, 3])`-style scaling, then lengths and inner products with radicals; a pilot of 6 to 8 problems in 0.2.0 for the user first. (216.1) to (216.4) Modules 1 to 4, when their banks exist. (216.5) Module 5's bank (new): products with whole, rational, radical and polynomial entries, results that are the identity (inverse practice, silent until named), upper and lower triangular, banded, all 0, growing in size slowly; Opus for this module (user, 2026-12-09).
+  - Done when: every bank's sections climb the staircase, keys check answers exactly (never a float comparison for radicals), and the user has looked at each module's pilot.
+
+- [ ] (217) Added 2026-12-14: later, tools for different units and scales (user, 2026-12-14: "later we will follow up with normalization, and other stats/ML approaches to deal with different units and scales. log/cube-root transform... many ideas available to address these can be added later once they're aware of units differences"). Queued only: after (215), where in the course to be decided with the user.
 
 ### Problem Catalog
 
