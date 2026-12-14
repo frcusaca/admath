@@ -23,3 +23,28 @@
   text-align: center;
   margin: 0.5em 0;
 }
+
+/* Code and printed output a little smaller than Quarto's 0.875em, so lines fit
+   the wide column (user, 2026-12-11: "reduce python font slightly"). */
+div.sourceCode pre, div.sourceCode code, .cell-output pre, .cell-output code {
+  font-size: 0.8rem;
+}
+
+/* Printed output wraps a line that is too long for the column, as code already
+   does (code-overflow: wrap); lines that fit, such as an array's rows, keep
+   their columns. */
+.cell-output pre, .cell-output code {
+  white-space: pre-wrap;
+}
+
+/* Prose keeps a reading width (Quarto's old 800px column) while code and its
+   output use the whole wide column. */
+main.content p, main.content ul, main.content ol, main.content dl,
+main.content blockquote, main.content .callout,
+main.content h1, main.content h2, main.content h3, main.content h4,
+main.content .quarto-title {
+  max-width: 50rem;
+}
+main.content .cell-output p, main.content .cell-output ul, main.content .cell-output ol {
+  max-width: none;
+}

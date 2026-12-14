@@ -470,7 +470,7 @@ Use the repo's tools, not system ones: `.venv/bin/python`, `npm -w explorer`,
 | `requirements-dev.txt` | `requirements.txt` plus test and notebook tools (installed by `make setup`). |
 | `.nvmrc` | Recommended Node version (26). |
 | `.gitignore` | Curated; tested by `tools/check_gitignore.py`. No end-of-line comments. |
-| `site.css` | The site's styles for lesson boxes: "Remember..." callouts in hot pink and big math (`.big-math`); `stage_site.py` gives the notebooks' styled `<div>`s these classes. |
+| `site.css` | The site's styles: "Remember..." callouts in hot pink and big math (`.big-math`), which `stage_site.py` gives the notebooks' styled `<div>`s; code and printed output at 0.8rem, long output lines wrapped, prose capped at a reading width of 50rem while code and output use the wide column (`_quarto.yml`: `grid: body-width: 1500px`, at most; the table of contents on the left, no right margin column; the `a11y` code colors; scratch (211)). A site test checks that no output scrolls sideways at 1440px. |
 | `README.md` | For anyone opening the repo: what it is, quick start, requirements, licenses. |
 | `maintainer.readme.md` | The human maintainer's manual: add, change, build, deploy, troubleshoot. |
 | `SECURITY.md` | Security record: every finding (SEC-NNN) and how we monitor. |

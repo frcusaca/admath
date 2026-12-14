@@ -138,6 +138,30 @@ test("every notebook page links its PDF", async ({ page }) => {
   }
 });
 
+test("at 1440px no printed output scrolls sideways, and prose keeps a reading width", async ({ page }) => {
+  // scratch (211): a wide column for code and output, prose at most 50rem
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  for (const name of ["00_vectors_and_inner_product", "05_matrix_arithmetic", "part_0_problem_bank"]) {
+    await page.goto(`/notebooks/${name}.html`);
+    const r = await page.evaluate(() => {
+      const outputs = [...document.querySelectorAll(".cell-output pre")];
+      const prose = [...document.querySelectorAll("main.content p")].filter((p) => !p.closest(".cell-output"));
+      const code = document.querySelector("div.sourceCode");
+      return {
+        outputs: outputs.length,
+        overflowing: outputs.filter((e) => e.scrollWidth > e.clientWidth + 1).length,
+        widestProse: Math.max(...prose.map((p) => p.getBoundingClientRect().width)),
+        codeWidth: code ? code.getBoundingClientRect().width : 0,
+        rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
+      };
+    });
+    expect(r.outputs, name).toBeGreaterThan(0);
+    expect(r.overflowing, name).toBe(0);
+    expect(r.widestProse, name).toBeLessThanOrEqual(50 * r.rem + 1);   // 50rem
+    expect(r.codeWidth, name).toBeGreaterThan(1000);           // the wide column
+  }
+});
+
 test("<< and >> link the neighboring pages in a new tab, top and bottom", async ({ page }) => {
   await page.goto("/notebooks/02_span_everywhere_the_rover_can_reach.html");
   for (const name of ["01_rover_moves_linear_combinations", "03_getting_back_home_dependence"]) {

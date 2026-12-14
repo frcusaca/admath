@@ -45,7 +45,19 @@ format:
     html-table-processing: none
     toc: true
     code-overflow: wrap
-    other-links-position: right
+    # A wide column for code and its printed output (user, 2026-12-11: "almost double
+    # the width of main page is fine"); body-width is a maximum, the column shrinks on
+    # smaller screens. site.css keeps prose at a reading width.
+    # The table of contents (and the PDF link) sit on the left under the sidebar, so no
+    # right margin column takes room from the body.
+    grid:
+      body-width: 1500px
+      margin-width: 0px
+    toc-location: left
+    # Code colors that meet WCAG contrast, in light and dark mode
+    highlight-style:
+      light: a11y
+      dark: a11y-dark
   pdf:
     pdf-engine: lualatex
     documentclass: scrartcl
