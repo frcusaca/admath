@@ -683,12 +683,16 @@ planned, not built yet (scratch list).
   `python/tests/conftest.py` puts the worktree's own `python/src` first; notebooks
   find it through the setup cell. Any other tool that imports vecdraw or plot_tool
   from a worktree must do the same.
-- **Never run `make setup` or `make setup-python` in a worktree that links the main
-  checkout's `.venv`:** `requirements.txt` installs `-e ./python`, so the shared `.venv`'s
-  editable vecdraw then points at that worktree, and `import vecdraw` breaks everywhere
-  once the worktree is removed (seen 2026-12-13). Run `make setup-python` in the main
-  checkout to repair it. Give a worktree its own `node_modules` (`make setup-node` there);
-  don't link the main checkout's.
+- **Create a worktree with `SKIP_SETUP=1 git worktree add ...`.** The slot's
+  `post-checkout` hook (`core.hooksPath`, `farm-hook`) runs `slot-setup` on every new
+  worktree, which installs into the worktree's `.venv` and `node_modules`; through a link
+  to the main checkout's it rewrites those: the shared `.venv`'s editable vecdraw then
+  points at the worktree (`requirements.txt` has `-e ./python`), and `import vecdraw`
+  breaks everywhere once it is removed, and a linked `node_modules` was emptied (seen
+  2026-12-13 and 2026-12-14). For the same reason never run `make setup` or
+  `make setup-python` in a worktree that links the main `.venv`. Repair with
+  `make setup-python` (and `make setup-node`) in the main checkout. Give a worktree its
+  own `node_modules` (`make setup-node` there); link only `.venv` and `.tools`.
 - **plotly's 3D markers have no triangles,** and text in a 3D scene trace may not show
   (a label on a translucent sheet vanished, 2026-11-22). plot_tool draws ▼ and ▲ as
   text glyphs and writes labels as scene annotations (`layout.scene.annotations`),
