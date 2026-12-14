@@ -679,6 +679,12 @@ planned, not built yet (scratch list).
   `python/tests/conftest.py` puts the worktree's own `python/src` first; notebooks
   find it through the setup cell. Any other tool that imports vecdraw or plot_tool
   from a worktree must do the same.
+- **Never run `make setup` or `make setup-python` in a worktree that links the main
+  checkout's `.venv`:** `requirements.txt` installs `-e ./python`, so the shared `.venv`'s
+  editable vecdraw then points at that worktree, and `import vecdraw` breaks everywhere
+  once the worktree is removed (seen 2026-12-13). Run `make setup-python` in the main
+  checkout to repair it. Give a worktree its own `node_modules` (`make setup-node` there);
+  don't link the main checkout's.
 - **plotly's 3D markers have no triangles,** and text in a 3D scene trace may not show
   (a label on a translucent sheet vanished, 2026-11-22). plot_tool draws ▼ and ▲ as
   text glyphs and writes labels as scene annotations (`layout.scene.annotations`),
