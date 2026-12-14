@@ -167,11 +167,20 @@ def test_right_hand_rule_thumb_lies_along_z_only_on_right_handed_axes():
     assert np.allclose(ends[2], [0, -2.6, 0])         # the mirror: thumb toward you, z points away
 
 
-def test_right_hand_rule_uses_no_blue_or_orange():
+def test_right_hand_rule_uses_none_of_the_explorers_or_vecdraws_blue_and_orange():
     html = right_hand_rule().html(include_program=False).lower()
     figure = html.split("var config", 1)[0]
     for color in ["#0072b2", "#56b4e9", "#e69f00", "#d55e00", "#1c6bb0", "#c44d1c"]:
         assert color not in figure
+
+
+def test_right_hand_rules_axes_take_the_cad_colors_like_the_hand_model():
+    html = right_hand_rule().html(include_program=False).lower()
+    figure = html.split("var config", 1)[0]
+    for color in ["#e24b4a", "#2f9a3e", "#378add"]:              # x red, y green, z blue
+        assert color in figure
+    assert "#17242b" not in figure                                # no ink axes left
+    assert right_hand_rule().figure_png()[:4] == b"\x89PNG"
 
 
 # ---- how the pictures reach the page ----------------------------------------------

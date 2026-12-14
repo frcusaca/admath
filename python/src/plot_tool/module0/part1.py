@@ -22,10 +22,11 @@ the point rule, the curl rule, a right and a left hand.
 import numpy as np
 
 from plot_tool._figure import TurnablePicture
+from plot_tool.module0.hand_model import AXIS_COLORS     # x red, y green, z blue (CAD), as the hand model's
 from plot_tool.module0.hand_model import right_hand_model  # noqa: F401  (a lesson imports it from here, with the other Part 0.1 pictures)
 
 ARROW = "#009E73"       # green (Okabe-Ito): the vector
-INK = "#17242b"         # black-ish: the axes
+INK = "#17242b"         # black-ish: the axes of which_way_is_up() (right_hand_rule() uses AXIS_COLORS)
 SHADOW = "#777777"      # the arrow's shadow on the floor
 PAPER = "#e3e3e3"       # the floor's graph paper
 
@@ -274,11 +275,11 @@ def _hands_plotly(data):
             direction = np.array(world[name], dtype=float)
             end = size * direction
             traces.append(go.Scatter3d(x=[0, end[0]], y=[0, end[1]], z=[0, end[2]], mode="lines",
-                                       line={"color": INK, "width": 4}, hoverinfo="skip"))
-            traces.append(_arrowhead(end, direction, INK, 0.5))
+                                       line={"color": AXIS_COLORS[name], "width": 5}, hoverinfo="skip"))
+            traces.append(_arrowhead(end, direction, AXIS_COLORS[name], 0.5))
             spot = (size + 0.6) * direction
             annotations.append({"x": spot[0], "y": spot[1], "z": spot[2], "text": "<b>" + name + "</b>",
-                                "showarrow": False, "font": {"size": 17, "color": INK}})
+                                "showarrow": False, "font": {"size": 17, "color": AXIS_COLORS[name]}})
         # the curled fingers, from x toward y
         arc, heading = _fingers(world)
         traces.append(go.Scatter3d(x=arc[:, 0], y=arc[:, 1], z=arc[:, 2], mode="lines",
@@ -323,9 +324,11 @@ def _hands_still(fig, data):
         for name in ["x", "y", "z"]:
             direction = np.array(world[name], dtype=float)
             end = size * direction
-            ax.quiver(0, 0, 0, end[0], end[1], end[2], color=INK, linewidth=1.4, arrow_length_ratio=0.08)
+            ax.quiver(0, 0, 0, end[0], end[1], end[2], color=AXIS_COLORS[name], linewidth=2.0,
+                      arrow_length_ratio=0.08)
             spot = (size + 0.7) * direction
-            ax.text(spot[0], spot[1], spot[2], name, fontsize=15, ha="center", fontweight="bold")
+            ax.text(spot[0], spot[1], spot[2], name, fontsize=15, ha="center", fontweight="bold",
+                    color=AXIS_COLORS[name])
         arc, heading = _fingers(world)
         ax.plot(arc[:, 0], arc[:, 1], arc[:, 2], color=THUMB, linewidth=3)
         ax.quiver(arc[-2, 0], arc[-2, 1], arc[-2, 2], 0.5 * heading[0], 0.5 * heading[1], 0.5 * heading[2],
