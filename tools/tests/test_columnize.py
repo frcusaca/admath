@@ -274,3 +274,24 @@ def test_the_rows_on_purpose_marker_also_covers_prose_lists():
     assert prose(marked) == []
     late = "Slots [red, green, blue].\n<!-- check-columns: rows on purpose -->"
     assert prose(late) == ["[red, green, blue]"]
+
+
+# Sentences inside display math: a warning only (scratch (208))
+
+def test_long_text_in_a_display_is_found_and_joiners_labels_and_names_are_not():
+    source = ("$$\\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix} \\quad \\text{every minute, and the river pushes it} \\quad "
+              "\\begin{bmatrix} 0 \\\\ -2 \\end{bmatrix}$$")
+    assert columnize.long_text_in_displays(source) == ["every minute, and the river pushes it"]
+    fine = ("$$\\underbrace{\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}}_{\\text{the old Knight is here now}} \\quad "
+            "\\text{and then} \\quad \\begin{bmatrix} \\text{in the first game} \\\\ \\text{done} \\end{bmatrix}$$")
+    assert columnize.long_text_in_displays(fine) == []
+    assert columnize.long_text_in_displays("Words $\\text{in inline math are fine here}$.") == []
+
+
+def test_long_text_only_warns(tmp_path, capsys):
+    path = tmp_path / "00_words.ipynb"
+    text = "$$x \\quad \\text{a whole sentence in a display} \\quad y$$"
+    path.write_text(json.dumps(notebook(("markdown", text))), encoding="utf-8")
+    columnize.main(["--check", str(path)])
+    captured = capsys.readouterr().err
+    assert "warning" in captured and "no sideways vectors" in captured

@@ -352,6 +352,29 @@ def rewrite_display(source, module=None, guide=False):
     return source, len(changes)
 
 
+# A display line is for math: the words of a sentence belong in the text around it
+# (scratch (208)). A \text{...} of this many words, outside a matrix and outside an
+# underbrace label, is only warned about, never a failure.
+LONG_TEXT_WORDS = 4
+BRACKETED = re.compile(r"\\begin\{(\w*matrix|array)\}.*?\\end\{\1\}", re.DOTALL)
+LABEL = re.compile(r"_\{\\text\{[^{}]*\}\}")
+
+
+def long_text_in_displays(source):
+    """The \\text{...} clauses of four or more words inside display math, outside
+    matrices and underbrace labels: a sentence running through a display."""
+    if ON_PURPOSE in source or is_rows_on_purpose(source):
+        return []
+    found = []
+    masked = mask_not_math(source)
+    for m in DISPLAY_MATH.finditer(masked):
+        body = LABEL.sub("", BRACKETED.sub("M", m.group(1)))
+        for clause in re.findall(r"\\text\{([^{}]*)\}", body):
+            if len(clause.split()) >= LONG_TEXT_WORDS:
+                found.append(clause.strip())
+    return found
+
+
 def context(source, start, end, width=30):
     """A little of the text around a vector, on one line."""
     left = source[max(0, start - width):start]
@@ -371,6 +394,9 @@ def report(path):
         if cell["cell_type"] != "markdown":
             continue
         source = nbutil.text(cell)
+        for clause in long_text_in_displays(source):
+            print(f"columnize: warning: {Path(path).name} {cell.get('id', index)}: a display holds the words "
+                  f"\"{clause}\"; say them in the text around it", file=sys.stderr)
         for start, end, kind in find_vectors(source, module, guide):
             counts[kind] += 1
             print(f"{Path(path).name}\t{cell.get('id', index)}\t{kind}\t{source[start:end]}\t{context(source, start, end)}")
