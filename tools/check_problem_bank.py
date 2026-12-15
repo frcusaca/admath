@@ -264,6 +264,11 @@ def main():
     keys = {problem_bank_module(p): p for p in problem_bank_keys()}
     banks = problem_bank_notebooks()
     total = 0
+    # every section of every bank: a problem may also use a section of an earlier module's bank
+    every = set()
+    for path in banks:
+        every |= {SECTION.match(title).group(0)[:-2] for level, title in current_sections(load(path)["cells"])
+                  if level == 3 and SECTION.match(title)}
     for path in banks:
         module = problem_bank_module(path)
         cells = load(path)["cells"]
@@ -282,8 +287,7 @@ def main():
         key_cells = load(key)["cells"]
         problems += compare_sections(key.name, mine, current_sections(key_cells, stop="Check the key"), path.name)
         rows = KEY_ROW.findall("\n".join(text(c) for c in key_cells if c["cell_type"] == "markdown"))
-        sections = {SECTION.match(title).group(0)[:-2] for level, title in mine if level == 3 and SECTION.match(title)}
-        problems += key_problems(key.name, rows, ids, sections, assumed_codes())
+        problems += key_problems(key.name, rows, ids, every, assumed_codes())
     for module, key in keys.items():
         if module not in {problem_bank_module(p) for p in banks}:
             problems.append(f"{key.name}: a key without its problem bank, part_{module}_problem_bank.ipynb")

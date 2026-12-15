@@ -976,6 +976,31 @@ class TestProblemBank:
             assert result.returncode == 1
             assert message in result.stderr
 
+    def test_also_uses_may_name_a_section_of_an_earlier_modules_bank(self, course):
+        """Module 3's problems may also use Module 2's sections (the sections of every bank count)."""
+        book3 = notebook(("markdown", "# Module 3: Third\n\n### About this notebook"), ("markdown", "## Part 3.0: Opening"))
+        bank3 = notebook(("markdown", "# Problem bank for Module 3"), ("markdown", "## Part 3.0: Opening"),
+                         ("markdown", "### 3.0.0: Opening"),
+                         ("markdown", "#### P 3.0.0.0\n\n**(on paper)** Add."), ("code", FILL + 'print("P 3.0.0.0, the sum:", ___)'))
+
+        def key3(note):
+            table = "| Problem | Answer | Notes |\n| --- | --- | --- |\n" + f"| P 3.0.0.0 | x | {note} |"
+            return notebook(("markdown", "# Key\n\n## Part 3.0: Opening\n\n### 3.0.0: Opening\n\n" + table),
+                            ("markdown", "## Check the key"), ("code", "print('All 0 checks passed.')"))
+
+        write(course, "02_book.ipynb", BOOK)
+        write(course, "part_2_problem_bank.ipynb", bank(*GOOD_CURRENT))
+        write(course, "part_2_problem_bank_teacher_key.ipynb", bank_key(GOOD_IDS))
+        write(course, "03_book.ipynb", book3)
+        write(course, "part_3_problem_bank.ipynb", bank3)
+        write(course, "part_3_problem_bank_teacher_key.ipynb", key3("Also uses: 2.0.0, 2.1.0."))
+        result = run(course, "check_problem_bank.py")
+        assert result.returncode == 0, result.stderr
+        assert "2 notebooks follow their books; 6 problems" in result.stdout
+        write(course, "part_3_problem_bank_teacher_key.ipynb", key3("Also uses: 2.0.0, 2.7.0."))
+        result = run(course, "check_problem_bank.py")
+        assert "P 3.0.0.0 also uses 2.7.0, which is not a section of the bank" in result.stderr
+
     def test_fails_without_a_key(self, course):
         write(course, "02_book.ipynb", BOOK)
         write(course, "part_2_problem_bank.ipynb", bank(*GOOD_CURRENT))
