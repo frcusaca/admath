@@ -731,6 +731,15 @@ class TestCopyright:
         assert result.returncode == 1
         assert "docs/a.tsv: no copyright rule" in result.stderr and "b.pdf: no copyright rule" in result.stderr
 
+    def test_the_assumed_knowledge_folder_gets_the_property_license(self, repo):
+        folder = repo / "docs" / "assumed-knowledge"
+        folder.mkdir(parents=True)
+        (folder / "skills.md").write_text("# Skills\n")
+        (repo / "docs" / "other.md").write_text("# Other\n")
+        run(repo, "copyright.py", "--fix")
+        assert (folder / "skills.md").read_text().splitlines()[1] == "<!-- SPDX-License-Identifier: LicenseRef-CAehi-Property-1.0 -->"
+        assert (repo / "docs" / "other.md").read_text().splitlines()[1] == "<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->"
+
     def test_inputs_get_the_property_license(self, repo):
         day = repo / "inputs" / "2026" / "11" / "27"
         day.mkdir(parents=True)
@@ -951,14 +960,14 @@ class TestProblemBank:
             ("Assumes: K ≤ 11800.", None),
             ("Also uses: 2.0.0. Assumes: K ≤ 04200. A note.", None),
             ("Assumes: K ≤ 1000000.", None),
-            ("Assumes: K ≤ 11805.", "P 2.0.1.0 assumes K ≤ 11805, which is not a code of docs/assumed-knowledge.md"),
+            ("Assumes: K ≤ 11805.", "P 2.0.1.0 assumes K ≤ 11805, which is not a code of docs/assumed-knowledge/skills.md"),
             ("Assumes: K 4.1.2.", "write 'Assumes: K ≤ 11800.'"),
             ("Assumes: K <= 11800.", "write 'Assumes: K ≤ 11800.'"),
         ],
     )
     def test_assumes_cites_one_code_of_the_assumed_knowledge(self, course, note, message):
-        (course / "docs").mkdir()
-        (course / "docs" / "assumed-knowledge.md").write_text(
+        (course / "docs" / "assumed-knowledge").mkdir(parents=True)
+        (course / "docs" / "assumed-knowledge" / "skills.md").write_text(
             "# Assumed knowledge\n\n- **K 04200** Fractions (5.NF)\n- **K 11800** Simplifying radicals (HSN-RN)\n- **K 1000000** Complete a mathematics major.\n", encoding="utf-8")
         result = self.setup(course, GOOD_CURRENT, notes={"P 2.0.1.0": note})
         if message is None:

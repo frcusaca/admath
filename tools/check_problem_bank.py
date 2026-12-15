@@ -37,7 +37,7 @@ indexed from 0. This fails when:
    sections of the bank that come before the problem's own section
    ("Also uses: 0.2.0, 0.3.0."): the worksheets drawn from the bank rely on it;
 5. a key row's last cell says "Assumes: ..." with anything but one code of
-   docs/assumed-knowledge.md, "Assumes: K ≤ 11800.": the kid knows everything
+   docs/assumed-knowledge/skills.md, "Assumes: K ≤ 11800.": the kid knows everything
    that list numbers up to that code (scratch (216)).
 """
 import ast
@@ -53,12 +53,12 @@ KEY_ROW = re.compile(r"^\s*\|\s*(P [0-9.]+)(?: (?:\\\*)+)?\s*\|(.*)\|\s*$", re.M
 KINDS = ("**(on paper)**", "**(code)**", "**Explore.**")
 FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
-ASSUMED = ROOT / "docs" / "assumed-knowledge.md"
+ASSUMED = ROOT / "docs" / "assumed-knowledge" / "skills.md"
 CODE = re.compile(r"\*\*K (\d+)\*\*")
 
 
 def assumed_codes():
-    """The codes of docs/assumed-knowledge.md, the school math the course assumes, as numbers."""
+    """The codes of docs/assumed-knowledge/skills.md, the school math the course assumes, as numbers."""
     if not ASSUMED.exists():
         return set()
     return {int(c) for c in CODE.findall(ASSUMED.read_text(encoding="utf-8"))}
@@ -252,9 +252,9 @@ def key_problems(key_name, rows, ids, sections, codes=frozenset()):
         for m in re.finditer(r"Assumes: ([^|]*)", notes):
             cited = re.match(r"K ≤ (\d+)\.", m.group(1))
             if not cited:
-                out.append(f"{key_name}: {pid}: write 'Assumes: K ≤ 11800.' (one code of docs/assumed-knowledge.md, a period at the end)")
+                out.append(f"{key_name}: {pid}: write 'Assumes: K ≤ 11800.' (one code of docs/assumed-knowledge/skills.md, a period at the end)")
             elif int(cited.group(1)) not in codes:
-                out.append(f"{key_name}: {pid} assumes K ≤ {cited.group(1)}, which is not a code of docs/assumed-knowledge.md")
+                out.append(f"{key_name}: {pid} assumes K ≤ {cited.group(1)}, which is not a code of docs/assumed-knowledge/skills.md")
     return out
 
 

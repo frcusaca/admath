@@ -7,7 +7,8 @@
 
 Three licenses (see LICENSE.md):
   CC-BY-NC-SA-4.0                course content: notebooks/ and the site pages (*.qmd)
-  LicenseRef-CAehi-Property-1.0  the user's research inputs: everything under inputs/
+  LicenseRef-CAehi-Property-1.0  the user's research inputs: everything under inputs/, and the
+                                 assumed-knowledge list, docs/assumed-knowledge/
   LicenseRef-Prosperity-3.0.0    everything else: code, tools, configuration, docs
 
 Each file gets two comment lines near the top, in its own comment syntax:
@@ -109,9 +110,11 @@ def repo_files():
 
 
 def license_for(rel):
-    """inputs/ is the CAehi.us Property License; course content is CC BY-NC-SA 4.0;
+    """inputs/ and docs/assumed-knowledge/ are the CAehi.us Property License; course content is CC BY-NC-SA 4.0;
     everything else is Prosperity 3.0.0."""
     if rel.startswith("inputs/"):   # the user's research inputs (decided 2026-11-28)
+        return PROPERTY
+    if rel.startswith("docs/assumed-knowledge/"):   # the most restrictive license (user, 2026-12-14)
         return PROPERTY
     if rel.startswith("notebooks/") or rel.endswith(".qmd"):
         return CONTENT

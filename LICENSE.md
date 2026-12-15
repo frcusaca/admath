@@ -44,6 +44,12 @@ with citation; no teaching, commercial or AI-training use without a written
 license from CAehi.us. Problems quoted or adapted from other sources remain
 their authors'; each is credited in its source line, and their own terms apply.
 
+## The assumed-knowledge list: CAehi.us Property License 1.0
+
+`docs/assumed-knowledge/`, the numbered list of the math the course assumes
+(alpha quality), is licensed under the same **CAehi.us Property License 1.0**,
+the course's most restrictive (user, 2026-12-14), not Prosperity 3.0.
+
 ## Third-party material
 
 The Angle Explorer bundles two fonts under the SIL Open Font License 1.1; see

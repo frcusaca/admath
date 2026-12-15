@@ -218,7 +218,7 @@ not an accident:
   the first sections on, and each bank piles more of it on as it goes, up to
   advanced high-school algebra; the bank's "nothing new" rule is about the
   course's linear algebra, not this arithmetic. The list of what is assumed is
-  `docs/assumed-knowledge.md`: one numbered line of skills in rough order of
+  `docs/assumed-knowledge/` (the list is `skills.md`): one numbered line of skills in rough order of
   introduction, contest math mixed in (below 10000: up to AMC 8; below 12000: AMC 10; up to 1000000 for a college math major; milestones such as `K 11999`, everything through grade 10 and AMC 10).
   A harder problem's key cites one number, "Assumes: K ≤ 11800.": everything up to
   it is known (user, 2026-12-14).
