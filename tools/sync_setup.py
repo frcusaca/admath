@@ -40,9 +40,7 @@ from nbutil import (assignment_module, assignment_notebooks, course_config, fail
                     problem_bank_notebooks, save, set_text, student_notebooks, text)
 
 SETUP_MARKDOWN = (
-    "**Setup.** The next cell gets the drawing library, `vecdraw`. "
-    "The library is short, and you are allowed to read it and change it. "
-    "To read all of it, run `import inspect` and then `print(inspect.getsource(vecdraw))`."
+    "**Setup.** The next cell gets the drawing library, `vecdraw`."
 )
 
 SETUP_CODE = '''\
