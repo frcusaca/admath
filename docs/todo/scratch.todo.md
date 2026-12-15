@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 221)
+# Current (next id 224)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -143,6 +143,9 @@ Part 0.1 wording (2026-12-08):
 - (217) Later: tools for different units and scales (normalizing, log and cube-root transforms, more from statistics and ML). Queued only.
 - (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go.
 - (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216).
+- (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7.
+- (222) Almost dependent: the statistician's "fits a line" next to linear algebra's "exactly", in Module 3. Queued; next.
+- (223) Problem banks for Modules 1 to 5, then their assignments; ideas from the user's collection by our rules. Queued; after (222).
 - (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
 
 ### Problem Catalog
@@ -474,6 +477,20 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Open questions for the user: (1) where "Ready" is printed, the setup cell or a last cell (saved outputs stay on screen after a restart, so a visible "Ready" can be stale); (2) which cells get `%%guess_first` (it touches lesson wording, rule 1); (3) the instruction's wording and place (title cell or "About this notebook").
   - Alternative considered, not chosen: `make sync-setup` writes each `%%your_turn` cell's shipped fingerprint into the setup cell (for example `%your_turn_originals 0.2.0=3f9a12c4 ...`), checked by `check-setup`. It fixes `%%your_turn` only, with no lesson changes.
   - Done when: the user has decided the open questions, `%%guess_first` exists with tests, the chosen cells use it, the instruction is in the notebooks, and AGENTS.md matches.
+
+- [ ] (221) Added 2026-12-15: the phone number example, expanded (user, 2026-12-15: "Yesterday while looking at part 0 with my child, we got talking about the phone number example. This one I think might be better to expand a little bit. Phone numbers can be stored as 10 digits, or a 10-dimensional vector. But there're some short falls to this representation, for one thing, if you added them, suddenly the vector is not a valid phone number any more. So here, we start thinking more about operating on vectors, the meanings, etc. the 3-3-4 segmentation that we normally see (123)456-7890 seems to suggest a 3-dimensional representation. Then give a list sample of prefix codes from california to east coast (and tell them this is going from west to east) and ask them if there're identifiable patterns in any numbers."; "you can use the word segment and segmentation when addressing the phone number string"; "Let's define the segmentation, and goto 3-vector, show the table, and "we" find out that we didnt' see any patterns. So then we go back to single digits, and list these populous cities and a few smaller town and area codes in a table, then give this explanation."; "then don't do you'll see later."; "But do talk up the point that we made a calculation on several components of the vector on many vectors and got useful info.").
+  - Built 2026-12-15 (e3cdbcf) in Module 0, section 0.0.7, after `earns-the-name`: cells `phone-segments`, `phone-west-east`, `phone-digits`, `phone-patterns`, `phone-lesson`, with On paper, With a partner and Silly time bits, and guide 00's answers. Every area code checked against the original 1947 list; the middle-digit rule is documented, the "fewest clicks for the busiest places" story is told as a story. Numbers 555-01xx are fictional.
+  - Left: a few problems in the bank's section 0.0.7 (segment another number, clicks for other 1947 codes, a single-digit pattern), key rows, `make assignments`.
+  - Done when: the bank problems are in and the user has read the section.
+
+- [ ] (222) Added 2026-12-15: almost dependent vectors and the statistician's linear models (user, 2026-12-15: "please add a tad around linear-dependence part. One thing I've always been confused about was the strict linear-independence requirement of linear algebra, and the rather loose linear models of statistics, where you can very happily say that data fits linear model, even tho there are deviations everywhere and even some outliers. Give some examples of almost-linear-independent vectors. Maybe show some examples with statisticaly linear relationships that are not linearly independent. (the thing that comes to mind is zipcodes and lat/lon, but give a few that make sense and is accessible to kids)"; then: "praise on their sense of linear relations... But say that this math is more strict than that, that they have to be exactly linearly dependent to be called that.").
+  - Plan: a "Beyond the coins" after Module 3's dependence part. Exact dependence (lengths in inches and centimeters, dollars and cents); almost dependence from data (five classmates' heights and arm spans; foot length and shoe size; cricket chirps and temperature; pages and weight of books); praise the kids' sense that they "go together", then say plainly that linear algebra is stricter: dependent only when exactly a combination; the angle (Part 0.5's normalized inner product) measures how nearly; correlation is that cosine after subtracting each vector's average; the ZIP code's first digit grows from east to west, a pattern that is not even linear (a nod to the phone section). Guide notes and answers.
+  - Done when: the section is in Module 3 with its guide notes, and the user has read it.
+
+- [ ] (223) Added 2026-12-15: problem banks for every module, then their assignments (user, 2026-12-15: "please also enqueue the work of making problem banks for each part and then assignments after that. I'm going to bring over the Caheius problem bank for your reference, but definitely follow our project rules/format/ordering of problems when you incorporate them."; then: "you might want to use a subagent to distribute it's problems").
+  - The user's collection is at `/yolo/linear_algebra_problems.tex`, outside the repository ("Challenging Linear Algebra Problems by Topic", 15 sections, about 125 problems, CAehi.us Property License). A distribution map, each problem's idea to a course section with a difficulty and an Assumes code, is kept outside the repository too. Open questions for the user: is it The CAheius Matrix Problems, and does the chapters 1 to 3 limit apply (which sections); how to credit it in the keys.
+  - Steps: `part_1_problem_bank.ipynb` to `part_5_problem_bank.ipynb` and their keys, by the bank rules (sections mirror each book's deepest sections, 12 to 36 problems each, the staircase of number kinds, precision traps, Assumes codes, ideas only from the collection, credited); `make assignments` for every module; Module 5 with Opus (user, 2026-12-09).
+  - Done when: every module has a bank, a key and assignments, `make check` passes, and the user has looked at each module's.
 
 ### Problem Catalog
 
