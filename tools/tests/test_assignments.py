@@ -328,13 +328,15 @@ def test_tools_agree_after_generation(tmp_path):
     course = course_copy(tmp_path)
     assert run_tool(course, "make_assignments.py").returncode == 0
     before = generated(course)
-    assert list(before) == ["part_0_worksheet_assignments.ipynb", "part_0_worksheet_assignments_teacher_key.ipynb"]
+    modules = sorted(p.name for p in (ROOT / "notebooks").glob("part_*_problem_bank.ipynb"))
+    names = [n for m in modules for n in (m.replace("problem_bank", "worksheet_assignments"), m.replace("problem_bank.ipynb", "worksheet_assignments_teacher_key.ipynb"))]
+    assert sorted(before) == sorted(names)
     check = run_tool(course, "sync_setup.py", "--check")
     assert check.returncode == 0, check.stderr
     assert run_tool(course, "sync_setup.py").returncode == 0
     assert run_tool(course, "check_clean.py", "--fix").returncode == 0
     fix = ("import copyright\n"
-           "for name in ['part_0_worksheet_assignments.ipynb', 'part_0_worksheet_assignments_teacher_key.ipynb']:\n"
+           f"for name in {names!r}:\n"
            "    rel = 'notebooks/' + name\n"
            "    assert copyright.problem(rel, 'notebook') is None, (name, copyright.problem(rel, 'notebook'))\n"
            "    copyright.fix(rel, 'notebook')\n")
