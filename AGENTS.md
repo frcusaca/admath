@@ -722,6 +722,11 @@ planned, not built yet (scratch list).
   and nothing in `_blank.py` can change that without giving a wrong answer). Ask for
   the slot as a value, `slot = ___`, and put the indexing in a commented "To check"
   line the kid uncomments: `# print("knight[slot] is", knight[slot])`.
+- **A loop, a comparison or an unpacking over a blank crashes the build** (`for c in ___`,
+  `gap < best_gap`, `c, d = ___`: "'Blank' object is not iterable"), since every bank cell runs
+  unfilled in `make stage`. Keep the blank a whole answer (`weights = ___`) and put the code that
+  uses it under `# To check: delete the # at the start of each line below, and run the cell again.`,
+  every line commented; a bank key's "Check the key" cell uncomments the lines below that marker.
 - **The blank `___` also breaks NumPy and Python functions:** `np.arccos(___)` and `abs(___)` raise an
   error, though `___ + 1` stays a blank. Put the blank where the whole expression goes
   (`angle = ___`), as the problem bank's cells do.
