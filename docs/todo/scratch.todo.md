@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 220)
+# Current (next id 221)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -143,6 +143,7 @@ Part 0.1 wording (2026-12-08):
 - (217) Later: tools for different units and scales (normalizing, log and cube-root transforms, more from statistics and ML). Queued only.
 - (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go.
 - (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216).
+- (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
 
 ### Problem Catalog
 
@@ -463,6 +464,16 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Ideas offered: check digits (UPC mod 10, ISBN-10 mod 11) as an inner product with a weight vector, and why swapping two digits is caught (Part 0.4); Lights Out and parity bits as vectors mod 2, pressing twice is never pressing (Module 1, Module 2); Hamming's parity checks find the flipped bit (later); the Hill cipher as a matrix product mod 26, decoding with a matrix that undoes it mod 26 (Module 5's gallery); clock and calendar vectors mod 12 and mod 7 (Part 0.2). Each problem cites its code in `docs/assumed-knowledge/skills.md` ("Assumes: K ≤ ..."); recorded in `docs/COURSE_DESIGN.md`, "Precision grows on purpose".
   - Done when: each module's bank carries a few such problems, starred where they lean high, and the user has looked at some.
 
+
+- [ ] (220) Added 2026-12-14: a "Run all" warm-up for the predict magics (decided to queue 2026-12-14, user).
+  - The problem: `%%your_turn` (`python/src/vecdraw/_predict.py`) takes the fingerprint of the first version it runs as "the original". A kid who edits the cell before its first run, or before a kernel restart (re-running the setup cell counts too, since `%reload_ext` starts fresh), makes the edited code the baseline. The cell then refuses once and shows the `;` tip on the next run. This was accepted on 2026-11-19 (Log entries for (36), (37): "Kept the first-run fingerprint").
+  - The user's direction: an instruction in the notebooks, roughly: "If you don't see "Ready", please Run All Cells from the menu or toolbar. You can always Clear All, then Run All, to rerun the whole notebook." The wording can be shorter. The user's observation: `%guess_first` and `%%your_turn` need the same thing, one first run on the shipped code that shows nothing. Run all gives both that run; `%guess_first`'s "Make your guess first" message stays under the cell as the prompt.
+  - What it needs first: a cell magic `%%guess_first` for plain prediction cells, which today would show their answers on Run all (a rough count: about 49 plain code cells right after a "guess" or "predict" prompt in Module 0, about 13 in Module 1, for example cell ids `081ff076`, `counting-guess`, `pizza-add`, `lambda-double`). It must run the cell silently on the first run (capture prints and pictures, for example with IPython's `capture_output`) and say "Make your guess first...", then show the output on the next run. It must not skip the cell: many of those cells define names that later cells use (`check-your-turn` already enforces "Run all never needs a name only a skipped cell makes" for `%%your_turn`). Builds (`VECDRAW_ALWAYS_RUN=1`) show everything. It needs tests, a `check-your-turn` rule for where it may appear, and AGENTS.md's Style ("Predict, then run", "use them only where they help") updated.
+  - Also: in Module 3, `check_tool` raises in a kid's notebook until Part 3.3's tool is built, and Run all stops at the first error. Run all needs a way past that.
+  - Open questions for the user: (1) where "Ready" is printed, the setup cell or a last cell (saved outputs stay on screen after a restart, so a visible "Ready" can be stale); (2) which cells get `%%guess_first` (it touches lesson wording, rule 1); (3) the instruction's wording and place (title cell or "About this notebook").
+  - Alternative considered, not chosen: `make sync-setup` writes each `%%your_turn` cell's shipped fingerprint into the setup cell (for example `%your_turn_originals 0.2.0=3f9a12c4 ...`), checked by `check-setup`. It fixes `%%your_turn` only, with no lesson changes.
+  - Done when: the user has decided the open questions, `%%guess_first` exists with tests, the chosen cells use it, the instruction is in the notebooks, and AGENTS.md matches.
+
 ### Problem Catalog
 
 #### Exercise sets for every skill
@@ -532,6 +543,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (220) queued: a Run all warm-up for the predict magics
+*2026-12-14* added
+
+The user wants an instruction in the notebooks, "If you don't see Ready, please Run All Cells", so that `%%your_turn` takes its first-run fingerprint from the shipped code. `%guess_first` needs the same first run. Plain prediction cells would need a new `%%guess_first` magic that runs them silently, so that Run all shows no answers. Queued as (220), with three open questions for the user; nothing is built.
 
 ## (207), (208), (209), (211), (213) done
 *2026-12-13* done
