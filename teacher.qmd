@@ -21,3 +21,9 @@ the student site) has its own answer keys here, one per module, each with the
 same "Check the key" cell. So do the Admath worksheet assignments, the homework
 generated from the bank, one assignment per section of the book: their keys give
 each problem's id in the bank, with its answer and notes.
+
+The appendix of assumed knowledge lists the math the course takes as known and does
+not teach, one skill per line with its code, from early arithmetic through contest math
+to a college mathematics major. A key's "Assumes: K ≤ 11800." means a problem needs
+everything up to that code, besides the book itself. The list is alpha quality and
+under the CAehi.us Property License 1.0, not the lessons' license.

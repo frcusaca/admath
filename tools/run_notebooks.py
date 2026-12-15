@@ -23,7 +23,7 @@ import nbformat
 from nbclient import NotebookClient
 from nbclient.exceptions import CellExecutionError
 
-from nbutil import NOTEBOOKS, all_notebooks, is_teacher, text
+from nbutil import NOTEBOOKS, all_notebooks, is_appendix, is_teacher, text
 
 CHECK_HEADING = re.compile(r"^#+\s*Check the key", re.MULTILINE)
 CHECK_PASSED = re.compile(r"All (\d+) checks passed\.")
@@ -85,7 +85,7 @@ def run(path, write_to=None):
     print(f"  ok   {path.name}  ({time.time() - start:.1f}s, {len(nb.cells)} cells)")
     if write_to is not None:
         nbformat.write(nb, str(Path(write_to) / path.name))
-    if is_teacher(path):
+    if is_teacher(path) and not is_appendix(path):   # an appendix has no code, so no key to check
         return check_the_key(nb, path.name)
     return None
 

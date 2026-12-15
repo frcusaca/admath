@@ -114,8 +114,8 @@ def license_for(rel):
     everything else is Prosperity 3.0.0."""
     if rel.startswith("inputs/"):   # the user's research inputs (decided 2026-11-28)
         return PROPERTY
-    if rel.startswith("docs/assumed-knowledge/"):   # the most restrictive license (user, 2026-12-14)
-        return PROPERTY
+    if rel.startswith("docs/assumed-knowledge/") or rel == "notebooks/assumed_knowledge_teacher_appendix.ipynb":
+        return PROPERTY   # the assumed-knowledge list and its rendered appendix: the most restrictive license (user, 2026-12-14)
     if rel.startswith("notebooks/") or rel.endswith(".qmd"):
         return CONTENT
     return CODE

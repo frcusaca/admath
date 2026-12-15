@@ -79,10 +79,19 @@ def assignment_module(path):
     return int(m.group(1)) if m else None
 
 
+def appendix_notebooks():
+    """The book's appendices, generated (make_appendix.py): *_appendix.ipynb, markdown only."""
+    return sorted(NOTEBOOKS.glob("*_appendix.ipynb"))
+
+
+def is_appendix(path):
+    return Path(path).stem.endswith("_appendix")
+
+
 def all_notebooks():
-    """Every notebook: the lessons and teacher guides, the problem bank and its keys, then the assignments and theirs."""
+    """Every notebook: the lessons and teacher guides, the problem bank and its keys, the assignments and theirs, then the appendices."""
     return (sorted(NOTEBOOKS.glob("[0-9]*_*.ipynb")) + problem_bank_notebooks() + problem_bank_keys()
-            + assignment_notebooks() + assignment_keys())
+            + assignment_notebooks() + assignment_keys() + appendix_notebooks())
 
 
 def course_config():

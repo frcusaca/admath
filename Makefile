@@ -33,7 +33,7 @@ ifneq ($(CHROME_PATH),)
 export CHROME_PATH
 endif
 
-NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb notebooks/part_*_worksheet_assignments*.ipynb)
+NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.ipynb notebooks/part_*_worksheet_assignments*.ipynb notebooks/*_appendix.ipynb)
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 THREE     := python/src/plot_tool/static/three.min.js
@@ -42,8 +42,8 @@ QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
 .PHONY: help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
-        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-columns check-copyright check-agents check-gitignore check-security audit copyright \
-        version stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments sync-setup strip check clean distclean
+        notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-appendix check-active check-latex check-columns check-copyright check-agents check-gitignore check-security audit copyright \
+        version stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments appendix sync-setup strip check clean distclean
 
 help: ## Show this list
 	@grep -hE '^[a-zA-Z0-9_-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/^([a-zA-Z0-9_-]+):.*## (.*)$$/  make \1|\2/' | awk -F'|' '{printf "%-24s %s\n", $$1, $$2}'
@@ -121,6 +121,9 @@ check-problem-bank: ## The problem bank mirrors its book's deepest sections; eve
 
 check-assignments: ## The committed worksheet assignments and their key match a fresh run of make assignments
 	cd tools && $(PY) make_assignments.py --check
+
+check-appendix: ## The committed appendix of assumed knowledge matches a fresh run of make appendix
+	cd tools && $(PY) make_appendix.py --check
 
 check-active: ## Something to do every few paragraphs (warns for now); 3+ prints carry labels
 	cd tools && $(PY) check_active.py
@@ -209,6 +212,9 @@ colab: ## Bundle the student notebooks, the problem bank and the worksheet assig
 assignments: ## Generate the worksheet assignments and their keys from the problem bank (after any bank change)
 	cd tools && $(PY) make_assignments.py
 
+appendix: ## Write the book's appendix of assumed knowledge (teacher site) from docs/assumed-knowledge/
+	cd tools && $(PY) make_appendix.py
+
 sync-setup: ## Copy course.toml into every setup cell, the chapter navigation and the Prosperity license
 	cd tools && $(PY) sync_setup.py
 	$(PY) tools/copyright.py --fix
@@ -222,7 +228,7 @@ strip: ## Remove outputs (and fix Quarto-unsafe rules) in every notebook
 # ---- everything ----------------------------------------------------------------
 
 check: ## Everything that can fail: static checks, all tests, every notebook, both sites
-	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-active check-latex check-columns
+	@$(MAKE) check-copyright check-agents check-gitignore check-security check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-appendix check-active check-latex check-columns
 	@$(MAKE) check-static
 	@$(MAKE) test-python test-tools test-live-preview test-explorer test-e2e
 	@$(MAKE) site teacher
