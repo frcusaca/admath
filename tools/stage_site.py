@@ -38,7 +38,7 @@ from sync_setup import NAV_IDS, bank_nav_html, book_of, chapter_neighbors, nav_h
 STAGE = ROOT / ".build" / "site"
 
 # Everything the Quarto project needs, relative to the repo root.
-FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "_version.yml", "course.toml", "site.css"]
+FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "_version.yml", "course.toml", "site.css", "site-speedbump.html"]
 GLOBS = ["*.qmd"]
 TREES = {"tools": ["tests", "__pycache__"]}
 RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
@@ -46,6 +46,9 @@ RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
 
 # A hover hint in a notebook (AGENTS.md, Style, "Hover hints"):
 #   <span title="the note" style="...">the words</span>
+# A Mastery Coins heading, "### Mastery Coins 0.3", without attributes yet.
+COINS_HEADING = re.compile(r"^(#{2,4} Mastery Coins[^{\n]*?)[ \t]*$", re.M)
+
 HINT = re.compile(r'<span title="([^"]*)"[^>]*>(.*?)</span>', re.S)
 
 
@@ -152,6 +155,10 @@ def rewrite_for_site(staged):
                 set_text(cell, strip)
     # "Remember..." boxes become callouts, and hover hints footnotes
     # (Jupyter and Colab keep the styled box and the hover version).
+    # A Mastery Coins heading gets the class "coins", so site.css shows a gold coin before it.
+    for cell in nb["cells"]:
+        if cell["cell_type"] == "markdown":
+            set_text(cell, COINS_HEADING.sub(r"\1 {.coins}", text(cell)))
     seen = {}                                   # note -> its footnote number on this page
     for n, cell in enumerate(nb["cells"]):
         if cell["cell_type"] == "markdown":

@@ -48,3 +48,32 @@ main.content .quarto-title {
 main.content .cell-output p, main.content .cell-output ul, main.content .cell-output ol {
   max-width: none;
 }
+
+/* Section signs (user, 2026-12-16: "a large Section symbol that is 2x-3x as high as rest of the
+   normal text ... a strange deep hue close to black so it stands out"): a big section sign in deep
+   aubergine before every heading of a section, and a gold coin before each Mastery Coins heading
+   (stage_site.py gives those headings the class "coins"). Site only: notebooks and PDFs keep plain
+   headings. The heading's words still say where you are; the sign only catches the eye. */
+main.content h2.anchored::before,
+main.content h3.anchored::before {
+  content: "\00A7";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: #2A0B3F;
+  margin-right: 0.3em;
+  vertical-align: -0.15em;
+  transition: transform 0.2s;
+  display: inline-block;
+}
+.quarto-dark main.content h2.anchored::before,
+.quarto-dark main.content h3.anchored::before { color: #E3CCF2; }
+main.content h3.coins::before {
+  content: "";
+  width: 2.6rem;
+  height: 2.6rem;
+  vertical-align: -0.4em;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%2240%25%22%20cy%3D%2235%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF1A8%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23E5B32B%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%238A5E0B%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2230%22%20fill%3D%22url%28%23g%29%22%20stroke%3D%22%236B4705%22%20stroke-width%3D%222.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%238A5E0B%22%20stroke-width%3D%222%22%20stroke-dasharray%3D%223%202.5%22%2F%3E%3Cpath%20d%3D%22M32%2016l4.7%209.6%2010.6%201.5-7.7%207.5%201.8%2010.5L32%2040.1l-9.4%205%201.8-10.5-7.7-7.5%2010.6-1.5z%22%20fill%3D%22%23FFF6C9%22%20stroke%3D%22%238A5E0B%22%20stroke-width%3D%221.4%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+/* The speed bump (site-speedbump.html) holds a fast scroll at a section; its sign swells. */
+main.content .speed-bump-on::before { transform: scale(1.25); }

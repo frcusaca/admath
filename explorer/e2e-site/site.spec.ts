@@ -162,6 +162,36 @@ test("at 1440px no printed output scrolls sideways, and prose keeps a reading wi
   }
 });
 
+test("each section starts with a big section sign, Mastery Coins with a gold coin, and a fast scroll is held at a section and then goes on", async ({ page }) => {
+  // scratch (224), (225): site only
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/notebooks/00_vectors_and_inner_product.html");
+  const marks = await page.evaluate(() => {
+    const h2 = document.querySelector("main.content h2.anchored");
+    const coins = document.querySelector("main.content h3.coins");
+    return {
+      sign: h2 ? getComputedStyle(h2, "::before").content : "",
+      size: h2 ? parseFloat(getComputedStyle(h2, "::before").fontSize) : 0,
+      body: parseFloat(getComputedStyle(document.body).fontSize),
+      coin: coins ? getComputedStyle(coins, "::before").backgroundImage : "",
+    };
+  });
+  expect(marks.sign).toBe('"\u00a7"');
+  expect(marks.size).toBeGreaterThanOrEqual(2 * marks.body);
+  expect(marks.coin).toContain("data:image/svg+xml");
+  // a fast wheel over the text column stops at a section, holds a few notches, then goes on
+  await page.mouse.move(700, 500);
+  const ys: number[] = [];
+  for (let i = 0; i < 16; i++) {
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(40);
+    ys.push(await page.evaluate(() => Math.round(window.scrollY)));
+  }
+  const held = ys.some((y, i) => i >= 2 && y === ys[i - 1] && y === ys[i - 2]);
+  expect(held, ys.join(" ")).toBe(true);
+  expect(ys[ys.length - 1], ys.join(" ")).toBeGreaterThan(ys[3] + 1000);
+});
+
 test("<< and >> link the neighboring pages in a new tab, top and bottom", async ({ page }) => {
   await page.goto("/notebooks/02_span_everywhere_the_rover_can_reach.html");
   for (const name of ["01_rover_moves_linear_combinations", "03_getting_back_home_dependence"]) {

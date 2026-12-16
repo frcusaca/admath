@@ -1,0 +1,76 @@
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<script>
+// The speed bump (user, 2026-12-16): on the website only, a fast mouse-wheel scroll
+// stops at the start of each section, and the next few notches of the wheel are
+// held there, so a reader who scrolls fast still sees the section's big section
+// sign. Slow scrolling, the keyboard, the scroll bar and touch screens are never
+// held, and moving the pointer off the text column skips the bump. A reader who
+// set "reduce motion" gets no bump at all.
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var main = document.querySelector("main.content");
+  if (!main) return;
+  var marks = Array.prototype.slice.call(main.querySelectorAll("h2.anchored, h3.anchored"));
+  if (!marks.length) return;
+  var TOP = 80;            // where a held heading rests, in pixels from the top of the window
+  var HOLD = 1200;         // how much wheel a bump holds, in pixels (about 4 to 8 notches)
+  var FAST = 900;          // a scroll counts as fast above this many pixels in the last 0.4 s
+  var passed = [];         // headings already bumped on the way down
+  var holding = null;      // the heading being held, if any
+  var held = 0;            // how much wheel has been held so far
+  var recent = [];         // [time, pixels] of the last wheel events
+
+  function pixels(e) {     // a wheel step in pixels, whatever unit the browser reports
+    if (e.deltaMode === 1) return e.deltaY * 16;
+    if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+    return e.deltaY;
+  }
+  function speed(now) {    // pixels of wheel in the last 0.4 seconds
+    var total = 0;
+    recent = recent.filter(function (r) { return now - r[0] < 400; });
+    recent.forEach(function (r) { total += r[1]; });
+    return total;
+  }
+  function release() {
+    if (holding) {
+      passed.push(holding);
+      holding.classList.remove("speed-bump-on");
+      holding = null;
+    }
+  }
+
+  window.addEventListener("wheel", function (e) {
+    var step = pixels(e);
+    if (step <= 0 || e.ctrlKey) { release(); return; }        // going up, or zooming
+    if (!main.contains(e.target)) return;                     // pointer off the text: no bump
+    var now = Date.now();
+    recent.push([now, step]);
+    if (holding) {
+      e.preventDefault();
+      held += step;
+      if (held >= HOLD) release();
+      return;
+    }
+    if (speed(now) < FAST) return;                            // a reader scrolling slowly
+    for (var i = 0; i < marks.length; i++) {
+      var h = marks[i];
+      if (passed.indexOf(h) >= 0) continue;
+      var top = h.getBoundingClientRect().top;
+      if (top > TOP && top <= TOP + step) {                   // this step would carry it past the top
+        e.preventDefault();
+        window.scrollBy(0, top - TOP);
+        holding = h;
+        held = 0;
+        h.classList.add("speed-bump-on");
+        return;
+      }
+    }
+  }, { passive: false });
+
+  // A heading that went back below the window (the reader scrolled up) may bump again.
+  window.addEventListener("scroll", function () {
+    passed = passed.filter(function (h) { return h.getBoundingClientRect().top <= window.innerHeight; });
+  }, { passive: true });
+})();
+</script>
