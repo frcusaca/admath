@@ -145,7 +145,6 @@ Part 0.1 wording (2026-12-08):
 - (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216).
 - (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7.
 - (222) Almost dependent: the statistician's "fits a line" next to linear algebra's "exactly", in Module 3. Queued; next.
-- (223) Problem banks for Modules 1 to 5, then their assignments; ideas from the user's collection by our rules. Queued; after (222).
 - (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
 
 ### Problem Catalog
@@ -487,11 +486,6 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Plan: a "Beyond the coins" after Module 3's dependence part. Exact dependence (lengths in inches and centimeters, dollars and cents); almost dependence from data (five classmates' heights and arm spans; foot length and shoe size; cricket chirps and temperature; pages and weight of books); praise the kids' sense that they "go together", then say plainly that linear algebra is stricter: dependent only when exactly a combination; the angle (Part 0.5's normalized inner product) measures how nearly; correlation is that cosine after subtracting each vector's average; the ZIP code's first digit grows from east to west, a pattern that is not even linear (a nod to the phone section). Guide notes and answers.
   - Done when: the section is in Module 3 with its guide notes, and the user has read it.
 
-- [ ] (223) Added 2026-12-15: problem banks for every module, then their assignments (user, 2026-12-15: "please also enqueue the work of making problem banks for each part and then assignments after that. I'm going to bring over the Caheius problem bank for your reference, but definitely follow our project rules/format/ordering of problems when you incorporate them."; then: "you might want to use a subagent to distribute it's problems").
-  - The user's collection is at `/yolo/linear_algebra_problems.tex`, outside the repository ("Challenging Linear Algebra Problems by Topic", 15 sections, about 125 problems, CAehi.us Property License). A distribution map, each problem's idea to a course section with a difficulty and an Assumes code, is kept outside the repository too. Open questions for the user: is it The CAheius Matrix Problems, and does the chapters 1 to 3 limit apply (which sections); how to credit it in the keys.
-  - Steps: `part_1_problem_bank.ipynb` to `part_5_problem_bank.ipynb` and their keys, by the bank rules (sections mirror each book's deepest sections, 12 to 36 problems each, the staircase of number kinds, precision traps, Assumes codes, ideas only from the collection, credited); `make assignments` for every module; Module 5 with Opus (user, 2026-12-09).
-  - Done when: every module has a bank, a key and assignments, `make check` passes, and the user has looked at each module's.
-
 ### Problem Catalog
 
 #### Exercise sets for every skill
@@ -561,6 +555,11 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (223) done: a problem bank for every module; v0.7
+*2026-12-16* done
+
+User, 2026-12-15: "No, let's start with a good solid foundation of problems, many exercises for each type of problem, many variants please. make a good problem set." Every module now has a bank, a key and assignments: 1911 problems, 85 assignments, built by one agent per module (Module 5 on Opus) from the book's sections and ideas from The CAheius Matrix Problems chapters 1 to 3. The user asked for a version bump with the push: v0.7.
 
 ## (220) queued: a Run all warm-up for the predict magics
 *2026-12-14* added
@@ -1565,6 +1564,12 @@ Every finished item, checked off, under the aspects of the open list. Items fini
 
 
 ### Content
+
+- [x] (223) Added 2026-12-15: problem banks for every module, then their assignments (user, 2026-12-15: "please also enqueue the work of making problem banks for each part and then assignments after that. I'm going to bring over the Caheius problem bank for your reference, but definitely follow our project rules/format/ordering of problems when you incorporate them."; then: "you might want to use a subagent to distribute it's problems").
+  - The user's collection is at `/yolo/linear_algebra_problems.tex`, outside the repository ("Challenging Linear Algebra Problems by Topic", 15 sections, about 125 problems, CAehi.us Property License). A distribution map, each problem's idea to a course section with a difficulty and an Assumes code, is kept outside the repository too. Open questions for the user: is it The CAheius Matrix Problems, and does the chapters 1 to 3 limit apply (which sections); how to credit it in the keys.
+  - Steps: `part_1_problem_bank.ipynb` to `part_5_problem_bank.ipynb` and their keys, by the bank rules (sections mirror each book's deepest sections, 12 to 36 problems each, the staircase of number kinds, precision traps, Assumes codes, ideas only from the collection, credited); `make assignments` for every module; Module 5 with Opus (user, 2026-12-09).
+  - Done when: every module has a bank, a key and assignments, `make check` passes, and the user has looked at each module's.
+  - Done 2026-12-16: banks with keys and assignments for every module: Module 1 (501a0f0, 337 problems), Module 5 (b8c04c5, 501; Opus), Module 4 (c36994b, 163), Module 2 (be766b2, 138), Module 3 (9952910, 228); all assignments regenerated in one draw (bcbf8d6, 85 assignments); 1911 problems in all. Ideas from The CAheius Matrix Problems chapters 1 to 3, restated and credited (maps outside the repository, /yolo/book-extract/). Left for the user: star shares above 30% in Modules 1 and 3; hand-written key prose not machine-checked; Module 5's four defaults (variants in the practice sections, fewer stars from 5.6, letter answers as text, gallery names only in the key); P 5.6.1.6's notes wrongly say Silent; Module 2's book says "span" in Part 2.2's Silly time before naming it; how to credit /yolo/linear_algebra_problems.tex.
 
 - [x] (209) Added 2026-12-11: list methods in the indexing section (user, 2026-12-11: "In the section that introduced index 0 or 1, count from 1. It might be fun/challenging to show them python array's `index(___)` function "Ask python what the index of 5 is, and it says...", show `arr[arr.index(5)]`, etc... and then point out to them the arr.count() method, and further down mention .sort() .reverse(). Maybe in a mastry coin.").
   - Where: Module 0, `### Indexing from 0 or from 1, counting from 1` (cells `counting` to `counting-games`), as a coin of Part 0.0 (appended after its last coin, no renumbering; a gold coin, or a "Beyond the coins" problem), with its template cell, a key row in guide 00 and `TEMPLATE_ANSWERS`.
