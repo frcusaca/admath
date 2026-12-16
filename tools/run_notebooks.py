@@ -12,11 +12,16 @@ For a teacher guide, the cell under the "Check the key" heading must also
 print "All N checks passed.". The kernel runs with VECDRAW_ALWAYS_RUN=1, so
 %guess_first and %%your_turn cells show their answers (see vecdraw/_predict.py),
 and with TQDM_DISABLE=1, so tqdm draws no progress bars.
+
+Notebooks run a few at a time (NOTEBOOK_JOBS, default 4; 1 runs them one by one):
+each has its own kernel, and more at once would run into this slot's process limit
+(AGENTS.md, Gotchas, OpenBLAS).
 """
 import os
 import re
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import nbformat
@@ -101,12 +106,14 @@ def main():
         write_to.mkdir(parents=True, exist_ok=True)
         del args[at : at + 2]
     paths = [Path(p).resolve() for p in args] or all_notebooks()
+    jobs = max(1, int(os.environ.get("NOTEBOOK_JOBS", "4")))
     failures = []
-    for path in paths:
-        problem = run(path, write_to)
-        if problem:
-            print(f"  FAIL {problem}", file=sys.stderr)
-            failures.append(path.name)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        # each notebook runs in its own kernel; results come back in the order given
+        for path, problem in zip(paths, pool.map(lambda p: run(p, write_to), paths)):
+            if problem:
+                print(f"  FAIL {problem}", file=sys.stderr)
+                failures.append(path.name)
     if failures:
         print(f"{len(failures)} of {len(paths)} notebooks failed: {', '.join(failures)}", file=sys.stderr)
         sys.exit(1)
