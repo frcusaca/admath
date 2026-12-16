@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 224)
+# Current (next id 227)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -555,6 +555,13 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## (224), (225), (226) added and done: section signs, gold coins, a speed bump, faster builds
+*2026-12-16* done
+
+(224) User: "please find a picture or a symbol that we can include at begining of each section like a large Section symbol that is 2x-3x as high as rest of the normal text appearing especially notciable perhaps a strange deep hue close to black so it stands out." and "I find that even myself, I tend to use mouse scroll and blast past sections... There needs to be this eye catching thing that grabs user's attention. Maybe a gold coin image in front of mastry coins." Done in 92ebcac: on the site, a section sign 2.6 times the text in deep aubergine (#2A0B3F) before every ## and ### heading, and our own gold-coin SVG before each Mastery Coins heading.
+(225) User: "There's a trick webpages use. It embeds some kind of scrollable iframe ..." then, after a gentler alternative was offered: "I don't agree, it's a speed bump. if they really need to scroll, they can simply move the mouse out of the scrolling speed bump. Can we try that for the webpage version, but keep notebook/pdf normal ?" Done in 92ebcac: site-speedbump.html holds a fast wheel scroll at each section for a few notches; slow scrolls, keys, the scroll bar, touch, the pointer off the text column and "reduce motion" are never held. Notebooks and PDFs unchanged.
+(226) User: "It's okay to slighly parallelize the chapter builds if that's possible." Done in f2c1e7d: run_notebooks.py runs four notebooks at a time (NOTEBOOK_JOBS); the full make check took 16 minutes instead of over 20. Quarto's render is still one page at a time.
 
 ## (223) done: a problem bank for every module; v0.7
 *2026-12-16* done
