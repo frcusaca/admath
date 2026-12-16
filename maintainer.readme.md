@@ -300,7 +300,7 @@ in `explorer/THIRD_PARTY_NOTICES.md`.
 
 The course shows a version, `vMAJOR.MINOR.PATCH`, in the footer of every site page
 (right side) and every PDF page (right, beside the page number). `[version]` in `course.toml` holds the
-major and minor numbers (`version = "0.6"`), `since` (a commit's full hash) and
+major and minor numbers (`version = "0.7"`), `since` (a commit's full hash) and
 `patch_base` (the patch at that commit). The patch is **computed**, `patch_base` plus
 `git rev-list --count <since>..HEAD`, so a commit never edits a file to bump it
 (history on `jia` stays linear). `make version` prints it; `make stage` writes it into the

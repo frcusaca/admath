@@ -750,7 +750,7 @@ planned, not built yet (scratch list).
 
 The course has a visible version, `vMAJOR.MINOR.PATCH` (user, 2026-12-10; scratch (198)),
 shown in the footer of every site page (right) and every PDF page (right, beside the page number). `course.toml`'s
-`[version]` holds `version = "0.6"` (major.minor), `since` (a commit's full hash) and
+`[version]` holds `version = "0.7"` (major.minor), `since` (a commit's full hash) and
 `patch_base`; **the patch is computed**, `patch_base` plus `git rev-list --count <since>..HEAD`
 (`tools/version.py`, `make version`), so no commit edits a file to bump it. Never write a
 patch number by hand. Only the user decides a minor or major bump (the main session
