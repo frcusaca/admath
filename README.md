@@ -17,6 +17,21 @@ that undo each other. Kids work in Jupyter notebooks
 **The one rule: predict, then run.** The notebooks are committed without
 outputs, so every result is a surprise worth predicting.
 
+
+## Open the course in Colab
+
+Each module's lesson, its problem bank and its homework open in Google Colab. Colab does not keep your changes to a notebook opened from these links: choose **File**, then **Save a copy in Drive**, and work in your copy.
+
+<!-- colab-links: the table below is checked by tools/tests/test_readme.py -->
+| Module | Lesson | Problem bank | Homework (worksheet assignments) |
+| --- | --- | --- | --- |
+| Module 0: Vectors, length and the inner product | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/00_vectors_and_inner_product.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_0_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_0_worksheet_assignments.ipynb) |
+| Module 1: The Rover's Moves (linear combinations) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/01_rover_moves_linear_combinations.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_1_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_1_worksheet_assignments.ipynb) |
+| Module 2: Everywhere the Rover Can Reach (span) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/02_span_everywhere_the_rover_can_reach.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_2_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_2_worksheet_assignments.ipynb) |
+| Module 3: Can the Supply Robot Follow? (dependent and independent) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/03_getting_back_home_dependence.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_3_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_3_worksheet_assignments.ipynb) |
+| Module 4: A Kit of Moves with Nothing Wasted (basis and dimension) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/04_basis_and_dimension.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_4_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_4_worksheet_assignments.ipynb) |
+| Module 5: Introduction to Matrix and Arithmetics | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/05_matrix_arithmetic.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_5_problem_bank.ipynb) | [Open in Colab](https://colab.research.google.com/github/frcusaca/admath/blob/jia/notebooks/part_5_worksheet_assignments.ipynb) |
+
 ---
 
 ## 🚧 BIG TO-DO: accessibility and Section 508 compliance 🚧
