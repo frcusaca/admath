@@ -7,7 +7,10 @@ repository. Read it before changing anything; **keep it up to date** (see the
 last section).
 
 **admath** holds *Linear Algebra Circle*, a linear algebra course for advanced
-5th graders taught math-circle style next to an intro ML class. Kids work in
+elementary school math learners (user, 2026-12-18: "advanced 4th graders can start, but we need
+to word it carefully"), taught math-circle style next to an intro ML class. Kids need solid
+arithmetic, fractions included: the course computes with fractions all the way to matrix
+products and matrices that undo each other. Kids work in
 Jupyter notebooks, mostly in Google Colab, and draw with a small library,
 `vecdraw`, that ships an interactive "Angle Explorer". The notebooks also
 render to a website and PDFs with Quarto.
@@ -339,8 +342,8 @@ easy to read quickly, clear about what it is saying, and pleasant to read.
   a rule or a general fact, where a kid really builds one; **figure out** a
   puzzle or a missing piece; **solve** an equation or a system; **find** a
   vector, a point or weights. "Work out" may stay where it reads best.
-- **Every kid can understand the question.** Even when a fifth grader cannot
-  solve a problem, they should mostly understand what it asks. Hard questions
+- **Every kid can understand the question.** Even when a kid at the young end of
+  the audience (advanced elementary school) cannot solve a problem, they should mostly understand what it asks. Hard questions
   (gold coins, "Beyond the coins", the Deep End) get a picture, a worked example
   with other numbers, or simpler words where the asking itself is the hard part.
 

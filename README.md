@@ -5,8 +5,13 @@
 Math learning tools for early mathematics learners.
 
 This repository holds **Linear Algebra Circle**, a linear algebra course for
-advanced 5th graders, taught math-circle style alongside an intro
-machine-learning class. Kids work in Jupyter notebooks
+advanced elementary school math learners, taught math-circle style
+alongside an intro machine-learning class.
+
+**Who it is for.** Kids who are strong at arithmetic. Solid skills with whole
+numbers and fractions are the one thing to bring: the course computes with
+fractions in vectors and matrices all the way to matrix products and matrices
+that undo each other. Kids work in Jupyter notebooks
 (in Google Colab or locally) and draw with a small, readable library.
 
 **The one rule: predict, then run.** The notebooks are committed without

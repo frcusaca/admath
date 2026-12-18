@@ -261,7 +261,7 @@ not an accident:
       remove the question.
 - [ ] There is a slow way (by hand, by loop, by picture) that kids can actually
       try before the rule.
-- [ ] Even a fifth grader who cannot solve it mostly understands what it asks
+- [ ] Even a kid at the young end of the audience (advanced elementary school) who cannot solve it mostly understands what it asks
       (`AGENTS.md`, "Prose"): a picture, an example or plainer words where needed.
 - [ ] Every skill it stands on was practiced to fluency earlier ("Important
       skills are established patiently"); if not, that practice comes first.

@@ -107,6 +107,6 @@ AMC 8). The 10000s are piled on as a bank goes on, more in each module's later
 sections. The 12000s and up come in later modules, in starred problems, in "Beyond the
 coins" and in the Deep End; a problem may carry a higher idea inside it, such as
 modular arithmetic (`docs/COURSE_DESIGN.md`, "Precision grows on purpose"). The grade
-only places a skill: our kids are advanced 5th graders, and the user decides what they
+only places a skill: our kids are advanced elementary school math learners, and the user decides what they
 know. When a lesson or a problem needs something that is not here, add it (after
 asking the user) or teach it in the book.
