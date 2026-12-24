@@ -267,7 +267,10 @@ for the generated homework that draws its problems from the bank, the Admath wor
   worksheet generator and the teacher use it; `check-problem-bank` checks that each id is a
   section of a bank (this module's or an earlier one's) before the problem's own). The notes credit each idea borrowed from The
   CAheius Matrix Problems ("Idea from The CAheius Matrix Problems 1.3.1.1"; chapters 1 to 3 only,
-  ideas restated, never wording) and mark silent exercises. Before its "Check the key" cell come
+  ideas restated, never wording) and mark silent exercises. The key's top says where the other problems come from: our own, built on the book and on
+  ideas common to public problem sets, some ideas also from The CAehius Math Problem Bank, credited
+  by name only, without a link (user, 2026-12-24); that bank itself never enters this repository,
+  only its name (and, in `docs/research/`, its version, the file's SHA-256). Before its "Check the key" cell come
   the key's data cells, a few per Part (`ANSWERS`, `WANTS`, `AFTER` and more numbers the Answer
   column states); the "Check the key" cell fills each problem cell's blanks from `ANSWERS`, runs
   it, compares, and ends with "All N checks passed.".
