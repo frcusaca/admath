@@ -65,6 +65,7 @@ on our side, e.g. the advisory was withdrawn).
 | [SEC-010](#sec-010) | The original explorer loaded fonts from Google | Low | Fixed | 2026-11-16 |
 | [SEC-011](#sec-011) | "Copy as NumPy" code could carry injected lines | Low | Fixed | 2026-11-16 |
 | [SEC-012](#sec-012) | No private channel for vulnerability reports yet | Low | Open | 2026-11-18 |
+| [SEC-013](#sec-013) | Pillow's `ImageMath` divide and modulo (CVE-2026-137940) | Low | Open | 2026-12-24 |
 
 ### SEC-001
 
@@ -239,6 +240,14 @@ on our side, e.g. the advisory was withdrawn).
   (*Settings → Security → Private vulnerability reporting*), then delete the
   note under "Reporting a vulnerability" and mark this Fixed.
 
+### SEC-013
+
+**Pillow's `ImageMath` integer divide and modulo (advisory: CVE-2026-137940, GHSA-rr9w-vmjp-9cg9).** Low. Open.
+
+- **Advisory / details:** `pip-audit` reports it for `pillow` 13.0.0, with no fixed release yet: a flaw in how `ImageMath`'s integer divide and modulo operators guard against zero. https://github.com/advisories/GHSA-rr9w-vmjp-9cg9
+- **Exposure:** Pillow comes in only as a dependency of matplotlib, which uses it to write PNGs. Nothing in the course, `vecdraw`, `plot_tool` or `tools/` calls `ImageMath` or evaluates expressions from outside.
+- **Action:** none until Pillow ships a fix; then raise the pin, if any, and mark this Fixed.
+
 ## Review log
 
 | Date | What was checked | Result |
@@ -250,6 +259,7 @@ on our side, e.g. the advisory was withdrawn).
 | 2026-11-18 | Commit identities on GitHub | SEC-006 updated: the pushed "Initial commit" already shows the personal email |
 | 2026-11-18 | `npm audit` reported 0 advisories | SEC-001 closed: GHSA-fc5q-39xc-vjpf was withdrawn by GitHub |
 | 2026-11-18 | Commit identities after rewrite | SEC-006 to Monitoring: all of `jia` uses the noreply address; the `copilot/…` branch still points at the old initial commit |
+| 2026-12-24 | `pip-audit` in `make check` | SEC-013 opened: Pillow advisory with no fixed release; unused code path |
 
 ## Adding a finding
 
