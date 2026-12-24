@@ -563,6 +563,8 @@ User: "You may creadit the The Caehius Math Problem Bank as such, without giving
 
 Then: "Let's, for our sake, record the tex file's sha256 hash as a version for the document." The copy used for the banks (49841 bytes, last changed 2026-12-15) has SHA-256 `b896cd056a10c818df7f502f0d98160911a6e80241a19ee6bbbcbfe64255e9bc`, recorded in `docs/research/2026-11-28-the-caheius-matrix-problems.md` (internal; not in the public keys).
 
+Then the name and the version settled: the early edition and the full book "are meant to be same... "The CAheius Matrix Math Problem Bank.""; spelling "CAehius", then "you can use domain name style, we do owm the domain caehi.us" (chosen: domain style). So: **The CAehi.us Matrix Math Problem Bank**, replacing "The CAheius Matrix Problems" in the keys (291 per-problem credits), AGENTS.md and the research note (dated specs and this Log keep the old name). Each key's top: "Ideas from The CAehi.us Matrix Math Problem Bank v <SHA-256>: N problems built on K of its problems (...)", the user's "Refer to the CAehius Problem Bank v [PASTE THE SHA HERE]". The version hashes the full book (every .tex and .tsv, sorted), `11ed8551...45a7`, since the cited numbers are the book's; the method is in the research note. Left for the user: the Property License's example citation still names "The CAheius Matrix Problems" (a license text: ask first).
+
 ## (224), (225), (226) added and done: section signs, gold coins, a speed bump, faster builds
 *2026-12-16* done
 

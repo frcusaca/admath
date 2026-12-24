@@ -1,8 +1,8 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Catalog: The CAheius Matrix Problems (2026-11-28)
+# Catalog: The CAehi.us Matrix Math Problem Bank, formerly The CAheius Matrix Problems (2026-11-28)
 
-A catalog of The CAheius Matrix Problems, the user's large problem collection, with what it
+A catalog of The CAehi.us Matrix Math Problem Bank (its name since 2026-12-24; called The CAheius Matrix Problems before, and kept so in older text below), the user's large problem collection, with what it
 gives the course and how agents may use it. Written by the main session (Claude Opus
 5.5) on 2026-11-28, **a draft being worked out with the user** (section 3 and 4 change as
 the user answers). Threads: Problem Catalog ((185), (187)) and LA course ((184)).
@@ -18,6 +18,18 @@ avoid mentioning other chapters for now"). Agents use, cite and discuss only cha
 even those as not yet inspected by a person. The later chapters wait for the user's inspection; don't name
 them, cite them or draw problems from them until the user says so.
 
+## Name and version (2026-12-24)
+
+User, 2026-12-24: the early edition and the book "are meant to be same... "The CAheius Matrix Math Problem Bank.""; the spelling: "CAehius"; then: "you can use domain name style, we do owm the domain caehi.us". So the collection is **The CAehi.us Matrix Math Problem Bank**. The bank keys credit it by name and version only, never with a link: "Ideas from The CAehi.us Matrix Math Problem Bank v <version>: ...", and each borrowed idea as "Idea from The CAehi.us Matrix Math Problem Bank 1.1.1.32" (chapter.part.section.item in the full book). The collection itself never enters this repository ("don't include the entire problem bank in this repo").
+
+**The version** is a SHA-256 of the full book's sources, so that the numbers and page references the keys cite "corresponds to the specific version of the document" (user, 2026-12-24). Computed in the book's source folder (`research/book/`, here a copy at `/yolo/book/`), over every `.tex` and `.tsv` file, sorted by path in byte order, concatenated:
+
+```sh
+find . \( -name '*.tex' -o -name '*.tsv' \) | LC_ALL=C sort | xargs cat | sha256sum
+```
+
+The copy the banks used (2026-12-15, 246 `.tex` and 2 `.tsv` files) gives `11ed8551a89566a7a73e1b43a372ffb5527fb67cdab69074ab183d8a142945a7`. A new edition gets a new version; then the keys' numbers must be checked against it before the version in the keys changes.
+
 ## 0. Source
 
 The CAheius Matrix Problems live in the user's private CAeHius repository, folder `math/the_caheius_matrix_problems/` (moved out of this repository's `inputs/2026/11/28/` on 2026-11-28, where they had got their notices; kept out of this public repository). About 29 MB, under the CAehi.us Property License 1.0. Paths below are relative to that folder.
@@ -30,7 +42,7 @@ linear algebra course, with stretch material that goes beyond it".
 | --- | --- |
 | `linear_algebra_problems_by_chapter.pdf` | Volume 1, the problems, by chapter (rendered `research/book/problems.tex`) |
 | `linear_algebra_companion_by_chapter.pdf` | Volume 2, the companion: hints, answers, full solutions, discussion, a source line, "Also in" labels, the former number |
-| `linear_algebra_problems.tex` | An early, short edition with one-line hints and a study order close to MIT 18.06. The banks credit it, by name only and without a link, as **The CAehius Math Problem Bank** (user, 2026-12-24). Its version is the file's SHA-256 (user, 2026-12-24: "record the tex file's sha256 hash as a version for the document"): so that its problem numbers (section.item) and page references, as cited in `/yolo/linear_algebra_problems.distribution.md` and by the bank work, mean this copy; the copy used for the banks of 2026-12-15 and 2026-12-16, 49841 bytes, is `b896cd056a10c818df7f502f0d98160911a6e80241a19ee6bbbcbfe64255e9bc` |
+| `linear_algebra_problems.tex` | An early, short edition with one-line hints and a study order close to MIT 18.06, numbered section.item; no bank problem cites its numbers. Its SHA-256, for the record (user, 2026-12-24: "record the tex file's sha256 hash as a version for the document"): `b896cd056a10c818df7f502f0d98160911a6e80241a19ee6bbbcbfe64255e9bc` (49841 bytes, the copy of 2026-12-15) |
 | `research/book/` | The LaTeX sources of both volumes: `preamble.tex`, `problems.tex`, `companion.tex`, `front_study_order.tex`, one folder per chapter (`chNN_*/`: `chapter.tex`, `partN.tex`, `sC_P_S_*_problems.tex` / `_solutions.tex`), back matter (concordance, index, references), `CONCORDANCE.tsv` (old number to new) |
 | `research/out/` | The working fragments, one research slug each (`sNN_<area>_problems.tex`, `_solutions.tex`, `_coverage.md`, `_named.tsv`, `_home.tsv`), before they were organized into chapters |
 | `research/TAXONOMY.tsv` | The hierarchy: chapters, parts, their sections, each with a one-sentence descriptor of what kind of question belongs there |
