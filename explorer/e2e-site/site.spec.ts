@@ -162,8 +162,8 @@ test("at 1440px no printed output scrolls sideways, and prose keeps a reading wi
   }
 });
 
-test("each section starts with a big section sign, Mastery Coins with a gold coin, and a fast scroll is held at a section and then goes on", async ({ page }) => {
-  // scratch (224), (225): site only
+test("each section starts with a big section sign, and Mastery Coins with a gold coin", async ({ page }) => {
+  // scratch (224): site only; the speed bump has its own spec, speedbump.spec.ts
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/notebooks/00_vectors_and_inner_product.html");
   const marks = await page.evaluate(() => {
@@ -179,17 +179,6 @@ test("each section starts with a big section sign, Mastery Coins with a gold coi
   expect(marks.sign).toBe('"\u00a7"');
   expect(marks.size).toBeGreaterThanOrEqual(2 * marks.body);
   expect(marks.coin).toContain("data:image/svg+xml");
-  // a fast wheel over the text column stops at a section, holds a few notches, then goes on
-  await page.mouse.move(700, 500);
-  const ys: number[] = [];
-  for (let i = 0; i < 16; i++) {
-    await page.mouse.wheel(0, 400);
-    await page.waitForTimeout(40);
-    ys.push(await page.evaluate(() => Math.round(window.scrollY)));
-  }
-  const held = ys.some((y, i) => i >= 2 && y === ys[i - 1] && y === ys[i - 2]);
-  expect(held, ys.join(" ")).toBe(true);
-  expect(ys[ys.length - 1], ys.join(" ")).toBeGreaterThan(ys[3] + 1000);
 });
 
 test("<< and >> link the neighboring pages in a new tab, top and bottom", async ({ page }) => {

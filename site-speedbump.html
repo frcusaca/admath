@@ -1,76 +1,151 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* The speed bump (user, 2026-12-16 and 2026-12-27): a striped band before each Part and each
+   Mastery Coins heading, with a scroll of its own. Its words count down; the stripes only catch
+   the eye. Yellow and charcoal, like a road bump: never blue or orange, which mean only the sign
+   of an inner product. No animation at all, so "reduce motion" has nothing to turn off. */
+main.content .speed-bump {
+  --bump-height: 35vh;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: var(--bump-height);
+  margin: 2.5rem 0 1.5rem 0;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  border-radius: 0.6rem;
+  border: 3px solid #2B2B2B;
+  scrollbar-width: thin;
+}
+main.content .speed-bump-road {           /* the stripes ride on the inside, so they move */
+  height: calc(var(--bump-pages, 4) * 100vh);
+  background: repeating-linear-gradient(-45deg, #F4D33A 0 28px, #2B2B2B 28px 56px);
+}
+main.content .speed-bump-sign {
+  position: sticky;
+  top: 0;
+  height: var(--bump-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+main.content .speed-bump-words {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 2px solid #2B2B2B;
+  border-radius: 0.4rem;
+  padding: 0.5em 1em;
+  font-weight: 600;
+  text-align: center;
+  max-width: 40rem;
+}
+body.quarto-dark main.content .speed-bump { border-color: #111111; }
+body.quarto-dark main.content .speed-bump-road {
+  background: repeating-linear-gradient(-45deg, #9C8A2A 0 28px, #1C1C1C 28px 56px);
+}
+body.quarto-dark main.content .speed-bump-words {
+  background: #1E1E1E;
+  color: #F2F2F2;
+  border-color: #9C8A2A;
+}
+</style>
 <script>
-// The speed bump (user, 2026-12-16): on the website only, a fast mouse-wheel scroll
-// stops at the start of each section, and the next few notches of the wheel are
-// held there, so a reader who scrolls fast still sees the section's big section
-// sign. Slow scrolling, the keyboard, the scroll bar and touch screens are never
-// held, and moving the pointer off the text column skips the bump. A reader who
-// set "reduce motion" gets no bump at all.
+// The speed bump (user, 2026-12-27: "a hidden frame, 100% wide, ... when the mouse enters that
+// area, ... it captures the mouse and scrolls several pages before the inner page is exhausted
+// and the scroll is passed to the outer page"). Website only: before each Part heading and each
+// Mastery Coins heading this puts a striped band with a scroll of its own. With the pointer over
+// it, the mouse wheel scrolls the band's inside first, and the browser passes the wheel on to the
+// page once the inside is used up (its own scroll chaining; nothing here stops a wheel event).
+// A sign in the band counts the screens down to the heading. The band is decoration: screen
+// readers and the keyboard skip it, and keys, the scroll bar and links scroll the page as before.
 (function () {
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var PAGES = 4;           // how tall the band's inside is, in window heights
   var main = document.querySelector("main.content");
   if (!main) return;
-  var marks = Array.prototype.slice.call(main.querySelectorAll("h2.anchored, h3.anchored"));
-  if (!marks.length) return;
-  var TOP = 80;            // where a held heading rests, in pixels from the top of the window
-  var HOLD = 1200;         // how much wheel a bump holds, in pixels (about 4 to 8 notches)
-  var FAST = 900;          // a scroll counts as fast above this many pixels in the last 0.4 s
-  var passed = [];         // headings already bumped on the way down
-  var holding = null;      // the heading being held, if any
-  var held = 0;            // how much wheel has been held so far
-  var recent = [];         // [time, pixels] of the last wheel events
 
-  function pixels(e) {     // a wheel step in pixels, whatever unit the browser reports
-    if (e.deltaMode === 1) return e.deltaY * 16;
-    if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
-    return e.deltaY;
+  // The heading's own words, without the link icon Quarto may add to it.
+  function words(h) {
+    var copy = h.cloneNode(true);
+    var extras = copy.querySelectorAll(".anchorjs-link");
+    for (var i = 0; i < extras.length; i++) extras[i].remove();
+    return copy.textContent.replace(/\s+/g, " ").trim();
   }
-  function speed(now) {    // pixels of wheel in the last 0.4 seconds
-    var total = 0;
-    recent = recent.filter(function (r) { return now - r[0] < 400; });
-    recent.forEach(function (r) { total += r[1]; });
-    return total;
-  }
-  function release() {
-    if (holding) {
-      passed.push(holding);
-      holding.classList.remove("speed-bump-on");
-      holding = null;
+
+  // Which headings get a band: every "## Part ..." and every Mastery Coins heading, except the
+  // page's first Part: it sits right under the title and the setup (and at most a short warm-up),
+  // with no section above it to slow down from.
+  var headings = [];
+  var all = main.querySelectorAll("section > h2, section > h3.coins");
+  var firstPart = true;
+  for (var i = 0; i < all.length; i++) {
+    var h = all[i];
+    if (h.tagName === "H3") headings.push(h);
+    else if (/^Part\s/.test(words(h))) {
+      if (!firstPart) headings.push(h);
+      firstPart = false;
     }
   }
 
-  window.addEventListener("wheel", function (e) {
-    var step = pixels(e);
-    if (step <= 0 || e.ctrlKey) { release(); return; }        // going up, or zooming
-    if (!main.contains(e.target)) return;                     // pointer off the text: no bump
-    var now = Date.now();
-    recent.push([now, step]);
-    if (holding) {
-      e.preventDefault();
-      held += step;
-      if (held >= HOLD) release();
-      return;
-    }
-    if (speed(now) < FAST) return;                            // a reader scrolling slowly
-    for (var i = 0; i < marks.length; i++) {
-      var h = marks[i];
-      if (passed.indexOf(h) >= 0) continue;
-      var top = h.getBoundingClientRect().top;
-      if (top > TOP && top <= TOP + step) {                   // this step would carry it past the top
-        e.preventDefault();
-        window.scrollBy(0, top - TOP);
-        holding = h;
-        held = 0;
-        h.classList.add("speed-bump-on");
-        return;
-      }
-    }
-  }, { passive: false });
+  var bands = [];
+  for (var j = 0; j < headings.length; j++) {
+    var heading = headings[j];
+    var band = document.createElement("div");
+    band.className = "speed-bump";
+    band.setAttribute("aria-hidden", "true");
+    band.setAttribute("tabindex", "-1");     // a scroller is focusable in Chrome; keep it out of Tab
+    band.style.setProperty("--bump-pages", PAGES);
+    var road = document.createElement("div");
+    road.className = "speed-bump-road";
+    var sign = document.createElement("div");
+    sign.className = "speed-bump-sign";
+    var said = document.createElement("div");
+    said.className = "speed-bump-words";
+    sign.appendChild(said);
+    road.appendChild(sign);
+    band.appendChild(road);
+    // Quarto wraps each section in a <section> whose id links point at: the band goes before
+    // it, so a link to the section lands on its heading, not on the band.
+    var place = heading;
+    var up = heading.parentElement;
+    if (up && up.tagName === "SECTION" && up.firstElementChild === heading) place = up;
+    place.parentNode.insertBefore(band, place);
+    var title = words(heading);
+    // The countdown names the heading short ("Part 0.2"), the last line in full.
+    var entry = { band: band, said: said, title: title, short: title.split(":")[0] };
+    bands.push(entry);
+    band.addEventListener("scroll", count.bind(null, entry), { passive: true });
+  }
+  if (!bands.length) return;
 
-  // A heading that went back below the window (the reader scrolled up) may bump again.
-  window.addEventListener("scroll", function () {
-    passed = passed.filter(function (h) { return h.getBoundingClientRect().top <= window.innerHeight; });
-  }, { passive: true });
+  // The sign: how many window heights of the band are left before the heading.
+  function count(entry) {
+    var band = entry.band;
+    var left = band.scrollHeight - band.clientHeight - band.scrollTop;
+    var screens = Math.ceil((left - 2) / window.innerHeight);
+    var text;
+    if (screens <= 0) text = "Here comes " + entry.title;
+    else if (screens === 1) text = "Speed bump: 1 more screen before " + entry.short + " \u2026";
+    else text = "Speed bump: " + screens + " more screens before " + entry.short + " \u2026";
+    if (entry.said.textContent !== text) entry.said.textContent = text;
+  }
+
+  // A band out of sight is made ready for the way the reader will come back to it: one below the
+  // window starts at its top, one above the window at its bottom, so scrolling up through it
+  // works the same way as scrolling down.
+  function ready() {
+    for (var k = 0; k < bands.length; k++) {
+      var b = bands[k].band;
+      var r = b.getBoundingClientRect();
+      if (r.top >= window.innerHeight) b.scrollTop = 0;
+      else if (r.bottom <= 0) b.scrollTop = b.scrollHeight;
+      count(bands[k]);
+    }
+  }
+  ready();
+  window.addEventListener("scroll", ready, { passive: true });
+  window.addEventListener("resize", ready);
 })();
 </script>
