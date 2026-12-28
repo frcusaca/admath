@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 231)
+# Current (next id 232)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -138,18 +138,13 @@ Part 0.1 wording (2026-12-08):
 - (205) Module 0's "Cheat sheet: three ways to say the same thing": define $\hat{\mathbf{a}}$ as $\mathbf{a}$ over its norm in the unit-vector row; the inner product as $a_1 b_1 + \dots + a_k b_k$ on paper and `a[0]*b[0] + ... + a[k-1]*b[k-1]` under `np.dot(a, b)`, no $\sum$ (decided 2026-12-08). Built 2026-12-09; the rendered table still to be looked at.
 - (212) The right-hand model's first view: from the (-x, +y, +z) octant toward the origin, facing the palm; the PDF still drawn from the same view. Built 2026-12-13 (fd757e6), with CAD-colored axes (decision 31); waits on the user's look.
 - (214) Older open items carried by the migration notes of 2026-12-12, not found elsewhere in this list. To be written up with the user.
-- (215) More units and precision problems in Module 0's early bank sections. Being built (agent).
-- (216) The staircase of number kinds (whole, rational, radical, polynomial) in every bank, per module; Module 5's matrix products. Planned; school algebra assumed (user, 2026-12-14); waits on the user's answers on exact arithmetic in Python and their problem set.
+- (216) The staircase of number kinds (whole, rational, radical, polynomial) in every bank, per module; Module 5's matrix products. Planned; school algebra assumed (user, 2026-12-14); waits on the user's answers on exact arithmetic in Python and their problem set. Blocked by (231).
 - (217) Later: tools for different units and scales (normalizing, log and cube-root transforms, more from statistics and ML). Queued only.
-- (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go.
-- (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216).
-- (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7.
-- (222) Almost dependent: the statistician's "fits a line" next to linear algebra's "exactly", in Module 3. Queued; next.
+- (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go. Book coins: going ahead (user, 2026-12-28); their bank problems blocked by (231).
+- (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216). Blocked by (231).
+- (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7. Book part built; its bank problems blocked by (231).
 - (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
-- (227) Code cells that use names defined far away (Module 0's `print(2 * (a + b))` in Part 0.2): define them nearby, whole notebook. Done 2026-12-27 (b829afe), all six modules.
-- (228) Every sub-part visible and clickable in the site's left panel (the table of contents expanded). Done 2026-12-27, toc-expand.
-- (229) How much is left: progress in a section on the site, and the number of problems (coins, bank, assignments) shown. Being built (agent, with (228)).
-- (230) The speed bump as a visible band: a full-width inner scroller at each Part that takes several pages of wheel, with a countdown, then lets the page scroll. Being built (agent); replaces (225)'s invisible hold.
+- (231) Integrate the updated CAehi.us Matrix Math Problem Bank when it arrives. Blocks every augmentation and restructuring of problems: (216), (219), the bank parts of (218) and (221), the review of the Module 3 to 5 banks, Module 5's four bank defaults. Waits on the user's new edition.
 
 ### Problem Catalog
 
@@ -449,11 +444,6 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Each still needs its full text from the user before it is built (what "backups" covers, which hint, which Colab links). Split into its own id when it is.
   - Done when: each is its own item with the user's words, or dropped by the user.
 
-- [ ] (215) Added 2026-12-14: units and precision problems in the early bank (user, 2026-12-14, on P 0.0.0.6's "2 pairs of shoes" in a slot for shoes: "very good. testing precision, insisting on precision is important, gradually growing a student who can consider more and more complete aspects of each problem from all perspectives, while being very precise at each. This is a good thing, we want to make sure to document we want these."; then: "These units related questions is important, let's have a few more of them in the bank especially in this early section, to alert the learner the units is an issue.").
-  - P 0.0.0.6's trap was an accident (its key said 2); fixed 2026-12-14 to 4 shoes with a Notes line, and the principle is in `docs/COURSE_DESIGN.md`, "Precision grows on purpose", and AGENTS.md's bank rules.
-  - What: a few new problems per early section of Module 0's bank (0.0.0 to 0.0.8 first, then 0.1 and 0.2), appended after each section's last id: a slot in one unit and a number in another, pairs and dozens, minutes and hours, two vectors whose slots use different units so adding them is wrong until converted, a sum whose units do not match; each fair (everything is in the words), each named in the key's Notes ("A precision trap on purpose: ..."), staying within 36 per section; then `make assignments`.
-  - Done when: the early sections each carry a few units problems with keys that check them, and the user has looked at some.
-
 - [ ] (216) Added 2026-12-14: a staircase of number kinds in every bank (user, 2026-12-14: "can you tell me if you have matrix multiplication questions that: 1.) have integer results, 2) has rational results, 3.) has rational with some radicals. I have a set of problems here that produce I (matrix inverse multiplication as practice), some produce upper triangular, lower triangular, banded matrices., matrix multiplication resulting in a matrix of 0's... (all using either integer, rationals, radicals, or polynomial with integer/rational/radical coeficcients). Problems should get harder and harder, not start with a 5x10x3 matrix multiplication of polymials with radicals and fractions in the coeficients. vectors with rationals, radicals, and polynomial entries should appear as early as vector addition/subtraction, show x*Array([1,2,3]) type, permute possibilities. So, generally extend problem sets so they increasingly requires student to be mroe meticulous. some exponential gymnastics is fine too. You may have to break this taks down, and do them per module").
   - Today (2026-12-14): only Module 0 has a bank. Module 5's book has about 139 products in code, whole-number entries (a few fractions in the text, no radicals); its gallery has products giving 1s on the diagonal, 0s below the diagonal and all 0s, all silent (the book never says identity, inverse or triangular); nothing banded. In Module 0, square roots and letters as entries appear from Part 0.0, fractions as entries from Part 0.3; polynomial arithmetic (combining 2x and 3x) is taught nowhere.
   - Open questions for the user: (a) exact arithmetic in Python: SymPy (`Rational`, `sqrt`, `symbols`, `Matrix`, `Array`; a new dependency, preinstalled in Colab) or the standard library's `Fraction` for rationals only; (b) answered 2026-12-14: school algebra is assumed (user: "assume the kid knows how to do fraction multiplication to fractions and variables, exponentiation and related arithematic rules, assume they can deal with square roots/cuberoots of numbers and work with polynomials combining like terms, distributing, factoring. Again, we can pile on these eleemnts up to advanced highschool algebra as we progress later into each problem bank."), so no book section is needed (`docs/COURSE_DESIGN.md`); (c) where the user's own set of problems is, and whether it is private (ideas only, credited, chapters 1 to 3 if it is The CAheius Matrix Problems).
@@ -486,22 +476,9 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - Left: a few problems in the bank's section 0.0.7 (segment another number, clicks for other 1947 codes, a single-digit pattern), key rows, `make assignments`.
   - Done when: the bank problems are in and the user has read the section.
 
-- [ ] (222) Added 2026-12-15: almost dependent vectors and the statistician's linear models (user, 2026-12-15: "please add a tad around linear-dependence part. One thing I've always been confused about was the strict linear-independence requirement of linear algebra, and the rather loose linear models of statistics, where you can very happily say that data fits linear model, even tho there are deviations everywhere and even some outliers. Give some examples of almost-linear-independent vectors. Maybe show some examples with statisticaly linear relationships that are not linearly independent. (the thing that comes to mind is zipcodes and lat/lon, but give a few that make sense and is accessible to kids)"; then: "praise on their sense of linear relations... But say that this math is more strict than that, that they have to be exactly linearly dependent to be called that.").
-  - Plan: a "Beyond the coins" after Module 3's dependence part. Exact dependence (lengths in inches and centimeters, dollars and cents); almost dependence from data (five classmates' heights and arm spans; foot length and shoe size; cricket chirps and temperature; pages and weight of books); praise the kids' sense that they "go together", then say plainly that linear algebra is stricter: dependent only when exactly a combination; the angle (Part 0.5's normalized inner product) measures how nearly; correlation is that cosine after subtracting each vector's average; the ZIP code's first digit grows from east to west, a pattern that is not even linear (a nod to the phone section). Guide notes and answers.
-  - Done when: the section is in Module 3 with its guide notes, and the user has read it.
-
-- [ ] (227) Added 2026-12-27 (user): "Part 0.0 the example involving / ``` / print(2 * (a + b)) / print(2 * a + 2 * b) / ``` / it didn't define a,b any where nearby? not until M0.2.9 / Please check for this problem in the entire notebook."
-  - The cell is `18f6701d` in Part 0.2 ("Does this look familiar?", the distributive rule), not Part 0.0; `a` and `b` were last set many cells before. Fix: each code cell that uses a vector defines it in the cell or in a cell close above it, in the same section; check all of Module 0 (report the other modules).
-  - Done when: no Module 0 code cell leans on a name set in an earlier section or far above, the guide's key still passes, `make check` passes.
-
-- [ ] (228) Added 2026-12-27 (user: "I'd like sub-parts to be visible and clickable in the lhs panel in the webview.").
-  - The left table of contents lists the `###` sections, but Quarto collapses them under the Part being read. Show them all (`toc-expand`), site only.
-
-- [ ] (229) Added 2026-12-27 (user: "In fact, it would be nice to show how much there is left in a section. as well as in exercises it would be nice to get a hint as to number of problems.").
-  - Site only, a script: the section being read shows how much of it is left; Mastery Coins headings and the bank's and assignments' sections show how many problems they hold, in the heading and in the table of contents.
-
-- [ ] (230) Added 2026-12-27 (user: "I noticed that the "scroll bumper" that we talked about hasn't been implemented. The idea had been to, for the webbook, insert a hidden frame, 100% wide, whereby when the mouse enters that area, that it captures the mouse and scrolls several pages before the inner page is exhausted and the scroll is passed to the outter page. This area can even have a distinct color, or pattern or even text inside counding down to when the outter page starts scrolling again.").
-  - (225) built an invisible hold of fast wheel scrolls only, so it went unnoticed. Replace it: before each Part (`##`) and each Mastery Coins heading, a full-width band with its own scroll, several pages tall inside, with a pattern and a countdown; the browser hands the wheel back to the page when the band's inside is used up. Site only; notebooks and PDF unchanged.
+- [ ] (231) Added 2026-12-28 (user: "There is a new and updated Caehius Matrix Problem Bank coming, so any augmentation and restructuring of problems should wait, in fact make then dependent and blocked by "integrate updated CAehius Matrix problem bank".").
+  - When it arrives: compute its version (the SHA-256 method in `docs/research/2026-11-28-the-caheius-matrix-problems.md`), map its numbering to the old (the keys cite 291 ideas by number), update every credit and each key's version line, then do the blocked work.
+  - Blocked on it: (216) the staircase of number kinds; (219) modular math inside linear algebra; the bank problems of (218) and (221); a correctness review of the Module 3 to 5 banks like the one of 2026-12-24; Module 5's four bank defaults (variants in the practice sections, fewer stars from 5.6, letter answers as text, gallery names only in the key).
 
 ### Problem Catalog
 
@@ -572,6 +549,33 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Housekeeping; (231) added; star shares settled; (215), (222), (227) to (230) done
+*2026-12-28*
+
+User, 2026-12-28: "Clear housekeeping items." (231) added and made the blocker of every augmentation and restructuring of problems. Settled: "re 8) no, remember that stars should have roughly standard meaning across each chapter": the star shares above 30% in Modules 1 (35%) and 3 (39%) stay, stars mean the same amount of extra work in every chapter. "re 6) maybe don't use the word span per our convention": Module 2's Part 2.2 Silly time now asks "Where can each one reach?" (the word span only after "The name for this"). "Analyze please, not analyse": already so in the CAehi.us Property License since 59e99c8; only quotes and others' texts keep "analyse". Done items moved here:
+
+- [x] (215) Added 2026-12-14: units and precision problems in the early bank (user, 2026-12-14, on P 0.0.0.6's "2 pairs of shoes" in a slot for shoes: "very good. testing precision, insisting on precision is important, gradually growing a student who can consider more and more complete aspects of each problem from all perspectives, while being very precise at each. This is a good thing, we want to make sure to document we want these."; then: "These units related questions is important, let's have a few more of them in the bank especially in this early section, to alert the learner the units is an issue.").
+  - P 0.0.0.6's trap was an accident (its key said 2); fixed 2026-12-14 to 4 shoes with a Notes line, and the principle is in `docs/COURSE_DESIGN.md`, "Precision grows on purpose", and AGENTS.md's bank rules.
+  - What: a few new problems per early section of Module 0's bank (0.0.0 to 0.0.8 first, then 0.1 and 0.2), appended after each section's last id: a slot in one unit and a number in another, pairs and dozens, minutes and hours, two vectors whose slots use different units so adding them is wrong until converted, a sum whose units do not match; each fair (everything is in the words), each named in the key's Notes ("A precision trap on purpose: ..."), staying within 36 per section; then `make assignments`.
+  - Done when: the early sections each carry a few units problems with keys that check them, and the user has looked at some.
+
+- [x] (222) Added 2026-12-15: almost dependent vectors and the statistician's linear models (user, 2026-12-15: "please add a tad around linear-dependence part. One thing I've always been confused about was the strict linear-independence requirement of linear algebra, and the rather loose linear models of statistics, where you can very happily say that data fits linear model, even tho there are deviations everywhere and even some outliers. Give some examples of almost-linear-independent vectors. Maybe show some examples with statisticaly linear relationships that are not linearly independent. (the thing that comes to mind is zipcodes and lat/lon, but give a few that make sense and is accessible to kids)"; then: "praise on their sense of linear relations... But say that this math is more strict than that, that they have to be exactly linearly dependent to be called that.").
+  - Plan: a "Beyond the coins" after Module 3's dependence part. Exact dependence (lengths in inches and centimeters, dollars and cents); almost dependence from data (five classmates' heights and arm spans; foot length and shoe size; cricket chirps and temperature; pages and weight of books); praise the kids' sense that they "go together", then say plainly that linear algebra is stricter: dependent only when exactly a combination; the angle (Part 0.5's normalized inner product) measures how nearly; correlation is that cosine after subtracting each vector's average; the ZIP code's first digit grows from east to west, a pattern that is not even linear (a nod to the phone section). Guide notes and answers.
+  - Done when: the section is in Module 3 with its guide notes, and the user has read it.
+
+- [x] (227) Added 2026-12-27 (user): "Part 0.0 the example involving / ``` / print(2 * (a + b)) / print(2 * a + 2 * b) / ``` / it didn't define a,b any where nearby? not until M0.2.9 / Please check for this problem in the entire notebook."
+  - The cell is `18f6701d` in Part 0.2 ("Does this look familiar?", the distributive rule), not Part 0.0; `a` and `b` were last set many cells before. Fix: each code cell that uses a vector defines it in the cell or in a cell close above it, in the same section; check all of Module 0 (report the other modules).
+  - Done when: no Module 0 code cell leans on a name set in an earlier section or far above, the guide's key still passes, `make check` passes.
+
+- [x] (228) Added 2026-12-27 (user: "I'd like sub-parts to be visible and clickable in the lhs panel in the webview.").
+  - The left table of contents lists the `###` sections, but Quarto collapses them under the Part being read. Show them all (`toc-expand`), site only.
+
+- [x] (229) Added 2026-12-27 (user: "In fact, it would be nice to show how much there is left in a section. as well as in exercises it would be nice to get a hint as to number of problems.").
+  - Site only, a script: the section being read shows how much of it is left; Mastery Coins headings and the bank's and assignments' sections show how many problems they hold, in the heading and in the table of contents.
+
+- [x] (230) Added 2026-12-27 (user: "I noticed that the "scroll bumper" that we talked about hasn't been implemented. The idea had been to, for the webbook, insert a hidden frame, 100% wide, whereby when the mouse enters that area, that it captures the mouse and scrolls several pages before the inner page is exhausted and the scroll is passed to the outter page. This area can even have a distinct color, or pattern or even text inside counding down to when the outter page starts scrolling again.").
+  - (225) built an invisible hold of fast wheel scrolls only, so it went unnoticed. Replace it: before each Part (`##`) and each Mastery Coins heading, a full-width band with its own scroll, several pages tall inside, with a pattern and a countdown; the browser hands the wheel back to the page when the band's inside is used up. Site only; notebooks and PDF unchanged.
 
 ## Decision: crediting The CAehius Math Problem Bank
 *2026-12-24* decided
