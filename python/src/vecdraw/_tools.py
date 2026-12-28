@@ -16,6 +16,10 @@ The setup cell puts two helpers in your notebook:
 
 They remember which tools work until the notebook restarts. After a
 restart, run the cell that builds the tool again.
+
+"Run all" must get to the end of the notebook, even before you have built the
+tool. So the first time a cell's code runs, a check that fails only shows its
+red message, and the cell goes on. Run the same cell again, and it stops.
 """
 import numpy as np
 
@@ -23,6 +27,8 @@ from vecdraw import _blank
 from vecdraw import _predict
 
 _working = {}      # tool name -> True once its checks pass, False after one fails
+_cell = {"code": None, "run": 0}   # the cell that is running now, and a number for this run
+_warned = {}       # fingerprint of a cell's code -> the run in which it showed its red message
 
 
 class NotFinishedYet(Exception):
@@ -37,11 +43,29 @@ def _same(got, want):
         return got == want                       # words, True and False, ...
 
 
+def note_cell(info):
+    """Called before every cell runs (the setup registers it): remember which cell it is."""
+    _cell["code"] = _predict.fingerprint(info.raw_cell)
+    _cell["run"] += 1
+
+
 def _stop(message):
-    """Stop the cell with a red error, except in a build, where nobody fills the cell in."""
+    """Stop the cell with a red error, except in a build, where nobody fills the cell in.
+
+    The first run of a cell's code only shows the red message, so that "Run all"
+    goes on to the end; from the second run on, the cell stops.
+    """
+    import sys
     if _predict.always_run():
         print(message + "  (A build only shows this; in your notebook the cell stops here.)")
         return
+    code = _cell["code"]
+    if code is not None and code not in _warned:
+        _warned[code] = _cell["run"]                 # its first run: show the message, go on
+        print(message, file=sys.stderr)              # red, like a stop
+        return
+    if code is not None and _warned[code] == _cell["run"]:
+        return                                       # the same first run: one message is enough
     raise NotFinishedYet(message)
 
 

@@ -1,12 +1,19 @@
 # Copyright © 2026-present CAehi.us
 # SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0
-"""Two notebook helpers for "predict, then run".
+"""Notebook helpers for "predict, then run".
 
 The setup cell loads them with  %load_ext vecdraw._predict
 
     %guess_first 2 * a
         The first time, it asks for your guess and shows nothing.
         Run the cell again to see the answer.
+
+    %%guess_first
+    ...the cell's code...
+        The same for a whole cell. The first time, the cell runs, so every
+        name it makes is there for the cells below, but its prints and
+        pictures stay hidden, and it asks for your guess. Run the cell
+        again to see them. "Run all" is that first time for every cell.
 
     %%your_turn 0.5.0
     ...your code...
@@ -40,6 +47,7 @@ YOUR_TURN_MESSAGE = (
 YOUR_TURN_TIP = "To run it anyway, add or delete a ; at the end of a line, and run again."
 
 _guessed = set()      # the expressions that already asked for a guess
+_guessed_cells = set()  # fingerprints of the %%guess_first cells that already asked
 _originals = {}       # exercise name -> fingerprint of its code the first time it ran
 _waited = set()       # the exercises that already showed their message once
 
@@ -84,6 +92,66 @@ def guess_first(line):
     return get_ipython().ev(expression)
 
 
+class CellStopped(Exception):
+    """A %%guess_first cell had an error. Python has already shown it above."""
+
+
+def run_shown(cell):
+    """Run the cell's code with its output shown. If it breaks, stop the cell too."""
+    from IPython import get_ipython
+
+    result = get_ipython().run_cell(cell)
+    if not result.success:
+        # Python already showed the error. Stopping this cell too makes "Run all"
+        # stop here, as it would without the magic.
+        raise CellStopped("this cell has an error: read the message above.")
+
+
+def guess_first_cell(line, cell):
+    """Cell magic. The first run runs the cell but hides its output; the next run shows it."""
+    from IPython import get_ipython
+    from IPython.utils.capture import capture_output
+
+    now = fingerprint(cell)
+    if always_run() or now in _guessed_cells:
+        run_shown(cell)
+        return
+    _guessed_cells.add(now)
+    plotly_sent = plotly_program_sent()
+    with capture_output() as hidden:        # catches prints, pictures and the last value
+        result = get_ipython().run_cell(cell)
+    close_figures()                         # a picture left open would show up later
+    set_plotly_program_sent(plotly_sent)    # the hidden run showed plotly's program to nobody
+    if not result.success:
+        hidden.show()                       # what the cell showed before it broke
+        _guessed_cells.discard(now)
+        raise CellStopped("this cell has an error: read the message above.")
+    print(GUESS_MESSAGE)
+
+
+def close_figures():
+    """Close every open matplotlib picture, if matplotlib is in use."""
+    import sys
+    if "matplotlib.pyplot" in sys.modules:
+        sys.modules["matplotlib.pyplot"].close("all")
+
+
+def plotly_program_sent():
+    """Has plot_tool already shown plotly's program in this notebook? (None: plot_tool not in use.)"""
+    import sys
+    figure = sys.modules.get("plot_tool._figure")
+    if figure is None:
+        return None
+    return figure._plotly_program_sent
+
+
+def set_plotly_program_sent(sent):
+    import sys
+    figure = sys.modules.get("plot_tool._figure")
+    if figure is not None:
+        figure._plotly_program_sent = bool(sent)
+
+
 def your_turn(line, cell):
     """Cell magic. Runs the cell only after it differs from the first version it saw."""
     from IPython import get_ipython
@@ -109,6 +177,7 @@ def load_ipython_extension(ipython):
     from vecdraw import _blank
 
     ipython.register_magic_function(guess_first, "line", "guess_first")
+    ipython.register_magic_function(guess_first_cell, "cell", "guess_first")
     ipython.register_magic_function(your_turn, "cell", "your_turn")
     # The blank for exercises. IPython keeps old outputs in _, __ and ___, but
     # never overwrites a ___ set here.
@@ -116,4 +185,16 @@ def load_ipython_extension(ipython):
     # Unit tests for tools a kid builds in one part and uses in a later one.
     from vecdraw import _tools
     ipython.push({"check_tool": _tools.check_tool, "needs_tool": _tools.needs_tool})
-    ipython.set_custom_exc((_tools.NotFinishedYet,), _tools.show_red)   # a short red message, no traceback
+    ipython.set_custom_exc((_tools.NotFinishedYet, CellStopped), _tools.show_red)   # a short red message, no traceback
+    # check_tool and needs_tool need to know which cell is running (see _tools.py).
+    unload_ipython_extension(ipython)
+    ipython.events.register("pre_run_cell", _tools.note_cell)
+
+
+def unload_ipython_extension(ipython):
+    """Called by %reload_ext before it loads this again: forget the old hook."""
+    from vecdraw import _tools
+    try:
+        ipython.events.unregister("pre_run_cell", _tools.note_cell)
+    except ValueError:
+        pass                                # it was not registered
