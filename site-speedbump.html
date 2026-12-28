@@ -58,7 +58,11 @@ body.quarto-dark main.content .speed-bump-words {
 // and the scroll is passed to the outer page"). Website only: before each Part heading and each
 // Mastery Coins heading this puts a striped band with a scroll of its own. With the pointer over
 // it, the mouse wheel scrolls the band's inside first, and the browser passes the wheel on to the
-// page once the inside is used up (its own scroll chaining; nothing here stops a wheel event).
+// page once the inside is used up. Browsers lock a wheel gesture to what it started over, so a
+// reader scrolling the page would sail past a band that slides under the pointer (user,
+// 2026-12-28: "The blocker section isn't catching the mouse. I have to click on it."); the
+// wheel listener at the end takes each wheel step that lands over a band with road left, the
+// way ad interstitials do, and gives it to the band.
 // A sign in the band counts the screens down to the heading. The band is decoration: screen
 // readers and the keyboard skip it, and keys, the scroll bar and links scroll the page as before.
 (function () {
@@ -144,6 +148,37 @@ body.quarto-dark main.content .speed-bump-words {
       count(bands[k]);
     }
   }
+  // A wheel step in pixels, whatever unit the browser reports it in.
+  function pixels(e) {
+    if (e.deltaMode === 1) return e.deltaY * 16;
+    if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+    return e.deltaY;
+  }
+  // The band under the pointer, if any.
+  function bandAt(x, y) {
+    for (var k = 0; k < bands.length; k++) {
+      var r = bands[k].band.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return bands[k].band;
+    }
+    return null;
+  }
+  // Catch the wheel: a step over a band that still has road left in that direction scrolls the
+  // band, not the page, even when the gesture started over the text. At the band's end the step
+  // goes to the page as usual. Ctrl + wheel (zoom) and sideways steps are left alone.
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey || e.deltaY === 0) return;
+    var b = bandAt(e.clientX, e.clientY);
+    if (!b) return;
+    var step = pixels(e);
+    var room = b.scrollHeight - b.clientHeight - b.scrollTop;
+    if (step > 0 && room > 1) {
+      e.preventDefault();
+      b.scrollTop = b.scrollTop + Math.min(step, room);
+    } else if (step < 0 && b.scrollTop > 1) {
+      e.preventDefault();
+      b.scrollTop = b.scrollTop + Math.max(step, -b.scrollTop);
+    }
+  }, { passive: false });
   ready();
   window.addEventListener("scroll", ready, { passive: true });
   window.addEventListener("resize", ready);

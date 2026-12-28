@@ -89,3 +89,25 @@ test("scrolling up, a band out of sight above waits at its bottom, so it slows t
   await expect.poll(() => band.evaluate((b) => b.scrollTop)).toBeLessThan(top0 - 500);
   expect(await page.evaluate(() => window.scrollY)).toBe(y0);
 });
+
+test("a wheel step over a band is caught even when the gesture belongs to the page", async ({ page }) => {
+  // Browsers lock a wheel gesture to what it started over (user, 2026-12-28: "The blocker section
+  // isn't catching the mouse. I have to click on it."). A step aimed at the page's text, with the
+  // pointer over a band, must still go to the band, and the page must not move.
+  const band = page.locator("main.content .speed-bump:has(+ section > h2)").first();
+  await band.evaluate((b) => { b.scrollIntoView({ block: "center" }); b.scrollTop = 0; });
+  await page.waitForTimeout(200);
+  const r = await band.evaluate((b) => {
+    const box = b.getBoundingClientRect();
+    const y0 = window.scrollY;
+    const e = new WheelEvent("wheel", {
+      deltaY: 300, deltaMode: 0, clientX: box.left + box.width / 2, clientY: box.top + box.height / 2,
+      bubbles: true, cancelable: true,
+    });
+    document.body.dispatchEvent(e);   // aimed at the page, not at the band
+    return { caught: e.defaultPrevented, top: b.scrollTop, moved: window.scrollY - y0 };
+  });
+  expect(r.caught).toBe(true);
+  expect(r.top).toBeGreaterThan(200);
+  expect(r.moved).toBe(0);
+});
