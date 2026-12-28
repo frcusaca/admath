@@ -176,8 +176,9 @@ class TestYourTurn:
 
     def test_guess_first_cells(self, course):
         write(course, "03_lesson.ipynb", notebook(
-            ("markdown", "Guess, then run."), ("code", "%%guess_first\nb = 2\nprint(b)"),
-            ("code", "print(b)"),
+            ("code", "a = 1"),
+            ("markdown", "Guess, then run."), ("code", "%%guess_first\nb = 2 * a\nprint(b)"),
+            ("code", "print(a)"),
         ))
         assert run(course, "check_your_turn.py").returncode == 0
         write(course, "03_lesson.ipynb", notebook(
@@ -188,6 +189,53 @@ class TestYourTurn:
         assert result.returncode == 1
         assert "a %%guess_first cell is an example" in result.stderr
         assert "only as the cell's first line" in result.stderr
+
+    @pytest.mark.parametrize("later", [
+        "print(b)",                                   # a plain cell
+        "%%guess_first\nprint(b + 1)",               # another %%guess_first cell
+        "%guess_first b * 2",                         # a %guess_first line
+        "b += 1",                                     # an augmented assignment reads first
+        "c = b\nb = 5",                              # read before this cell sets it
+        "def twice():\n    return 2 * b",            # read inside a function
+        "rows = [b * i for i in range(3)]",           # read inside a comprehension
+        "for i in range(3):\n    print(i * b)",      # read inside a loop
+        "%%your_turn 3.1.0\nprint(b)",               # an exercise
+    ])
+    def test_fails_when_a_later_cell_uses_a_guess_first_name(self, course, later):
+        write(course, "03_lesson.ipynb", notebook(
+            ("code", "%%guess_first\nb = 2\nprint(b)"),
+            ("code", later),
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 1, result.stdout
+        assert "uses `b`, made in the %%guess_first cell c0" in result.stderr
+
+    @pytest.mark.parametrize("name, made", [
+        ("double", "double = lambda x: 2 * x"),
+        ("i", "for i in range(3):\n    pass"),
+        ("twice", "def twice(x):\n    return 2 * x"),
+        ("Robot", "class Robot:\n    pass"),
+        ("m", "import math as m"),
+        ("total", "total = 0\ntotal += 1"),
+    ])
+    def test_every_kind_of_name_a_guess_first_cell_makes(self, course, name, made):
+        write(course, "03_lesson.ipynb", notebook(("code", "%%guess_first\n" + made), ("code", f"print({name})")))
+        assert f"uses `{name}`" in run(course, "check_your_turn.py").stderr
+
+    def test_guess_first_names_set_again_or_kept_inside_are_fine(self, course):
+        write(course, "03_lesson.ipynb", notebook(
+            ("code", "import numpy as np\na = np.array([1, 2])"),      # a plain cell, like the setup cell
+            ("code", "%%guess_first\nimport numpy as np\nb = 2 * a\nprint(b)"),   # reads a plain cell's names
+            ("code", "b = 7\nprint(b + 1)"),          # this cell sets b first
+            ("code", "print(b, np.sum(a))"),          # b is the plain cell's now; np was imported by a plain cell
+            ("code", "%%guess_first\nc = 1"),
+            ("code", "c = 3"),                        # a plain cell sets c again
+            ("code", "%%guess_first\nprint(c)"),      # a guess cell may read it
+            ("code", "%%guess_first\nd = 1"),
+            ("code", "def f(d):\n    return d + 1\nprint([d for d in range(3)])\n# print(d)"),  # its own d, and a comment
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 0, result.stderr
 
     def test_fails_on_a_blank_in_an_example(self, course):
         write(course, "03_lesson.ipynb", notebook(("markdown", "An example."), ("code", "print(___)")))
