@@ -121,9 +121,9 @@ commit. Like the rest of `docs/`, it is internal: lessons never link to it.
   magics can hold the answer back (`vecdraw/_predict.py`, loaded by the setup
   cell): `%guess_first 2 * a` asks for a guess on the first run and shows the
   value on the next; `%%guess_first`, the first line of a plain prediction cell, runs
-  the whole cell on its first run with its prints and pictures hidden (so the names it
-  makes are there for later cells) and asks for the guess, and the next run of the same
-  code shows everything; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
+  the whole cell on its first run with its prints and pictures hidden (so Run all stays
+  honest: a mistake in the cell still shows and stops there) and asks for the guess, and
+  the next run of the same code shows everything; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
   the kid has changed the code. The name is module, part, and which "Your turn"
   of that part it is, indexed from 0; never a cell number. `%%guess_first` goes on
   examples only, never on an exercise (no `___`, no `%%your_turn`, not a coin template,
@@ -134,6 +134,19 @@ commit. Like the rest of `docs/`, it is internal: lessons never link to it.
   match our semantics of loading a chapter into colab/jupyter, performing run-all-cells
   before reading? That should happen."), so every guess-first cell has had its hidden
   first run and waits for a guess. Use them only where they help.
+- **A `%%guess_first` cell keeps its names to itself** (user, 2026-12-28: "we should
+  explictly say that nothing outside of '%%guess_first' should depend on what's defined
+  inside a '%%guess_first' cells, not even another %%guess_first cell."). No later cell,
+  not even another `%%guess_first` cell, an exercise or a coin template, reads a name a
+  `%%guess_first` cell binds (an assignment, `+=`, a `for` loop's name, `def`, `class`,
+  `import`, a lambda), unless that later cell, or a plain cell between them, sets it
+  again first. The rule is one-way (user, 2026-12-28: "But %%guess_first cell CAN depend
+  on definitions made outside of it in a normal cell."): a `%%guess_first` cell may read
+  what plain cells, the setup cell included, set. So put the values and tools that later
+  cells need in a plain cell right above the guess cell (`east`, `north` in Part 0.1's
+  `axis-walk-legs`; `line_of` in Part 3.0's `explorer-line-tool`), and keep in the guess
+  cell only what the prediction is about; or let each later cell set what it uses.
+  Commented "To check" lines do not count. `check-your-turn` enforces it.
 - "Your turn": an exercise inside a part is followed by its own code cell, the
   kid's workspace, never an instruction to edit an example further up. In
   Modules 0 and 1 that cell starts as a copy of the example (the seven-segment
@@ -565,7 +578,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbors`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
-| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell; `%%guess_first` only as a cell's first line and never in an exercise's cell. | `check-your-turn` |
+| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell; `%%guess_first` only as a cell's first line and never in an exercise's cell; no later cell reads a name a `%%guess_first` cell binds unless it, or a plain cell between, sets it again first (Python's `ast`, in order, statement by statement; a `%guess_first` line counts as its expression; a guess cell may read plain cells' names). | `check-your-turn` |
 | `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, are indexed from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections (of any module's bank), and its "Assumes: K ≤ N." a code of `docs/assumed-knowledge/` (the list is `skills.md`). | `check-problem-bank` |
 | `assignments.py`, `assignments.toml` | The Admath worksheet assignments' library: read the worksheet problem bank and its key (`read_bank`), pick each section's New problems (`new_picks`) and draw its Old ones from every earlier section with weights e^(-uses) (`draw`, NumPy's `RandomState`); the settings file holds the seed and the sizes. | – |
 | `make_assignments.py` | Write the Admath worksheet assignments and their keys from the worksheet problem bank, one draw through every module, then `sync_setup.place_skip` adds the skip-the-setup line and anchor (`--check`: the committed ones match a fresh run, and no problem needs a section after its assignment; `--print-summary`: how often each bank problem is used). | `assignments`, `check-assignments` |

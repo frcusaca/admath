@@ -10,10 +10,11 @@ The setup cell loads them with  %load_ext vecdraw._predict
 
     %%guess_first
     ...the cell's code...
-        The same for a whole cell. The first time, the cell runs, so every
-        name it makes is there for the cells below, but its prints and
-        pictures stay hidden, and it asks for your guess. Run the cell
-        again to see them. "Run all" is that first time for every cell.
+        The same for a whole cell. The first time, the cell runs, but its
+        prints and pictures stay hidden, and it asks for your guess. Run the
+        cell again to see them. "Run all" is that first time for every cell.
+        No other cell uses the names it makes: a cell that needs a value
+        sets it itself, or a plain cell above sets it.
 
     %%your_turn 0.5.0
     ...your code...
