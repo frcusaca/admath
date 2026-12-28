@@ -45,6 +45,9 @@ format:
     # explore_angles embeds, which breaks the explorer. Markdown tables are unaffected.
     html-table-processing: none
     toc: true
+    # every sub-part (###) always shown and clickable in the table of contents, not only
+    # those of the Part being read (user, 2026-12-27; scratch (228))
+    toc-expand: true
     code-overflow: wrap
     # A wide column for code and its printed output (user, 2026-12-11: "almost double
     # the width of main page is fine"); body-width is a maximum, the column shrinks on
