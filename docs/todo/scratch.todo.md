@@ -140,10 +140,10 @@ Part 0.1 wording (2026-12-08):
 - (214) Older open items carried by the migration notes of 2026-12-12, not found elsewhere in this list. To be written up with the user.
 - (216) The staircase of number kinds (whole, rational, radical, polynomial) in every bank, per module; Module 5's matrix products. Planned; school algebra assumed (user, 2026-12-14); waits on the user's answers on exact arithmetic in Python and their problem set. Blocked by (231).
 - (217) Later: tools for different units and scales (normalizing, log and cube-root transforms, more from statistics and ML). Queued only.
-- (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go. Book coins: going ahead (user, 2026-12-28); their bank problems blocked by (231).
+- (218) Bag-of-words coins: three writers of very different lengths, then min-max, z-score, L1 and L2 normalizing (Parts 0.2 and 0.3). Plan proposed 2026-12-14; waits on the user's go. Book coins built 2026-12-28 (M 0.2.12 to 0.2.16, M 0.3.11, 0.3.12, a z-score section, `draw_word_counts`); their bank problems blocked by (231).
 - (219) Other math inside linear algebra (mod 10/11 check digits, mod 2 Lights Out and parity, the Hill cipher mod 26) in every bank, citing its code. Queued; with (216). Blocked by (231).
 - (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7. Book part built; its bank problems blocked by (231).
-- (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
+- (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Built 2026-12-28: `%%guess_first` on 92 cells, the Run all invitation, check_tool's first run warns; nothing reads a guess cell's names (check-your-turn). Waits on the user's look.
 - (231) Integrate the updated CAehi.us Matrix Math Problem Bank when it arrives. Blocks every augmentation and restructuring of problems: (216), (219), the bank parts of (218) and (221), the review of the Module 3 to 5 banks, Module 5's four bank defaults. Waits on the user's new edition.
 
 ### Problem Catalog
