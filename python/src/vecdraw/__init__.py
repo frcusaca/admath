@@ -570,6 +570,101 @@ def draw_product(A, B, entry=None, numbers=False, names=("A", "B")):
     return ax
 
 
+def draw_word_counts(vectors, words, groups, names=None, more=False):
+    """Draw word-count vectors side by side, as tall columns of numbers.
+
+    vectors is a list of vectors, one per writer, each with one number per word.
+    words names the slots, from the top: ["fin", "gill", ...].
+    groups says which words go together, from the top: [["fish words", 2], ...]
+    means the first 2 words are fish words. Each group gets a light band and its name.
+    names are the writers' names, written above their columns.
+    Each box also has a gray bar: the bigger the number, the longer the bar,
+    with the same scale for every column. With more=True, dots above and
+    below each column say that the real vectors have more slots.
+    """
+    if _got_blank("draw_word_counts", [vectors, words, groups, names]):
+        return None
+    # Check that the pieces fit together.
+    for vector in vectors:
+        if len(vector) != len(words):
+            print("draw_word_counts: each vector needs", len(words), "numbers, one per word, but one has", len(vector))
+            return None
+    in_groups = 0
+    for group in groups:
+        in_groups = in_groups + group[1]
+    if in_groups != len(words):
+        print("draw_word_counts: the groups hold", in_groups, "words, but there are", len(words), "words")
+        return None
+
+    # The biggest size of any number sets the scale of the bars.
+    biggest = 0
+    has_negative = False
+    for vector in vectors:
+        for number in vector:
+            if abs(number) > biggest:
+                biggest = abs(number)
+            if number < 0:
+                has_negative = True
+    if biggest == 0:
+        biggest = 1                         # all zeros: no bars, and no dividing by 0
+
+    # Room: group names and words on the left, then one column per vector.
+    box = 2.2                               # how wide one box is
+    left = 4.4                              # where the first column starts
+    room_above = 1.4
+    height = len(words) + room_above + 1
+    width = left + len(vectors) * (box + 0.6) + 0.2
+    fig, ax = plt.subplots(figsize=(0.75 * width, 0.75 * height))
+    ax.set_xlim(0, width)
+    ax.set_ylim(0, height)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    top = height - room_above               # the top edge of the first row
+
+    # A light band behind each group, with the group's name on the left.
+    band_colors = [COLORS[2], COLORS[3], _YELLOW, "#999999"]    # never blue or orange
+    row = 0
+    for k in range(len(groups)):
+        group_name = groups[k][0]
+        size = groups[k][1]
+        color = band_colors[k % len(band_colors)]
+        ax.add_patch(plt.Rectangle((0, top - row - size), width, size, color=color, alpha=0.3, linewidth=0))
+        ax.text(0.1, top - row - size / 2, group_name, fontsize=11, fontweight="bold",
+                ha="left", va="center")
+        row = row + size
+
+    # The words, one per row, next to the columns.
+    for i in range(len(words)):
+        ax.text(left - 0.2, top - i - 0.5, words[i], fontsize=12, ha="right", va="center", style="italic")
+
+    # Each vector: a column of boxes, each with a bar and its number.
+    for c in range(len(vectors)):
+        x = left + c * (box + 0.6)
+        if names is not None:
+            name_at = top + 0.3
+            if more:
+                name_at = top + 0.8             # leave room for the dots
+            ax.text(x + box / 2, name_at, names[c], fontsize=12, fontweight="bold", ha="center", va="bottom")
+        for i in range(len(words)):
+            number = vectors[c][i]
+            ax.add_patch(plt.Rectangle((x, top - i - 1), box, 1, fill=False, edgecolor="black", linewidth=1))
+            bar = (box - 0.2) * abs(number) / biggest
+            start = x + 0.1                 # bars grow to the right from the left edge
+            if has_negative:
+                bar = bar / 2               # with negative numbers, bars grow from the middle
+                start = x + box / 2
+                if number < 0:
+                    start = start - bar     # a negative number's bar grows to the left
+            ax.add_patch(plt.Rectangle((start, top - i - 0.85), bar, 0.7, color="#BBBBBB", linewidth=0))
+            ax.text(x + box / 2, top - i - 0.5, _number_text(number), fontsize=12, fontweight="bold",
+                    ha="center", va="center")
+        if more:
+            # dots above and below: the real vector goes on, with more words
+            ax.text(x + box / 2, top + 0.05, "\u22ee", fontsize=14, ha="center", va="bottom")
+            ax.text(x + box / 2, top - len(words) - 0.05, "\u22ee", fontsize=14, ha="center", va="top")
+    return ax
+
+
 def show():
     """Show the picture."""
     plt.show()

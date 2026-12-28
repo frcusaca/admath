@@ -63,7 +63,7 @@ def test_star_import_still_provides_np_and_plt():
 def test_every_old_function_is_still_there():
     for name in ["new_grid", "draw_vector", "draw_path", "draw_point", "draw_dots",
                  "draw_skewed_grid", "draw_digit", "draw_arrow", "draw_histogram", "draw_matrix", "draw_product",
-                 "angle_between", "show", "COLORS"]:
+                 "draw_word_counts", "angle_between", "show", "COLORS"]:
         assert hasattr(vecdraw, name), name
 
 
@@ -106,6 +106,7 @@ def test_the_blank_is_kind_in_every_drawing_function(capsys):
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], entry=(1, blank))),
         ("draw_product", lambda: vecdraw.draw_product([[1, 2]], [[3], [4]], names=(blank, "M"))),
         ("draw_matrix", lambda: vecdraw.draw_matrix([[1, 2], [3, 4]], row=1, name=blank)),
+        ("draw_word_counts", lambda: vecdraw.draw_word_counts([[1, blank]], ["fin", "fur"], [["fish words", 1], ["mammal words", 1]])),
     ]
     for name, call in calls:
         call()                              # no error
@@ -363,3 +364,66 @@ def test_a_label_without_a_prefix_is_a_plain_label():
     vecdraw.draw_vector([3, 4], label="a")
     assert len(plt.gca().texts) == 1
     assert plt.gca().texts[0].get_bbox_patch() is None
+
+
+WORDS = ["fin", "gill", "soil", "slime", "fur", "milk"]
+GROUPS = [["fish words", 2], ["worm words", 2], ["mammal words", 2]]
+
+
+def test_draw_word_counts_writes_every_number_word_group_and_name():
+    # Part 0.2's three writers: the same six words, numbers of very different sizes.
+    ax = vecdraw.draw_word_counts([[4, 2, 5, 3, 4, 2], [800, 600, 1000, 600, 600, 400]], WORDS, GROUPS,
+                                  names=["middle school", "PhD"])
+    shown = texts_of(ax)
+    for thing in WORDS + ["fish words", "worm words", "mammal words", "middle school", "PhD", "4", "1000", "400"]:
+        assert thing in shown, thing
+    assert "\u22ee" not in shown                    # no dots unless more=True
+
+
+def test_draw_word_counts_bars_share_one_scale():
+    ax = vecdraw.draw_word_counts([[5, 0, 0, 0, 0, 0], [10, 0, 0, 0, 0, 0]], WORDS, GROUPS)
+    bars = []
+    for patch in ax.patches:
+        if patch.get_facecolor()[:3] == (0.7333333333333333, 0.7333333333333333, 0.7333333333333333):
+            bars.append(patch.get_width())
+    assert max(bars) == 2 * sorted(bars)[-2]        # 10 gets a bar twice as long as 5
+    assert min(bars) == 0                           # 0 gets no bar
+
+
+def test_draw_word_counts_shades_groups_without_blue_or_orange():
+    from matplotlib.colors import to_rgb
+
+    ax = vecdraw.draw_word_counts([[1, 2, 3, 4, 5, 6]], WORDS, GROUPS, more=True)
+    bands = []
+    for patch in ax.patches:
+        if patch.get_alpha() == 0.3:
+            bands.append(patch.get_facecolor()[:3])
+    assert len(bands) == 3
+    for color in bands:
+        assert color not in (to_rgb(vecdraw.COLORS[0]), to_rgb(vecdraw.COLORS[1]))
+    assert texts_of(ax).count("\u22ee") == 2         # more=True: dots above and below the column
+
+
+def test_draw_word_counts_bars_of_negative_numbers_grow_left_from_the_middle():
+    ax = vecdraw.draw_word_counts([[-1, 1, 0, 0, 0, 0]], WORDS, GROUPS)
+    bars = []
+    for patch in ax.patches:
+        if patch.get_facecolor()[:3] == (0.7333333333333333, 0.7333333333333333, 0.7333333333333333):
+            bars.append(patch)
+    assert bars[0].get_x() + bars[0].get_width() == bars[1].get_x()     # they meet in the middle
+
+
+def test_draw_word_counts_says_kindly_when_the_pieces_do_not_fit(capsys):
+    assert vecdraw.draw_word_counts([[1, 2, 3]], WORDS, GROUPS) is None
+    assert "needs 6 numbers" in capsys.readouterr().out
+    assert vecdraw.draw_word_counts([[1, 2, 3, 4, 5, 6]], WORDS, [["fish words", 2]]) is None
+    assert "the groups hold 2 words" in capsys.readouterr().out
+
+
+def test_word_count_pictures_save_as_png_for_the_pdf():
+    import io
+
+    vecdraw.draw_word_counts([[0.2, 0.1, 0.25, 0.15, 0.2, 0.1]], WORDS, GROUPS, names=["share"], more=True)
+    picture = io.BytesIO()
+    plt.savefig(picture, format="png")
+    assert picture.getvalue()[:8] == b"\x89PNG\r\n\x1a\n"
