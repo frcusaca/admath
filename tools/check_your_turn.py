@@ -17,6 +17,9 @@ In each student notebook:
   exercise's cell: a %%your_turn cell, or a code cell right after a markdown
   cell with a "Your turn", a **Try it.**, a **Check yourself [m, p, n].** or a
   Mastery Coin heading. An example never ships with a blank.
+- %%guess_first (a whole prediction cell that runs hidden the first time) is
+  the first line of its cell, and its cell is an example, never an exercise:
+  no blank ___ and no %%your_turn. "Run all" runs it, so it may make names.
 - "Check yourself" ids (AGENTS.md, "Doing"): a paragraph that starts with
   **Check yourself $[m, p, n]$.** is followed by a code cell whose first line
   is Check_Yourself = [m, p, n], the same id. m is the notebook's module; inside
@@ -33,6 +36,7 @@ from nbutil import fail, load, module_number, student_notebooks, text
 
 YOUR_TURN_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b", re.MULTILINE)
 MAGIC_LINE = re.compile(r"^%%your_turn\b(.*)$")
+GUESS_CELL = re.compile(r"^%%guess_first\b", re.MULTILINE)
 NAME = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 EXERCISE_TEXT = re.compile(r"\*\*Your turn[.!:]?\*\*|^#+ Your turn\b|\*\*Try it\.\*\*|^\*\*Check yourself |^#### M \d+\.\d+\.\d+", re.MULTILINE)
 CHECK_LABEL = re.compile(r"^\*\*Check yourself \$\[(\d+), (\d+), (\d+)\]\$\.\*\*", re.MULTILINE)
@@ -150,6 +154,12 @@ def check(path):
                     problems.append(f"{path.name}: the \"Your turn\" in the cell starting {first!r} needs its own code cell right after it")
             continue
         lines = source.splitlines()
+        guess_at = [n for n, line in enumerate(lines) if GUESS_CELL.match(line)]
+        if guess_at and guess_at != [0]:
+            problems.append(f"{path.name}: cell {cell.get('id')}: %%guess_first works only as the cell's first line, once")
+        if guess_at and ("___" in names_used(source) or "%%your_turn" in source):
+            problems.append(f"{path.name}: cell {cell.get('id')}: a %%guess_first cell is an example: "
+                            "no blank ___ and no %%your_turn (an exercise must not hide its output)")
         magic = MAGIC_LINE.match(lines[0]) if lines else None
         before = cells[i - 1] if i > 0 else None
         is_exercise = magic or (before is not None and before["cell_type"] == "markdown"

@@ -174,6 +174,21 @@ class TestYourTurn:
         result = run(course, "check_your_turn.py")
         assert result.returncode == 0, result.stderr
 
+    def test_guess_first_cells(self, course):
+        write(course, "03_lesson.ipynb", notebook(
+            ("markdown", "Guess, then run."), ("code", "%%guess_first\nb = 2\nprint(b)"),
+            ("code", "print(b)"),
+        ))
+        assert run(course, "check_your_turn.py").returncode == 0
+        write(course, "03_lesson.ipynb", notebook(
+            ("markdown", "**Try it.** Guess."), ("code", "%%guess_first\nprint(___)"),
+            ("code", "x = 1\n%%guess_first\nprint(x)"),
+        ))
+        result = run(course, "check_your_turn.py")
+        assert result.returncode == 1
+        assert "a %%guess_first cell is an example" in result.stderr
+        assert "only as the cell's first line" in result.stderr
+
     def test_fails_on_a_blank_in_an_example(self, course):
         write(course, "03_lesson.ipynb", notebook(("markdown", "An example."), ("code", "print(___)")))
         result = run(course, "check_your_turn.py")
