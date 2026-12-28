@@ -1,6 +1,6 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-# Current (next id 227)
+# Current (next id 231)
 
 <!--
 How this file works (restructured 2026-11-27 at the user's request: "a '# current' section and a '# logs' section ... append #current prepend #log"):
@@ -146,6 +146,10 @@ Part 0.1 wording (2026-12-08):
 - (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7.
 - (222) Almost dependent: the statistician's "fits a line" next to linear algebra's "exactly", in Module 3. Queued; next.
 - (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
+- (227) Code cells that use names defined far away (Module 0's `print(2 * (a + b))` in Part 0.2): define them nearby, whole notebook. Being built (agent).
+- (228) Every sub-part visible and clickable in the site's left panel (the table of contents expanded). Being built (agent).
+- (229) How much is left: progress in a section on the site, and the number of problems (coins, bank, assignments) shown. Being built (agent, with (228)).
+- (230) The speed bump as a visible band: a full-width inner scroller at each Part that takes several pages of wheel, with a countdown, then lets the page scroll. Being built (agent); replaces (225)'s invisible hold.
 
 ### Problem Catalog
 
@@ -485,6 +489,19 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
 - [ ] (222) Added 2026-12-15: almost dependent vectors and the statistician's linear models (user, 2026-12-15: "please add a tad around linear-dependence part. One thing I've always been confused about was the strict linear-independence requirement of linear algebra, and the rather loose linear models of statistics, where you can very happily say that data fits linear model, even tho there are deviations everywhere and even some outliers. Give some examples of almost-linear-independent vectors. Maybe show some examples with statisticaly linear relationships that are not linearly independent. (the thing that comes to mind is zipcodes and lat/lon, but give a few that make sense and is accessible to kids)"; then: "praise on their sense of linear relations... But say that this math is more strict than that, that they have to be exactly linearly dependent to be called that.").
   - Plan: a "Beyond the coins" after Module 3's dependence part. Exact dependence (lengths in inches and centimeters, dollars and cents); almost dependence from data (five classmates' heights and arm spans; foot length and shoe size; cricket chirps and temperature; pages and weight of books); praise the kids' sense that they "go together", then say plainly that linear algebra is stricter: dependent only when exactly a combination; the angle (Part 0.5's normalized inner product) measures how nearly; correlation is that cosine after subtracting each vector's average; the ZIP code's first digit grows from east to west, a pattern that is not even linear (a nod to the phone section). Guide notes and answers.
   - Done when: the section is in Module 3 with its guide notes, and the user has read it.
+
+- [ ] (227) Added 2026-12-27 (user): "Part 0.0 the example involving / ``` / print(2 * (a + b)) / print(2 * a + 2 * b) / ``` / it didn't define a,b any where nearby? not until M0.2.9 / Please check for this problem in the entire notebook."
+  - The cell is `18f6701d` in Part 0.2 ("Does this look familiar?", the distributive rule), not Part 0.0; `a` and `b` were last set many cells before. Fix: each code cell that uses a vector defines it in the cell or in a cell close above it, in the same section; check all of Module 0 (report the other modules).
+  - Done when: no Module 0 code cell leans on a name set in an earlier section or far above, the guide's key still passes, `make check` passes.
+
+- [ ] (228) Added 2026-12-27 (user: "I'd like sub-parts to be visible and clickable in the lhs panel in the webview.").
+  - The left table of contents lists the `###` sections, but Quarto collapses them under the Part being read. Show them all (`toc-expand`), site only.
+
+- [ ] (229) Added 2026-12-27 (user: "In fact, it would be nice to show how much there is left in a section. as well as in exercises it would be nice to get a hint as to number of problems.").
+  - Site only, a script: the section being read shows how much of it is left; Mastery Coins headings and the bank's and assignments' sections show how many problems they hold, in the heading and in the table of contents.
+
+- [ ] (230) Added 2026-12-27 (user: "I noticed that the "scroll bumper" that we talked about hasn't been implemented. The idea had been to, for the webbook, insert a hidden frame, 100% wide, whereby when the mouse enters that area, that it captures the mouse and scrolls several pages before the inner page is exhausted and the scroll is passed to the outter page. This area can even have a distinct color, or pattern or even text inside counding down to when the outter page starts scrolling again.").
+  - (225) built an invisible hold of fast wheel scrolls only, so it went unnoticed. Replace it: before each Part (`##`) and each Mastery Coins heading, a full-width band with its own scroll, several pages tall inside, with a pattern and a countdown; the browser hands the wheel back to the page when the band's inside is used up. Site only; notebooks and PDF unchanged.
 
 ### Problem Catalog
 
