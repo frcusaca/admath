@@ -117,12 +117,23 @@ commit. Like the rest of `docs/`, it is internal: lessons never link to it.
 - Extra material that is not on the coin track goes in a
   `### Beyond the coins: …` section after the part's coins, with its answers
   in the teacher guide and checked in its "Check the key" cell.
-- "Predict, then run": text before a code cell asks for a prediction. Two
+- "Predict, then run": text before a code cell asks for a prediction. Three
   magics can hold the answer back (`vecdraw/_predict.py`, loaded by the setup
   cell): `%guess_first 2 * a` asks for a guess on the first run and shows the
-  value on the next; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
+  value on the next; `%%guess_first`, the first line of a plain prediction cell, runs
+  the whole cell on its first run with its prints and pictures hidden (so the names it
+  makes are there for later cells) and asks for the guess, and the next run of the same
+  code shows everything; `%%your_turn 0.5.0` on a "Your turn" cell runs it only once
   the kid has changed the code. The name is module, part, and which "Your turn"
-  of that part it is, indexed from 0; never a cell number. Use them only where they help.
+  of that part it is, indexed from 0; never a cell number. `%%guess_first` goes on
+  examples only, never on an exercise (no `___`, no `%%your_turn`, not a coin template,
+  not a cell the text asks the kid to change); `check-your-turn` enforces its place.
+  Each module's top strip invites a restart and run all before reading (Colab:
+  **Runtime > Restart session and run all**; Jupyter: **Kernel > Restart Kernel and Run
+  All Cells**; user, 2026-12-28: "did we every implement a cell-wide '%%guess-first' to
+  match our semantics of loading a chapter into colab/jupyter, performing run-all-cells
+  before reading? That should happen."), so every guess-first cell has had its hidden
+  first run and waits for a guess. Use them only where they help.
 - "Your turn": an exercise inside a part is followed by its own code cell, the
   kid's workspace, never an instruction to edit an example further up. In
   Modules 0 and 1 that cell starts as a copy of the example (the seven-segment
@@ -199,7 +210,9 @@ Kids learn by doing, so the lessons never make them read for long (decided 2026-
   (pick ones the skeleton fails), and the text says what the checks are. Each later
   cell that uses the tool starts with `needs_tool("supply", "Part 3.3")`, so a kid who
   skipped or broke the tool sees a red message right where it matters, saying which
-  part to finish (decided 2026-11-22). In a build both only print, since nobody fills
+  part to finish (decided 2026-11-22). So that a restart and run all reaches the end, the first
+  run of a cell's code only shows the red message and goes on; from the second run of the same
+  code on, the cell stops (scratch (220)). In a build both only print, since nobody fills
   the skeleton in; a later cell's output in a build can then be wrong, so prefer
   lesson-made rules (a lambda) in cells whose output the site must show.
 
@@ -511,8 +524,8 @@ Generated and ignored (never commit): `_version.yml` (the footers' version), `.v
 | --- | --- |
 | `src/vecdraw/__init__.py` | The drawing library kids read (`new_grid`, `draw_vector`, `draw_arrow`, `draw_path`, `draw_point`, `draw_dots`, `draw_skewed_grid`, `draw_digit`, `draw_histogram`, `draw_matrix`, `draw_product`, `angle_between`, `show`, `COLORS`). `draw_matrix` and `draw_product` draw matrices as grids of numbers in brackets, each row in a thin box named "row 1", "row 2", ... on its left and each column in one named "column 1", ... slanted above it; `draw_matrix(M, row=i, column=j)` lights up row i and column j in yellow with their math names $M_{i\cdot}$, $M_{\cdot j}$; `draw_product(A, B, entry=(i, j))` lights up row i, column j and the box they fill, indexed from 1, and names each box $\langle A_{i\cdot}, B_{\cdot j} \rangle$ (Module 5); a flat vector on the right, `draw_product(M, v)`, stands up as a column and its boxes read $\langle M_{i\cdot}, \mathbf{v} \rangle$. Both take the names the lesson uses, `draw_matrix(party, name="M")`, `draw_product(M, v, names=("M", "v"))` (user, 2026-11-27: "Names should match when talking about the same thing"); a one-letter name is slanted, a longer one upright. `draw_vector` and `draw_arrow` take an optional `label_prefix` ("p +"), written first in a dash-dot box before the solid label, to show a copy of a vector put down at a point (Part 0.1). |
 | `src/vecdraw/_blank.py` | The blank `___` for exercises: one object (`BLANK`, tested with `is`) that prints "(This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)"; arithmetic on it stays a blank. `_predict.py` puts it in the notebook as `___`; every drawing function in `__init__.py` answers it with the same reminder instead of an error. |
-| `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.3")` (top of a later cell that uses it). Loaded by `_predict.py` with the blank; builds only print. |
-| `src/vecdraw/_predict.py` | The `%guess_first` and `%%your_turn` magics, loaded with `%reload_ext vecdraw._predict`. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
+| `src/vecdraw/_tools.py` | Unit tests for tools a kid builds in one part and uses later: `check_tool(name, got, want)` (end of the building cell: a ✓, or a short red "Stopped: Not finished yet ..." that stops the cell) and `needs_tool(name, "Part 3.3")` (top of a later cell that uses it). The first run of a cell's code only prints the red message, once, and goes on, so Run all gets past an unbuilt tool; from the second run of the same code on, it stops. Loaded by `_predict.py` with the blank; builds only print. |
+| `src/vecdraw/_predict.py` | The `%guess_first` magics (line: one expression; cell, `%%guess_first`: the whole cell runs hidden on its first run, output captured, figures closed, plot_tool's plotly-program flag restored, an error still shown and stopping the cell through `CellStopped`) and `%%your_turn`, loaded with `%reload_ext vecdraw._predict`, which also registers a `pre_run_cell` hook (once, unregistered on reload) that tells `_tools` which cell runs. Private name on purpose (see Gotchas). Builds set `VECDRAW_ALWAYS_RUN=1` to show every answer. |
 | `src/vecdraw/explore.py` | `explore_angles(*vectors, names=None)`: displays an object whose mimebundle has `text/html` (embedded explorer) and `image/png` (matplotlib fallback for PDF). |
 | `src/vecdraw/static/angle-explorer.iife.js` | **Generated** by `make explorer`; committed so `pip install git+…` needs no Node. `check-static` compares it with a fresh build. |
 | `src/plot_tool/__init__.py` | `plot_tool`: ready-made pictures you can turn with the mouse (plotly), **not** part of vecdraw (rule 4 is about vecdraw; plot_tool is plain and commented, but not written for kids to change). One module per lesson part that uses a picture, named after it. |
@@ -552,7 +565,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `live_preview.toml` | The course's settings for `notebook-live-preview`: what to execute, copy and watch, the stage folders, the `teacher` variant, and what goes stale when a notebook is added, removed, renamed or retitled (`listing_pages`: `index.qmd`; `restage_neighbors`: the `<<`/`>>` strips). | `preview-watch`, `preview-watch-teacher` |
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
-| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell. | `check-your-turn` |
+| `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell; `%%guess_first` only as a cell's first line and never in an exercise's cell. | `check-your-turn` |
 | `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, are indexed from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections (of any module's bank), and its "Assumes: K ≤ N." a code of `docs/assumed-knowledge/` (the list is `skills.md`). | `check-problem-bank` |
 | `assignments.py`, `assignments.toml` | The Admath worksheet assignments' library: read the worksheet problem bank and its key (`read_bank`), pick each section's New problems (`new_picks`) and draw its Old ones from every earlier section with weights e^(-uses) (`draw`, NumPy's `RandomState`); the settings file holds the seed and the sizes. | – |
 | `make_assignments.py` | Write the Admath worksheet assignments and their keys from the worksheet problem bank, one draw through every module, then `sync_setup.place_skip` adds the skip-the-setup line and anchor (`--check`: the committed ones match a fresh run, and no problem needs a section after its assignment; `--print-summary`: how often each bank problem is used). | `assignments`, `check-assignments` |
@@ -560,7 +573,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `check_active.py` | Reading runs longer than 3 paragraphs in Modules 0 to 2 (warns; `--strict` fails); code cells with 3 or more prints need a label on each (fails in `STRICT_PRINTS` modules, the problem bank and the assignments). | `check-active` |
 | `check_latex.mjs` | Every `$…$`/`$$…$$` parses with KaTeX (strict); no product signs, except `\cdot` in exactly `_{i\cdot}` / `_{\cdot j}`; no hat on a bold vector (the unit vector is a bold 1 with the vector as subscript, `docs/conventions.md`, Fonts), except in a cell whose first line is `<!-- check-latex: hat shown on purpose -->` (Part 0.3's one sentence on what other books write). | `check-latex` |
 | `columnize.py` | The guard that keeps vectors columns (scratch (194); `docs/conventions.md`, "Vectors are columns"): finds every written-out sideways vector in a notebook's markdown math, numbers, letters, `\dots` or entries with units, `[3, 4]`, `[x, y]`, `[400 \text{ m}, 60 \text{ s}]`, and every list of slot names in plain prose, `[goldfish, snails, plants]` (scratch (207); links, code, hover titles and math are not prose), with its cell id, its kind (display, inline, heading, table, grid, prose) and its context (`--report`, the default); `--check` does the same and exits 1 if there is any (`make check-columns`); `--display` rewrites only the display-math ones into tall `bmatrix` columns, with `\left\langle`/`\left\lVert` around them (a vector inside a matrix or array, kind grid, may be a row and is only reported). Never touches code cells, code spans, hover-hint titles, links, `\texttt{}`, intervals (`\in [0, 1]`, "over", "leaves", "in", ...), indexes `v[1, 2]`, lists of bold vectors, Roblox numbers, Part 0.4's marked cell, Check yourself ids `[m, p, n]` (module m; student notebooks: in a cell about Check yourself; teacher guides: anywhere), or a cell whose first line is `<!-- check-columns: rows on purpose -->`. | `check-columns` |
-| `sync_setup.py` | Write the setup cells, the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) and the skip-the-setup line (in `nav-top`) with its `<a id="start"></a>` anchor cell (`start`) from `course.toml` (`--check`); a problem bank or assignments notebook gets the same setup cells and one link, back to its book (`make_assignments.py` writes them the same way). | `sync-setup`, `check-setup` |
+| `sync_setup.py` | Write the setup cells, the `<<` / `>>` chapter navigation (cells `nav-top`, `nav-bottom`) and the skip-the-setup line (in `nav-top`) with its `<a id="start"></a>` anchor cell (`start`) from `course.toml` (`--check`); a problem bank or assignments notebook gets the same setup cells and one link, back to its book (`make_assignments.py` writes them the same way); and, in the six modules only, the "Before you read" line between the top strip and the skip line, inviting a restart and run all (`RUN_ALL_HTML`; the site leaves it out). | `sync-setup`, `check-setup` |
 | `copyright.py` | Copyright + SPDX license line in every file, in its comment syntax (`.tex` too); `.tsv`, `.pdf` and picture (`.png`, `.jpg`, `.gif`) files, allowed only under `inputs/YYYY/MM/DD/`, are covered by the nearest `COPYRIGHT.md` up to that folder (`--fix` writes it); `inputs/` gets `LicenseRef-CAehi-Property-1.0` (`PROPERTY`), and a notebook there names it in its title and footer lines; syncs license copies with `course.toml`. | `copyright`, `check-copyright` |
 | `check_gitignore.py` | Junk is ignored, source is not, nothing committed is ignored. | `check-gitignore` |
 | `check_security.py` | `npm audit` + `pip-audit` advisories must all be tracked in `SECURITY.md`. | `check-security` |
@@ -580,6 +593,9 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
   neighbors in Colab, in a new tab. `stage_site.py` rewrites the links to the
   `.html` pages for the site; the PDF drops the strip (raw HTML). Never edit the
   strip by hand; never use blue or orange for it (they mean the sign of $\langle a, b \rangle$).
+  In the six modules a "Before you read" line between the strip and the skip line invites a
+  restart and run all (Colab and Jupyter menu names); `stage_site.py` rebuilds `nav-top` from the
+  strip and the skip line only, so the site drops it, and the PDF drops raw HTML anyway.
   Under the top strip it also writes one line, "Skip the setup: jump to the Warm-up" (or `to Part 3.0`, or a quoted
   title such as "About this notebook"), a link `#start` to a markdown cell of its own, id `start`, holding
   `<a id="start"></a>`, put just before the first markdown cell after the setup block (so the lesson's cells stay
@@ -752,9 +768,10 @@ planned, not built yet (scratch list).
 - **The tools need Python 3.13 or newer** (`notebook-live-preview` uses `PurePath.full_match`; on 3.12, 16 of its tests fail). `uv venv --allow-existing` swaps in uv's default interpreter on every `make setup`, so a `.venv` rebuilt by hand with another Python does not stay: `setup-python` asks for `--python ">=3.13"`. uv's own downloaded Pythons live in the home folder and may vanish with it; a system Python 3.13+ survives (2026-12-13).
 - **On a server, the browser tests run on `chrome-headless-shell`** (Chrome for Testing): the Playwright configs use `CHROME_PATH` when it is set, else `channel: "chrome"`, and the Makefile sets it from `PATH` when `/opt/google/chrome/chrome` is missing. No X server is needed (2026-12-13).
 - **OpenBLAS starts a thread per core in every Python that imports numpy.** On a 48-core slot with a 2048-process limit, the parallel e2e workers ran out (`pthread_create failed`, an e2e test failed); the Makefile exports `OPENBLAS_NUM_THREADS=1` (2026-12-13). Chrome hit the same limit with Playwright's default of one worker per two cores (24 browsers), so `explorer/playwright.config.ts` caps it at 4 workers.
+- **A hidden `%%guess_first` run must not change session state that a later shown run relies on.** plot_tool sends plotly's program only once per session, so the magic restores `_figure._plotly_program_sent` after a hidden run. In ipykernel a traceback goes straight to the front end, past `capture_output`; in a plain IPython shell it is captured, so the magic shows what it captured when the cell fails.
 - **Quarto rewrites the left table of contents' `href`s after the page loads;** a script that looks up an entry by `a[href="#id"]` finds nothing then. Use `data-scroll-target="#id"` (2026-12-27).
 - **`check_tool`'s red message uses IPython's `set_custom_exc`,** which holds one handler
-  per shell: `_predict.py` registers it for `NotFinishedYet` only. Another
+  per shell: `_predict.py` registers it for `NotFinishedYet` and `CellStopped` only. Another
   `set_custom_exc` call would replace it.
 
 ## The version number
