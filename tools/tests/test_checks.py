@@ -368,8 +368,9 @@ class TestSyncSetup:
         for n in range(3):
             nb = json.loads((course / "notebooks" / f"0{n}_x.ipynb").read_text())
             top, bottom = ("".join(c["source"]) for c in nb["cells"] if c["id"] in ("nav-top", "nav-bottom"))
-            assert top == bottom
-            strips[n] = top
+            assert top.count('class="run-all"') == 1 and "Restart session and run all" in top
+            assert top.split("\n<p class=\"run-all\">")[0] == bottom      # the strip, then the run-all line
+            strips[n] = bottom
         assert "&lt;&lt;" not in strips[0] and "01_x.ipynb" in strips[0]
         assert "00_x.ipynb" in strips[1] and "02_x.ipynb" in strips[1]
         assert "&gt;&gt;" not in strips[2]
@@ -491,7 +492,9 @@ class TestStageOne:
 
     def test_executes_and_rewrites_one_notebook(self, course, tmp_path):
         write(course, "00_x.ipynb", self.lesson(0))
-        write(course, "01_y.ipynb", self.lesson(1))
+        lesson = self.lesson(1)
+        lesson["cells"][1]["source"] = 'old strip\n<p class="run-all"><small>Before you read ...</small></p>'
+        write(course, "01_y.ipynb", lesson)
         source = course / "notebooks" / "01_y.ipynb"
         before = source.read_bytes()
         result = run(course, "stage_site.py", "--notebook", str(source), "--into", str(tmp_path / "out"))
@@ -501,6 +504,7 @@ class TestStageOne:
         nb = json.loads((tmp_path / "out" / "01_y.ipynb").read_text())
         cells = ["".join(c["source"]) for c in nb["cells"]]
         assert 'href="00_x.html"' in cells[1] and cells[1] == cells[4]
+        assert "run-all" not in cells[1]                           # the site has nothing to run
         assert cells[2].startswith("A hint[^hint2-1].")
         assert "".join(nb["cells"][3]["outputs"][0]["text"]) == "42\n"
 

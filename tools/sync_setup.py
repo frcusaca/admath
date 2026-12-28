@@ -30,6 +30,11 @@ of its own with the id "start" holding `<a id="start"></a>`, put just before tha
 section, so the lesson's own cells stay untouched and every viewer (the site,
 Jupyter, Colab) has one target. The teacher guides and keys have no setup block,
 so they get neither the line nor the anchor.
+
+The six modules' top strip has one more line, between the strip and the skip
+line: an invitation to restart and run everything before reading, so that every
+%%guess_first cell has had its hidden first run and waits for a guess. The
+website has nothing to run, so stage_site.py leaves this line out.
 """
 import html
 import re
@@ -76,6 +81,12 @@ NAV_COLORS = {"prev": "#00875f", "next": "#a8327d"}
 NAV_IDS = ("nav-top", "nav-bottom")
 START_ID = "start"                  # the anchor cell that the skip link points at
 SKIP_OPEN = '<p class="skip-setup">'  # starts the skip line inside the nav-top cell
+RUN_ALL_HTML = (                    # the modules' "run everything first" line, under the top strip
+    '<p class="run-all"><small><b>Before you read</b>, try running everything once: '
+    'in Colab, <b>Runtime &gt; Restart session and run all</b>; '
+    'in Jupyter, <b>Kernel &gt; Restart Kernel and Run All Cells</b>. '
+    'Then the cells that ask for a guess wait for yours.</small></p>'
+)
 
 
 def chapter_title(path):
@@ -206,14 +217,16 @@ def place_skip(nb):
     return before != [(c.get("id"), text(c)) for c in cells]
 
 
-def place_nav(nb, strip):
-    """Put the strip after the title and before the copyright footer, then the skip link. True if anything changed."""
+def place_nav(nb, strip, top=None):
+    """Put the strip after the title and before the copyright footer, then the skip link. True if anything changed.
+
+    top is the top cell's text when it differs from the strip (the modules' run-everything line)."""
     cells = nb["cells"]
     before = [(c.get("id"), text(c)) for c in cells]
     cells[:] = [c for c in cells if c.get("id") not in NAV_IDS]
     cells.insert(1, {"cell_type": "markdown", "id": "nav-top", "metadata": {}, "source": []})
     cells.insert(len(cells) - 1, {"cell_type": "markdown", "id": "nav-bottom", "metadata": {}, "source": []})
-    set_text(cells[1], strip)
+    set_text(cells[1], strip if top is None else top)
     set_text(cells[-2], strip)
     place_skip(nb)
     return before != [(c.get("id"), text(c)) for c in cells]
@@ -243,9 +256,11 @@ def main():
         nb = load(path)
         if path in neighbors:
             strip = nav_html(*neighbors[path], link=lambda q: colab_link(q, repo))
+            top = strip + "\n" + RUN_ALL_HTML
         else:
             strip = bank_nav_html(book_of(path), link=lambda q: colab_link(q, repo), what=practice_what(path))
-        if place_nav(nb, strip):
+            top = strip
+        if place_nav(nb, strip, top):
             if check:
                 problems.append(f"{path.name}: chapter navigation is out of date (run `make sync-setup`)")
                 continue
