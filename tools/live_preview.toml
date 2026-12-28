@@ -24,6 +24,7 @@ copy = [
     "_version.yml",       # written by `make preview-watch` (tools/version.py), the footers' version
     "course.toml",
     "site.css",
+    "site-*.html",        # the scripts _quarto.yml puts after each page (the speed bump, the progress)
     "*.qmd",
     "tools/*.py",
     "explorer/dist/standalone/angle-explorer.html",
