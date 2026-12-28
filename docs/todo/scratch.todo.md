@@ -146,8 +146,8 @@ Part 0.1 wording (2026-12-08):
 - (221) The phone number in Part 0.0, expanded: segments, a 3-slot vector, area codes west to east with no pattern, single digits with a pattern (middle digit, clicks). Built in the book and guide 2026-12-15 (e3cdbcf); left: bank problems in 0.0.7.
 - (222) Almost dependent: the statistician's "fits a line" next to linear algebra's "exactly", in Module 3. Queued; next.
 - (220) A "Run all" warm-up for the predict magics: a `%%guess_first` cell magic, and an instruction "If you don't see Ready, Run All Cells". Queued 2026-12-14; waits on the user's answers (where "Ready" prints, which cells, the wording).
-- (227) Code cells that use names defined far away (Module 0's `print(2 * (a + b))` in Part 0.2): define them nearby, whole notebook. Being built (agent).
-- (228) Every sub-part visible and clickable in the site's left panel (the table of contents expanded). Being built (agent).
+- (227) Code cells that use names defined far away (Module 0's `print(2 * (a + b))` in Part 0.2): define them nearby, whole notebook. Done 2026-12-27 (b829afe), all six modules.
+- (228) Every sub-part visible and clickable in the site's left panel (the table of contents expanded). Done 2026-12-27, toc-expand.
 - (229) How much is left: progress in a section on the site, and the number of problems (coins, bank, assignments) shown. Being built (agent, with (228)).
 - (230) The speed bump as a visible band: a full-width inner scroller at each Part that takes several pages of wheel, with a countdown, then lets the page scroll. Being built (agent); replaces (225)'s invisible hold.
 
