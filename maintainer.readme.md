@@ -317,21 +317,23 @@ bump commit itself then shows the new number with patch 0.
 `make site` produces a self-contained static site in `_site/` (HTML, plus a PDF
 per notebook). Any static host works: upload the folder.
 
-GitHub Pages from a `gh-pages` branch, by hand:
+GitHub Pages from a `gh-pages` branch, one version at a time, only when you choose to
+publish (the user, 2026-12-29):
 
 ```bash
-make site
-git worktree add --orphan -b gh-pages ../admath-pages   # first time only
-# later times: git worktree add ../admath-pages gh-pages
-rsync -a --delete --exclude .git _site/ ../admath-pages/
-touch ../admath-pages/.nojekyll
-git -C ../admath-pages add -A
-git -C ../admath-pages commit -m "Publish site"
-git -C ../admath-pages push origin gh-pages
-git worktree remove ../admath-pages
+git push            # publishing refuses a commit that is not on GitHub yet
+make publish        # build and test both sites, then publish _site/ (about 15 minutes)
 ```
 
-Then, in the GitHub repository: *Settings → Pages → Deploy from branch → gh-pages*.
+`make publish` runs `make site teacher test-site`, then `tools/publish_pages.py`, which
+checks that the tree is clean, that HEAD is on GitHub and that `_site/` shows HEAD's
+version, commits `_site/` (with `.nojekyll`) on top of the last published version on
+branch `gh-pages`, "Publish the student site v0.7.52", pushes it, and tags the source
+commit `pages/v0.7.52`. Your working tree is never touched. To publish a new version
+later, commit, push and run `make publish` again; to bump the minor or major number
+first, see "The version number".
+
+Once, in the GitHub repository: *Settings → Pages → Deploy from a branch → gh-pages, / (root)*. The site is then at `https://frcusaca.github.io/admath/`.
 
 **Never upload `_site-teacher/` to the public host.** Share the teacher guides
 privately: the PDFs in `_site-teacher/notebooks/`, or a password-protected host.

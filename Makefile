@@ -46,7 +46,7 @@ EXPLORER_SRC  := $(shell find explorer/src -type f 2>/dev/null) explorer/index.h
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
 QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
-.PHONY: help setup setup-python setup-node setup-quarto \
+.PHONY: publish help setup setup-python setup-node setup-quarto \
         explorer test test-python test-tools test-live-preview test-explorer test-e2e test-site \
         notebooks check-static check-clean check-setup check-coins check-your-turn check-problem-bank check-assignments check-appendix check-active check-latex check-columns check-copyright check-agents check-gitignore check-security audit copyright \
         version stage site teacher pdf preview preview-teacher preview-watch preview-watch-teacher colab assignments appendix sync-setup strip check clean distclean
@@ -212,6 +212,9 @@ preview-watch: $(EXPLORER_PAGE) ## Live student preview: re-executes a notebook 
 preview-watch-teacher: $(EXPLORER_PAGE) ## Live teacher preview (in .build/preview-teacher/)
 	$(PY) tools/version.py --write >/dev/null
 	$(LIVE) --variant teacher -- --port $(PREVIEW_TEACHER_PORT) $(ARGS) 2>&1 | $(QUIET_LIVE)
+
+publish: site teacher test-site ## Publish the student site to GitHub Pages (branch gh-pages), tagged pages/vX.Y.Z; only when you choose to
+	$(PY) tools/publish_pages.py
 
 colab: ## Bundle the student notebooks, the problem bank and the worksheet assignments for Colab into dist/colab/
 	cd tools && $(PY) bundle_colab.py
