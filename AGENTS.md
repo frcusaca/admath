@@ -79,6 +79,21 @@ the catalogs and on what the Course teaches. Kids' data in FOE stays private (sc
    sources (GPL, LGPL, CC BY-SA) usually cannot be mixed in. Ask the user
    before copying those (rule 6 covers license changes).
 
+## Talking to the user
+
+**Every short reference you give the user is resolved in the same reply** (user, 2026-12-29).
+When a reply names things by a code or id, such as "decisions Q1 to Q10", "scratch (218)",
+"decision 31", "P 0.4.2.10", "cell `18f6701d`", "sections A22, FQ5", add what each one is:
+
+- One short line per reference: the id, a few plain words on what it is, and where it lives
+  (the file path, plus the heading or cell id). Keep it terse.
+- Put the lines in a small table or list **before** the prose when the reply is mainly a report,
+  a question or a request: the summary the user reads last stays on screen, and the table is
+  there when they scroll back. Put it **after** the prose when the reply presents a document or
+  a deliverable, as its reference list.
+- Never send a bare id the user would have to look up. If the reply cites many, the table can
+  name only the ones it relies on.
+
 ## Style
 
 **What to write** (problems first, then the question they force, the slow way, the
