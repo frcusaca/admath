@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Module 2: Everywhere the Rover Can Reach (span) – Linear Algebra Circle</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../notebooks/03_getting_back_home_dependence.html" rel="next">
+<link href="../notebooks/01_rover_moves_linear_combinations.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3db608c3aac2db220582703da11e8ac9.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7b1528b1cba7e9f63f59baa7408a6f56.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-f9aa5e86d7a6a92118c3de5a3092ed5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-2590c93f7fbb405ad555d2227737a379.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f9aa5e86d7a6a92118c3de5a3092ed5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../site.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/00_vectors_and_inner_product.html">Notebooks</a></li><li class="breadcrumb-item"><a href="../notebooks/02_span_everywhere_the_rover_can_reach.html">Module 2: Everywhere the Rover Can Reach (span)</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Linear Algebra Circle</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home: modules, problem bank, assignments and Colab links</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../angle-explorer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Angle Explorer</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Notebooks</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/00_vectors_and_inner_product.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 0: Vectors, length and the inner product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/01_rover_moves_linear_combinations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 1: The Rover’s Moves (linear combinations)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/02_span_everywhere_the_rover_can_reach.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Module 2: Everywhere the Rover Can Reach (span)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/03_getting_back_home_dependence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 3: Can the Supply Robot Follow? (dependent and independent)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/04_basis_and_dimension.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 4: A Kit of Moves with Nothing Wasted (basis and dimension)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/05_matrix_arithmetic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Module 5: Introduction to Matrix and Arithmetics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_0_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 0: Vectors, length and the inner product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_0_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 0: Vectors, length and the inner product</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_1_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 1: The Rover’s Moves (linear combinations)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_1_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 1: The Rover’s Moves (linear combinations)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_2_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 2: Everywhere the Rover Can Reach (span)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_2_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 2: Everywhere the Rover Can Reach (span)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_3_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 3: Can the Supply Robot Follow? (dependent and independent)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_3_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 3: Can the Supply Robot Follow? (dependent and independent)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_4_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 4: A Kit of Moves with Nothing Wasted (basis and dimension)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_4_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 4: A Kit of Moves with Nothing Wasted (basis and dimension)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_5_problem_bank.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet problem bank for Module 5: Introduction to Matrix and Arithmetics</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/part_5_worksheet_assignments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Admath worksheet assignments for Module 5: Introduction to Matrix and Arithmetics</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#warm-up-same-skills-new-numbers" id="toc-warm-up-same-skills-new-numbers" class="nav-link active" data-scroll-target="#warm-up-same-skills-new-numbers">Warm-up: same skills, new numbers</a></li>
+  <li><a href="#part-2.0-collect-every-place-you-can-reach" id="toc-part-2.0-collect-every-place-you-can-reach" class="nav-link" data-scroll-target="#part-2.0-collect-every-place-you-can-reach">Part 2.0: Collect every place you can reach</a></li>
+  <li><a href="#part-2.1-fill-in-the-gaps" id="toc-part-2.1-fill-in-the-gaps" class="nav-link" data-scroll-target="#part-2.1-fill-in-the-gaps">Part 2.1: Fill in the gaps</a></li>
+  <li><a href="#part-2.2-the-broken-rover" id="toc-part-2.2-the-broken-rover" class="nav-link" data-scroll-target="#part-2.2-the-broken-rover">Part 2.2: The broken rover</a></li>
+  <li><a href="#part-2.3-one-known-move-or-none" id="toc-part-2.3-one-known-move-or-none" class="nav-link" data-scroll-target="#part-2.3-one-known-move-or-none">Part 2.3: One known move, or none</a></li>
+  <li><a href="#the-name-for-this" id="toc-the-name-for-this" class="nav-link" data-scroll-target="#the-name-for-this">The name for this</a>
+  <ul class="collapse">
+  <li><a href="#what-parts-2.1-to-2.3-found" id="toc-what-parts-2.1-to-2.3-found" class="nav-link" data-scroll-target="#what-parts-2.1-to-2.3-found">What Parts 2.1 to 2.3 found</a></li>
+  </ul></li>
+  <li><a href="#your-turn-name-that-span" id="toc-your-turn-name-that-span" class="nav-link" data-scroll-target="#your-turn-name-that-span">Your turn: name that span</a></li>
+  <li><a href="#check-yourself" id="toc-check-yourself" class="nav-link" data-scroll-target="#check-yourself">Check yourself</a></li>
+  <li><a href="#the-deep-end" id="toc-the-deep-end" class="nav-link" data-scroll-target="#the-deep-end">The Deep End</a>
+  <ul class="collapse">
+  <li><a href="#deep-0-fenced-in-weights" id="toc-deep-0-fenced-in-weights" class="nav-link" data-scroll-target="#deep-0-fenced-in-weights">Deep 0: Fenced-in weights</a></li>
+  <li><a href="#deep-1-whole-minutes-only" id="toc-deep-1-whole-minutes-only" class="nav-link" data-scroll-target="#deep-1-whole-minutes-only">Deep 1: Whole minutes only</a></li>
+  <li><a href="#deep-2-three-numbers" id="toc-deep-2-three-numbers" class="nav-link" data-scroll-target="#deep-2-three-numbers">Deep 2: Three numbers</a></li>
+  <li><a href="#deep-3-the-span-of-red-and-green" id="toc-deep-3-the-span-of-red-and-green" class="nav-link" data-scroll-target="#deep-3-the-span-of-red-and-green">Deep 3: The span of red and green</a></li>
+  <li><a href="#deep-4-the-number-line-cousin" id="toc-deep-4-the-number-line-cousin" class="nav-link" data-scroll-target="#deep-4-the-number-line-cousin">Deep 4: The number-line cousin</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="02_span_everywhere_the_rover_can_reach.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/00_vectors_and_inner_product.html">Notebooks</a></li><li class="breadcrumb-item"><a href="../notebooks/02_span_everywhere_the_rover_can_reach.html">Module 2: Everywhere the Rover Can Reach (span)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Module 2: Everywhere the Rover Can Reach (span)</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Last time the rover reached a charger. This time the question is bigger: is there anywhere it can <strong>not</strong> go? You will collect every place the rover can reach, watch the dots fill the page, and then break the rover on purpose to see what changes.</p>
+<p>Guess what each cell will do before you run it. Start with the two setup cells below, once each, in order. If you are in Colab, first choose <strong>File</strong>, then <strong>Save a copy in Drive</strong>, so that your work is kept.</p>
+<p><small>Copyright © 2026-present CAehi.us. This whole notebook, text, code and pictures, is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small></p>
+<p>
+<a href="01_rover_moves_linear_combinations.html" target="_blank" rel="noopener" title="Previous: Module 1: The Rover's Moves (linear combinations) (opens in a new tab)"><b style="color:#00875f">&lt;&lt;</b> Module 1</a>    <a href="03_getting_back_home_dependence.html" target="_blank" rel="noopener" title="Next: Module 3: Can the Supply Robot Follow? (dependent and independent) (opens in a new tab)">Module 3 <b style="color:#a8327d">&gt;&gt;</b></a>
+</p>
+<p class="skip-setup">
+<small><a href="#start">Skip the setup: jump to the Warm-up</a></small>
+</p>
+<p><strong>Setup.</strong> The next cell gets the drawing library, <code>vecdraw</code>.</p>
+<div id="743254a1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:12.959623Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:12.959352Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.433879Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.432602Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup: this cell gets the vecdraw library. You do not need to read it.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>REPO_URL <span class="op">=</span> <span class="st">"https://github.com/frcusaca/admath"</span>   <span class="co"># set in course.toml</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>REPO_REF <span class="op">=</span> <span class="st">"jia"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib.util, sys</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"google.colab"</span> <span class="kw">in</span> sys.modules:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> importlib.util.find_spec(<span class="st">"vecdraw"</span>) <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">"CHANGE-ME"</span> <span class="kw">in</span> REPO_URL:</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"The course repository URL is not set yet. Ask your teacher."</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">%</span>pip install <span class="op">--</span>quiet <span class="st">"vecdraw @ git+</span><span class="sc">{REPO_URL}</span><span class="st">@</span><span class="sc">{REPO_REF}</span><span class="st">#subdirectory=python"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># On a computer with the course folder: use the library in python/src.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> folder <span class="kw">in</span> [Path.cwd(), <span class="op">*</span>Path.cwd().parents]:</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> (folder <span class="op">/</span> <span class="st">"python"</span> <span class="op">/</span> <span class="st">"src"</span> <span class="op">/</span> <span class="st">"vecdraw"</span>).is_dir():</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>            sys.path.insert(<span class="dv">0</span>, <span class="bu">str</span>(folder <span class="op">/</span> <span class="st">"python"</span> <span class="op">/</span> <span class="st">"src"</span>))</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> importlib.util.find_spec(<span class="st">"vecdraw"</span>) <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(<span class="st">"Cannot find vecdraw. Run `make setup` in the course folder, or `pip install -e python`."</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reload_ext vecdraw._predict</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="8d8bf7c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.437563Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.437213Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.441823Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.440686Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib, vecdraw</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>importlib.<span class="bu">reload</span>(vecdraw)      <span class="co"># pick up any changes you make to the library</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> vecdraw <span class="im">import</span> <span class="op">*</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><a id="start"></a></p>
+<section id="warm-up-same-skills-new-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="warm-up-same-skills-new-numbers">Warm-up: same skills, new numbers</h2>
+<p>On paper first, with the column vectors</p>
+<p><span class="math display">\mathbf{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \mathbf{b} = \begin{bmatrix} 3 \\ 1 \end{bmatrix} \qquad \mathbf{p} = \begin{bmatrix} 4 \\ 3 \end{bmatrix}</span></p>
+<p>where <span class="math inline">\mathbf{p}</span> is a spot on the paper:</p>
+<ol start="0" type="1">
+<li>What is <span class="math inline">2\mathbf{a} - \mathbf{b}</span>?</li>
+<li>Find the weights that reach <span class="math inline">\mathbf{p}</span>.</li>
+<li>What will the loop below print?</li>
+</ol>
+<p><strong>Check yourself <span class="math inline">[2, 0, 0]</span>.</strong> Type your answers to questions 0 and 1 in place of the blanks, and run the cell. Then predict what the loop prints, and run the cell after it. Python prints a vector on one line to save room; we read it as a column.</p>
+<div id="check-2-0-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.444920Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.444734Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.450047Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.448940Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>my_0 <span class="op">=</span> ___      <span class="co"># fill in the blank: 2a - b, in square brackets</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ___         <span class="co"># fill in the blank: the weight of a that reaches [4, 3]</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> ___         <span class="co"># fill in the blank: the weight of b</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"0. 2a - b: you said"</span>, my_0, <span class="st">"  Python says"</span>, <span class="dv">2</span> <span class="op">*</span> a <span class="op">-</span> <span class="dv">1</span> <span class="op">*</span> b)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1. ca + db is"</span>, c <span class="op">*</span> a <span class="op">+</span> d <span class="op">*</span> b, <span class="st">"  (it needs [4, 3])"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0. 2a - b: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says [-1  3]
+1. ca + db is (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   (it needs [4, 3])</code></pre>
+</div>
+</div>
+<div id="b2151d03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.453320Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.453074Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.457677Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.456479Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])     <span class="co"># known move a, as in the warm-up</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>):</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(c, c <span class="op">*</span> a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>-2 [-2 -4]
+-1 [-1 -2]
+0 [0 0]
+1 [1 2]
+2 [2 4]</code></pre>
+</div>
+</div>
+</section>
+<section id="part-2.0-collect-every-place-you-can-reach" class="level2">
+<h2 class="anchored" data-anchor-id="part-2.0-collect-every-place-you-can-reach">Part 2.0: Collect every place you can reach</h2>
+<p>A <strong>list</strong> holds many things in order. <code>[]</code> is an empty list, and <code>.append</code> adds one more thing to the end. Guess what the two lines will show, then run the cell.</p>
+<div id="collect-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.460884Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.460669Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.464388Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.463231Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])     <span class="co"># known move a, as in the warm-up</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])     <span class="co"># known move b, as in the warm-up</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="6b4f62f0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.467625Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.467360Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.472984Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.471747Z&quot;}}" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>places.append(<span class="dv">1</span> <span class="op">*</span> a)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>places.append(<span class="dv">2</span> <span class="op">*</span> a)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>places.append(<span class="dv">3</span> <span class="op">*</span> a)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"places is"</span>, places)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"how many places:"</span>, <span class="bu">len</span>(places))     <span class="co"># len counts the things in a list</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>places is [array([1, 2]), array([2, 4]), array([3, 6])]
+how many places: 3</code></pre>
+</div>
+</div>
+<p>Now collect <strong>every</strong> trip that uses whole minutes from -4 to 4 of each known move: every linear combination <span class="math inline">c\mathbf{a} + d\mathbf{b}</span> whose weights <span class="math inline">c</span> and <span class="math inline">d</span> are whole numbers from -4 to 4.</p>
+<p>Before you run this: how many places will be in the list?</p>
+<p><strong>On paper.</strong> Sketch what you think the picture will look like.</p>
+<div id="de35c60e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.476067Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.475874Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.722772Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.721311Z&quot;}}" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">4</span>, <span class="dv">5</span>):</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">4</span>, <span class="dv">5</span>):</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        places.append(c <span class="op">*</span> a <span class="op">+</span> d <span class="op">*</span> b)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"how many places:"</span>, <span class="bu">len</span>(places))</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>draw_dots(places)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>draw_vector(a, label<span class="op">=</span><span class="st">"a"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>draw_vector(b, label<span class="op">=</span><span class="st">"b"</span>)</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>how many places: 81</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With whole minutes, the dots make a slanted grid, and they land on only some of the grid points.</p>
+<p><strong>On paper.</strong> Now let the rover drive any number of minutes, such as 1.5 minutes or a third of a minute. On graph paper, color every spot you think it can reach now. Is anything left white?</p>
+</section>
+<section id="part-2.1-fill-in-the-gaps" class="level2">
+<h2 class="anchored" data-anchor-id="part-2.1-fill-in-the-gaps">Part 2.1: Fill in the gaps</h2>
+<p>The rover does not have to drive whole minutes. Let the computer pick random amounts of time, random weights <span class="math inline">c</span> and <span class="math inline">d</span>, thousands of times.</p>
+<p><code>rng.uniform(-8, 8)</code> picks a random number between -8 and 8.</p>
+<p><strong>Try it.</strong> Run the cell below two or three times. Do you get the same numbers each time?</p>
+<div id="f518cb19" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.726398Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.726163Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:13.738698Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:13.737296Z&quot;}}" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a random number:"</span>, rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>))</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"another one:"</span>, rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a random number: -6.025752144719588
+another one: -1.5629264202026292</code></pre>
+</div>
+</div>
+<p><strong>The big question:</strong> is there anywhere on this paper the rover cannot reach? The next cell drives 6000 trips with random weights. Predict the picture, then run.</p>
+<div id="f7689d3b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:13.742106Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:13.741755Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.031667Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.029630Z&quot;}}" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])     <span class="co"># known move a, as in the warm-up</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])     <span class="co"># known move b, as in the warm-up</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6000</span>):</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> a <span class="op">+</span> d <span class="op">*</span> b)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>draw_vector(a, label<span class="op">=</span><span class="st">"a"</span>)</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>draw_vector(b, label<span class="op">=</span><span class="st">"b"</span>)</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The dots fill the page, and no gap is left. With any minutes, not just whole ones, the rover reaches every spot on this paper. Look back at your coloring: was anything left white?</p>
+<p><strong>With a partner.</strong> One of you names a spot on the paper, such as</p>
+<p><span class="math display">\begin{bmatrix} -5 \\ 6 \end{bmatrix} \quad \text{or} \quad \begin{bmatrix} 7.5 \\ -2 \end{bmatrix}</span></p>
+<p>The other finds dots right next to it on the screen. Can either of you name a spot with no dots around it? Then swap.</p>
+</section>
+<section id="part-2.2-the-broken-rover" class="level2">
+<h2 class="anchored" data-anchor-id="part-2.2-the-broken-rover">Part 2.2: The broken rover</h2>
+<p>Known move <span class="math inline">\mathbf{b}</span> broke. The repair shop replaced it with known move</p>
+<p><span class="math display">\mathbf{k} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}.</span></p>
+<p>Predict the picture before you run it. Then explain it.</p>
+<div id="broken-rover-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.035523Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.035295Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.039660Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.038221Z&quot;}}" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])     <span class="co"># known move a, as in the warm-up</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">4</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="c54c2c3a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.042882Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.042637Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.291630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.290199Z&quot;}}" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3000</span>):</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> a <span class="op">+</span> d <span class="op">*</span> k)</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>draw_vector(k, label<span class="op">=</span><span class="st">"k"</span>)</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>draw_vector(a, label<span class="op">=</span><span class="st">"a"</span>)</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>With a partner.</strong> Each of you answers these two questions on your own, in a sentence. Then compare your answers, and agree on one for each.</p>
+<ul>
+<li>What is special about <span class="math inline">\mathbf{k}</span> compared with <span class="math inline">\mathbf{a}</span>?</li>
+<li>Could two broken known moves ever reach everywhere?</li>
+</ul>
+<p><strong>Check yourself <span class="math inline">[2, 2, 0]</span>.</strong> Can the broken rover reach each of these two spots?</p>
+<p><span class="math display">\text{0. } \begin{bmatrix} 3 \\ 6 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 3 \\ 5 \end{bmatrix}</span></p>
+<p>Answer each with <code>True</code> (yes) or <code>False</code> (no) in place of its blank, and run the cell.</p>
+<div id="check-2-2-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.295122Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.294902Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.300630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.299195Z&quot;}}" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">0</span>]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>my_3_6 <span class="op">=</span> ___      <span class="co"># fill in the blank: can the broken rover reach [3, 6]? True or False</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>my_3_5 <span class="op">=</span> ___      <span class="co"># fill in the blank: and [3, 5]?</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Python's check: on the broken rover's line, the second slot is twice the first</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[3, 6]: you said"</span>, my_3_6, <span class="st">"  Python says"</span>, <span class="dv">6</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">3</span>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[3, 5]: you said"</span>, my_3_5, <span class="st">"  Python says"</span>, <span class="dv">5</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[3, 6]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says True
+[3, 5]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says False</code></pre>
+</div>
+</div>
+<p>The cell below checks whether any spot is on the broken rover’s line. Read it. Why does it compare <span class="math inline">y</span> with <span class="math inline">2x</span>?</p>
+<div id="f66bbcb4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.303955Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.303750Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.308826Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.307508Z&quot;}}" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>spot <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">6</span>])</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> spot[<span class="dv">0</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> spot[<span class="dv">1</span>]</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> y <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> x:</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(spot, <span class="st">"is reachable"</span>)</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(spot, <span class="st">"is NOT reachable"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[3 6] is reachable</code></pre>
+</div>
+</div>
+<p><strong>What is special about <span class="math inline">\mathbf{k}</span>.</strong> Compare the two known moves entry by entry:</p>
+<p><span class="math display">\mathbf{k} = \begin{bmatrix} 2 \\ 4 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 2 \end{bmatrix} = 2\mathbf{a}.</span></p>
+<p>Remember from Module 0, Part 0.2: a vector that is a scalar times another vector is a scalar multiple of it. So <span class="math inline">\mathbf{k}</span> is a scalar multiple of <span class="math inline">\mathbf{a}</span>, with the scalar 2, and so are</p>
+<p><span class="math display">3\mathbf{a} = \begin{bmatrix} 3 \\ 6 \end{bmatrix} \qquad -\mathbf{a} = \begin{bmatrix} -1 \\ -2 \end{bmatrix} \qquad 0\mathbf{a} = \mathbf{0}.</span></p>
+<p><strong>Try it.</strong> In Python, is <code>k</code> the same vector as <code>2 * a</code>? Guess what <code>np.array_equal(k, 2 * a)</code> answers, run the next cell, then run it again.</p>
+<div id="scalar-multiple-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.311843Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.311623Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.316954Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.315522Z&quot;}}" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>guess_first np.array_equal(k, <span class="dv">2</span> <span class="op">*</span> a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<pre><code>True</code></pre>
+</div>
+</div>
+<p>That is why the broken rover is stuck on a line. Riding <span class="math inline">\mathbf{k}</span> for <span class="math inline">d</span> minutes is the same as riding <span class="math inline">\mathbf{a}</span> for <span class="math inline">2d</span> minutes, so every linear combination of <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{k}</span> is a scalar multiple of <span class="math inline">\mathbf{a}</span>:</p>
+<p><span class="math display">c\mathbf{a} + d\mathbf{k} = c\mathbf{a} + 2d\mathbf{a} = (c + 2d)\mathbf{a}.</span></p>
+<p>A scalar multiple of <span class="math inline">\mathbf{a}</span> is</p>
+<p><span class="math display">t\mathbf{a} = t\begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} t \\ 2t \end{bmatrix}</span></p>
+<p>for some number <span class="math inline">t</span>: its second entry is twice its first. That is why the cell above compares <span class="math inline">y</span> with <span class="math inline">2x</span>.</p>
+<p><strong>Check yourself <span class="math inline">[2, 2, 1]</span>.</strong> Which of these four vectors are scalar multiples of <span class="math inline">\mathbf{a}</span>?</p>
+<p><span class="math display">\text{0. } \begin{bmatrix} 4 \\ 8 \end{bmatrix} \quad \text{1. } \begin{bmatrix} 2 \\ 1 \end{bmatrix} \quad \text{2. } \begin{bmatrix} -3 \\ -6 \end{bmatrix} \quad \text{3. } \begin{bmatrix} 0.5 \\ 1 \end{bmatrix}</span></p>
+<p>Answer each with <code>True</code> (yes) or <code>False</code> (no) in place of its blank, and run the cell.</p>
+<div id="check-2-2-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.320385Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.320107Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.326468Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.325064Z&quot;}}" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>my_4_8 <span class="op">=</span> ___                <span class="co"># fill in the blank: is [4, 8] a scalar multiple of a = [1, 2]? True or False</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>my_2_1 <span class="op">=</span> ___                <span class="co"># fill in the blank: and [2, 1]?</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>my_minus_3_minus_6 <span class="op">=</span> ___    <span class="co"># fill in the blank: and [-3, -6]?</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>my_half_1 <span class="op">=</span> ___             <span class="co"># fill in the blank: and [0.5, 1]?</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Python's check: a scalar multiple of [1, 2] has a second entry twice its first</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[4, 8]: you said"</span>, my_4_8, <span class="st">"  Python says"</span>, <span class="dv">8</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">4</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[2, 1]: you said"</span>, my_2_1, <span class="st">"  Python says"</span>, <span class="dv">1</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">2</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[-3, -6]: you said"</span>, my_minus_3_minus_6, <span class="st">"  Python says"</span>, <span class="op">-</span><span class="dv">6</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="op">-</span><span class="dv">3</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[0.5, 1]: you said"</span>, my_half_1, <span class="st">"  Python says"</span>, <span class="dv">1</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="fl">0.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[4, 8]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says True
+[2, 1]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says False
+[-3, -6]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says True
+[0.5, 1]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says True</code></pre>
+</div>
+</div>
+<p><strong>Silly time.</strong> The rover shop sells a cheap model with two known moves, both</p>
+<p><span class="math display">\begin{bmatrix} 1 \\ 2 \end{bmatrix},</span></p>
+<p>two buttons that do exactly the same thing. Its deluxe model has</p>
+<p><span class="math display">\begin{bmatrix} 1 \\ 2 \end{bmatrix} \text{ and } \begin{bmatrix} -1 \\ -2 \end{bmatrix},</span></p>
+<p>a forward button and a “backward” button. Where can each one reach? How many known moves does each one really need?</p>
+</section>
+<section id="part-2.3-one-known-move-or-none" class="level2">
+<h2 class="anchored" data-anchor-id="part-2.3-one-known-move-or-none">Part 2.3: One known move, or none</h2>
+<p><strong>On paper.</strong> Be a rover with only one known move,</p>
+<p><span class="math display">\begin{bmatrix} 1 \\ 0 \end{bmatrix},</span></p>
+<p>one square east. Put a dot where you start. Ride it for 2 minutes, then on from there for half a minute, then on from there for <span class="math inline">-3</span> minutes (3 minutes backward), and mark each spot where you stop. Which spots on the paper can you reach this way? Shade them all.</p>
+<p>What can a rover with only <strong>one</strong> known move reach? Predict the picture, then run.</p>
+<div id="781c2538" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.329778Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.329565Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.537749Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.536268Z&quot;}}" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>only <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> only)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>draw_vector(only, label<span class="op">=</span><span class="st">"only"</span>)</span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-17-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Your turn.</strong> What about a rover whose only known move is the zero vector, <span class="math inline">\mathbf{0}</span>? Predict the picture, then change <code>only</code> in the cell below to find out. Try a few other single known moves too.</p>
+<div id="your-turn-one-mode-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.541299Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.541054Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.750894Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.749550Z&quot;}}" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>only <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>])     <span class="co"># change me: try [0, 0]</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> only)</span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>draw_vector(only, label<span class="op">=</span><span class="st">"only"</span>)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="the-name-for-this" class="level2">
+<h2 class="anchored" data-anchor-id="the-name-for-this">The name for this</h2>
+<p>Everywhere the rover can reach has a math name. The set of <strong>all</strong> linear combinations <span class="math inline">c\mathbf{a} + d\mathbf{b}</span>, one for every pair of weights <span class="math inline">c</span> and <span class="math inline">d</span>, is called the <strong>span</strong> of <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{b}</span>. “Everywhere the rover can reach” is the picture; “span” is the math word for the same set of spots.</p>
+<p>The known moves are vectors, and the word works for any vectors, not only a rover’s: the <strong>span</strong> of some vectors is the set of all their linear combinations, everything you can get by multiplying each one by a scalar and adding them up. Mathematicians also use it as a verb: <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{b}</span> <em>span</em> the whole plane.</p>
+<p>The graph paper, made endless in every direction, is called the <strong>plane</strong>: all the spots <span class="math display">\begin{bmatrix} x \\ y \end{bmatrix},</span> one for every pair of numbers <span class="math inline">x</span> and <span class="math inline">y</span>. Mathematicians write it <span class="math inline">\mathbb{R}^2</span>, said “R two”. The <span class="math inline">\mathbb{R}</span> stands for the real numbers, every number on the number line, and the 2 is the number of slots.</p>
+<p><strong>Silly time.</strong> A rover seller says: “Our rover’s span is the whole plane, so it can drive you to the Moon!” What is wrong with that promise?</p>
+<section id="what-parts-2.1-to-2.3-found" class="level3">
+<h3 class="anchored" data-anchor-id="what-parts-2.1-to-2.3-found">What Parts 2.1 to 2.3 found</h3>
+<ul>
+<li>The span of <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{b}</span> is the whole plane (Part 2.1).</li>
+<li>The span of <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{k}</span> is just a line through <span class="math inline">\mathbf{0}</span>, because <span class="math inline">\mathbf{k}</span> is a scalar multiple of <span class="math inline">\mathbf{a}</span> (Part 2.2).</li>
+<li>The span of one vector that is not the zero vector is a line through <span class="math inline">\mathbf{0}</span>, and the span of the zero vector alone is a single point, <span class="math inline">\mathbf{0}</span> (Part 2.3).</li>
+</ul>
+</section>
+</section>
+<section id="your-turn-name-that-span" class="level2">
+<h2 class="anchored" data-anchor-id="your-turn-name-that-span">Your turn: name that span</h2>
+<p>For each pair, predict the span: a point, a line, or the whole plane.</p>
+<p><span class="math display">\begin{array}{ll}
+\text{0. } \begin{bmatrix} 2 \\ 1 \end{bmatrix} \text{ and } \begin{bmatrix} -4 \\ -2 \end{bmatrix} \qquad &amp; \text{1. } \begin{bmatrix} 1 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 0 \\ 1 \end{bmatrix} \\[1em]
+\text{2. } \begin{bmatrix} 1 \\ 1 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ -1 \end{bmatrix} \qquad &amp; \text{3. } \begin{bmatrix} 0 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ 3 \end{bmatrix} \\[1em]
+\text{4. } \begin{bmatrix} 3 \\ 6 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+\end{array}</span></p>
+<p><strong>Check yourself <span class="math inline">[2, 3, 0]</span>.</strong> Type your predictions in place of the blanks, each as a word in quotes: <code>"point"</code>, <code>"line"</code> or <code>"plane"</code>. Run the cell, and then test each pair with the dots in the cell after it.</p>
+<div id="check-2-3-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.754377Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.754146Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:14.760083Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:14.758747Z&quot;}}" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">0</span>]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>my_0 <span class="op">=</span> ___      <span class="co"># fill in the blank: "point", "line" or "plane", for [2, 1] and [-4, -2]</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>my_1 <span class="op">=</span> ___      <span class="co"># fill in the blank: for [1, 0] and [0, 1]</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>my_2 <span class="op">=</span> ___      <span class="co"># fill in the blank: for [1, 1] and [1, -1]</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>my_3 <span class="op">=</span> ___      <span class="co"># fill in the blank: for [0, 0] and [1, 3]</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>my_4 <span class="op">=</span> ___      <span class="co"># fill in the blank: for [3, 6] and [1, 2]</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"0. [2, 1] and [-4, -2]: you said"</span>, my_0)</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1. [1, 0] and [0, 1]: you said"</span>, my_1)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"2. [1, 1] and [1, -1]: you said"</span>, my_2)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3. [0, 0] and [1, 3]: you said"</span>, my_3)</span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"4. [3, 6] and [1, 2]: you said"</span>, my_4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0. [2, 1] and [-4, -2]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)
+1. [1, 0] and [0, 1]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)
+2. [1, 1] and [1, -1]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)
+3. [0, 0] and [1, 3]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)
+4. [3, 6] and [1, 2]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)</code></pre>
+</div>
+</div>
+<p>Now test your predictions. The cell below draws the span of <code>first</code> and <code>second</code> with random weights, as in Part 2.1. Change the two vectors to each pair in turn, and run it again.</p>
+<p><strong>With a partner.</strong> Then play a round: one of you makes up a pair of vectors and types it in. Before the dots appear, both of you say “point”, “line” or “plane” at the same moment. Who was right more often?</p>
+<div id="a25c01ed" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:14.763499Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:14.763293Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.033546Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.032127Z&quot;}}" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])       <span class="co"># change me</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>second <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>])    <span class="co"># change me</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6000</span>):</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> first <span class="op">+</span> d <span class="op">*</span> second)</span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="check-yourself" class="level2">
+<h2 class="anchored" data-anchor-id="check-yourself">Check yourself</h2>
+<p>Each question has its own cell. Type your answers in place of the blanks, and run the cell.</p>
+<p><strong>Check yourself <span class="math inline">[2, 2, 2]</span>.</strong> With the vectors</p>
+<p><span class="math display">\begin{bmatrix} 1 \\ 2 \end{bmatrix} \text{ and } \begin{bmatrix} 2 \\ 4 \end{bmatrix},</span></p>
+<p>can you reach each of these two spots?</p>
+<p><span class="math display">\text{0. } \begin{bmatrix} 5 \\ 10 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 5 \\ 9 \end{bmatrix}</span></p>
+<p>Answer each with <code>True</code> (yes) or <code>False</code> (no).</p>
+<div id="check-2-2-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.039531Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.039251Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.045183Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.043712Z&quot;}}" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>]</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>my_5_10 <span class="op">=</span> ___     <span class="co"># fill in the blank: can [1, 2] and [2, 4] reach [5, 10]? True or False</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>my_5_9 <span class="op">=</span> ___      <span class="co"># fill in the blank: and [5, 9]?</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Python's check: [2, 4] is 2 times [1, 2], so the span is the line where the second slot is twice the first</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[5, 10]: you said"</span>, my_5_10, <span class="st">"  Python says"</span>, <span class="dv">10</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">5</span>)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"[5, 9]: you said"</span>, my_5_9, <span class="st">"  Python says"</span>, <span class="dv">9</span> <span class="op">==</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[5, 10]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says True
+[5, 9]: you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)   Python says False</code></pre>
+</div>
+</div>
+<p><strong>Check yourself <span class="math inline">[2, 3, 1]</span>.</strong> Describe the span of</p>
+<p><span class="math display">\begin{bmatrix} 1 \\ 3 \end{bmatrix}</span></p>
+<p>in words. Type your words in quotes in place of the blank, and run the cell: it draws the span for you to compare.</p>
+<div id="check-2-3-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.048383Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.048106Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.253664Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.252329Z&quot;}}" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>]</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> ___      <span class="co"># fill in the blank: the span of [1, 3], in words, in quotes</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"you said:"</span>, my_words)</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Python's check: the span of [1, 3], drawn with random weights as in Part 2.3</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>)</span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>]))</span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>you said: (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-22-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Check yourself <span class="math inline">[2, 3, 2]</span>.</strong> True or false: the span of two vectors always includes the zero vector, <span class="math inline">\mathbf{0}</span>. Why? (Hint: what are <span class="math inline">0\begin{bmatrix} 5 \\ 7 \end{bmatrix}</span> and <span class="math inline">0\begin{bmatrix} -2 \\ 3 \end{bmatrix}</span>?)</p>
+<div id="check-2-3-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.257925Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.257671Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.263607Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.262252Z&quot;}}" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>]</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>my_answer <span class="op">=</span> ___     <span class="co"># fill in the blank: True or False</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>my_why <span class="op">=</span> ___        <span class="co"># fill in the blank: your reason, in quotes</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"you said"</span>, my_answer, <span class="st">"because"</span>, my_why)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"0 * [5, 7] + 0 * [-2, 3] is"</span>, <span class="dv">0</span> <span class="op">*</span> np.array([<span class="dv">5</span>, <span class="dv">7</span>]) <span class="op">+</span> <span class="dv">0</span> <span class="op">*</span> np.array([<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>you said (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.) because (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)
+0 * [5, 7] + 0 * [-2, 3] is [0 0]</code></pre>
+</div>
+</div>
+<p><strong>Check yourself <span class="math inline">[2, 3, 3]</span>.</strong> Give two vectors whose span is the whole plane, and two whose span is a line. Type each vector in square brackets, like <code>[1, 2]</code>, in place of its blank, and run the cell: it draws the span of each pair.</p>
+<div id="check-2-3-3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.267120Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.266915Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.695883Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.694555Z&quot;}}" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">3</span>]</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>plane_first <span class="op">=</span> ___       <span class="co"># fill in the blank: a vector</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>plane_second <span class="op">=</span> ___      <span class="co"># fill in the blank: a second vector, so that the two span the whole plane</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>line_first <span class="op">=</span> ___        <span class="co"># fill in the blank: a vector</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>line_second <span class="op">=</span> ___       <span class="co"># fill in the blank: a second vector, so that the two span only a line</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Python's check: the span of each pair, drawn with random weights as in Part 2.1</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>plane_places <span class="op">=</span> []</span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>line_places <span class="op">=</span> []</span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3000</span>):</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">8</span>, <span class="dv">8</span>)</span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>    plane_places.append(c <span class="op">*</span> np.array(plane_first) <span class="op">+</span> d <span class="op">*</span> np.array(plane_second))</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a>    line_places.append(c <span class="op">*</span> np.array(line_first) <span class="op">+</span> d <span class="op">*</span> np.array(line_second))</span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"The span of your whole-plane pair:"</span>)</span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a>draw_dots(plane_places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>show()</span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"The span of your line pair:"</span>)</span>
+<span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>draw_dots(line_places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb36-26"><a href="#cb36-26" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The span of your whole-plane pair:
+draw_dots got a blank: (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-24-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The span of your line pair:
+draw_dots got a blank: (This is an empty blank. Find the ___ in your code, delete it, and type your answer in its place.)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-24-output-4.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="the-deep-end" class="level1">
+<h1>The Deep End</h1>
+<section id="deep-0-fenced-in-weights" class="level2">
+<h2 class="anchored" data-anchor-id="deep-0-fenced-in-weights">Deep 0: Fenced-in weights</h2>
+<p>What do you reach if the weights have to follow a rule? Predict each shape, then change the cell.</p>
+<ol start="0" type="1">
+<li>Both weights between 0 and 1.</li>
+<li>Both weights 0 or more (no reverse gear).</li>
+<li>The two weights add up to exactly 1. (Hint: pick <span class="math inline">c</span>, then set <span class="math inline">d = 1 - c</span>.)</li>
+</ol>
+<p>How big is shape number 0? Count squares on graph paper.</p>
+<p><em>This leads to: the determinant, which measures that area (Module 10).</em></p>
+<div id="7be27ec3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.698387Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.698134Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.948071Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.946557Z&quot;}}" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])     <span class="co"># known move a, as in the warm-up</span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])     <span class="co"># known move b, as in the warm-up</span></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3000</span>):</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">1</span>)      <span class="co"># change the fences</span></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> a <span class="op">+</span> d <span class="op">*</span> b)</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">8</span>)</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a>draw_dots(places, size<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a>draw_vector(a, label<span class="op">=</span><span class="st">"a"</span>)</span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a>draw_vector(b, label<span class="op">=</span><span class="st">"b"</span>)</span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-25-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="deep-1-whole-minutes-only" class="level2">
+<h2 class="anchored" data-anchor-id="deep-1-whole-minutes-only">Deep 1: Whole minutes only</h2>
+<p>Go back to whole-number weights. The dots from</p>
+<p><span class="math display">\mathbf{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \mathbf{b} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}</span></p>
+<p>skip most of the grid points.</p>
+<p>What <strong>fraction</strong> of grid points do they land on? The cell counts for you. Try these pairs and look for a rule that predicts the answer from the four numbers:</p>
+<p><span class="math display">\text{0. } \begin{bmatrix} 1 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 0 \\ 1 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 2 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 0 \\ 2 \end{bmatrix}</span></p>
+<p><span class="math display">\text{2. } \begin{bmatrix} 2 \\ 1 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ 3 \end{bmatrix} \qquad \text{3. } \begin{bmatrix} 3 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span></p>
+<p><em>This leads to: the determinant again (Module 10).</em></p>
+<div id="d3b4b202" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.951452Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.951165Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:15.979767Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:15.978395Z&quot;}}" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>first <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a>second <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>landed <span class="op">=</span> <span class="bu">set</span>()                      <span class="co"># a set keeps each spot only once</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">40</span>, <span class="dv">41</span>):</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">40</span>, <span class="dv">41</span>):</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a>        spot <span class="op">=</span> c <span class="op">*</span> first <span class="op">+</span> d <span class="op">*</span> second</span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> spot[<span class="dv">0</span>] <span class="op">&lt;</span> <span class="dv">30</span> <span class="kw">and</span> <span class="dv">0</span> <span class="op">&lt;=</span> spot[<span class="dv">1</span>] <span class="op">&lt;</span> <span class="dv">30</span>:</span>
+<span id="cb40-9"><a href="#cb40-9" aria-hidden="true" tabindex="-1"></a>            landed.add((<span class="bu">int</span>(spot[<span class="dv">0</span>]), <span class="bu">int</span>(spot[<span class="dv">1</span>])))</span>
+<span id="cb40-10"><a href="#cb40-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-11"><a href="#cb40-11" aria-hidden="true" tabindex="-1"></a>grid_points <span class="op">=</span> <span class="dv">30</span> <span class="op">*</span> <span class="dv">30</span>               <span class="co"># whole-number points from 0 to 29, both ways</span></span>
+<span id="cb40-12"><a href="#cb40-12" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(landed), <span class="st">"out of"</span>, grid_points)</span>
+<span id="cb40-13"><a href="#cb40-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"1 out of every"</span>, grid_points <span class="op">/</span> <span class="bu">len</span>(landed))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>180 out of 900
+1 out of every 5.0</code></pre>
+</div>
+</div>
+</section>
+<section id="deep-2-three-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="deep-2-three-numbers">Deep 2: Three numbers</h2>
+<p>Vectors can have three numbers: east, north and <strong>up</strong>. Take the vectors</p>
+<p><span class="math display">\mathbf{p} = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \qquad \mathbf{q} = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}.</span></p>
+<ul>
+<li>Can you reach each of these two spots? Figure it out on paper. <span class="math display">\text{0. } \begin{bmatrix} 2 \\ 3 \\ 5 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 2 \\ 3 \\ 4 \end{bmatrix}</span></li>
+<li>What shape is the span? Run the cell, then drag the idea around in your head: is it a line, a flat sheet (a plane), or all of space?</li>
+</ul>
+<p>This cell uses matplotlib directly, with no helper library.</p>
+<p><em>This leads to: spans in 3D (Module 3, Part 3.6, “Leave the paper”), and a basis for a tilted floor (Module 4, Deep 3).</em></p>
+<div id="83ac870d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:15.983483Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:15.982979Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:16.223295Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:16.221839Z&quot;}}" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng()     <span class="co"># a machine that makes random numbers</span></span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> []</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2000</span>):</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>)</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    places.append(c <span class="op">*</span> p <span class="op">+</span> d <span class="op">*</span> q)</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> np.array(places)</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">6</span>))</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>ax <span class="op">=</span> fig.add_subplot(projection<span class="op">=</span><span class="st">"3d"</span>)</span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>ax.scatter(places[:, <span class="dv">0</span>], places[:, <span class="dv">1</span>], places[:, <span class="dv">2</span>], s<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"east"</span>)</span>
+<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"north"</span>)</span>
+<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>ax.set_zlabel(<span class="st">"up"</span>)</span>
+<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>ax.view_init(elev<span class="op">=</span><span class="dv">15</span>, azim<span class="op">=-</span><span class="dv">25</span>)     <span class="co"># change these two numbers to look from another side</span></span>
+<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-27-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="deep-3-the-span-of-red-and-green" class="level2">
+<h2 class="anchored" data-anchor-id="deep-3-the-span-of-red-and-green">Deep 3: The span of red and green</h2>
+<p>Every color in this picture is <span class="math inline">c\,\mathbf{red} + d\,\mathbf{green}</span> with weights from 0 to 1. Which colors are missing, and why?</p>
+<p>Change it to show the span of red and blue. Then try <span class="math inline">\mathbf{red}</span> and <span class="math display">\mathbf{white} = \begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix}.</span></p>
+<p><em>This leads to: spans of vectors with three numbers, like the sheet of range in Module 3, Part 3.6 (“Leave the paper”).</em></p>
+<div id="600cbd69" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:16.226249Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:16.225964Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:16.371846Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:16.370537Z&quot;}}" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>red <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>green <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>])</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>picture <span class="op">=</span> np.zeros((<span class="dv">50</span>, <span class="dv">50</span>, <span class="dv">3</span>))          <span class="co"># 50 rows, 50 columns, 3 numbers per pixel</span></span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> col <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>        c <span class="op">=</span> row <span class="op">/</span> <span class="dv">49</span></span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>        d <span class="op">=</span> col <span class="op">/</span> <span class="dv">49</span></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>        picture[row, col] <span class="op">=</span> np.clip(c <span class="op">*</span> red <span class="op">+</span> d <span class="op">*</span> green, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>))</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>plt.imshow(picture, origin<span class="op">=</span><span class="st">"lower"</span>)     <span class="co"># row 0 at the bottom, so red grows upward</span></span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"more green"</span>)</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"more red"</span>)</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="02_span_everywhere_the_rover_can_reach_files/figure-html/cell-28-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="deep-4-the-number-line-cousin" class="level2">
+<h2 class="anchored" data-anchor-id="deep-4-the-number-line-cousin">Deep 4: The number-line cousin</h2>
+<p>Forget arrows for a minute. Using <strong>whole-number</strong> weights <span class="math inline">x</span> and <span class="math inline">y</span> (negatives allowed), which numbers can <span class="math inline">4x + 6y</span> make? Which numbers can <span class="math inline">3x + 5y</span> make?</p>
+<p>Find the rule. Then test it on <span class="math inline">6x + 15y</span>.</p>
+<p><em>This leads to: number theory, the part of math about whole numbers: Bézout’s identity and the Euclidean algorithm.</em></p>
+<div id="503b970e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:16.375106Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:16.374896Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:16.380050Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:16.379099Z&quot;}}" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>reachable <span class="op">=</span> <span class="bu">set</span>()</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">20</span>, <span class="dv">21</span>):</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> y <span class="kw">in</span> <span class="bu">range</span>(<span class="op">-</span><span class="dv">20</span>, <span class="dv">21</span>):</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>        number <span class="op">=</span> <span class="dv">4</span> <span class="op">*</span> x <span class="op">+</span> <span class="dv">6</span> <span class="op">*</span> y</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">0</span> <span class="op">&lt;=</span> number <span class="op">&lt;=</span> <span class="dv">30</span>:</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>            reachable.add(number)</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">sorted</span>(reachable))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]</code></pre>
+</div>
+</div>
+<p>
+<a href="01_rover_moves_linear_combinations.html" target="_blank" rel="noopener" title="Previous: Module 1: The Rover's Moves (linear combinations) (opens in a new tab)"><b style="color:#00875f">&lt;&lt;</b> Module 1</a>    <a href="03_getting_back_home_dependence.html" target="_blank" rel="noopener" title="Next: Module 3: Can the Supply Robot Follow? (dependent and independent) (opens in a new tab)">Module 3 <b style="color:#a8327d">&gt;&gt;</b></a>
+</p>
+<p><small>Copyright © 2026-present CAehi.us. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</small></p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-29): before each Part and
+   each Mastery Coins heading, a stretch of page a few screens long in which a striped panel stays
+   pinned on screen while the page scrolls on, its words counting down to the heading; then it
+   scrolls away. Built from position: sticky, so nothing listens to the wheel: the wheel, a
+   touchpad, a touch screen, the keys and the scroll bar all pass it the same way. Yellow and
+   charcoal like a road bump: never blue or orange, which mean only the sign of an inner product.
+   No animation. */
+main.content .speed-bump {
+  --bump-panel: 45vh;                                  /* how tall the pinned panel is */
+  position: relative;
+  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel));
+  margin: 2.5rem 0 1.5rem 0;
+}
+main.content .speed-bump-panel {
+  position: sticky;
+  top: calc((100vh - var(--bump-panel)) / 2);         /* pinned in the middle of the window */
+  height: var(--bump-panel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  border-radius: 0.6rem;
+  border: 3px solid #2B2B2B;
+  background: repeating-linear-gradient(-45deg, #F4D33A 0 28px, #2B2B2B 28px 56px);
+}
+main.content .speed-bump-words {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 2px solid #2B2B2B;
+  border-radius: 0.4rem;
+  padding: 0.5em 1em;
+  font-weight: 600;
+  text-align: center;
+  max-width: 40rem;
+}
+body.quarto-dark main.content .speed-bump-panel {
+  border-color: #111111;
+  background: repeating-linear-gradient(-45deg, #9C8A2A 0 28px, #1C1C1C 28px 56px);
+}
+body.quarto-dark main.content .speed-bump-words {
+  background: #1E1E1E;
+  color: #F2F2F2;
+  border-color: #9C8A2A;
+}
+</style>
+<script>
+// The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
+// enters that area, that it captures the mouse and scrolls several pages before the inner page is
+// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
+// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
+// only. Before each Part heading and each Mastery Coins heading this puts a stretch of page PAGES
+// screens long; inside it a striped panel is pinned on screen (CSS position: sticky) while the
+// page scrolls past, and its sign counts the screens down to the heading. Nothing here touches
+// scrolling: the browser scrolls the page as always, so no wheel, touchpad, touch screen, key or
+// scroll bar can slip past it or get stuck. The stretch is decoration: screen readers skip it.
+(function () {
+  var PAGES = 3;           // how many screens of scrolling the panel stays pinned for
+  var main = document.querySelector("main.content");
+  if (!main) return;
+  // The heading's own words, without the link icon Quarto may add to it.
+  function words(h) {
+    var copy = h.cloneNode(true);
+    var extras = copy.querySelectorAll(".anchorjs-link");
+    for (var i = 0; i < extras.length; i++) extras[i].remove();
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+  // Which headings get a bump: every "## Part ..." and every Mastery Coins heading, except the
+  // page's first Part: it sits right under the title and the setup (and at most a short warm-up),
+  // with no section above it to slow down from.
+  var headings = [];
+  var all = main.querySelectorAll("section > h2, section > h3.coins");
+  var firstPart = true;
+  for (var i = 0; i < all.length; i++) {
+    var h = all[i];
+    if (h.tagName === "H3") headings.push(h);
+    else if (/^Part\s/.test(words(h))) {
+      if (!firstPart) headings.push(h);
+      firstPart = false;
+    }
+  }
+  var bumps = [];
+  for (var j = 0; j < headings.length; j++) {
+    var heading = headings[j];
+    var bump = document.createElement("div");
+    bump.className = "speed-bump";
+    bump.setAttribute("aria-hidden", "true");
+    bump.style.setProperty("--bump-pages", PAGES);
+    var panel = document.createElement("div");
+    panel.className = "speed-bump-panel";
+    var said = document.createElement("div");
+    said.className = "speed-bump-words";
+    panel.appendChild(said);
+    bump.appendChild(panel);
+    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
+    // it, so a link to the section lands on its heading, not on the bump.
+    var place = heading;
+    var up = heading.parentElement;
+    if (up && up.tagName === "SECTION" && up.firstElementChild === heading) place = up;
+    place.parentNode.insertBefore(bump, place);
+    var title = words(heading);
+    // The countdown names the heading short ("Part 0.2"), the last line in full.
+    bumps.push({ bump: bump, panel: panel, said: said, title: title, short: title.split(":")[0] });
+  }
+  if (!bumps.length) return;
+  // The sign: how many screens of the bump are left before the panel lets go and the heading
+  // comes up. A bump below the window shows its full count, one above it the last line.
+  function count() {
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
+      var screens = Math.ceil((left - 2) / window.innerHeight);
+      var text;
+      if (screens <= 0) text = "Here comes " + b.title;
+      else if (screens === 1) text = "Speed bump: 1 more screen before " + b.short + " \u2026";
+      else text = "Speed bump: " + screens + " more screens before " + b.short + " \u2026";
+      if (b.said.textContent !== text) b.said.textContent = text;
+    }
+  }
+  var waiting = false;     // at most one count per frame, however fast the page scrolls
+  function soon() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(function () { waiting = false; count(); });
+  }
+  count();
+  window.addEventListener("scroll", soon, { passive: true });
+  window.addEventListener("resize", soon);
+})();
+</script>
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* How much is left of the Part being read (user, 2026-12-27; scratch (229)): a thin bar
+   under its entry in the table of contents, with the words "40% left · 3 screens" beside it, so the
+   color is never the only signal. Deep aubergine like the section signs (site.css), light
+   lilac in dark mode; never blue or orange (AGENTS.md, Color). */
+.toc-left-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.1rem 0 0.25rem 0.6rem;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+.toc-left-progress-words { white-space: nowrap; }
+.toc-left-progress-track {
+  flex: 1 1 2.5rem;
+  max-width: 5rem;
+  height: 0.3rem;
+  border-radius: 0.15rem;
+  border: 1px solid #2A0B3F;
+  overflow: hidden;
+}
+.toc-left-progress-fill {
+  display: block;
+  height: 100%;
+  background: #2A0B3F;
+}
+.quarto-dark .toc-left-progress-track { border-color: #E3CCF2; }
+.quarto-dark .toc-left-progress-fill { background: #E3CCF2; }
+@media (prefers-reduced-motion: no-preference) {
+  .toc-left-progress-fill { transition: width 0.15s linear; }
+}
+/* "(24 problems)", "(6 coins)" after a heading and in its table of contents entry */
+.count-note { font-weight: normal; font-size: 0.75em; opacity: 0.8; white-space: nowrap; }
+#TOC .count-note { font-size: 0.85em; }
+</style>
+<script>
+// Two small helps on the website only (user, 2026-12-27; scratch (229)). The notebooks,
+// Colab and the PDFs never see this file.
+//  1. Counts: on a problem bank or assignments page, every ### section and ## Part says how
+//     many problems it holds, "(24 problems)", after its heading and in the table of
+//     contents; in a book page, every "Mastery Coins" heading says how many coins it holds.
+//  2. How much is left: the ## Part being read gets a thin bar under its entry in the
+//     table of contents, with "40% left · 3 screens" in words, updated as the reader scrolls.
+// A page without such headings is left alone.
+(function () {
+  var main = document.querySelector("main.content");
+  if (!main) return;
+  var toc = document.getElementById("TOC");
+
+  // The table of contents entry of a section, by the section's id, or null. Quarto rewrites
+  // the entries' href once the page has loaded, so look at data-scroll-target too.
+  function tocLink(id) {
+    if (!toc || !id) return null;
+    var links = toc.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (a.getAttribute("data-scroll-target") === "#" + id || a.getAttribute("href") === "#" + id) return a;
+    }
+    return null;
+  }
+
+  // The box that scrolls the table of contents (the docked sidebar), or null.
+  function scroller() {
+    var el = toc ? toc.parentElement : null;
+    while (el && el !== document.body) {
+      var o = getComputedStyle(el).overflowY;
+      if ((o === "auto" || o === "scroll") && el.scrollHeight > el.clientHeight) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  // Write " (N things)" after a heading's words and after its table of contents entry.
+  function addCount(section, n, one, many) {
+    if (!n) return;
+    var heading = section.querySelector("h2, h3");
+    if (!heading || heading.parentNode !== section) return;
+    var words = " (" + n + " " + (n === 1 ? one : many) + ")";
+    var note = document.createElement("span");
+    note.className = "count-note";
+    note.textContent = words;
+    var anchor = heading.querySelector("a.anchorjs-link");
+    heading.insertBefore(note, anchor);
+    var link = tocLink(section.id);
+    if (link) {
+      var copy = note.cloneNode(true);
+      link.appendChild(copy);
+    }
+  }
+
+  // Count the h4 headings inside a section whose words match a pattern.
+  function countIn(section, pattern) {
+    var n = 0;
+    var h4s = section.querySelectorAll("h4");
+    for (var i = 0; i < h4s.length; i++) {
+      if (pattern.test(h4s[i].textContent.trim())) n += 1;
+    }
+    return n;
+  }
+
+  // 1. Counts.
+  var BANK = /^P \d+\.\d+\.\d+\.\d+/;        // a problem of the bank, "P 0.4.2.13"
+  var ASSIGNMENT = /^A \d+\.\d+\.\d+\.\d+/;  // a problem of an assignment, "A 0.4.2.3"
+  var COIN = /^M \d+\.\d+\.\d+/;             // a Mastery Coin, "M 0.3.0"
+  var path = window.location.pathname;
+  var problem = null;
+  if (/part_\d+_problem_bank\.html$/.test(path)) problem = BANK;
+  if (/part_\d+_worksheet_assignments\.html$/.test(path)) problem = ASSIGNMENT;
+  var sections = main.querySelectorAll("section.level2, section.level3");
+  for (var i = 0; i < sections.length; i++) {
+    var s = sections[i];
+    if (problem) {
+      addCount(s, countIn(s, problem), "problem", "problems");
+    } else if (s.classList.contains("coins")) {   // a "Mastery Coins m.p" section (stage_site.py)
+      addCount(s, countIn(s, COIN), "coin", "coins");
+    }
+  }
+
+  // 2. How much is left of the ## Part being read.
+  if (!toc) return;
+  var parts = [];
+  var level2 = main.querySelectorAll("section.level2");
+  for (var j = 0; j < level2.length; j++) {
+    if (tocLink(level2[j].id)) parts.push(level2[j]);
+  }
+  if (!parts.length) return;
+
+  var box = document.createElement("div");
+  box.className = "toc-left-progress";
+  var track = document.createElement("span");
+  track.className = "toc-left-progress-track";
+  track.setAttribute("aria-hidden", "true");
+  var fill = document.createElement("span");
+  fill.className = "toc-left-progress-fill";
+  track.appendChild(fill);
+  var words = document.createElement("span");
+  words.className = "toc-left-progress-words";
+  box.appendChild(track);
+  box.appendChild(words);
+
+  var shown = null;    // the Part whose entry holds the bar
+  var LINE = 0.3;      // the Part being read is the last one that starts above this line (part of the window)
+  var waiting = false;
+
+  function update() {
+    waiting = false;
+    var line = window.innerHeight * LINE;
+    var current = null;
+    for (var k = 0; k < parts.length; k++) {
+      if (parts[k].getBoundingClientRect().top <= line) current = parts[k];
+    }
+    if (!current) {                       // above the first Part: nothing to show
+      if (box.parentNode) box.parentNode.removeChild(box);
+      return;
+    }
+    var r = current.getBoundingClientRect();
+    var left = Math.max(0, r.bottom - window.innerHeight);   // pixels below the window
+    var percent = Math.round(100 * left / Math.max(1, r.height));
+    var text;
+    if (left <= 0) text = "end of this part in view";
+    else if (percent < 1) text = "almost done";
+    else text = percent + "% left";
+    var screens = left / window.innerHeight;
+    if (screens >= 1.5) text += " \u00b7 " + Math.round(screens) + " screens";
+    words.textContent = text;
+    fill.style.width = (100 - percent) + "%";
+    box.title = "How much of this part is still below the window";
+    var link = tocLink(current.id);
+    if (!link) return;
+    if (box.parentNode !== link.parentNode || box.previousSibling !== link) {
+      link.parentNode.insertBefore(box, link.nextSibling);
+    }
+    // When the reader reaches a new Part, scroll the table of contents (never the page)
+    // so that its entry and the bar are in view.
+    if (current !== shown) {
+      shown = current;
+      var sc = scroller();
+      if (sc) {
+        var top = link.getBoundingClientRect().top - sc.getBoundingClientRect().top;
+        var bottom = box.getBoundingClientRect().bottom - sc.getBoundingClientRect().top;
+        if (top < 0 || bottom > sc.clientHeight) sc.scrollTop += top - sc.clientHeight * 0.3;
+      }
+    }
+  }
+  function soon() {
+    if (waiting) return;
+    waiting = true;
+    window.requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", soon, { passive: true });
+  window.addEventListener("resize", soon);
+  update();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../notebooks/01_rover_moves_linear_combinations.html" class="pagination-link" aria-label="Module 1: The Rover's Moves (linear combinations)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Module 1: The Rover’s Moves (linear combinations)</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../notebooks/03_getting_back_home_dependence.html" class="pagination-link" aria-label="Module 3: Can the Supply Robot Follow? (dependent and independent)">
+        <span class="nav-page-text">Module 3: Can the Supply Robot Follow? (dependent and independent)</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright © 2026-present CAehi.us · Lessons: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Code: <a href="https://prosperitylicense.com/versions/3.0.0">Prosperity 3.0.0</a></p>
+</div>   
+    <div class="nav-footer-center">
+<p>Predict, then run.</p>
+</div>
+    <div class="nav-footer-right">
+<p>v0.7.45</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
