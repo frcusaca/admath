@@ -37,6 +37,12 @@ NOTEBOOKS := $(wildcard notebooks/[0-9]*_*.ipynb notebooks/part_*_problem_bank*.
 IIFE      := explorer/dist/lib/angle-explorer.iife.js
 STATIC    := python/src/vecdraw/static/angle-explorer.iife.js
 THREE     := python/src/plot_tool/static/three.min.js
+# The explorer's standalone page, which the site links and stage_site.py copies in: a real file
+# target, so `make stage`, `make preview` and the live preview build it when it is missing or
+# older than the explorer's sources (user, 2026-12-29: "why doesn't 'make preview' just 'make
+# explorer' as a dependency"), and skip the build otherwise.
+EXPLORER_PAGE := explorer/dist/standalone/angle-explorer.html
+EXPLORER_SRC  := $(shell find explorer/src -type f 2>/dev/null) explorer/index.html explorer/vite.config.ts explorer/package.json explorer/scripts/postbuild.mjs
 # the kernel's harmless "running over TCP" warning (it binds to 127.0.0.1 only)
 QUIET     := { grep -v --line-buffered "Kernel is running over TCP" || true; }
 
@@ -68,6 +74,9 @@ setup-quarto: ## Quarto 1.11.9 and TinyTeX into .tools/
 # ---- build ---------------------------------------------------------------
 
 explorer: ## Typecheck and build the explorer (standalone HTML, ES module, IIFE copied into python/)
+	$(NPM) run build -w explorer
+
+$(EXPLORER_PAGE): $(EXPLORER_SRC)
 	$(NPM) run build -w explorer
 
 # ---- tests ---------------------------------------------------------------
@@ -158,7 +167,7 @@ STAGE := .build/site
 version: ## Print the course version, vMAJOR.MINOR.PATCH (course.toml and the commit count)
 	@$(PY) tools/version.py
 
-stage: ## Copy the project to .build/site/ and execute every notebook there
+stage: $(EXPLORER_PAGE) ## Copy the project to .build/site/ and execute every notebook there
 	cd tools && $(PY) stage_site.py 2>&1 | $(QUIET)
 
 site: stage ## Render the student website and its PDFs into _site/
@@ -196,11 +205,11 @@ LIVE := PYTHONPATH=$(ROOT)/notebook-live-preview/src $(PY) -m notebook_live_prev
 # like QUIET, but it outlives Ctrl-C, so the tool can still say goodbye and stop Quarto
 QUIET_LIVE := { trap '' INT; grep -v --line-buffered "Kernel is running over TCP" || true; }
 
-preview-watch: ## Live student preview: re-executes a notebook when it changes (in .build/preview/)
+preview-watch: $(EXPLORER_PAGE) ## Live student preview: re-executes a notebook when it changes (in .build/preview/)
 	$(PY) tools/version.py --write >/dev/null
 	$(LIVE) -- --port $(PREVIEW_PORT) $(ARGS) 2>&1 | $(QUIET_LIVE)
 
-preview-watch-teacher: ## Live teacher preview (in .build/preview-teacher/)
+preview-watch-teacher: $(EXPLORER_PAGE) ## Live teacher preview (in .build/preview-teacher/)
 	$(PY) tools/version.py --write >/dev/null
 	$(LIVE) --variant teacher -- --port $(PREVIEW_TEACHER_PORT) $(ARGS) 2>&1 | $(QUIET_LIVE)
 
