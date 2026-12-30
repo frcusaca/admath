@@ -35,12 +35,11 @@ main.content .speed-bump-panel {
 main.content .speed-bump-part .speed-bump-panel {
   background: repeating-linear-gradient(-45deg, #C62828 0 32px, #2B2B2B 32px 64px);
 }
-/* A smaller section: a slim panel under the text, yellow and charcoal (user, 2026-12-30:
-   "orange/yellow for smaller sections"; yellow, since orange means only the sign of an inner
-   product). */
+/* A smaller section: a lower panel, yellow and charcoal (user, 2026-12-30: "orange/yellow for
+   smaller sections"; yellow, since orange means only the sign of an inner product). Both kinds
+   are the column's full width, so the pointer is over the bump wherever it is (user,
+   2026-12-30: "both should be 100% wide to capture the mouse"). */
 main.content .speed-bump-small .speed-bump-panel {
-  width: min(100%, 34rem);
-  margin-left: calc((min(100%, 50rem) - min(100%, 34rem)) / 2);  /* centered under the text */
   border-width: 2px;
   background: repeating-linear-gradient(-45deg, #F4D33A 0 20px, #2B2B2B 20px 40px);
 }
@@ -113,6 +112,9 @@ body.quarto-dark main.content .speed-bump-words {
   // The book's modules (00_vectors_and_inner_product.html, not a teacher guide, the problem bank
   // or the assignments) get small bumps before their big "##" sections too.
   var book = /\/\d\d_[^\/]*\.html$/.test(location.pathname) && !/teacher/.test(location.pathname);
+  // The problem bank and the assignments get no bumps at all (user, 2026-12-30: "Problem bank and
+  // assignments do NOT need speed bumps").
+  if (/part_\d+_(problem_bank|worksheet_assignments)/.test(location.pathname)) return;
   // The heading's own words, without the link icon Quarto may add, or the count of coins or
   // problems site-progress.html writes after it.
   function words(h) {
@@ -209,17 +211,18 @@ body.quarto-dark main.content .speed-bump-words {
       var b = bumps[k];
       var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
       var screens = Math.ceil((left - 2) / window.innerHeight);
-      var name = b.title;
-      var rest = "";
+      // A Part bump names the coming Parts up to the page's last one (user, 2026-12-30: "Get
+      // ready for Parts 0.2 to 0.6"); a small one names the very next break.
+      var ahead = "Before " + b.title;
       if (b.tier === "part") {
-        var of = lastPart();
-        name = of ? b.short + " of " + of : b.short;
-        rest = b.title.slice(b.short.length);           // ": Adding, subtracting and scaling"
+        var from = b.short.replace(/^Part\s+/, "");
+        var to = lastPart();
+        ahead = to && to !== from ? "Get ready for Parts " + from + " to " + to : "Get ready for Part " + from;
       }
       var text;
-      if (screens <= 0) text = "Here comes " + name + rest;
-      else if (screens === 1) text = "Speed bump: 1 more screen \u00B7 Before " + name;
-      else text = "Speed bump: " + screens + " more screens \u00B7 Before " + name;
+      if (screens <= 0) text = "Here comes " + b.title;
+      else if (screens === 1) text = "Speed bump: 1 more screen \u00B7 " + ahead;
+      else text = "Speed bump: " + screens + " more screens \u00B7 " + ahead;
       if (b.said.textContent !== text) b.said.textContent = text;
     }
   }

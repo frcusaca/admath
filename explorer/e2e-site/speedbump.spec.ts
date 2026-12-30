@@ -75,20 +75,21 @@ test("Module 0: a big bump before each Part but the first, a small one before co
   expect(r.scrollers).toBe(0);        // no scroll of its own to get stuck in
   for (const p of r.part) expect(p.screens).toBeCloseTo(PART.pages, 1);
   for (const s of r.small) expect(s.screens).toBeCloseTo(SMALL.pages, 1);
-  // the Part's panel is wider and taller; red stripes for a Part, yellow for the small ones
-  expect(r.part[0].width).toBeGreaterThan(r.small[0].width + 200);
+  // both are the column's full width (to catch the pointer anywhere); the Part's panel is taller;
+  // red stripes for a Part, yellow for the small ones
+  expect(Math.abs(r.part[0].width - r.small[0].width)).toBeLessThanOrEqual(1);
   expect(r.part[0].height).toBeGreaterThan(r.small[0].height * 1.5);
   expect(r.part[0].color).toContain("rgb(198, 40, 40)");
   expect(r.small[0].color).toContain("rgb(244, 211, 58)");
   for (const c of [r.part[0].color, r.small[0].color]) expect(c).not.toMatch(/rgb\((0, 114, 178|230, 159, 0|86, 180, 233|213, 94, 0)\)/);
 });
 
-test("the signs: a Part bump names the coming Part and the last one, a small bump the heading after it", async ({ page }) => {
+test("the signs: a Part bump names the Parts still to come, a small bump the heading after it", async ({ page }) => {
   await page.goto(PAGE);
   const part = page.locator("main.content .speed-bump-part").nth(1);    // before Part 0.2
-  await expect(part.locator(".speed-bump-words")).toHaveText("Speed bump: 4 more screens · Before Part 0.2 of 0.6");
+  await expect(part.locator(".speed-bump-words")).toHaveText("Speed bump: 4 more screens · Get ready for Parts 0.2 to 0.6");
   await part.evaluate((b) => window.scrollTo(0, b.getBoundingClientRect().bottom + window.scrollY - 200));
-  await expect(part.locator(".speed-bump-words")).toHaveText("Here comes Part 0.2 of 0.6: Adding, subtracting and scaling");
+  await expect(part.locator(".speed-bump-words")).toHaveText("Here comes Part 0.2: Adding, subtracting and scaling");
   const coins = page.locator("main.content .speed-bump-small + section > h3.coins").nth(2);
   const coinsBump = page.locator("main.content .speed-bump-small:has(+ section > h3.coins)").nth(2);
   await expect(coins).toContainText("Mastery Coins 0.2");
@@ -108,7 +109,7 @@ test("the panel stays pinned while the page scrolls through the bump, counts dow
   await bump.evaluate((b) => window.scrollTo(0, b.getBoundingClientRect().top + window.scrollY));
   await page.waitForTimeout(100);
   const top0 = (await panel.boundingBox())!.y;
-  await expect(words).toHaveText(/^Speed bump: [34] more screens · Before Part 0\.1 of 0\.6$/);
+  await expect(words).toHaveText(/^Speed bump: [34] more screens · Get ready for Parts 0\.1 to 0\.6$/);
   // the page scrolls by the wheel, as a reader would: the panel does not move on screen
   const box = (await panel.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
@@ -119,10 +120,10 @@ test("the panel stays pinned while the page scrolls through the bump, counts dow
   }
   await expect.poll(() => pageY(page)).toBeGreaterThan(y0 + 1000);
   expect((await panel.boundingBox())!.y).toBeCloseTo(top0, 0);
-  await expect(words).toHaveText(/^Speed bump: [123] more screens? · Before Part 0\.1 of 0\.6$/);
+  await expect(words).toHaveText(/^Speed bump: [123] more screens? · Get ready for Parts 0\.1 to 0\.6$/);
   // past the end of the bump the panel scrolls away and names the heading
   await bump.evaluate((b) => window.scrollTo(0, b.getBoundingClientRect().bottom + window.scrollY - 200));
-  await expect(words).toHaveText(/^Here comes Part 0\.1 of 0\.6: .+/);
+  await expect(words).toHaveText(/^Here comes Part 0\.1: .+/);
   expect((await panel.boundingBox())!.y).toBeLessThan(top0 - 100);
 });
 
@@ -318,12 +319,11 @@ test("Page Down, the keys and links are never held", async ({ page }) => {
   await expect.poll(() => page.evaluate((i) => Math.abs(document.getElementById(i)!.getBoundingClientRect().top), id)).toBeLessThan(120);
 });
 
-test("a problem bank: the big bump before each Part but the first, no small bumps before its sections", async ({ page }) => {
-  await page.goto("/notebooks/part_0_problem_bank.html");
-  const k = await kinds(page);
-  const parts = Object.keys(k).filter((w) => /^Part \d/.test(w));
-  expect(parts.length).toBeGreaterThan(2);
-  expect(k[parts[0]]).toBe("");
-  for (const p of parts.slice(1)) expect(k[p], p).toBe("part");
-  expect(Object.entries(k).filter(([w, v]) => v === "small" && !/^Mastery Coins/.test(w))).toEqual([]);
+test("the problem bank and the assignments get no speed bumps", async ({ page }) => {
+  // user, 2026-12-30: "Problem bank and assignments do NOT need speed bumps"
+  for (const url of ["/notebooks/part_0_problem_bank.html", "/notebooks/part_0_worksheet_assignments.html"]) {
+    await page.goto(url);
+    await page.waitForLoadState("load");
+    expect(await page.locator("main.content .speed-bump").count(), url).toBe(0);
+  }
 });
