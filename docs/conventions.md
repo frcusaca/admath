@@ -57,6 +57,10 @@ those marked "(packages, 2026-12-09)" out of the others.
   important"). In math, with columns, $\langle \mathbf{a}, \mathbf{b} \rangle = \mathbf{a}^\top
   \mathbf{b}$, a row times a column, the building block of the matrix product: say so where
   the transpose arrives.
+- **Saying $\langle \mathbf{a}, \mathbf{b} \rangle$ aloud.** It is "$\mathbf{a}$ and $\mathbf{b}$ between angle
+  brackets", read "the inner product of a and b"; Part 0.4 says so where it first writes the symbol
+  (user, 2026-12-30: "add mention of '<a,b>' as "a,b between angle brackets" or pronounce " inner
+  product of a and b"").
 - **Illustrating inner products.** A few early inner products are written out in full,
   in display math, with two tall columns inside growing brackets:
   `\left\langle \begin{bmatrix} 3 \\ 4 \end{bmatrix}, \begin{bmatrix} 1 \\ 2 \end{bmatrix} \right\rangle`
