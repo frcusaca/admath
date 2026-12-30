@@ -339,7 +339,17 @@ ordering of lp-norms""; "if it's a identifiable/searcheable theorem, it should s
 such and such" when referring to it"). Module 0's theorems: ordering of Lp norms and one
 nonzero slot (Part 0.3); The Equivalence of Norms, scaling a norm, and The Triangle Inequality (for vector addition)
 (Deep 7; user, 2026-12-29: "yes, you'd use "Theorem: The Triangle Inequality(for vector addition)"", which
-settles scratch (163); coins M 0.2.11 and M 0.3.10 stay silent about it).
+settles scratch (163); coins M 0.2.11 and M 0.3.10 stay silent about it). Module 0 also has
+the sign rule (Part 0.4, under its heading "The sign rule"), and teacher guide 00 names the theorems on random
+cosines (one vector is enough; mean 0 and variance one over n; the exact density; almost normal; The
+Concentration of Measure (on the sphere); exponentially many nearly orthogonal vectors). Module 3: three
+vectors in the plane are dependent (Part 3.5), round trips and dependence, and the zero vector makes a list
+dependent ("The names for this"). Module 4: exactly one address (Part 4.0). Modules 1, 2 and 5 state no
+named theorem: the properties of vector addition (Part 0.2) and the rules of the matrix product (Part 5.9)
+keep their official sentences (Words, "associative, distributive, commutative"), the Pythagorean theorem is
+school math (`docs/assumed-knowledge/`), and the Check yourself questions and Explore problems that ask for a
+theorem ($[3, 1, 1]$, $[3, 5, 1]$, $[4, 1, 1]$) do not name it, so as not to give the answer away (review of
+2026-12-29).
 
 ## Indexing from 0 or from 1, counting from 1
 
