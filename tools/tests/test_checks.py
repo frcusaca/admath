@@ -993,7 +993,8 @@ class TestProblemBank:
     @pytest.mark.parametrize(
         "text",
         ["Do they come out in the order theorem 0 says?", "Square roots that cancel, as in the book.",
-         "The book's function adds.", "Check yourself $[0, 3, 2]$ again.", "Use the table above."],
+         "The book's function adds.", "Check yourself $[0, 3, 2]$ again.", "Use the table above.",
+         "The rover of the book adds.", "The tool from the book adds.", "Use the table at the start of Part 0.5."],
     )
     def test_a_problem_never_leans_on_a_label_only_the_book_gives(self, course, text):
         cells = [(k, s.replace("**(on paper)** Add more.", "**(on paper)** " + text)) for k, s in GOOD_CURRENT]

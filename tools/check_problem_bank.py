@@ -61,7 +61,8 @@ SKIPPED = ("Mastery Coins", "About this notebook")
 ASSUMED = ROOT / "docs" / "assumed-knowledge" / "skills.md"
 CODE = re.compile(r"\*\*K (\d+)\*\*")
 # Rule 6: labels that mean something only next to the book.
-BOOK_LABEL = re.compile(r"(?i)\b(theorem \d+|fact \d+|as in the book|the book'?s|in the book|"
+BOOK_LABEL = re.compile(r"(?i)\b(theorem \d+|fact \d+|as in the book|the book'?s|in the book|of the book|"
+                        r"from the book|the way the book|at the start of Part \d|"
                         r"check yourself \$?\[|(?:the )?(?:table|picture|cell|example|list|vectors?) above)")
 
 
