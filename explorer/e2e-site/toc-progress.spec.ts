@@ -82,7 +82,7 @@ test("the Part being read shows how much is left, and it changes as the reader s
   await first.evaluate((s) => window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY));
   const progress = page.locator("#TOC .toc-left-progress");
   await expect(progress).toHaveCount(1);
-  await expect(progress).toContainText(/left|in view|almost done/);
+  await expect(progress).toHaveText(/^\d{1,3}% left$/);
   const before = await progress.textContent();
   await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2));
   await expect(progress).not.toHaveText(before ?? "");
@@ -98,4 +98,134 @@ test("on a long page, the table of contents follows the reader to a late Part an
   const id = await last.evaluate((s) => s.id);
   // the bar sits right under the entry of the Part being read
   expect(await progress.evaluate((b) => b.previousElementSibling!.getAttribute("data-scroll-target"))).toBe(`#${id}`);
+});
+
+// Where an entry sits in the table of contents' own window, as a fraction of its height,
+// and the entry's height in the same units.
+async function placeOf(page: import("@playwright/test").Page, id: string) {
+  return page.evaluate((id) => {
+    const link = document.querySelector(`#TOC a[data-scroll-target="#${CSS.escape(id)}"]`)!;
+    let sc: HTMLElement | null = document.getElementById("TOC");
+    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const box = sc!.getBoundingClientRect();
+    const r = link.getBoundingClientRect();
+    return { at: (r.top - box.top) / sc!.clientHeight, entry: r.height / sc!.clientHeight, scrollTop: sc!.scrollTop };
+  }, id);
+}
+
+// The highlight bands in the table of contents: each one's top, bottom and opacity, and the
+// entries' top and bottom, in the page's pixels.
+async function bandsAnd(page: import("@playwright/test").Page, ids: string[]) {
+  return page.evaluate((ids) => {
+    const bands = [...document.querySelectorAll<HTMLElement>(".toc-cursor")].map((b) => {
+      const r = b.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, opacity: Number(getComputedStyle(b).opacity) };
+    });
+    const links = ids.map((id) => document.querySelector(`#TOC a[data-scroll-target="#${CSS.escape(id)}"]`)!.getBoundingClientRect());
+    return { bands, links: links.map((r) => ({ top: r.top, bottom: r.bottom })) };
+  }, ids);
+}
+// The band over an entry, or undefined.
+function over(bands: { top: number; bottom: number; opacity: number }[], link: { top: number; bottom: number }) {
+  return bands.find((b) => b.top <= link.top + 1 && b.bottom >= link.bottom - 1 && b.bottom - b.top < link.bottom - link.top + 12);
+}
+
+test("loaded with #section, the table of contents puts that entry and its bar a quarter of the way down", async ({ page }) => {
+  await page.goto(BANK);
+  const id = await page.locator("main section.level2").nth(3).evaluate((s) => s.id);
+  await page.goto(`${BANK}#${id}`);
+  await page.waitForLoadState("load");
+  const progress = page.locator("#TOC .toc-left-progress");
+  await expect(progress).toHaveText(/^\d{1,3}% left$/);
+  expect(await progress.evaluate((b) => b.previousElementSibling!.getAttribute("data-scroll-target"))).toBe(`#${id}`);
+  await expect(progress).toBeInViewport();
+  await expect.poll(async () => {
+    const p = await placeOf(page, id);
+    return Math.abs(p.at - 0.25) <= p.entry + 0.01;
+  }, { timeout: 8000 }).toBe(true);
+  // the highlight lies over that entry, nearly opaque (the reader is at its start)
+  await expect.poll(async () => {
+    const c = await bandsAnd(page, [id]);
+    const b = over(c.bands, c.links[0]);
+    return !!b && b.opacity > 0.5;
+  }, { timeout: 4000 }).toBe(true);
+});
+
+test("the table of contents slides up as the reader goes through a section, and the next entry arrives at the place", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });   // no glide: each step lands at once
+  await page.goto(BANK);
+  const ids = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const a of document.querySelectorAll("#TOC a[data-scroll-target]")) {
+      const s = document.getElementById(a.getAttribute("data-scroll-target")!.slice(1));
+      if (s && s.closest("main")) out.push(s.id);
+    }
+    return out;
+  });
+  const [a, b] = [ids[15], ids[16]];
+  // where each section's heading reaches the top of the window (site-progress.html's line, 4 px)
+  const tops = await page.evaluate(([a, b]) => [a, b].map((id) => document.getElementById(id)!.getBoundingClientRect().top + window.scrollY - 4), [a, b]);
+  const go = async (y: number) => {
+    await page.evaluate((y) => window.scrollTo(0, y), y);
+    await page.waitForTimeout(150);
+  };
+  await go(tops[0] + 1);
+  const start = await placeOf(page, a);
+  expect(Math.abs(start.at - 0.25)).toBeLessThanOrEqual(start.entry + 0.01);
+  await go((tops[0] + tops[1]) / 2);
+  const mid = await placeOf(page, a);
+  expect(mid.scrollTop).toBeGreaterThan(start.scrollTop + 1);           // it moved ...
+  expect(mid.at).toBeLessThan(start.at);
+  expect(mid.at).toBeGreaterThan(start.at - (await placeOf(page, b)).entry * 3);   // ... partway
+  // halfway, both entries are lit about halfway: one fading out, the next fading in
+  const c = await bandsAnd(page, [a, b]);
+  expect(c.bands.length).toBeLessThanOrEqual(2);
+  const out = over(c.bands, c.links[0]);
+  const into = over(c.bands, c.links[1]);
+  expect(out && into).toBeTruthy();
+  expect(Math.abs(out!.opacity - 0.5)).toBeLessThan(0.2);
+  expect(Math.abs(into!.opacity - 0.5)).toBeLessThan(0.2);
+  await go(tops[1] + 1);
+  const next = await placeOf(page, b);
+  expect(Math.abs(next.at - 0.25)).toBeLessThanOrEqual(next.entry + 0.01);
+  const arrived = await bandsAnd(page, [b]);
+  expect(over(arrived.bands, arrived.links[0])!.opacity).toBeGreaterThan(0.9);
+});
+
+test("where the reader leaves the current entry in the table of contents becomes the place the next one arrives at", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(BANK);
+  const ids = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const a of document.querySelectorAll("#TOC a[data-scroll-target]")) {
+      const s = document.getElementById(a.getAttribute("data-scroll-target")!.slice(1));
+      if (s && s.closest("main")) out.push(s.id);
+    }
+    return out;
+  });
+  const lineTop = (id: string) => page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().top + window.scrollY - 4, id);
+  const go = async (y: number) => {
+    await page.evaluate((y) => window.scrollTo(0, y), y);
+    await page.waitForTimeout(150);
+  };
+  const wheelToc = async (dy: number) => {
+    const r = await page.locator("#quarto-sidebar").boundingBox();
+    await page.mouse.move(r!.x + r!.width / 2, Math.max(r!.y, 0) + 300);
+    await page.mouse.wheel(0, dy);
+    await page.waitForTimeout(700);
+  };
+  // the entry still in view: its spot becomes the place
+  await go((await lineTop(ids[15])) + 1);
+  await wheelToc(80);
+  const left = await placeOf(page, ids[15]);
+  expect(left.at).toBeGreaterThan(0);
+  expect(Math.abs(left.at - 0.25)).toBeGreaterThan(left.entry);       // the wheel really moved it
+  await go((await lineTop(ids[16])) + 1);
+  const next = await placeOf(page, ids[16]);
+  expect(Math.abs(next.at - left.at)).toBeLessThanOrEqual(next.entry + 0.01);
+  // scrolled out of view: back to a quarter down
+  await wheelToc(-3000);
+  await go((await lineTop(ids[17])) + 1);
+  const back = await placeOf(page, ids[17]);
+  expect(Math.abs(back.at - 0.25)).toBeLessThanOrEqual(back.entry + 0.01);
 });
