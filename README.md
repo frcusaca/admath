@@ -18,7 +18,9 @@ that undo each other. Kids work in Jupyter notebooks
 outputs, so every result is a surprise worth predicting.
 
 
-## Open the course in Colab
+## Read it on the web, or open it in Colab
+
+**Read the whole course on the web:** [frcusaca.github.io/admath](https://frcusaca.github.io/admath/), the lessons, problem banks and homework with every example already run, so you see its output and pictures. It is published by hand (`make publish`), so it may trail this branch a little; each page's footer shows its version.
 
 Each module's lesson, its problem bank and its homework open in Google Colab. Colab does not keep your changes to a notebook opened from these links: choose **File**, then **Save a copy in Drive**, and work in your copy.
 
