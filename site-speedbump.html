@@ -4,10 +4,14 @@
 /* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-29): before each Part and
    each Mastery Coins heading, a stretch of page a few screens long in which a striped panel stays
    pinned on screen while the page scrolls on, its words counting down to the heading; then it
-   scrolls away. Built from position: sticky, so nothing listens to the wheel: the wheel, a
-   touchpad, a touch screen, the keys and the scroll bar all pass it the same way. Yellow and
-   charcoal like a road bump: never blue or orange, which mean only the sign of an inner product.
-   No animation. */
+   scrolls away. Built from position: sticky. A fast fling of the wheel or a touchpad stops
+   halfway and again at the end, so it takes three separate scrolls to get through (user,
+   2026-12-29); the keys, the scroll bar and links are never held. Yellow and charcoal like a
+   road bump: never blue or orange, which mean only the sign of an inner product. No animation. */
+/* While a fling is held, the page cannot scroll (for at most a second); the scroll bar keeps
+   its space, so nothing on the page moves sideways. */
+html.has-speed-bumps { scrollbar-gutter: stable; }
+html.speed-bump-held { overflow: hidden !important; }
 main.content .speed-bump {
   --bump-panel: 45vh;                                  /* how tall the pinned panel is */
   position: relative;
@@ -54,9 +58,21 @@ body.quarto-dark main.content .speed-bump-words {
 // of its own could not stop the page from scrolling, the user chose the sticky panel). Website
 // only. Before each Part heading and each Mastery Coins heading this puts a stretch of page PAGES
 // screens long; inside it a striped panel is pinned on screen (CSS position: sticky) while the
-// page scrolls past, and its sign counts the screens down to the heading. Nothing here touches
-// scrolling: the browser scrolls the page as always, so no wheel, touchpad, touch screen, key or
-// scroll bar can slip past it or get stuck. The stretch is decoration: screen readers skip it.
+// page scrolls past, and its sign counts the screens down to the heading. The stretch is
+// decoration: screen readers skip it.
+//
+// The speed limit (user, 2026-12-29: "we need to put a maximum speed while traveling inside the
+// speedbump (if possible) Or otherwise require at least a 3rd scroll (human movement of the
+// mouse) before exiting the page. Another idea is to capture the fact that mouse didnt' move
+// between the scrolls and only allow scrolling outside after a mouse move"). A gesture is one
+// burst of wheel steps with no pause of GAP ms (a flick, a touchpad swipe and its momentum) or
+// one touch of a touch screen. Two stops sit in each bump, halfway and at its end, where the sign
+// says "Here comes ...". A gesture that started more than half a screen above a stop is held at
+// it: the page stays put until the gesture ends, the mouse moves, a key or a button is pressed,
+// or a second has passed. So a fling from above the bump stops halfway, the next scroll stops at
+// the end, and the third goes on to the heading. Only the wheel and touch are held: the keys, the
+// scroll bar, links and find-in-page scroll as always. CSS scroll snapping was tried first
+// (scroll-snap-stop: always): Chrome let one burst of wheel steps run through every stop.
 (function () {
   var PAGES = 3;           // how many screens of scrolling the panel stays pinned for
   var main = document.querySelector("main.content");
@@ -127,7 +143,127 @@ body.quarto-dark main.content .speed-bump-words {
     requestAnimationFrame(function () { waiting = false; count(); });
   }
   count();
-  window.addEventListener("scroll", soon, { passive: true });
   window.addEventListener("resize", soon);
+
+  // ---- The speed limit ----
+  var GAP = 250;           // ms without a wheel step that ends a gesture
+  var HOLD_MAX = 1000;     // a gesture is never held at a stop longer than this, in ms
+  var NEAR = 0.5;          // screens: a gesture that starts this close above a stop may pass it
+  var STOPS = [0.5, 1];    // where the stops sit, as parts of the way through the bump
+  var root = document.documentElement;
+  root.classList.add("has-speed-bumps");
+  var gesture = null;      // the wheel or touch gesture now moving the page, or null
+  var gestures = 0;        // gestures counted so far, to tell them apart
+  var lastWheel = -1e9;    // when the last wheel step came
+  var touching = false;    // a finger is on the screen
+  var lastTouch = -1e9;    // when the last finger left the screen
+  var held = null;         // the stop the page is held at, or null
+  var timer = 0;
+  var mouseX = 0;          // where the mouse is, to tell a real move from the browser's own
+  var mouseY = 0;
+  var lastY = window.scrollY;
+  function now() { return performance.now(); }
+  function begin(kind) {
+    release(false);        // a new gesture after a pause is a new scroll by the reader
+    gestures = gestures + 1;
+    gesture = { id: gestures, kind: kind, startY: window.scrollY };
+  }
+  // Is a wheel or touch gesture moving the page right now? (Not the keys, a link, the scroll bar.)
+  function driving() {
+    if (!gesture) return false;
+    if (gesture.kind === "wheel") return now() - lastWheel <= GAP + 50;
+    return touching || now() - lastTouch < 1500;
+  }
+  // The stops, as scroll positions: the panel pins at "start" and lets go one bump later.
+  function stops() {
+    var list = [];
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var rect = b.bump.getBoundingClientRect();
+      var panelHeight = b.panel.offsetHeight;
+      var start = rect.top + window.scrollY - (window.innerHeight - panelHeight) / 2;
+      var length = rect.height - panelHeight;
+      if (!b.open) b.open = [];
+      for (var s = 0; s < STOPS.length; s++) {
+        list.push({ y: Math.round(start + STOPS[s] * length), bump: b, which: s });
+      }
+    }
+    return list;
+  }
+  function scrollToY(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: "instant" }); }
+  function hold(stop) {
+    var b = stop.bump;
+    var first = b.open[stop.which];
+    // the time this gesture first reached this stop, so that it never waits more than HOLD_MAX
+    if (!first || first.id !== gesture.id) b.open[stop.which] = { id: gesture.id, since: now(), free: false };
+    held = { y: stop.y, stop: stop, id: gesture.id, mouseX: mouseX, mouseY: mouseY };
+    root.classList.add("speed-bump-held");
+    scrollToY(stop.y);
+    lastY = stop.y;
+    clearTimeout(timer);
+    timer = setTimeout(check, 50);
+  }
+  // Let go of the page; with "free", the gesture holding it may also go on past the stop.
+  function release(free) {
+    if (!held) return;
+    if (free) held.stop.bump.open[held.stop.which].free = true;
+    held = null;
+    clearTimeout(timer);
+    root.classList.remove("speed-bump-held");
+  }
+  function check() {
+    if (!held) return;
+    var mark = held.stop.bump.open[held.stop.which];
+    if (now() - mark.since >= HOLD_MAX) release(true);                  // never trap a reader
+    else if (!driving()) release(false);                                 // the gesture is over
+    else timer = setTimeout(check, 50);
+  }
+  function onScroll() {
+    soon();
+    var y = window.scrollY;
+    if (held) {
+      if (Math.abs(y - held.y) > 1) scrollToY(held.y);
+      return;
+    }
+    var before = lastY;
+    lastY = y;
+    if (y <= before || !driving()) return;
+    var list = stops();
+    for (var k = 0; k < list.length; k++) {
+      var stop = list[k];
+      if (stop.y <= before || stop.y > y) continue;                      // not crossed just now
+      if (gesture.startY >= stop.y - NEAR * window.innerHeight) continue; // started right above it
+      var mark = stop.bump.open[stop.which];
+      if (mark && mark.id === gesture.id && mark.free) continue;          // let go already
+      hold(stop);
+      return;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", function (event) {
+    if (event.deltaY === 0) return;
+    var t = now();
+    if (!gesture || gesture.kind !== "wheel" || t - lastWheel > GAP) begin("wheel");
+    lastWheel = t;
+  }, { passive: true, capture: true });
+  window.addEventListener("touchstart", function () {
+    touching = true;
+    begin("touch");
+  }, { passive: true, capture: true });
+  window.addEventListener("touchend", function () {
+    touching = false;
+    lastTouch = now();
+  }, { passive: true, capture: true });
+  // Keys, buttons and the scroll bar are never held, and they end any hold.
+  function stopAll() { release(true); gesture = null; }
+  window.addEventListener("keydown", stopAll, true);
+  window.addEventListener("mousedown", stopAll, true);
+  // A real move of the mouse lets the page go on (the browser's own moves after a scroll keep
+  // the mouse where it was).
+  window.addEventListener("mousemove", function (event) {
+    mouseX = event.screenX;
+    mouseY = event.screenY;
+    if (held && Math.abs(mouseX - held.mouseX) + Math.abs(mouseY - held.mouseY) > 10) release(true);
+  }, { passive: true, capture: true });
 })();
 </script>
