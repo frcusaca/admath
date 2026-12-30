@@ -894,7 +894,7 @@ body.quarto-dark main.content .speed-bump-words {
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 <style>
 /* How much is left of the Part being read (user, 2026-12-27; scratch (229)): a thin bar
-   under its entry in the table of contents, with the words "40% left · 3 screens" beside it, so the
+   under its entry in the table of contents, with the words "40% left" beside it, so the
    color is never the only signal. Deep aubergine like the section signs (site.css), light
    lilac in dark mode; never blue or orange (AGENTS.md, Color). */
 .toc-left-progress {
@@ -925,6 +925,25 @@ body.quarto-dark main.content .speed-bump-words {
 @media (prefers-reduced-motion: no-preference) {
   .toc-left-progress-fill { transition: width 0.15s linear; }
 }
+/* The slide-rule highlight (user, 2026-12-30: "Add the slide-rule style highlighter over current
+   section"): a glass band with thin lines at its top and bottom over the entry being read,
+   fading out as the next entry's band fades in. Aubergine, lilac in dark mode, faint enough
+   that the entry's words and its bar read through it; never blue or orange. */
+.toc-cursor {
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  background: rgba(42, 11, 63, 0.09);
+  border-top: 1px solid rgba(42, 11, 63, 0.55);
+  border-bottom: 1px solid rgba(42, 11, 63, 0.55);
+  border-radius: 0.15rem;
+  z-index: 1;
+}
+/* in dark mode the glass darkens the gray sidebar a little, so light words keep their contrast */
+.quarto-dark .toc-cursor {
+  background: rgba(20, 5, 30, 0.28);
+  border-color: rgba(227, 204, 242, 0.6);
+}
 /* "(24 problems)", "(6 coins)" after a heading and in its table of contents entry */
 .count-note { font-weight: normal; font-size: 0.75em; opacity: 0.8; white-space: nowrap; }
 #TOC .count-note { font-size: 0.85em; }
@@ -936,7 +955,9 @@ body.quarto-dark main.content .speed-bump-words {
 //     many problems it holds, "(24 problems)", after its heading and in the table of
 //     contents; in a book page, every "Mastery Coins" heading says how many coins it holds.
 //  2. How much is left: the ## Part being read gets a thin bar under its entry in the
-//     table of contents, with "40% left · 3 screens" in words, updated as the reader scrolls.
+//     table of contents, with "40% left" in words, updated as the reader scrolls.
+//  3. The table of contents follows the reader: the entry being read sits a quarter of the
+//     way down it, and the list slides up smoothly as the reader goes on.
 // A page without such headings is left alone.
 (function () {
   var main = document.querySelector("main.content");
@@ -1033,14 +1054,31 @@ body.quarto-dark main.content .speed-bump-words {
   words.className = "toc-left-progress-words";
   box.appendChild(track);
   box.appendChild(words);
+  box.title = "How much of this part is still below the window";
 
-  var shown = null;    // the Part whose entry holds the bar
-  var LINE = 0.3;      // the Part being read is the last one that starts above this line (part of the window)
-  var waiting = false;
+  // The section being read is the last one whose heading has come up to the top of the window
+  // (a few pixels under it): a link or a load with #section puts the heading right there, and a
+  // Part's first sub-section starts only a heading below it.
+  function readLine() { return 4; }
 
-  function update() {
-    waiting = false;
-    var line = window.innerHeight * LINE;
+  // The pixels of the speed bumps (site-speedbump.html) inside an element: total, and how
+  // many of them are below the window. A bump is a pause, not reading, so the percent leaves
+  // it out. The bump before the next Part sits outside the Part's <section>, so a Part is
+  // measured from its heading to its section's end, just before that bump.
+  function bumpPixels(el) {
+    var total = 0, below = 0;
+    var list = el.querySelectorAll(".speed-bump");
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].getBoundingClientRect();
+      total += r.height;
+      below += Math.max(0, r.bottom - Math.max(r.top, window.innerHeight));
+    }
+    return { total: total, below: below };
+  }
+
+  // The ## Part being read, with its bar and "40% left".
+  function showProgress() {
+    var line = readLine();
     var current = null;
     for (var k = 0; k < parts.length; k++) {
       if (parts[k].getBoundingClientRect().top <= line) current = parts[k];
@@ -1050,41 +1088,216 @@ body.quarto-dark main.content .speed-bump-words {
       return;
     }
     var r = current.getBoundingClientRect();
-    var left = Math.max(0, r.bottom - window.innerHeight);   // pixels below the window
-    var percent = Math.round(100 * left / Math.max(1, r.height));
-    var text;
-    if (left <= 0) text = "end of this part in view";
-    else if (percent < 1) text = "almost done";
-    else text = percent + "% left";
-    var screens = left / window.innerHeight;
-    if (screens >= 1.5) text += " \u00b7 " + Math.round(screens) + " screens";
-    words.textContent = text;
+    var b = bumpPixels(current);
+    var left = Math.max(0, r.bottom - window.innerHeight) - b.below;   // reading below the window
+    var percent = Math.round(100 * Math.max(0, left) / Math.max(1, r.height - b.total));
+    percent = Math.min(100, percent);
+    words.textContent = percent + "% left";
     fill.style.width = (100 - percent) + "%";
-    box.title = "How much of this part is still below the window";
     var link = tocLink(current.id);
-    if (!link) return;
-    if (box.parentNode !== link.parentNode || box.previousSibling !== link) {
+    if (link && (box.parentNode !== link.parentNode || box.previousSibling !== link)) {
       link.parentNode.insertBefore(box, link.nextSibling);
     }
-    // When the reader reaches a new Part, scroll the table of contents (never the page)
-    // so that its entry and the bar are in view.
-    if (current !== shown) {
-      shown = current;
-      var sc = scroller();
-      if (sc) {
-        var top = link.getBoundingClientRect().top - sc.getBoundingClientRect().top;
-        var bottom = box.getBoundingClientRect().bottom - sc.getBoundingClientRect().top;
-        if (top < 0 || bottom > sc.clientHeight) sc.scrollTop += top - sc.clientHeight * 0.3;
-      }
+  }
+
+  // 3. The table of contents follows the reader (user, 2026-12-30). On load, the entry of the
+  // section being read sits a quarter of the way down the table of contents' own window; as the
+  // reader goes through the section, the list slides up, so the next entry is at that place when
+  // its section begins. If the reader scrolls the table of contents themselves and the entry is
+  // still in view, where they left it becomes the place (user, 2026-12-30: "if I scroll the left
+  // bar some where and current section is on screen, then that's the place where next section
+  // scrolls to not top 1/4"); out of view, the place is a quarter down again. Only the table of
+  // contents scrolls, never the page.
+  var QUARTER = 0.25;
+  var place = null;         // pixels from the top of the table of contents' window, or null: a quarter
+  var bend = null;          // where the reader left the list: { index, t, top } (see wanted)
+  var sc = null;            // the box that scrolls the table of contents
+  var entries = [];         // { section, link }, in the order of the page
+  function collect() {
+    entries = [];
+    var links = toc.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var target = links[i].getAttribute("data-scroll-target") || links[i].getAttribute("href") || "";
+      if (target.charAt(0) !== "#" || target.length < 2) continue;
+      var section = document.getElementById(target.slice(1));
+      if (section && main.contains(section)) entries.push({ section: section, link: links[i] });
     }
+  }
+  function placeNow() { return place === null ? sc.clientHeight * QUARTER : place; }
+  // An entry's top inside the list. The bar jumps from Part to Part, so an entry of a later Part
+  // is measured as if the bar were not above it: where it will be once its Part is read.
+  function entryY(link) {
+    var y = link.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
+    if (box.parentNode && !box.parentNode.contains(link) &&
+        (box.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+      y -= box.offsetHeight;
+    }
+    return y;
+  }
+  // The scrollTop that puts an entry at the place.
+  function anchorFor(link) { return entryY(link) - placeNow(); }
+  function pageTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
+  // Which entry is being read, and how far through its section (0 to 1) the reader is.
+  function reading() {
+    var line = window.scrollY + readLine();
+    var i = -1;
+    for (var k = 0; k < entries.length; k++) {
+      if (pageTop(entries[k].section) <= line) i = k;
+    }
+    var from, to;
+    if (i < 0) { from = readLine(); to = pageTop(entries[0].section); }
+    else if (i === entries.length - 1) return { index: i, t: 0 };
+    else { from = pageTop(entries[i].section); to = pageTop(entries[i + 1].section); }
+    var t = to > from ? (line - from) / (to - from) : 1;
+    return { index: i, t: Math.min(1, Math.max(0, t)) };
+  }
+  // The scrollTop the table of contents should have for where the reader is now: from the
+  // current entry at the place (t = 0) to the next entry at the place (t = 1), in a straight
+  // line; through where the reader left the list, if they did so in this section.
+  function wanted() {
+    if (!entries.length) return null;
+    var r = reading();
+    var i = r.index;
+    var a = i < 0 ? 0 : anchorFor(entries[i].link);
+    if (i === entries.length - 1) return a;
+    var b = anchorFor(entries[i + 1].link);
+    if (bend && bend.index === i) {
+      if (r.t >= bend.t) return bend.top + (b - bend.top) * (bend.t < 1 ? (r.t - bend.t) / (1 - bend.t) : 1);
+      return a + (bend.top - a) * (r.t / bend.t);
+    }
+    return a + (b - a) * r.t;
+  }
+  // The reader scrolled the list: keep the place where they left the current entry, if it is
+  // still in view; else back to a quarter down.
+  function adopt() {
+    if (!sc || !entries.length) return;
+    var r = reading();
+    bend = null;
+    place = null;
+    if (r.index < 0) return;
+    var link = entries[r.index].link;
+    var lr = link.getBoundingClientRect();
+    var sr = sc.getBoundingClientRect();
+    var offset = lr.top - sr.top;
+    if (offset < 0 || offset + lr.height > sc.clientHeight) return;     // out of view
+    place = offset;
+    bend = { index: r.index, t: r.t, top: sc.scrollTop };
+  }
+
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var handUntil = 0;        // the reader is scrolling the list by hand until then
+  var adoptTimer = 0;
+  var listLeft = false;     // the reader moved the list: leave it where it is till the page moves
+  function byHand() {
+    handUntil = performance.now() + 350;
+    window.clearTimeout(adoptTimer);
+    adoptTimer = window.setTimeout(adopt, 400);
+    listLeft = true;
+  }
+  var watched = null;
+  var written = -1;         // the scrollTop we last gave the list
+  var loadedAt = -1;        // when the page finished loading
+  function settled() { return loadedAt >= 0 && performance.now() > loadedAt + 1500; }
+  function follow() {
+    var found = scroller();
+    if (found !== watched && found) {
+      found.addEventListener("wheel", byHand, { passive: true });
+      found.addEventListener("touchmove", byHand, { passive: true });
+      found.addEventListener("keydown", byHand);
+      found.addEventListener("mousedown", function (e) {
+        if (e.target === found) byHand();      // the scroll bar itself
+      });
+      found.addEventListener("scroll", function () {
+        if (Math.abs(found.scrollTop - written) < 1) return;     // our own move
+        // While the page loads, Quarto scrolls the sidebar itself: ours wins. After that, any
+        // move we did not make is the reader's (the wheel, the scroll bar, a key, a focused link).
+        if (performance.now() < handUntil || settled()) byHand();
+        else soon();
+      }, { passive: true });
+      watched = found;
+    }
+    sc = found;
+    if (!sc || listLeft || performance.now() < handUntil) return false;
+    var goal = wanted();
+    if (goal === null) return false;
+    goal = Math.min(Math.max(0, goal), sc.scrollHeight - sc.clientHeight);
+    var gap = goal - sc.scrollTop;
+    if (Math.abs(gap) < 0.5) return false;
+    // A normal scroll moves the goal a little each frame, so the list follows it exactly. A
+    // jump (a link, a load with #section) glides there over a few frames, unless the reader
+    // asked for less motion.
+    var glide = !still && Math.abs(gap) >= 40;
+    if (glide) sc.scrollTop += gap * 0.25;
+    else sc.scrollTop = goal;
+    written = sc.scrollTop;
+    return glide;
+  }
+
+  // The highlight of the entry being read: a band of its own over each of two entries, sized to
+  // each, the current one fading out (1 - t) and the next one fading in (t) as the reader goes
+  // through the section (user, 2026-12-30: "since the text have different heights, it might be
+  // better to alpha fade the highlighted section one down to zero and the other up"). The bands
+  // live inside the list, so they scroll with it; the opacity follows the page's scroll directly.
+  var bands = [];
+  for (var n = 0; n < 2; n++) {
+    var band = document.createElement("div");
+    band.className = "toc-cursor";
+    band.setAttribute("aria-hidden", "true");
+    bands.push(band);
+  }
+  function lay(band, link, opacity) {
+    if (!link || opacity <= 0.001) {
+      if (band.parentNode) band.parentNode.removeChild(band);
+      return;
+    }
+    if (band.parentNode !== sc) {
+      if (getComputedStyle(sc).position === "static") sc.style.position = "relative";
+      sc.appendChild(band);
+    }
+    // measured from the box the band is placed in (its padding edge, scrolled with it)
+    var op = band.offsetParent || sc;
+    var or = op.getBoundingClientRect();
+    var lr = link.getBoundingClientRect();
+    var tr = toc.getBoundingClientRect();
+    band.style.top = (lr.top - or.top - op.clientTop + op.scrollTop - 2) + "px";
+    band.style.height = (lr.height + 4) + "px";
+    band.style.left = (tr.left - or.left - op.clientLeft + op.scrollLeft - 4) + "px";
+    band.style.width = (tr.width + 8) + "px";
+    band.style.opacity = String(opacity);
+  }
+  function showCursor() {
+    if (!sc || !entries.length) return;
+    var r = reading();
+    var now = r.index >= 0 ? entries[r.index].link : null;
+    var next = r.index < entries.length - 1 ? entries[r.index + 1].link : null;
+    lay(bands[0], now, 1 - r.t);
+    lay(bands[1], next, r.index >= 0 ? r.t : 0);
+  }
+
+  var waiting = false;
+  function update() {
+    waiting = false;
+    showProgress();
+    var more = follow();
+    showCursor();
+    if (more) soon();                     // still gliding: another frame
   }
   function soon() {
     if (waiting) return;
     waiting = true;
     window.requestAnimationFrame(update);
   }
-  window.addEventListener("scroll", soon, { passive: true });
-  window.addEventListener("resize", soon);
+  collect();
+  function moved() { listLeft = false; soon(); }
+  window.addEventListener("scroll", moved, { passive: true });
+  window.addEventListener("resize", moved);
+  window.addEventListener("hashchange", moved);
+  // Quarto may scroll the sidebar itself while the page loads, and the speed bumps and the
+  // pictures change the page's height: look again after each of those, so ours wins.
+  document.addEventListener("DOMContentLoaded", function () { collect(); soon(); });
+  window.addEventListener("load", function () { loadedAt = performance.now(); collect(); soon(); });
+  [150, 500, 1000, 2000, 4000].forEach(function (ms) { window.setTimeout(soon, ms); });
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(main);
   update();
 })();
 </script>
@@ -1631,7 +1844,7 @@ body.quarto-dark main.content .speed-bump-words {
 <p>Predict, then run.</p>
 </div>
     <div class="nav-footer-right">
-<p>v0.7.56</p>
+<p>v0.7.58</p>
 </div>
   </div>
 </footer>
