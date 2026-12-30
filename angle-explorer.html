@@ -469,6 +469,382 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content" tabindex="-1">
 
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-30): before a heading, a
+   stretch of page a few screens long in which a striped panel stays pinned on screen while the
+   page scrolls on, its words counting down to the heading; then it scrolls away. Built from
+   position: sticky. Two kinds (user, 2026-12-30): a big red bump before each Part, a small yellow
+   one before Mastery Coins, Beyond the coins, the Deep End and the other big sections. A fast fling
+   of the wheel or a touchpad is held at the bump's stops; the keys, the scroll bar and links are
+   never held. Never blue or orange, which mean only the sign of an inner product; the sign's
+   words say which kind of bump it is, so the color is never the only signal. No animation. */
+/* While a fling is held, the page cannot scroll (for at most a second); the scroll bar keeps
+   its space, so nothing on the page moves sideways. */
+html.has-speed-bumps { scrollbar-gutter: stable; }
+html.speed-bump-held { overflow: hidden !important; }
+main.content .speed-bump {
+  position: relative;
+  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel, 45vh));
+  margin: 2.5rem 0 1.5rem 0;
+}
+main.content .speed-bump-panel {
+  position: sticky;
+  top: calc((100vh - var(--bump-panel, 45vh)) / 2);   /* pinned in the middle of the window */
+  height: var(--bump-panel, 45vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  border-radius: 0.6rem;
+  border: 3px solid #2B2B2B;
+}
+/* A Part: the whole wide column, red and charcoal (user, 2026-12-30: "Red sub-section speed
+   bumps"). */
+main.content .speed-bump-part .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #C62828 0 32px, #2B2B2B 32px 64px);
+}
+/* A smaller section: a lower panel, yellow and charcoal (user, 2026-12-30: "orange/yellow for
+   smaller sections"; yellow, since orange means only the sign of an inner product). Both kinds
+   are the column's full width, so the pointer is over the bump wherever it is (user,
+   2026-12-30: "both should be 100% wide to capture the mouse"). */
+main.content .speed-bump-small .speed-bump-panel {
+  border-width: 2px;
+  background: repeating-linear-gradient(-45deg, #F4D33A 0 20px, #2B2B2B 20px 40px);
+}
+main.content .speed-bump-words {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 2px solid #2B2B2B;
+  border-radius: 0.4rem;
+  padding: 0.5em 1em;
+  font-weight: 600;
+  text-align: center;
+  max-width: 40rem;
+}
+main.content .speed-bump-small .speed-bump-words { padding: 0.3em 0.8em; font-size: 0.9em; }
+body.quarto-dark main.content .speed-bump-panel { border-color: #111111; }
+body.quarto-dark main.content .speed-bump-part .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #8E1B1B 0 32px, #1C1C1C 32px 64px);
+}
+body.quarto-dark main.content .speed-bump-small .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #9C8A2A 0 20px, #1C1C1C 20px 40px);
+}
+body.quarto-dark main.content .speed-bump-words {
+  background: #1E1E1E;
+  color: #F2F2F2;
+  border-color: #9C8A2A;
+}
+</style>
+<script>
+// The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
+// enters that area, that it captures the mouse and scrolls several pages before the inner page is
+// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
+// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
+// only. Before some headings this puts a stretch of page a few screens long; inside it a striped
+// panel is pinned on screen (CSS position: sticky) while the page scrolls past, and its sign
+// counts the screens down to the heading. The stretch is decoration: screen readers skip it.
+//
+// Two kinds (user, 2026-12-30: "I want sub-part bumper to be wider and about 1.25% current
+// duration. then I want narrower and faster bumps in front of mastery coins, deeper, and other
+// significant sections"): TIERS below. A Part bump names the coming Part and the page's last one,
+// a small bump the heading right after it (user, 2026-12-30: "speed bumps should display "Before
+// Part 0.2 of 0.5" where 0.5 is last subpart, sub-part only display next subpart and last
+// subpart, sub sections shows next break of any kind").
+//
+// The speed limit (user, 2026-12-29: "we need to put a maximum speed while traveling inside the
+// speedbump (if possible) Or otherwise require at least a 3rd scroll (human movement of the
+// mouse) before exiting the page. Another idea is to capture the fact that mouse didnt' move
+// between the scrolls and only allow scrolling outside after a mouse move"). A gesture is one
+// burst of wheel steps with no pause of GAP ms (a flick, a touchpad swipe and its momentum) or
+// one touch of a touch screen. Each bump has stops (its tier's "stops"), the last at its end,
+// where the sign says "Here comes ...". A gesture that started more than half a screen above a
+// stop is held at it: the page stays put until the gesture ends, the mouse really moves, a key or
+// a button is pressed, or a second has passed. Only the wheel and touch are held: the keys, the
+// scroll bar, links and find-in-page scroll as always. CSS scroll snapping was tried first
+// (scroll-snap-stop: always): Chrome let one burst of wheel steps run through every stop.
+//
+// This script runs at the top of the body (include-before-body) and puts each bump in as soon as
+// its heading has loaded: run at the end of the body, it made the bumps only once the whole page
+// had loaded, about 4 seconds after Module 0's first screens showed, and a reader who scrolled at
+// once went past the first bump before it was there (user, 2026-12-30: "for part 0, the first
+// speed bump fails but other work suitably").
+(function () {
+  var TIERS = {
+    // before each Part but the page's first: the wide column, 3.75 screens, three stops
+    part: { pages: 3.75, panel: "55vh", stops: [1 / 3, 2 / 3, 1] },
+    // before Mastery Coins, Beyond the coins, the Deep End and the other big sections of a
+    // module: a slim panel, 1.5 screens, one stop at its end
+    small: { pages: 1.5, panel: "26vh", stops: [1] }
+  };
+  var root = document.documentElement;
+  // The book's modules (00_vectors_and_inner_product.html, not a teacher guide, the problem bank
+  // or the assignments) get small bumps before their big "##" sections too.
+  var book = /\/\d\d_[^\/]*\.html$/.test(location.pathname) && !/teacher/.test(location.pathname);
+  // The problem bank and the assignments get no bumps at all (user, 2026-12-30: "Problem bank and
+  // assignments do NOT need speed bumps").
+  if (/part_\d+_(problem_bank|worksheet_assignments)/.test(location.pathname)) return;
+  // The heading's own words, without the link icon Quarto may add, or the count of coins or
+  // problems site-progress.html writes after it.
+  function words(h) {
+    var copy = h.cloneNode(true);
+    var extras = copy.querySelectorAll(".anchorjs-link, .problem-count");
+    for (var i = 0; i < extras.length; i++) extras[i].remove();
+    var text = copy.textContent.replace(/\s+/g, " ").trim();
+    return text.replace(/\s*\(\d+ (coins?|problems?)\)$/, "");
+  }
+  var bumps = [];
+  var done = [];           // headings already looked at
+  var seenPart = false;    // the page's first Part has gone by
+  var grew = false;        // a bump went in since the last scroll (the browser may shift the page)
+  // Which kind of bump a heading gets, or null for none.
+  function tierOf(h) {
+    var text = words(h);
+    if (h.tagName === "H2" && /^Part\s/.test(text)) {
+      // the page's first Part sits right under the title and the setup (and at most a short
+      // warm-up), with no section above it to slow down from
+      if (!seenPart) { seenPart = true; return null; }
+      return "part";
+    }
+    if (h.tagName === "H3") {
+      if (h.classList.contains("coins") || /^Mastery Coins/.test(text)) return "small";
+      if (book && /^Beyond the coins/.test(text)) return "small";
+      return null;
+    }
+    if (!book || !seenPart) return null;     // nothing before the first Part (a warm-up)
+    var sec = h.parentElement;
+    if (/footnotes|appendix/.test(sec.id + " " + sec.className)) return null;  // Quarto's own
+    if (h.tagName === "H1") return "small";  // "The Deep End"
+    // "Deep 0" comes right after the Deep End's bump and its two lines: no second bump there
+    var up = sec.parentElement;
+    if (up && up.tagName === "SECTION" && up.querySelector(":scope > section") === sec) return null;
+    return "small";                          // the cheat sheet, the proficiency check, Deep 3, ...
+  }
+  function put(h, tier) {
+    var t = TIERS[tier];
+    var bump = document.createElement("div");
+    bump.className = "speed-bump speed-bump-" + tier;
+    bump.setAttribute("aria-hidden", "true");
+    bump.style.setProperty("--bump-pages", t.pages);
+    bump.style.setProperty("--bump-panel", t.panel);
+    var panel = document.createElement("div");
+    panel.className = "speed-bump-panel";
+    var said = document.createElement("div");
+    said.className = "speed-bump-words";
+    panel.appendChild(said);
+    bump.appendChild(panel);
+    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
+    // it, so a link to the section lands on its heading, not on the bump.
+    var place = h;
+    var up = h.parentElement;
+    if (up && up.tagName === "SECTION" && up.firstElementChild === h) place = up;
+    place.parentNode.insertBefore(bump, place);
+    var title = words(h);
+    bumps.push({ bump: bump, panel: panel, said: said, tier: tier, stops: t.stops,
+                 title: title, short: title.split(":")[0] });
+    grew = true;
+  }
+  // Look at the headings that have loaded; "all" once the page has loaded.
+  function scan(all) {
+    var main = document.querySelector("main.content");
+    if (!main) return;
+    var list = main.querySelectorAll("section > h1, section > h2, section > h3");
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      if (done.indexOf(h) >= 0) continue;
+      if (!all && !h.nextSibling && !(h.parentElement && h.parentElement.nextSibling)) return;  // still loading
+      done.push(h);
+      var tier = tierOf(h);
+      if (tier) put(h, tier);
+    }
+    if (bumps.length && !root.classList.contains("has-speed-bumps")) root.classList.add("has-speed-bumps");
+  }
+  // The page's last Part, "0.6", from the table of contents (it loads before the text), else
+  // from the headings.
+  var last = null;
+  function lastPart() {
+    if (last) return last;
+    var found = "";
+    var links = document.querySelectorAll("#TOC a, main.content section > h2");
+    for (var i = 0; i < links.length; i++) {
+      var m = /^\s*Part\s+([\d.]+)/.exec(links[i].textContent);
+      if (m) found = m[1].replace(/\.$/, "");
+    }
+    if (loaded) last = found;
+    return found;
+  }
+  // The sign: how many screens of the bump are left before the panel lets go and the heading
+  // comes up. A bump below the window shows its full count, one above it the last line.
+  function count() {
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
+      var screens = Math.ceil((left - 2) / window.innerHeight);
+      // A Part bump names the coming Parts up to the page's last one (user, 2026-12-30: "Get
+      // ready for Parts 0.2 to 0.6"); a small one names the very next break.
+      var ahead = "Before " + b.title;
+      if (b.tier === "part") {
+        var from = b.short.replace(/^Part\s+/, "");
+        var to = lastPart();
+        ahead = to && to !== from ? "Get ready for Parts " + from + " to " + to : "Get ready for Part " + from;
+      }
+      var text;
+      if (screens <= 0) text = "Here comes " + b.title;
+      else if (screens === 1) text = "Speed bump: 1 more screen \u00B7 " + ahead;
+      else text = "Speed bump: " + screens + " more screens \u00B7 " + ahead;
+      if (b.said.textContent !== text) b.said.textContent = text;
+    }
+  }
+  var waiting = false;     // at most one count per frame, however fast the page scrolls
+  function soon() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(function () { waiting = false; count(); });
+  }
+  var loaded = false;
+  var watcher = new MutationObserver(function () { scan(false); soon(); });
+  watcher.observe(document.body || root, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    loaded = true;
+    watcher.disconnect();
+    scan(true);
+    count();
+  });
+  window.addEventListener("resize", soon);
+
+  // ---- The speed limit ----
+  var GAP = 250;           // ms without a wheel step that ends a gesture
+  var HOLD_MAX = 1000;     // a gesture is never held at a stop longer than this, in ms
+  var MOVE_MIN = 250;      // ms a hold lasts before a move of the mouse may end it
+  var NEAR = 0.5;          // screens: a gesture that starts this close above a stop may pass it
+  var gesture = null;      // the wheel or touch gesture now moving the page, or null
+  var gestures = 0;        // gestures counted so far, to tell them apart
+  var lastWheel = -1e9;    // when the last wheel step came
+  var touching = false;    // a finger is on the screen
+  var lastTouch = -1e9;    // when the last finger left the screen
+  var held = null;         // the stop the page is held at, or null
+  var timer = 0;
+  var mouseX = 0;          // where the mouse is, to tell a real move from the browser's own
+  var mouseY = 0;
+  var mouseKnown = false;  // no mouse move seen yet: the first one only says where the mouse is
+  var lastY = window.scrollY;
+  function now() { return performance.now(); }
+  function begin(kind) {
+    release(false);        // a new gesture after a pause is a new scroll by the reader
+    gestures = gestures + 1;
+    gesture = { id: gestures, kind: kind, startY: window.scrollY };
+  }
+  // Is a wheel or touch gesture moving the page right now? (Not the keys, a link, the scroll bar.)
+  function driving() {
+    if (!gesture) return false;
+    if (gesture.kind === "wheel") return now() - lastWheel <= GAP + 50;
+    return touching || now() - lastTouch < 1500;
+  }
+  // The stops, as scroll positions, measured now (pictures above may have changed the page): the
+  // panel pins at "start" and lets go at the bump's end.
+  function stops() {
+    var list = [];
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var rect = b.bump.getBoundingClientRect();
+      var panelHeight = b.panel.offsetHeight;
+      var start = rect.top + window.scrollY - (window.innerHeight - panelHeight) / 2;
+      var length = rect.height - panelHeight;
+      if (!b.open) b.open = [];
+      for (var s = 0; s < b.stops.length; s++) {
+        list.push({ y: Math.round(start + b.stops[s] * length), bump: b, which: s });
+      }
+    }
+    return list;
+  }
+  function scrollToY(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: "instant" }); }
+  function hold(stop) {
+    var b = stop.bump;
+    var first = b.open[stop.which];
+    // the time this gesture first reached this stop, so that it never waits more than HOLD_MAX
+    if (!first || first.id !== gesture.id) b.open[stop.which] = { id: gesture.id, since: now(), free: false };
+    held = { y: stop.y, stop: stop, id: gesture.id, since: now(),
+             mouseX: mouseKnown ? mouseX : null, mouseY: mouseY };
+    root.classList.add("speed-bump-held");
+    scrollToY(stop.y);
+    lastY = stop.y;
+    clearTimeout(timer);
+    timer = setTimeout(check, 50);
+  }
+  // Let go of the page; with "free", the gesture holding it may also go on past the stop.
+  function release(free) {
+    if (!held) return;
+    if (free) held.stop.bump.open[held.stop.which].free = true;
+    held = null;
+    clearTimeout(timer);
+    root.classList.remove("speed-bump-held");
+  }
+  function check() {
+    if (!held) return;
+    var mark = held.stop.bump.open[held.stop.which];
+    if (now() - mark.since >= HOLD_MAX) release(true);                  // never trap a reader
+    else if (!driving()) release(false);                                 // the gesture is over
+    else timer = setTimeout(check, 50);
+  }
+  function onScroll() {
+    soon();
+    var y = window.scrollY;
+    if (held) {
+      if (Math.abs(y - held.y) > 1) scrollToY(held.y);
+      return;
+    }
+    var before = lastY;
+    lastY = y;
+    // a bump that just went in above the window moves the page down: no stop was crossed
+    if (grew) { grew = false; return; }
+    if (y <= before || !driving()) return;
+    var list = stops();
+    for (var k = 0; k < list.length; k++) {
+      var stop = list[k];
+      if (stop.y <= before || stop.y > y) continue;                      // not crossed just now
+      if (gesture.startY >= stop.y - NEAR * window.innerHeight) continue; // started right above it
+      var mark = stop.bump.open[stop.which];
+      if (mark && mark.id === gesture.id && mark.free) continue;          // let go already
+      hold(stop);
+      return;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", function (event) {
+    if (event.deltaY === 0) return;
+    var t = now();
+    if (!gesture || gesture.kind !== "wheel" || t - lastWheel > GAP) begin("wheel");
+    lastWheel = t;
+  }, { passive: true, capture: true });
+  window.addEventListener("touchstart", function () {
+    touching = true;
+    begin("touch");
+  }, { passive: true, capture: true });
+  window.addEventListener("touchend", function () {
+    touching = false;
+    lastTouch = now();
+  }, { passive: true, capture: true });
+  // Keys, buttons and the scroll bar are never held, and they end any hold.
+  function stopAll() { release(true); gesture = null; }
+  window.addEventListener("keydown", stopAll, true);
+  window.addEventListener("mousedown", stopAll, true);
+  // A real move of the mouse lets the page go on, once the hold has lasted MOVE_MIN (a hand on
+  // the wheel shakes the mouse a little). The browser's own moves after a scroll keep the mouse
+  // where it was; the first move seen on a page only says where the mouse is, since before it the
+  // script cannot know (taking it for a move let the page's first hold go at once).
+  window.addEventListener("mousemove", function (event) {
+    mouseX = event.screenX;
+    mouseY = event.screenY;
+    mouseKnown = true;
+    if (!held) return;
+    if (held.mouseX === null) { held.mouseX = mouseX; held.mouseY = mouseY; return; }
+    var moved = Math.abs(mouseX - held.mouseX) + Math.abs(mouseY - held.mouseY);
+    if (moved > 10 && now() - held.since >= MOVE_MIN) release(true);
+  }, { passive: true, capture: true });
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -491,7 +867,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>The Angle Explorer draws vectors from the origin. Pick a first and a second vector, drag their tips, and watch the inner product, the lengths and the angle change together. Blue and orange mean only the sign of the inner product.</p>
 <p>In a notebook, <code>explore_angles</code> opens it with your own vectors:</p>
-<div id="9b641604" class="cell page-columns page-full" data-execution_count="1">
+<div id="31f0eebb" class="cell page-columns page-full" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> vecdraw <span class="im">import</span> explore_angles</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -503,7 +879,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>explore_angles(a, b, c, d, e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display column-page">
-<div id="vecdraw-angle-explorer-283f4251ecd7" class="vecdraw-angle-explorer"></div>
+<div id="vecdraw-angle-explorer-50636d8e9c4d" class="vecdraw-angle-explorer"></div>
 <script>
 /*! Angle Explorer. Copyright © 2026-present CAehi.us. SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 (Prosperity Public License 3.0.0, https://prosperitylicense.com/versions/3.0.0) */
 var AngleExplorer=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value:`Module`});var t=Object.defineProperty,n=((e,n)=>{let r={};for(var i in e)t(r,i,{get:e[i],enumerable:!0});return n||t(r,Symbol.toStringTag,{value:`Module`}),r})({RIGHT_ANGLE_TOLERANCE:()=>i,ZERO_LENGTH:()=>r,hasAngle:()=>l,inner:()=>a,innerSign:()=>d,leftness:()=>c,length:()=>o,normalizedInner:()=>u,pairFacts:()=>m,signedAngle:()=>p,turnDirection:()=>f,turnLeft:()=>s}),r=1e-9,i=.004;function a(e,t){return e.x*t.x+e.y*t.y}function o(e){return Math.hypot(e.x,e.y)}function s(e){return{x:-e.y,y:e.x}}function c(e,t){return a(s(e),t)}function l(e,t){return o(e)>1e-9&&o(t)>1e-9}function u(e,t){return l(e,t)?Math.max(-1,Math.min(1,a(e,t)/(o(e)*o(t)))):null}function d(e,t){let n=a(e,t),r=u(e,t);return(r===null?Math.abs(n)<1e-9:Math.abs(r)<.004)?0:n>0?1:-1}function f(e,t){if(!l(e,t))return 0;let n=c(e,t);return Math.abs(n)<1e-6*(1+o(e)*o(t))?0:n>0?1:-1}function p(e,t){return l(e,t)?Math.atan2(c(e,t),a(e,t))*180/Math.PI:null}function m(e,t){let n=u(e,t);return{p:e,q:t,d:a(e,t),lp:o(e),lq:o(t),ok:n!==null,n:n??0,sign:d(e,t),cross:c(e,t),turn:f(e,t),sdeg:p(e,t)}}var h=`abcdefgh`,g=[[4,0],[3,3],[0,5],[-4,2],[-2,-4]];function _(e,t){let n,r;if(Array.isArray(e)){if(e.length!==2)throw Error(`Angle Explorer: vector ${t+1} must have 2 numbers, not ${e.length}.`);[n,r]=e}else({x:n,y:r}=e);if(typeof n!=`number`||typeof r!=`number`||!Number.isFinite(n)||!Number.isFinite(r))throw Error(`Angle Explorer: vector ${t+1} must hold two finite numbers.`);if(Math.abs(n)>8||Math.abs(r)>8)throw Error(`Angle Explorer: vector ${t+1} is off the graph paper (−8 to 8).`);return{x:n,y:r}}function ee(e={}){let t=e.vectors??g;if(t.length<2||t.length>8)throw Error(`Angle Explorer: give 2 to 8 vectors, not ${t.length}.`);let n=e.names??[...`abcdefgh`.slice(0,t.length)];if(n.length!==t.length)throw Error(`Angle Explorer: ${t.length} vectors need ${t.length} names, not ${n.length}.`);if(new Set(n).size!==n.length)throw Error(`Angle Explorer: every vector needs its own name.`);for(let e of n)if(typeof e!=`string`||e.trim()===``||e.length>8)throw Error(`Angle Explorer: names must be 1 to 8 characters.`);let r=t.map((e,t)=>({n:n[t],..._(e,t)})),i=e.first??0,a=e.second??(i===1?0:1),o=e=>Number.isInteger(e)&&e>=0&&e<r.length;if(!o(i)||!o(a)||i===a)throw Error(`Angle Explorer: first and second must be two different vector indexes.`);return{vecs:r,sel:[i,a],mode:e.mode??`norm`,snap:e.snap??!0}}function v(e){return y(e,e.sel[0],e.sel[1])}function y(e,t,n){return m(e.vecs[t],e.vecs[n])}var b=e=>Math.max(-8,Math.min(8,e));function x(e,t){return t!==e.sel[1]&&(e.sel=[e.sel[1],t],!0)}function S(e,t){let n=e.sel;return e.sel=t===e.sel[1]?[t,e.sel[0]]:[t,e.sel[1]],e.sel[0]!==n[0]||e.sel[1]!==n[1]}function te(e,t){let n=e.sel;return e.sel=t===e.sel[0]?[e.sel[1],t]:[e.sel[0],t],e.sel[0]!==n[0]||e.sel[1]!==n[1]}function ne(e,t,n){return t!==n&&(e.sel=[t,n],!0)}function re(e){e.sel=[e.sel[1],e.sel[0]]}function ie(e,t,n,r){let i=e.vecs[t];if(!i)return;let a=parseFloat(r);i[n]=Number.isFinite(a)?b(a):0}function C(e,t,n,r){let i=e.vecs[t];if(!i)return!1;let a=e.snap?1:10,o=b(Math.round(n*a)/a),s=b(Math.round(r*a)/a);return o===i.x&&s===i.y?!1:(i.x=o,i.y=s,e.sel.includes(t)||x(e,t),!0)}var w=[[2,-3],[-5,-1],[6,2],[-1,6],[5,-5],[-6,5]];function T(e){return e.vecs.length<8&&E(e)!==void 0}function E(e){let t=e.vecs.map(e=>e.n);return[...h].find(e=>!t.includes(e))}function ae(e){if(e.vecs.length>=8)return!1;let t=E(e);if(t===void 0)return!1;let n=w.find(([t,n])=>!e.vecs.some(e=>e.x===t&&e.y===n))??[1,1];return e.vecs.push({n:t,x:n[0],y:n[1]}),x(e,e.vecs.length-1),!0}function D(e){return e.vecs.length>2}function oe(e,t){if(!D(e)||t<0||t>=e.vecs.length)return!1;e.vecs.splice(t,1);let n=e.vecs.length-1,r=e.sel.map(e=>Math.min(e>t?e-1:e,n));return e.sel=r[0]===r[1]?r[1]===0?[1,0]:[0,r[1]]:r,!0}var O=520/17,k=e=>260+e*O,A=e=>260-e*O;function j(e,t,n){let r=(e-n.left)/n.width*552+-16,i=(t-n.top)/n.height*552+-16;return{x:(r-260)/O,y:(260-i)/O}}function se(e,t){let n=-1,r=1e9;return e.vecs.forEach((i,a)=>{let o=Math.hypot(i.x-t.x,i.y-t.y)-(e.sel.includes(a)?.2:0);o<r&&(r=o,n=a)}),r<.85?n:-1}function ce(e,t){let n=-1,r=1e9;return e.vecs.forEach((e,i)=>{let a=e.x*e.x+e.y*e.y;if(a<1e-9)return;let o=Math.max(0,Math.min(1,(t.x*e.x+t.y*e.y)/a)),s=Math.hypot(t.x-o*e.x,t.y-o*e.y);s<r&&(r=s,n=i)}),r<.45?n:-1}var M=new Set(`False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield`.split(` `)),N=new Set([`np`,`plt`]);function P(e){return/^[A-Za-z_][A-Za-z0-9_]*$/.test(e)&&!M.has(e)&&!N.has(e)}function F(e){let t=Math.round(e*100)/100;return Object.is(t,-0)&&(t=0),String(t)}function I(e){let t=new Set(e.filter(e=>P(e.n)).map(e=>e.n)),n=1;return e.map(e=>{let r=`np.array([${F(e.x)}, ${F(e.y)}])`;if(P(e.n))return`${e.n} = ${r}`;for(;t.has(`v${n}`);)n++;let i=`v${n}`;return t.add(i),`${i} = ${r}    # the vector named: ${e.n.replace(/[\r\n]/g,` `)}`}).join(`
@@ -587,7 +963,7 @@ var AngleExplorer=(function(e){Object.defineProperty(e,Symbol.toStringTag,{value
   </section>
 ${e.footer?`  <footer class="foot">${V(e.footer)}</footer>\n`:``}${n}`}function Ce(e,t={}){let n=ee(t),r=e.ownerDocument,i=r.defaultView??window;be(r);let a=t.theme??`auto`;a===`auto`?e.removeAttribute(`data-theme`):e.setAttribute(`data-theme`,a);let s=e.shadowRoot??e.attachShadow({mode:`open`}),c=r.createElement(`style`);c.textContent=xe,s.replaceChildren(c);let l=r.createElement(`div`);l.innerHTML=Se({landmark:t.landmark??!1,header:t.header??!0,footer:t.footer??null}),s.append(...l.childNodes);let u=e=>{let t=s.getElementById(e);if(!t)throw Error(`Angle Explorer: missing #${e}`);return t},d=u(`plot`),f=u(`trace`),p=u(`vt`),m=u(`spin`),h=u(`swap`),g=u(`add`),_=u(`copy`),y=u(`copybox`),b=u(`copymsg`),w=u(`code`),E=u(`snap`),D=[],O=null,k=null,A=null,M=null,N=!1,P=()=>{let e=v(n);return[e.p.n,e.q.n]},F=()=>{D=[],O=null};function L(){d.innerHTML=H(n,k!==null)}function z(){let[e,t]=P();f.innerHTML=me(v(n),e,t,D,O),u(`tip`).textContent=he(e,t,D,O)}function B(){let e=v(n),[t,r]=P();u(`read`).innerHTML=le(e,t,r),u(`meter`).innerHTML=ue(e),m.textContent=k?`Stop`:`Spin ${r} once around`,m.disabled=!e.ok&&!k,h.disabled=k!==null,z()}function V(){p.tBodies[0].innerHTML=de(n,k!==null),g.disabled=!T(n)||k!==null,_.disabled=k!==null}function U(){let e=n.mode===`raw`;u(`gm`).innerHTML=fe(n),u(`mraw`).setAttribute(`aria-pressed`,String(e)),u(`mnorm`).setAttribute(`aria-pressed`,String(!e)),u(`gmhint`).textContent=pe(n)}function W(){M!==null&&I(n.vecs)!==M&&(b.textContent=`The vectors changed since you copied. Press Copy as NumPy again.`)}function G(){let e=s.activeElement?.id??``;if(L(),B(),V(),U(),W(),e&&!s.activeElement){let t=s.getElementById(e);t&&!t.disabled&&t.focus({preventScroll:!0})}}let K=e=>j(e.clientX,e.clientY,d.getBoundingClientRect());d.addEventListener(`pointerdown`,e=>{if(k)return;let t=K(e),r=se(n,t);A={i:r,moved:!1,body:r<0?ce(n,t):-1},r>=0&&(d.setPointerCapture(e.pointerId),e.preventDefault())}),d.addEventListener(`pointermove`,e=>{if(!A||A.i<0)return;let t=K(e);C(n,A.i,t.x,t.y)&&(A.moved=!0,F(),G())}),d.addEventListener(`pointerup`,()=>{A&&(A.i>=0&&!A.moved?x(n,A.i)&&F():A.i<0&&A.body>=0&&x(n,A.body)&&F(),A=null,G())}),d.addEventListener(`pointercancel`,()=>{A=null});let q=e=>{O=ge(D,e.clientX,f.getBoundingClientRect()),z()};f.addEventListener(`pointermove`,q),f.addEventListener(`pointerdown`,q),f.addEventListener(`pointerleave`,()=>{O=null,z()}),p.addEventListener(`input`,e=>{let t=e.target,r=t.dataset?.k;if(r!==`x`&&r!==`y`)return;let i=Number(t.dataset.i);ie(n,i,r,t.value),F(),L(),B(),U(),W();let a=n.vecs[i];a&&(u(`vl`+i).textContent=R(o(a)))}),p.addEventListener(`change`,e=>{let t=e.target.dataset;if(t&&!k){if(t.first!==void 0)S(n,Number(t.first));else if(t.second!==void 0)te(n,Number(t.second));else return;F(),G()}}),p.addEventListener(`click`,e=>{let t=e.target.closest(`button`);if(!t||k||t.dataset.del===void 0)return;let r=Number(t.dataset.del),i=Math.min(r,n.vecs.length-2);if(!oe(n,r))return;F(),G();let a=s.getElementById(`del${i}`)??s.getElementById(`f${i}`);s.activeElement===null&&a&&a.focus({preventScroll:!0})}),g.addEventListener(`click`,()=>{!k&&ae(n)&&(F(),G())}),_.addEventListener(`click`,()=>{if(k)return;let e=I(n.vecs);M=e,w.value=e,w.rows=Math.max(2,e.split(`
 `).length),y.hidden=!1;let t=t=>{M===e&&(b.textContent=t?`Copied. Paste it into a code cell.`:`Select the code below and copy it (Ctrl+C, or ⌘C on a Mac). Then paste it into a code cell.`,t||(w.focus(),w.select()))},a=()=>{w.focus(),w.select();let e=!1;try{e=r.execCommand(`copy`)}catch{e=!1}_.focus({preventScroll:!0}),t(e)},o=i.navigator.clipboard;o&&typeof o.writeText==`function`?o.writeText(e).then(()=>t(!0),a):a()}),w.addEventListener(`focus`,()=>w.select()),u(`gm`).addEventListener(`click`,e=>{let t=e.target.closest(`button`);t&&!k&&ne(n,Number(t.dataset.i),Number(t.dataset.j))&&(F(),G())}),h.addEventListener(`click`,()=>{k||(re(n),F(),G())}),u(`mraw`).addEventListener(`click`,()=>{n.mode=`raw`,U()}),u(`mnorm`).addEventListener(`click`,()=>{n.mode=`norm`,U()}),E.addEventListener(`change`,()=>{n.snap=E.checked});function J(){k&&(i.cancelAnimationFrame(k.raf),Object.assign(n.vecs[k.j],k.o),k=null,N||G())}return m.addEventListener(`click`,()=>{if(k){J();return}if(!v(n).ok)return;let e=n.sel[1],t=n.vecs[e],r={...t},a=o(r),s=Math.atan2(r.y,r.x);F();let c=e=>{let r=s+e*Math.PI/180;t.x=a*Math.cos(r),t.y=a*Math.sin(r);let i=v(n);D.push({s:i.sdeg??0,n:i.n})};if(i.matchMedia(`(prefers-reduced-motion: reduce)`).matches){for(let e=0;e<=360;e+=2)c(e);Object.assign(t,r),G();return}let l=null,u={j:e,o:r,raf:0};k=u;let d=e=>{if(k!==u)return;l===null&&(l=e);let t=Math.min(360,(e-l)/7e3*360);c(t),L(),B(),U(),t<360?u.raf=i.requestAnimationFrame(d):J()};V(),u.raf=i.requestAnimationFrame(d)}),E.checked=n.snap,G(),{getVectors:()=>n.vecs.map(e=>({name:e.n,x:e.x,y:e.y})),toNumpy:()=>I(n.vecs),destroy:()=>{N=!0,J(),s.replaceChildren()}}}return e.COPYRIGHT=`Copyright © 2026-present CAehi.us`,e.LICENSE_ID=`LicenseRef-Prosperity-3.0.0`,e.LICENSE_NAME=`Prosperity Public License 3.0.0`,e.LICENSE_URL=`https://prosperitylicense.com/versions/3.0.0`,e.mountAngleExplorer=Ce,e.toNumpy=I,Object.defineProperty(e,"vectorMath",{enumerable:!0,get:function(){return n}}),e})({});
-;AngleExplorer.mountAngleExplorer(document.getElementById("vecdraw-angle-explorer-283f4251ecd7"), {"vectors": [[4, 0], [3, 3], [0, 5], [-4, 2], [-2, -4]], "names": ["a", "b", "c", "d", "e"]});
+;AngleExplorer.mountAngleExplorer(document.getElementById("vecdraw-angle-explorer-50636d8e9c4d"), {"vectors": [[4, 0], [3, 3], [0, 5], [-4, 2], [-2, -4]], "names": ["a", "b", "c", "d", "e"]});
 </script>
 </div>
 </div>
@@ -597,139 +973,6 @@ ${e.footer?`  <footer class="foot">${V(e.footer)}</footer>\n`:``}${n}`}function 
 
 
 </main> <!-- /main -->
-<!-- Copyright © 2026-present CAehi.us -->
-<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-<style>
-/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-29): before each Part and
-   each Mastery Coins heading, a stretch of page a few screens long in which a striped panel stays
-   pinned on screen while the page scrolls on, its words counting down to the heading; then it
-   scrolls away. Built from position: sticky, so nothing listens to the wheel: the wheel, a
-   touchpad, a touch screen, the keys and the scroll bar all pass it the same way. Yellow and
-   charcoal like a road bump: never blue or orange, which mean only the sign of an inner product.
-   No animation. */
-main.content .speed-bump {
-  --bump-panel: 45vh;                                  /* how tall the pinned panel is */
-  position: relative;
-  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel));
-  margin: 2.5rem 0 1.5rem 0;
-}
-main.content .speed-bump-panel {
-  position: sticky;
-  top: calc((100vh - var(--bump-panel)) / 2);         /* pinned in the middle of the window */
-  height: var(--bump-panel);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 1rem;
-  box-sizing: border-box;
-  border-radius: 0.6rem;
-  border: 3px solid #2B2B2B;
-  background: repeating-linear-gradient(-45deg, #F4D33A 0 28px, #2B2B2B 28px 56px);
-}
-main.content .speed-bump-words {
-  background: #FFFFFF;
-  color: #1A1A1A;
-  border: 2px solid #2B2B2B;
-  border-radius: 0.4rem;
-  padding: 0.5em 1em;
-  font-weight: 600;
-  text-align: center;
-  max-width: 40rem;
-}
-body.quarto-dark main.content .speed-bump-panel {
-  border-color: #111111;
-  background: repeating-linear-gradient(-45deg, #9C8A2A 0 28px, #1C1C1C 28px 56px);
-}
-body.quarto-dark main.content .speed-bump-words {
-  background: #1E1E1E;
-  color: #F2F2F2;
-  border-color: #9C8A2A;
-}
-</style>
-<script>
-// The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
-// enters that area, that it captures the mouse and scrolls several pages before the inner page is
-// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
-// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
-// only. Before each Part heading and each Mastery Coins heading this puts a stretch of page PAGES
-// screens long; inside it a striped panel is pinned on screen (CSS position: sticky) while the
-// page scrolls past, and its sign counts the screens down to the heading. Nothing here touches
-// scrolling: the browser scrolls the page as always, so no wheel, touchpad, touch screen, key or
-// scroll bar can slip past it or get stuck. The stretch is decoration: screen readers skip it.
-(function () {
-  var PAGES = 3;           // how many screens of scrolling the panel stays pinned for
-  var main = document.querySelector("main.content");
-  if (!main) return;
-  // The heading's own words, without the link icon Quarto may add to it.
-  function words(h) {
-    var copy = h.cloneNode(true);
-    var extras = copy.querySelectorAll(".anchorjs-link");
-    for (var i = 0; i < extras.length; i++) extras[i].remove();
-    return copy.textContent.replace(/\s+/g, " ").trim();
-  }
-  // Which headings get a bump: every "## Part ..." and every Mastery Coins heading, except the
-  // page's first Part: it sits right under the title and the setup (and at most a short warm-up),
-  // with no section above it to slow down from.
-  var headings = [];
-  var all = main.querySelectorAll("section > h2, section > h3.coins");
-  var firstPart = true;
-  for (var i = 0; i < all.length; i++) {
-    var h = all[i];
-    if (h.tagName === "H3") headings.push(h);
-    else if (/^Part\s/.test(words(h))) {
-      if (!firstPart) headings.push(h);
-      firstPart = false;
-    }
-  }
-  var bumps = [];
-  for (var j = 0; j < headings.length; j++) {
-    var heading = headings[j];
-    var bump = document.createElement("div");
-    bump.className = "speed-bump";
-    bump.setAttribute("aria-hidden", "true");
-    bump.style.setProperty("--bump-pages", PAGES);
-    var panel = document.createElement("div");
-    panel.className = "speed-bump-panel";
-    var said = document.createElement("div");
-    said.className = "speed-bump-words";
-    panel.appendChild(said);
-    bump.appendChild(panel);
-    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
-    // it, so a link to the section lands on its heading, not on the bump.
-    var place = heading;
-    var up = heading.parentElement;
-    if (up && up.tagName === "SECTION" && up.firstElementChild === heading) place = up;
-    place.parentNode.insertBefore(bump, place);
-    var title = words(heading);
-    // The countdown names the heading short ("Part 0.2"), the last line in full.
-    bumps.push({ bump: bump, panel: panel, said: said, title: title, short: title.split(":")[0] });
-  }
-  if (!bumps.length) return;
-  // The sign: how many screens of the bump are left before the panel lets go and the heading
-  // comes up. A bump below the window shows its full count, one above it the last line.
-  function count() {
-    for (var k = 0; k < bumps.length; k++) {
-      var b = bumps[k];
-      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
-      var screens = Math.ceil((left - 2) / window.innerHeight);
-      var text;
-      if (screens <= 0) text = "Here comes " + b.title;
-      else if (screens === 1) text = "Speed bump: 1 more screen before " + b.short + " \u2026";
-      else text = "Speed bump: " + screens + " more screens before " + b.short + " \u2026";
-      if (b.said.textContent !== text) b.said.textContent = text;
-    }
-  }
-  var waiting = false;     // at most one count per frame, however fast the page scrolls
-  function soon() {
-    if (waiting) return;
-    waiting = true;
-    requestAnimationFrame(function () { waiting = false; count(); });
-  }
-  count();
-  window.addEventListener("scroll", soon, { passive: true });
-  window.addEventListener("resize", soon);
-})();
-</script>
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 <style>
@@ -1474,7 +1717,7 @@ body.quarto-dark main.content .speed-bump-words {
 <p>Predict, then run.</p>
 </div>
     <div class="nav-footer-right">
-<p>v0.7.45</p>
+<p>v0.7.55</p>
 </div>
   </div>
 </footer>

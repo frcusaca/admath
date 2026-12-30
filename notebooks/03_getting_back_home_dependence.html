@@ -4162,6 +4162,382 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-30): before a heading, a
+   stretch of page a few screens long in which a striped panel stays pinned on screen while the
+   page scrolls on, its words counting down to the heading; then it scrolls away. Built from
+   position: sticky. Two kinds (user, 2026-12-30): a big red bump before each Part, a small yellow
+   one before Mastery Coins, Beyond the coins, the Deep End and the other big sections. A fast fling
+   of the wheel or a touchpad is held at the bump's stops; the keys, the scroll bar and links are
+   never held. Never blue or orange, which mean only the sign of an inner product; the sign's
+   words say which kind of bump it is, so the color is never the only signal. No animation. */
+/* While a fling is held, the page cannot scroll (for at most a second); the scroll bar keeps
+   its space, so nothing on the page moves sideways. */
+html.has-speed-bumps { scrollbar-gutter: stable; }
+html.speed-bump-held { overflow: hidden !important; }
+main.content .speed-bump {
+  position: relative;
+  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel, 45vh));
+  margin: 2.5rem 0 1.5rem 0;
+}
+main.content .speed-bump-panel {
+  position: sticky;
+  top: calc((100vh - var(--bump-panel, 45vh)) / 2);   /* pinned in the middle of the window */
+  height: var(--bump-panel, 45vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  border-radius: 0.6rem;
+  border: 3px solid #2B2B2B;
+}
+/* A Part: the whole wide column, red and charcoal (user, 2026-12-30: "Red sub-section speed
+   bumps"). */
+main.content .speed-bump-part .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #C62828 0 32px, #2B2B2B 32px 64px);
+}
+/* A smaller section: a lower panel, yellow and charcoal (user, 2026-12-30: "orange/yellow for
+   smaller sections"; yellow, since orange means only the sign of an inner product). Both kinds
+   are the column's full width, so the pointer is over the bump wherever it is (user,
+   2026-12-30: "both should be 100% wide to capture the mouse"). */
+main.content .speed-bump-small .speed-bump-panel {
+  border-width: 2px;
+  background: repeating-linear-gradient(-45deg, #F4D33A 0 20px, #2B2B2B 20px 40px);
+}
+main.content .speed-bump-words {
+  background: #FFFFFF;
+  color: #1A1A1A;
+  border: 2px solid #2B2B2B;
+  border-radius: 0.4rem;
+  padding: 0.5em 1em;
+  font-weight: 600;
+  text-align: center;
+  max-width: 40rem;
+}
+main.content .speed-bump-small .speed-bump-words { padding: 0.3em 0.8em; font-size: 0.9em; }
+body.quarto-dark main.content .speed-bump-panel { border-color: #111111; }
+body.quarto-dark main.content .speed-bump-part .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #8E1B1B 0 32px, #1C1C1C 32px 64px);
+}
+body.quarto-dark main.content .speed-bump-small .speed-bump-panel {
+  background: repeating-linear-gradient(-45deg, #9C8A2A 0 20px, #1C1C1C 20px 40px);
+}
+body.quarto-dark main.content .speed-bump-words {
+  background: #1E1E1E;
+  color: #F2F2F2;
+  border-color: #9C8A2A;
+}
+</style>
+<script>
+// The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
+// enters that area, that it captures the mouse and scrolls several pages before the inner page is
+// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
+// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
+// only. Before some headings this puts a stretch of page a few screens long; inside it a striped
+// panel is pinned on screen (CSS position: sticky) while the page scrolls past, and its sign
+// counts the screens down to the heading. The stretch is decoration: screen readers skip it.
+//
+// Two kinds (user, 2026-12-30: "I want sub-part bumper to be wider and about 1.25% current
+// duration. then I want narrower and faster bumps in front of mastery coins, deeper, and other
+// significant sections"): TIERS below. A Part bump names the coming Part and the page's last one,
+// a small bump the heading right after it (user, 2026-12-30: "speed bumps should display "Before
+// Part 0.2 of 0.5" where 0.5 is last subpart, sub-part only display next subpart and last
+// subpart, sub sections shows next break of any kind").
+//
+// The speed limit (user, 2026-12-29: "we need to put a maximum speed while traveling inside the
+// speedbump (if possible) Or otherwise require at least a 3rd scroll (human movement of the
+// mouse) before exiting the page. Another idea is to capture the fact that mouse didnt' move
+// between the scrolls and only allow scrolling outside after a mouse move"). A gesture is one
+// burst of wheel steps with no pause of GAP ms (a flick, a touchpad swipe and its momentum) or
+// one touch of a touch screen. Each bump has stops (its tier's "stops"), the last at its end,
+// where the sign says "Here comes ...". A gesture that started more than half a screen above a
+// stop is held at it: the page stays put until the gesture ends, the mouse really moves, a key or
+// a button is pressed, or a second has passed. Only the wheel and touch are held: the keys, the
+// scroll bar, links and find-in-page scroll as always. CSS scroll snapping was tried first
+// (scroll-snap-stop: always): Chrome let one burst of wheel steps run through every stop.
+//
+// This script runs at the top of the body (include-before-body) and puts each bump in as soon as
+// its heading has loaded: run at the end of the body, it made the bumps only once the whole page
+// had loaded, about 4 seconds after Module 0's first screens showed, and a reader who scrolled at
+// once went past the first bump before it was there (user, 2026-12-30: "for part 0, the first
+// speed bump fails but other work suitably").
+(function () {
+  var TIERS = {
+    // before each Part but the page's first: the wide column, 3.75 screens, three stops
+    part: { pages: 3.75, panel: "55vh", stops: [1 / 3, 2 / 3, 1] },
+    // before Mastery Coins, Beyond the coins, the Deep End and the other big sections of a
+    // module: a slim panel, 1.5 screens, one stop at its end
+    small: { pages: 1.5, panel: "26vh", stops: [1] }
+  };
+  var root = document.documentElement;
+  // The book's modules (00_vectors_and_inner_product.html, not a teacher guide, the problem bank
+  // or the assignments) get small bumps before their big "##" sections too.
+  var book = /\/\d\d_[^\/]*\.html$/.test(location.pathname) && !/teacher/.test(location.pathname);
+  // The problem bank and the assignments get no bumps at all (user, 2026-12-30: "Problem bank and
+  // assignments do NOT need speed bumps").
+  if (/part_\d+_(problem_bank|worksheet_assignments)/.test(location.pathname)) return;
+  // The heading's own words, without the link icon Quarto may add, or the count of coins or
+  // problems site-progress.html writes after it.
+  function words(h) {
+    var copy = h.cloneNode(true);
+    var extras = copy.querySelectorAll(".anchorjs-link, .problem-count");
+    for (var i = 0; i < extras.length; i++) extras[i].remove();
+    var text = copy.textContent.replace(/\s+/g, " ").trim();
+    return text.replace(/\s*\(\d+ (coins?|problems?)\)$/, "");
+  }
+  var bumps = [];
+  var done = [];           // headings already looked at
+  var seenPart = false;    // the page's first Part has gone by
+  var grew = false;        // a bump went in since the last scroll (the browser may shift the page)
+  // Which kind of bump a heading gets, or null for none.
+  function tierOf(h) {
+    var text = words(h);
+    if (h.tagName === "H2" && /^Part\s/.test(text)) {
+      // the page's first Part sits right under the title and the setup (and at most a short
+      // warm-up), with no section above it to slow down from
+      if (!seenPart) { seenPart = true; return null; }
+      return "part";
+    }
+    if (h.tagName === "H3") {
+      if (h.classList.contains("coins") || /^Mastery Coins/.test(text)) return "small";
+      if (book && /^Beyond the coins/.test(text)) return "small";
+      return null;
+    }
+    if (!book || !seenPart) return null;     // nothing before the first Part (a warm-up)
+    var sec = h.parentElement;
+    if (/footnotes|appendix/.test(sec.id + " " + sec.className)) return null;  // Quarto's own
+    if (h.tagName === "H1") return "small";  // "The Deep End"
+    // "Deep 0" comes right after the Deep End's bump and its two lines: no second bump there
+    var up = sec.parentElement;
+    if (up && up.tagName === "SECTION" && up.querySelector(":scope > section") === sec) return null;
+    return "small";                          // the cheat sheet, the proficiency check, Deep 3, ...
+  }
+  function put(h, tier) {
+    var t = TIERS[tier];
+    var bump = document.createElement("div");
+    bump.className = "speed-bump speed-bump-" + tier;
+    bump.setAttribute("aria-hidden", "true");
+    bump.style.setProperty("--bump-pages", t.pages);
+    bump.style.setProperty("--bump-panel", t.panel);
+    var panel = document.createElement("div");
+    panel.className = "speed-bump-panel";
+    var said = document.createElement("div");
+    said.className = "speed-bump-words";
+    panel.appendChild(said);
+    bump.appendChild(panel);
+    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
+    // it, so a link to the section lands on its heading, not on the bump.
+    var place = h;
+    var up = h.parentElement;
+    if (up && up.tagName === "SECTION" && up.firstElementChild === h) place = up;
+    place.parentNode.insertBefore(bump, place);
+    var title = words(h);
+    bumps.push({ bump: bump, panel: panel, said: said, tier: tier, stops: t.stops,
+                 title: title, short: title.split(":")[0] });
+    grew = true;
+  }
+  // Look at the headings that have loaded; "all" once the page has loaded.
+  function scan(all) {
+    var main = document.querySelector("main.content");
+    if (!main) return;
+    var list = main.querySelectorAll("section > h1, section > h2, section > h3");
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      if (done.indexOf(h) >= 0) continue;
+      if (!all && !h.nextSibling && !(h.parentElement && h.parentElement.nextSibling)) return;  // still loading
+      done.push(h);
+      var tier = tierOf(h);
+      if (tier) put(h, tier);
+    }
+    if (bumps.length && !root.classList.contains("has-speed-bumps")) root.classList.add("has-speed-bumps");
+  }
+  // The page's last Part, "0.6", from the table of contents (it loads before the text), else
+  // from the headings.
+  var last = null;
+  function lastPart() {
+    if (last) return last;
+    var found = "";
+    var links = document.querySelectorAll("#TOC a, main.content section > h2");
+    for (var i = 0; i < links.length; i++) {
+      var m = /^\s*Part\s+([\d.]+)/.exec(links[i].textContent);
+      if (m) found = m[1].replace(/\.$/, "");
+    }
+    if (loaded) last = found;
+    return found;
+  }
+  // The sign: how many screens of the bump are left before the panel lets go and the heading
+  // comes up. A bump below the window shows its full count, one above it the last line.
+  function count() {
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
+      var screens = Math.ceil((left - 2) / window.innerHeight);
+      // A Part bump names the coming Parts up to the page's last one (user, 2026-12-30: "Get
+      // ready for Parts 0.2 to 0.6"); a small one names the very next break.
+      var ahead = "Before " + b.title;
+      if (b.tier === "part") {
+        var from = b.short.replace(/^Part\s+/, "");
+        var to = lastPart();
+        ahead = to && to !== from ? "Get ready for Parts " + from + " to " + to : "Get ready for Part " + from;
+      }
+      var text;
+      if (screens <= 0) text = "Here comes " + b.title;
+      else if (screens === 1) text = "Speed bump: 1 more screen \u00B7 " + ahead;
+      else text = "Speed bump: " + screens + " more screens \u00B7 " + ahead;
+      if (b.said.textContent !== text) b.said.textContent = text;
+    }
+  }
+  var waiting = false;     // at most one count per frame, however fast the page scrolls
+  function soon() {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(function () { waiting = false; count(); });
+  }
+  var loaded = false;
+  var watcher = new MutationObserver(function () { scan(false); soon(); });
+  watcher.observe(document.body || root, { childList: true, subtree: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    loaded = true;
+    watcher.disconnect();
+    scan(true);
+    count();
+  });
+  window.addEventListener("resize", soon);
+
+  // ---- The speed limit ----
+  var GAP = 250;           // ms without a wheel step that ends a gesture
+  var HOLD_MAX = 1000;     // a gesture is never held at a stop longer than this, in ms
+  var MOVE_MIN = 250;      // ms a hold lasts before a move of the mouse may end it
+  var NEAR = 0.5;          // screens: a gesture that starts this close above a stop may pass it
+  var gesture = null;      // the wheel or touch gesture now moving the page, or null
+  var gestures = 0;        // gestures counted so far, to tell them apart
+  var lastWheel = -1e9;    // when the last wheel step came
+  var touching = false;    // a finger is on the screen
+  var lastTouch = -1e9;    // when the last finger left the screen
+  var held = null;         // the stop the page is held at, or null
+  var timer = 0;
+  var mouseX = 0;          // where the mouse is, to tell a real move from the browser's own
+  var mouseY = 0;
+  var mouseKnown = false;  // no mouse move seen yet: the first one only says where the mouse is
+  var lastY = window.scrollY;
+  function now() { return performance.now(); }
+  function begin(kind) {
+    release(false);        // a new gesture after a pause is a new scroll by the reader
+    gestures = gestures + 1;
+    gesture = { id: gestures, kind: kind, startY: window.scrollY };
+  }
+  // Is a wheel or touch gesture moving the page right now? (Not the keys, a link, the scroll bar.)
+  function driving() {
+    if (!gesture) return false;
+    if (gesture.kind === "wheel") return now() - lastWheel <= GAP + 50;
+    return touching || now() - lastTouch < 1500;
+  }
+  // The stops, as scroll positions, measured now (pictures above may have changed the page): the
+  // panel pins at "start" and lets go at the bump's end.
+  function stops() {
+    var list = [];
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var rect = b.bump.getBoundingClientRect();
+      var panelHeight = b.panel.offsetHeight;
+      var start = rect.top + window.scrollY - (window.innerHeight - panelHeight) / 2;
+      var length = rect.height - panelHeight;
+      if (!b.open) b.open = [];
+      for (var s = 0; s < b.stops.length; s++) {
+        list.push({ y: Math.round(start + b.stops[s] * length), bump: b, which: s });
+      }
+    }
+    return list;
+  }
+  function scrollToY(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: "instant" }); }
+  function hold(stop) {
+    var b = stop.bump;
+    var first = b.open[stop.which];
+    // the time this gesture first reached this stop, so that it never waits more than HOLD_MAX
+    if (!first || first.id !== gesture.id) b.open[stop.which] = { id: gesture.id, since: now(), free: false };
+    held = { y: stop.y, stop: stop, id: gesture.id, since: now(),
+             mouseX: mouseKnown ? mouseX : null, mouseY: mouseY };
+    root.classList.add("speed-bump-held");
+    scrollToY(stop.y);
+    lastY = stop.y;
+    clearTimeout(timer);
+    timer = setTimeout(check, 50);
+  }
+  // Let go of the page; with "free", the gesture holding it may also go on past the stop.
+  function release(free) {
+    if (!held) return;
+    if (free) held.stop.bump.open[held.stop.which].free = true;
+    held = null;
+    clearTimeout(timer);
+    root.classList.remove("speed-bump-held");
+  }
+  function check() {
+    if (!held) return;
+    var mark = held.stop.bump.open[held.stop.which];
+    if (now() - mark.since >= HOLD_MAX) release(true);                  // never trap a reader
+    else if (!driving()) release(false);                                 // the gesture is over
+    else timer = setTimeout(check, 50);
+  }
+  function onScroll() {
+    soon();
+    var y = window.scrollY;
+    if (held) {
+      if (Math.abs(y - held.y) > 1) scrollToY(held.y);
+      return;
+    }
+    var before = lastY;
+    lastY = y;
+    // a bump that just went in above the window moves the page down: no stop was crossed
+    if (grew) { grew = false; return; }
+    if (y <= before || !driving()) return;
+    var list = stops();
+    for (var k = 0; k < list.length; k++) {
+      var stop = list[k];
+      if (stop.y <= before || stop.y > y) continue;                      // not crossed just now
+      if (gesture.startY >= stop.y - NEAR * window.innerHeight) continue; // started right above it
+      var mark = stop.bump.open[stop.which];
+      if (mark && mark.id === gesture.id && mark.free) continue;          // let go already
+      hold(stop);
+      return;
+    }
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("wheel", function (event) {
+    if (event.deltaY === 0) return;
+    var t = now();
+    if (!gesture || gesture.kind !== "wheel" || t - lastWheel > GAP) begin("wheel");
+    lastWheel = t;
+  }, { passive: true, capture: true });
+  window.addEventListener("touchstart", function () {
+    touching = true;
+    begin("touch");
+  }, { passive: true, capture: true });
+  window.addEventListener("touchend", function () {
+    touching = false;
+    lastTouch = now();
+  }, { passive: true, capture: true });
+  // Keys, buttons and the scroll bar are never held, and they end any hold.
+  function stopAll() { release(true); gesture = null; }
+  window.addEventListener("keydown", stopAll, true);
+  window.addEventListener("mousedown", stopAll, true);
+  // A real move of the mouse lets the page go on, once the hold has lasted MOVE_MIN (a hand on
+  // the wheel shakes the mouse a little). The browser's own moves after a scroll keep the mouse
+  // where it was; the first move seen on a page only says where the mouse is, since before it the
+  // script cannot know (taking it for a move let the page's first hold go at once).
+  window.addEventListener("mousemove", function (event) {
+    mouseX = event.screenX;
+    mouseY = event.screenY;
+    mouseKnown = true;
+    if (!held) return;
+    if (held.mouseX === null) { held.mouseX = mouseX; held.mouseY = mouseY; return; }
+    var moved = Math.abs(mouseX - held.mouseX) + Math.abs(mouseY - held.mouseY);
+    if (moved > 10 && now() - held.since >= MOVE_MIN) release(true);
+  }, { passive: true, capture: true });
+})();
+</script>
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../notebooks/00_vectors_and_inner_product.html">Notebooks</a></li><li class="breadcrumb-item"><a href="../notebooks/03_getting_back_home_dependence.html">Module 3: Can the Supply Robot Follow? (dependent and independent)</a></li></ol></nav>
 <div class="quarto-title">
@@ -4192,7 +4568,7 @@ window.Quarto = {
 <small><a href="#start">Skip the setup: jump to the Warm-up</a></small>
 </p>
 <p><strong>Setup.</strong> The next cell gets the drawing library, <code>vecdraw</code>.</p>
-<div id="b689366f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.346649Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.346404Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:17.819250Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:17.817941Z&quot;}}" data-execution_count="1">
+<div id="b689366f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:53.958086Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:53.957633Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.508087Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.506892Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup: this cell gets the vecdraw library. You do not need to read it.</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>REPO_URL <span class="op">=</span> <span class="st">"https://github.com/frcusaca/admath"</span>   <span class="co"># set in course.toml</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>REPO_REF <span class="op">=</span> <span class="st">"jia"</span></span>
@@ -4216,7 +4592,7 @@ window.Quarto = {
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>reload_ext vecdraw._predict</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="4220024d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.823476Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.823124Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:17.828303Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:17.826993Z&quot;}}" data-execution_count="2">
+<div id="4220024d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.512252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.511924Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.516328Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.515354Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> importlib, vecdraw</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>importlib.<span class="bu">reload</span>(vecdraw)      <span class="co"># pick up any changes you make to the library</span></span>
@@ -4233,7 +4609,7 @@ window.Quarto = {
 <li>Is <span class="math inline">\begin{bmatrix} 6 \\ 3 \end{bmatrix}</span> some number of minutes of <span class="math inline">\mathbf{v}</span>? Is <span class="math inline">\begin{bmatrix} 6 \\ 4 \end{bmatrix}</span>? (Module 2, Part 2.2 asked the same of the broken rover.)</li>
 </ol>
 <p><strong>Check yourself <span class="math inline">[3, 0, 0]</span>.</strong> Type your answers in place of the blanks, and run the cell. Each line shows your answer next to Python’s. Python prints a vector on one line to save room; we read it as a column.</p>
-<div id="check-3-0-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.832599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.832389Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:17.840858Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:17.839560Z&quot;}}" data-execution_count="3">
+<div id="check-3-0-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.520313Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.520070Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.527294Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.526091Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">0</span>]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])</span>
@@ -4275,7 +4651,7 @@ window.Quarto = {
 <p><strong>Negative minutes are allowed.</strong> Driving <span class="math inline">-k</span> minutes is the same as driving <span class="math inline">k</span> minutes in the opposite direction: the motors run backwards, so the robot backs up along its line, still facing the way <span class="math inline">\mathbf{e}</span> points. We write <span class="math inline">-k</span> just to say “<span class="math inline">k</span> minutes the other way”. So <span class="math inline">-2</span> minutes of <span class="math inline">\mathbf{e}</span> is 2 minutes of <span class="math inline">-\mathbf{e}</span>: <span class="math inline">(-2)\mathbf{e} = 2(-\mathbf{e})</span>.</p>
 <p>In Module 2, Part 2.3 you drew everything a rover with one known move can reach: a straight line through the base. An explorer is that kind of rover, so each explorer has a line, and it can get to every spot on it.</p>
 <p><strong>Try it.</strong> The explorer <span class="math inline">\mathbf{e} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span> drives for <span class="math inline">-1.5</span> minutes. Where does it end up? Guess, run the cell, then run it again.</p>
-<div id="explorer-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.848322Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.848049Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:17.856016Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:17.854795Z&quot;}}" data-execution_count="4">
+<div id="explorer-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.532191Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.531963Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.538428Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.537258Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>guess_first <span class="op">-</span><span class="fl">1.5</span> <span class="op">*</span> e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -4284,14 +4660,14 @@ window.Quarto = {
 </div>
 <p>To draw the whole line that an explorer can reach, the next cell makes a small tool, <code>line_of(v)</code>. It collects the spot <span class="math inline">k\mathbf{v}</span> for 241 values of <span class="math inline">k</span> between <span class="math inline">-6</span> and <span class="math inline">6</span>, and <code>draw_dots</code> draws them close together, so they look like a line. <code>np.linspace(-6, 6, 241)</code> means 241 numbers, evenly spaced from <span class="math inline">-6</span> to <span class="math inline">6</span>. The real line goes on forever both ways; the paper has to stop somewhere.</p>
 <p>Before you run it, sketch the picture: where are the two marked spots?</p>
-<div id="explorer-line-tool" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.862983Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.862756Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:17.867158Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:17.865867Z&quot;}}" data-execution_count="5">
+<div id="explorer-line-tool" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.541817Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.541604Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.545373Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.544171Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> line_of(v):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    spots <span class="op">=</span> []</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> np.linspace(<span class="op">-</span><span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">241</span>):     <span class="co"># 241 numbers of minutes, evenly spaced from -6 to 6</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        spots.append(k <span class="op">*</span> v)</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> spots</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="explorer-line" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:17.871882Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:17.871645Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.091255Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.089919Z&quot;}}" data-execution_count="6">
+<div id="explorer-line" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.548521Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.548294Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.758169Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.757120Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">6</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>draw_dots(line_of(e), size<span class="op">=</span><span class="dv">4</span>)             <span class="co"># the explorer's line, in gray</span></span>
@@ -4317,7 +4693,7 @@ window.Quarto = {
 <p><strong>Check yourself <span class="math inline">[3, 0, 1]</span>.</strong> Which of these spots are on the line of <span class="math inline">\mathbf{e}</span>?</p>
 <p><span class="math display">\text{0. } \begin{bmatrix} 3 \\ 6 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} -2 \\ -4 \end{bmatrix} \qquad \text{2. } \begin{bmatrix} 2 \\ 1 \end{bmatrix} \qquad \text{3. } \begin{bmatrix} 0.5 \\ 1 \end{bmatrix}</span></p>
 <p>Answer each with <code>True</code> (yes) or <code>False</code> (no) in place of its blank, and run the cell to check.</p>
-<div id="check-3-0-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.094775Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.094555Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.100758Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.099478Z&quot;}}" data-execution_count="7">
+<div id="check-3-0-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.761937Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.761714Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.767215Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.766220Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">1</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>my_3_6 <span class="op">=</span> ___              <span class="co"># fill in the blank: is [3, 6] on the line of e = [1, 2]? True or False</span></span>
@@ -4343,7 +4719,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="part-3.1-a-supply-robot-with-only-the-zero-vector">Part 3.1: A supply robot with only the zero vector</h2>
 <p>The weakest supply robot has one supply move<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, the zero vector <span class="math inline">\mathbf{0} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</span>: its wheels spin, and it stays put. However long it drives, <span class="math inline">c\mathbf{0} = \mathbf{0}</span>. So it reaches only the base: its range, or span, is a single point, as Module 2, Part 2.3 found.</p>
 <p>Which explorers can it follow? Predict, then run the cell. It draws the explorer <span class="math inline">\mathbf{e} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span> and the only spot the supply robot can reach.</p>
-<div id="zero-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.104161Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.103886Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.300437Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.298920Z&quot;}}" data-execution_count="8">
+<div id="zero-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.770878Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.770660Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.951136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.950103Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])        <span class="co"># the explorer of Part 3.0</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">0</span>])       <span class="co"># the supply robot's only supply move: the zero vector</span></span>
@@ -4366,7 +4742,7 @@ window.Quarto = {
 <p><strong>Check yourself <span class="math inline">[3, 1, 0]</span>.</strong> Which explorers depend on the supply robot whose only supply move is <span class="math inline">\mathbf{0}</span>?</p>
 <p><span class="math display">\text{0. } \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} -5 \\ 0 \end{bmatrix} \qquad \text{2. } \begin{bmatrix} 0 \\ 0 \end{bmatrix}</span></p>
 <p>Answer each with <code>True</code> (depends) or <code>False</code> (independent), and run the cell to check.</p>
-<div id="check-3-1-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.304025Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.303801Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.310311Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.308929Z&quot;}}" data-execution_count="9">
+<div id="check-3-1-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.955301Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.955047Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.960353Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.959418Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">0</span>]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>my_1_2 <span class="op">=</span> ___          <span class="co"># fill in the blank: does [1, 2] depend on the zero supply robot? True or False</span></span>
@@ -4390,12 +4766,12 @@ window.Quarto = {
 <p>The cell draws the supply robot’s line in big black dots and two explorers in small gray ones:</p>
 <p><span class="math display">\mathbf{e} = \begin{bmatrix} -4 \\ -2 \end{bmatrix} \qquad \mathbf{f} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}</span></p>
 <p>Predict the picture, then run it.</p>
-<div id="one-supply-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.313363Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.313120Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.317605Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.316206Z&quot;}}" data-execution_count="10">
+<div id="one-supply-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.963898Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.963684Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:54.966957Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:54.966199Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])       <span class="co"># the supply robot's supply move</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>e <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">4</span>, <span class="op">-</span><span class="dv">2</span>])      <span class="co"># one explorer</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>])        <span class="co"># another explorer</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="one-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.320596Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.320357Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.548797Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.547802Z&quot;}}" data-execution_count="11">
+<div id="one-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:54.970771Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:54.970566Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.155324Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.154037Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">6</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>draw_dots(line_of(s1), color<span class="op">=</span><span class="st">"black"</span>, size<span class="op">=</span><span class="dv">12</span>)    <span class="co"># the supply robot's line: big black dots</span></span>
@@ -4420,7 +4796,7 @@ window.Quarto = {
 <p><strong>Where can it still bring <span class="math inline">\mathbf{f}</span> batteries?</strong> Look at the picture: the big black dots and <span class="math inline">\mathbf{f}</span>’s small gray dots meet at exactly one spot, the base <span class="math inline">\mathbf{0}</span>. That is where <span class="math inline">\mathbf{f}</span> has driven 0 minutes and the supply robot 0 minutes too. A silly answer, but a true one: the supply robot can supply <span class="math inline">\mathbf{f}</span> only at the base, just like the supply robot with only the zero vector in Part 3.1. Two lines through the base that are not the same line share only the base.</p>
 <p><strong>Solve once, then scale.</strong> That was only one spot of each explorer, its one-minute spot. What about the rest of its line? Since <span class="math inline">\mathbf{e} = -2\mathbf{s}_1</span>, after <span class="math inline">k</span> minutes the explorer is at <span class="math inline">k\mathbf{e} = k(-2\mathbf{s}_1) = (-2k)\mathbf{s}_1</span>. The supply robot just drives <span class="math inline">-2k</span> minutes of <span class="math inline">\mathbf{s}_1</span>. No matter how far <span class="math inline">\mathbf{e}</span> goes, the supply robot can reach it: you solve once, and scaling does the rest. So the exploration move itself decides: an explorer depends on the supply robot exactly when its exploration move is in the span of the supply moves, that is, when it is linearly dependent on them.</p>
 <p><strong>Try it.</strong> For <span class="math inline">k = 3</span>, the explorer is at <span class="math inline">3\mathbf{e}</span> and the supply robot drives <span class="math inline">(-2)(3) = -6</span> minutes. Guess both spots, then run the cell. Then change <code>k</code> to <span class="math inline">0.5</span>, and to <span class="math inline">-10</span>.</p>
-<div id="one-supply-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.553030Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.552755Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.558313Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.557291Z&quot;}}" data-execution_count="12">
+<div id="one-supply-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.158942Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.158714Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.163486Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.162285Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">3</span>                       <span class="co"># minutes of explorer e (change me)</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"explorer e is at"</span>, k <span class="op">*</span> e)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the supply robot is at"</span>, (<span class="op">-</span><span class="dv">2</span> <span class="op">*</span> k) <span class="op">*</span> s1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4430,7 +4806,7 @@ the supply robot is at [-12  -6]</code></pre>
 </div>
 </div>
 <p><strong>Check yourself <span class="math inline">[3, 2, 0]</span>.</strong> A new explorer drives along <span class="math inline">\mathbf{g} = \begin{bmatrix} 3 \\ 1.5 \end{bmatrix}</span>. Find the minutes <span class="math inline">c</span> with <span class="math inline">c\mathbf{s}_1 = \mathbf{g}</span>: the first slot gives them, the second checks. Then: how many minutes of <span class="math inline">\mathbf{s}_1</span> keep up with 4 minutes of <span class="math inline">\mathbf{g}</span>? Type your answers in place of the blanks, and run the cell.</p>
-<div id="check-3-2-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.562047Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.561795Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.568035Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.566894Z&quot;}}" data-execution_count="13">
+<div id="check-3-2-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.166916Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.166665Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.171863Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.170807Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">0</span>]</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ___             <span class="co"># fill in the blank: minutes of s1 that reach g = [3, 1.5]</span></span>
@@ -4458,7 +4834,7 @@ keep_up * s1 is (This is an empty blank. Find the ___ in your code, delete it, a
 <p>The last check borrows other supply moves for a moment:</p>
 <p><span class="math display">\mathbf{s}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \qquad \underbrace{\begin{bmatrix} 3 \\ 5 \end{bmatrix}}_{\text{3 and 5}}</span></p>
 <p>That one makes sure <code>supply</code> really uses <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span>, and not the numbers <span class="math inline">\begin{bmatrix} 2 \\ 1 \end{bmatrix}</span> and <span class="math inline">\begin{bmatrix} 4 \\ 2 \end{bmatrix}</span>. The cell puts this part’s supply moves back right after it. If one fails, a red message says what went wrong, and from the cell’s second run on, the cell stops there; fix <code>supply</code> and run the cell again until every check shows a ✓. The rest of this module uses <code>supply</code>, so it has to work before you go on.</p>
-<div id="fbfc40f2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.571052Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.570805Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.579809Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.578630Z&quot;}}" data-execution_count="14">
+<div id="fbfc40f2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.175553Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.175317Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.182226Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.180975Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">2</span>])</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4489,7 +4865,7 @@ Not finished yet: supply should give [3, 5], but it gives [3 0]. Finish this cel
 </div>
 </div>
 <p><strong>Try it.</strong> Where do 2 minutes of <span class="math inline">\mathbf{s}_1</span>, and then 1 minute of <span class="math inline">\mathbf{s}_2</span> in reverse, take the supply robot? That is <code>supply(2, -1)</code>, written out. Guess, run the cell, then run it again.</p>
-<div id="parallel-try-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.583117Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.582844Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.589001Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.587844Z&quot;}}" data-execution_count="15">
+<div id="parallel-try-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.185855Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.185583Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.192274Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.190880Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])       <span class="co"># this part's supply moves</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">2</span>])</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>guess_first <span class="dv">2</span> <span class="op">*</span> s1 <span class="op">-</span> <span class="dv">1</span> <span class="op">*</span> s2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4504,7 +4880,7 @@ Not finished yet: supply should give [3, 5], but it gives [3 0]. Finish this cel
 <p><span class="math display">\mathbf{s}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 4 \\ 2 \end{bmatrix}</span></p>
 <p><span class="math display">\text{0. } \begin{bmatrix} 6 \\ 3 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 1 \\ 3 \end{bmatrix} \qquad \text{2. } \begin{bmatrix} -1 \\ -0.5 \end{bmatrix}</span></p>
 <p>Answer each with <code>True</code> (depends) or <code>False</code> (independent), and run the cell.</p>
-<div id="check-3-3-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.592453Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.592171Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.597675Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.596520Z&quot;}}" data-execution_count="16">
+<div id="check-3-3-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.195548Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.195284Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.201752Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.200325Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">0</span>]</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>my_6_3 <span class="op">=</span> ___                <span class="co"># fill in the blank: does [6, 3] depend on s1 and s2? True or False</span></span>
@@ -4526,12 +4902,12 @@ Not finished yet: supply should give [3, 5], but it gives [3 0]. Finish this cel
 <h2 class="anchored" data-anchor-id="part-3.4-two-supply-moves-that-are-not-parallel">Part 3.4: Two supply moves that are not parallel</h2>
 <p>The repair shop takes the redundant supply move<sup><a href="#fn1" class="footnote-ref" role="doc-noteref">1</a></sup> out of the tool kit and puts in <span class="math inline">\mathbf{s}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}</span>, which points along a different line: straight north. Which explorers can the supply robot follow now?</p>
 <p>The cell draws slanted graph paper in gray: its corners are the spots that whole minutes of <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span> reach. It also draws explorer <span class="math inline">\mathbf{f} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}</span>, which was independent in Parts 3.2 and 3.3. Make a guess before you run it: can the supply robot follow <span class="math inline">\mathbf{f}</span> now?</p>
-<div id="two-supply-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.601084Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.600861Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.605015Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.603718Z&quot;}}" data-execution_count="17">
+<div id="two-supply-moves" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.206013Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.205759Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.210470Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.209077Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])       <span class="co"># the first supply move stays</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>])       <span class="co"># the new second supply move: straight north</span></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">3</span>])        <span class="co"># explorer f, from Part 3.2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="two-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.608218Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.607946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.851943Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.850768Z&quot;}}" data-execution_count="18">
+<div id="two-supply-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.213602Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.213357Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.469115Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.467740Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>new_grid(<span class="dv">6</span>)</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>draw_skewed_grid(s1, s2, color<span class="op">=</span><span class="st">"gray"</span>)     <span class="co"># whole minutes of s1 and s2</span></span>
@@ -4554,7 +4930,7 @@ Not finished yet: supply should give [3, 5], but it gives [3 0]. Finish this cel
 <p><span class="math display">2c = 1 \qquad c + d = 3</span></p>
 <p>The first slot holds only <span class="math inline">c</span>, because <span class="math inline">\mathbf{s}_2</span> has a 0 there. So the first slot gives <span class="math inline">c = 0.5</span>. Then the second slot gives <span class="math inline">d</span>: <span class="math inline">0.5 + d = 3</span>, so <span class="math inline">d = 2.5</span>.</p>
 <p><strong>Try it.</strong> Does <span class="math inline">0.5\mathbf{s}_1 + 2.5\mathbf{s}_2</span>, that is <code>supply(0.5, 2.5)</code>, land on <span class="math inline">\mathbf{f} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}</span>? Guess, run the cell, then run it again.</p>
-<div id="two-supply-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.855547Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.855289Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.861233Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.859994Z&quot;}}" data-execution_count="19">
+<div id="two-supply-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.472612Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.472385Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.478192Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.476794Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>guess_first <span class="fl">0.5</span> <span class="op">*</span> s1 <span class="op">+</span> <span class="fl">2.5</span> <span class="op">*</span> s2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="19">
 <pre><code>array([1., 3.])</code></pre>
@@ -4562,7 +4938,7 @@ Not finished yet: supply should give [3, 5], but it gives [3 0]. Finish this cel
 </div>
 <p>That is the surprise. With one supply move, the second slot had to <em>check</em> the minutes, and it could say no. Now the second slot has a job of its own: it picks <span class="math inline">d</span>. No slot is left over to say no. Whatever explorer you pick, the first slot gives <span class="math inline">c</span> and the second gives <span class="math inline">d</span>, so the supply robot can follow <strong>every</strong> explorer in the plane.</p>
 <p>And, as in Part 3.2, you solve once and then scale. After <span class="math inline">k</span> minutes the explorer is at <span class="math inline">k\mathbf{f} = k(0.5\mathbf{s}_1 + 2.5\mathbf{s}_2) = (0.5k)\mathbf{s}_1 + (2.5k)\mathbf{s}_2</span>. Predict both lines for <span class="math inline">k = -2</span>, then run the cell. Then try <span class="math inline">k = 10</span>.</p>
-<div id="two-supply-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.864397Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.864144Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.869036Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.867990Z&quot;}}" data-execution_count="20">
+<div id="two-supply-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.483503Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.483277Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.488170Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.486722Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="op">-</span><span class="dv">2</span>                      <span class="co"># minutes of explorer f (change me)</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"explorer f is at"</span>, k <span class="op">*</span> f)</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the supply robot is at"</span>, (<span class="fl">0.5</span> <span class="op">*</span> k) <span class="op">*</span> s1 <span class="op">+</span> (<span class="fl">2.5</span> <span class="op">*</span> k) <span class="op">*</span> s2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4574,7 +4950,7 @@ the supply robot is at [-2. -6.]</code></pre>
 <p><strong>Your turn.</strong> Try to place an independent explorer. Make its exploration move as strange as you can, for example:</p>
 <p><span class="math display">\begin{bmatrix} -7 \\ 0.3 \end{bmatrix} \qquad \begin{bmatrix} 0 \\ 5 \end{bmatrix} \qquad \begin{bmatrix} 100 \\ -1 \end{bmatrix}</span></p>
 <p>or one of your own. Solve on paper: the first slot gives <span class="math inline">c</span> (from <span class="math inline">2c</span> = the explorer’s first number), and the second slot gives <span class="math inline">d</span> (from <span class="math inline">c + d</span> = its second number). Then run the cell and compare the two lines. Can you find an explorer the supply robot cannot follow?</p>
-<div id="two-supply-your-turn-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.876885Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.876676Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.882118Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.880816Z&quot;}}" data-execution_count="21">
+<div id="two-supply-your-turn-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.491778Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.491579Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.497445Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.496118Z&quot;}}" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>needs_tool(<span class="st">"supply"</span>, <span class="st">"Part 3.3"</span>)</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])              <span class="co"># this part's supply moves</span></span>
@@ -4596,7 +4972,7 @@ the explorer is [-7.   0.3]</code></pre>
 <p><strong>Check yourself <span class="math inline">[3, 4, 0]</span>.</strong> Find <span class="math inline">c</span> and <span class="math inline">d</span> for the explorer on the right, with the supply moves on the left:</p>
 <p><span class="math display">\mathbf{s}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \qquad \text{explorer } \begin{bmatrix} 4 \\ 5 \end{bmatrix}</span></p>
 <p>The first slot gives <span class="math inline">c</span>, the second gives <span class="math inline">d</span>. Type them in place of the blanks, and run the cell.</p>
-<div id="check-3-4-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.888040Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.887825Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.892908Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.891709Z&quot;}}" data-execution_count="22">
+<div id="check-3-4-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.500451Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.500237Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.505655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.504253Z&quot;}}" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">0</span>]</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="dv">1</span>])       <span class="co"># this part's supply moves</span></span>
@@ -4616,7 +4992,7 @@ the explorer is [-7.   0.3]</code></pre>
 <p>A new supply robot has three simple supply moves: <span class="math inline">\mathbf{s}_1</span> goes one step east, <span class="math inline">\mathbf{s}_2</span> one step north, and <span class="math inline">\mathbf{s}_3</span> one step diagonally, east and north at once.</p>
 <p><span class="math display">\mathbf{s}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \qquad \mathbf{s}_3 = \begin{bmatrix} 1 \\ 1 \end{bmatrix}</span></p>
 <p>The small picture below shows one minute of each. Each supply move keeps its own color in both pictures of this part, so you can tell the supply moves apart by color as well as by name.</p>
-<div id="third-move-arrows" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.896491Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.896264Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:18.989655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:18.987854Z&quot;}}" data-execution_count="23">
+<div id="third-move-arrows" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.508856Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.508627Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.599053Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.597694Z&quot;}}" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>])       <span class="co"># east</span></span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>])       <span class="co"># north</span></span>
 <span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>s3 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">1</span>])       <span class="co"># diagonal: east and north at once</span></span>
@@ -4640,7 +5016,7 @@ the explorer is [-7.   0.3]</code></pre>
 </div>
 </div>
 <p>An explorer has reached the spot <span class="math inline">\begin{bmatrix} 3 \\ 5 \end{bmatrix}</span>. The next cell draws two different trips there. The first uses only <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span>; the second goes north first and then diagonally, with <span class="math inline">\mathbf{s}_2</span> and <span class="math inline">\mathbf{s}_3</span>. Predict where each trip goes, then run it.</p>
-<div id="third-move-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:18.993253Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:18.993013Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:19.187382Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:19.186096Z&quot;}}" data-execution_count="24">
+<div id="third-move-picture" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.603034Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.602816Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.791236Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.789633Z&quot;}}" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>spot <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">5</span>])     <span class="co"># where the explorer is</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -4667,7 +5043,7 @@ the explorer is [-7.   0.3]</code></pre>
 <p><span class="math display">3 \begin{bmatrix} 1 \\ 1 \end{bmatrix} + 2 \begin{bmatrix} 0 \\ 1 \end{bmatrix} = \begin{bmatrix} 3 \\ 5 \end{bmatrix}</span></p>
 <p>Different minutes, same spot: two different linear combinations of the supply moves give <span class="math inline">\begin{bmatrix} 3 \\ 5 \end{bmatrix}</span>.</p>
 <p><strong>Try it.</strong> Guess both lines, then run the cell.</p>
-<div id="third-move-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:19.192047Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:19.191801Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:19.198048Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:19.196715Z&quot;}}" data-execution_count="25">
+<div id="third-move-try" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.796165Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.795945Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.801958Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.800634Z&quot;}}" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3 s1 + 5 s2 is"</span>, <span class="dv">3</span> <span class="op">*</span> s1 <span class="op">+</span> <span class="dv">5</span> <span class="op">*</span> s2)</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"3 s3 + 2 s2 is"</span>, <span class="dv">3</span> <span class="op">*</span> s3 <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> s2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4680,9 +5056,9 @@ the explorer is [-7.   0.3]</code></pre>
 <p><span class="math display">\begin{bmatrix} 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 1 \\ 0 \end{bmatrix} + \begin{bmatrix} 0 \\ 1 \end{bmatrix}</span></p>
 <p>So <span class="math inline">\mathbf{s}_3 = \mathbf{s}_1 + \mathbf{s}_2</span>, a linear combination of the other two, in their span. One minute of the diagonal supply move does exactly what one minute east and one minute north do. Whatever <span class="math inline">\mathbf{s}_3</span> does, <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span> can already do, so <span class="math inline">\mathbf{s}_3</span> is <strong>redundant</strong>, like the parallel supply move of Part 3.3. We didn’t need a third supply move to supply every explorer in Flatland: <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span> already reach every spot.</p>
 <p>Two ways to one spot also give a trip back home. Drive the first trip out to <span class="math inline">\begin{bmatrix} 3 \\ 5 \end{bmatrix}</span>, then the second trip backwards: <span class="math inline">3\mathbf{s}_1 + 5\mathbf{s}_2 - 3\mathbf{s}_3 - 2\mathbf{s}_2 = 3\mathbf{s}_1 + 3\mathbf{s}_2 - 3\mathbf{s}_3 = \mathbf{0}</span>. The robot drove for a while and ended at the base, without simply undoing its own steps: the way back used a different supply move. In math words, <span class="math inline">3\mathbf{s}_1 + 3\mathbf{s}_2 - 3\mathbf{s}_3</span> is a nontrivial combination (its weights are not all 0) that ends at the base, a round trip, as in Part 3.3.</p>
-<p>This always happens in the plane, even with three <strong>nontrivial</strong> supply moves, that is, supply moves that are not the zero vector. (A zero-vector supply move, like the one in Part 3.1, is redundant all by itself: it does nothing that staying parked does not.) If two of the supply moves are parallel, one of them is redundant already (Part 3.3); if not, those two reach every spot (Part 3.4), the third supply move’s arrow included. Either way, <strong>in the plane, three supply moves always contain a redundant one.</strong></p>
+<p>This always happens in the plane, even with three <strong>nontrivial</strong> supply moves, that is, supply moves that are not the zero vector. (A zero-vector supply move, like the one in Part 3.1, is redundant all by itself: it does nothing that staying parked does not.) If two of the supply moves are parallel, one of them is redundant already (Part 3.3); if not, those two reach every spot (Part 3.4), the third supply move’s arrow included. Either way, we have found a theorem. <strong>Theorem: three vectors in the plane are dependent.</strong> In the plane, three supply moves always contain a redundant one.</p>
 <p><strong>Check yourself <span class="math inline">[3, 5, 0]</span>.</strong> Find a third way to <span class="math inline">\begin{bmatrix} 3 \\ 5 \end{bmatrix}</span> that uses exactly 1 minute of <span class="math inline">\mathbf{s}_3</span>: how many minutes of <span class="math inline">\mathbf{s}_1</span> and of <span class="math inline">\mathbf{s}_2</span> do you add? The first slot gives the minutes of <span class="math inline">\mathbf{s}_1</span>, the second those of <span class="math inline">\mathbf{s}_2</span>. Type them in place of the blanks, and run the cell.</p>
-<div id="check-3-5-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:19.201644Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:19.201382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:19.207212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:19.205881Z&quot;}}" data-execution_count="26">
+<div id="check-3-5-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.807822Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.807619Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:55.812280Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:55.811204Z&quot;}}" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">0</span>]</span>
 <span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>])       <span class="co"># this part's supply moves: east, north, diagonal</span></span>
@@ -4707,17 +5083,17 @@ the explorer is [-7.   0.3]</code></pre>
 <p>A minute of <span class="math inline">\mathbf{s}_1</span> goes 1 along <span class="math inline">x</span> and 1 up, and a minute of <span class="math inline">\mathbf{s}_2</span> goes 1 along <span class="math inline">y</span> and 1 up. All the spots <span class="math inline">c\mathbf{s}_1 + d\mathbf{s}_2</span>, the supply robot’s range, or span, make a flat, tilted sheet through the base, like a ramp: a sheet of range, or a plane. From here on we just say the range. Explorers drive along lines in space, and a line can lie in the range or poke through it.</p>
 <p>How to read the picture below: the see-through gray sheet of range is everywhere the supply robot can reach, and its grid lines mark whole minutes of <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span>. Each colored line is one explorer, named by its exploration move. The picture shows a stretch of each line, but the real line goes on forever both ways.</p>
 <p><strong>Try it.</strong> Run the cell, and drag the picture with the mouse to turn it. Then press the button <strong>Edge-on view</strong>: now you look along the range, so it shrinks to a thin line. Which explorers vanish into it, and which stick out? (In a printed copy, the right-hand picture shows the edge-on view.)</p>
-<div id="e54e0451" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:19.210719Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:19.210460Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:19.925303Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:19.923889Z&quot;}}" data-execution_count="27">
+<div id="e54e0451" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:55.817735Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:55.817522Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:56.480885Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:56.479712Z&quot;}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plot_tool.module3.part6 <span class="im">import</span> supply_range     <span class="co"># a ready-made picture you can turn</span></span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])</span>
 <span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>supply_range(s1, s2, [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>], [<span class="dv">2</span>, <span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="27">
-<div id="plot-tool-7ead531f6b38" class="plot-tool-figure" role="img" aria-label="A see-through sheet of range through the base, made of every c s1 + d s2 with s1 = [1, 0, 1] and s2 = [0, 1, 1], and the line of each explorer: [1, 2, 3], [1, 1, 0], [2, -1, 1]." style="width: 100%; height: 620px;"></div>
+<div id="plot-tool-058102619c48" class="plot-tool-figure" role="img" aria-label="A see-through sheet of range through the base, made of every c s1 + d s2 with s1 = [1, 0, 1] and s2 = [0, 1, 1], and the line of each explorer: [1, 2, 3], [1, 1, 0], [2, -1, 1]." style="width: 100%; height: 620px;"></div>
 <script>
 (function () {
-  var element = document.getElementById("plot-tool-7ead531f6b38");
+  var element = document.getElementById("plot-tool-058102619c48");
   var figure = {"data":[{"colorscale":[[0,"#9a9a9a"],[1,"#9a9a9a"]],"hoverinfo":"skip","opacity":0.3,"showscale":false,"x":[[-2.0,-2.0],[2.0,2.0]],"y":[[-2.0,2.0],[-2.0,2.0]],"z":[[-4.0,0.0],[0.0,4.0]],"type":"surface"},{"hoverinfo":"skip","line":{"color":"#6f6f6f","width":2},"mode":"lines","x":[-2.0,-2.0,null,-2.0,2.0,null,-1.0,-1.0,null,-2.0,2.0,null,0.0,0.0,null,-2.0,2.0,null,1.0,1.0,null,-2.0,2.0,null,2.0,2.0,null,-2.0,2.0,null],"y":[-2.0,2.0,null,-2.0,-2.0,null,-2.0,2.0,null,-1.0,-1.0,null,-2.0,2.0,null,0.0,0.0,null,-2.0,2.0,null,1.0,1.0,null,-2.0,2.0,null,2.0,2.0,null],"z":[-4.0,0.0,null,-4.0,0.0,null,-3.0,1.0,null,-3.0,1.0,null,-2.0,2.0,null,-2.0,2.0,null,-1.0,3.0,null,-1.0,3.0,null,0.0,4.0,null,0.0,4.0,null],"type":"scatter3d"},{"hoverinfo":"text","hovertext":["-1.2 minutes: [-1.2, -2.4, -3.6]","1.2 minutes: [1.2, 2.4, 3.6]"],"line":{"color":"#009E73","width":7},"mode":"lines","x":[-1.2,1.2],"y":[-2.4,2.4],"z":[-3.5999999999999996,3.5999999999999996],"type":"scatter3d"},{"hoverinfo":"text","hovertext":["-3.6 minutes: [-3.6, -3.6, 0]","3.6 minutes: [3.6, 3.6, 0]"],"line":{"color":"#CC79A7","width":7},"mode":"lines","x":[-3.6,3.6],"y":[-3.6,3.6],"z":[-0.0,0.0],"type":"scatter3d"},{"hoverinfo":"text","hovertext":["-1.8 minutes: [-3.6, 1.8, -1.8]","1.8 minutes: [3.6, -1.8, 1.8]"],"line":{"color":"#9A7D00","width":7},"mode":"lines","x":[-3.6,3.6],"y":[1.8,-1.8],"z":[-1.8,1.8],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"#17242b","width":6},"mode":"lines","x":[0,1.0],"y":[0,0.0],"z":[0,1.0],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"#17242b"],[1,"#17242b"]],"hoverinfo":"skip","showscale":false,"sizemode":"absolute","sizeref":0.45,"u":[0.7071067811865475],"v":[0.0],"w":[0.7071067811865475],"x":[1.0],"y":[0.0],"z":[1.0],"type":"cone"},{"hoverinfo":"skip","line":{"color":"#17242b","width":6},"mode":"lines","x":[0,0.0],"y":[0,1.0],"z":[0,1.0],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"#17242b"],[1,"#17242b"]],"hoverinfo":"skip","showscale":false,"sizemode":"absolute","sizeref":0.45,"u":[0.0],"v":[0.7071067811865475],"w":[0.7071067811865475],"x":[0.0],"y":[1.0],"z":[1.0],"type":"cone"},{"hoverinfo":"text","hovertext":["the base, [0, 0, 0]"],"marker":{"color":"#17242b","size":6},"mode":"markers","x":[0],"y":[0],"z":[0],"type":"scatter3d"}],"layout":{"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"l":0,"r":0,"t":50,"b":0},"scene":{"xaxis":{"title":{"text":"x"},"range":[-4.5,4.5]},"yaxis":{"title":{"text":"y"},"range":[-4.5,4.5]},"zaxis":{"title":{"text":"z"},"range":[-4.5,4.5]},"aspectratio":{"x":1.25,"y":1.25,"z":1.25},"camera":{"eye":{"x":-0.62,"y":-1.08,"z":0.6},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}},"aspectmode":"manual","annotations":[{"font":{"color":"#17242b","size":13},"showarrow":false,"text":"the supply robot's range","x":-2.0,"xanchor":"left","xshift":6,"y":-2.0,"yanchor":"bottom","z":-4.0},{"font":{"color":"#009E73","size":14},"showarrow":false,"text":"\u003cb\u003e[1, 2, 3]\u003c\u002fb\u003e","x":1.2,"xanchor":"left","xshift":6,"y":2.4,"yanchor":"bottom","z":3.5999999999999996},{"font":{"color":"#CC79A7","size":14},"showarrow":false,"text":"\u003cb\u003e[1, 1, 0]\u003c\u002fb\u003e","x":3.6,"xanchor":"left","xshift":6,"y":3.6,"yanchor":"bottom","z":0.0},{"font":{"color":"#9A7D00","size":14},"showarrow":false,"text":"\u003cb\u003e[2, -1, 1]\u003c\u002fb\u003e","x":3.6,"xanchor":"left","xshift":6,"y":-1.8,"yanchor":"bottom","z":1.8},{"font":{"color":"#17242b","size":15},"showarrow":false,"text":"\u003cb\u003es\u003csub\u003e1\u003c\u002fsub\u003e\u003c\u002fb\u003e","x":1.0,"xanchor":"left","xshift":6,"y":0.0,"yanchor":"bottom","z":1.0},{"font":{"color":"#17242b","size":15},"showarrow":false,"text":"\u003cb\u003es\u003csub\u003e2\u003c\u002fsub\u003e\u003c\u002fb\u003e","x":0.0,"xanchor":"left","xshift":6,"y":1.0,"yanchor":"bottom","z":1.0},{"font":{"color":"#17242b","size":13},"showarrow":false,"text":"base","x":0.0,"xanchor":"left","xshift":6,"y":0.0,"yanchor":"bottom","z":0.0}]},"height":620,"showlegend":false,"paper_bgcolor":"white","updatemenus":[{"buttons":[{"args":[{"scene.camera":{"eye":{"x":-0.62,"y":-1.08,"z":0.6},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}}}],"label":"Tilted view","method":"relayout"},{"args":[{"scene.camera":{"eye":{"x":0.9192388155425117,"y":-0.9192388155425117,"z":0.0},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}}}],"label":"Edge-on view: look along the range","method":"relayout"}],"direction":"right","showactive":true,"type":"buttons","x":0,"xanchor":"left","y":1.07}],"annotations":[{"font":{"color":"#555555","size":12},"showarrow":false,"text":"z is up. Drag the picture to turn it.","x":1,"xanchor":"right","xref":"paper","y":1.0,"yref":"paper"}]}};
   var config = {"displaylogo": false, "responsive": true, "scrollZoom": false};
   function draw() { window.Plotly.newPlot(element, figure.data, figure.layout, config); }
@@ -4741,7 +5117,7 @@ the explorer is [-7.   0.3]</code></pre>
 <p>To solve, use the same pattern as on paper, with one more slot. For <span class="math inline">\mathbf{e}</span>, the first slot gives <span class="math inline">c = 1</span>, the second gives <span class="math inline">d = 2</span>, and the third slot checks: <span class="math inline">1 + 2 = 3</span>. Yes! So <span class="math inline">\mathbf{e} = \mathbf{s}_1 + 2\mathbf{s}_2</span>, a linear combination of the supply moves: it is linearly dependent on them, and this explorer depends on the supply robot. Scaling does the rest: <span class="math inline">k\mathbf{e} = k\mathbf{s}_1 + 2k\mathbf{s}_2</span> for every <span class="math inline">k</span>.</p>
 <p>For <span class="math inline">\mathbf{f}</span>, the first slot gives <span class="math inline">c = 1</span>, the second gives <span class="math inline">d = 1</span>, and the third slot checks: <span class="math inline">1 + 1 = 2</span>, but the explorer needs <span class="math inline">0</span>. No.&nbsp;One minute of <span class="math inline">\mathbf{f}</span> already leaves the range, or span, so <span class="math inline">\mathbf{f}</span> is linearly independent of <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span>: this explorer is on its own.</p>
 <p><strong>Try it.</strong> Predict both lines, then run the cell. Then change <code>k</code>.</p>
-<div id="sheet-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.017764Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.017379Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.023949Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.022394Z&quot;}}" data-execution_count="28">
+<div id="sheet-scale" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:56.597355Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:56.597084Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:56.601826Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:56.600833Z&quot;}}" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> <span class="dv">2</span>                       <span class="co"># minutes of the explorer [1, 2, 3] (change me)</span></span>
 <span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the explorer is at"</span>, k <span class="op">*</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]))</span>
 <span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the supply robot is at"</span>, (<span class="dv">1</span> <span class="op">*</span> k) <span class="op">*</span> s1 <span class="op">+</span> (<span class="dv">2</span> <span class="op">*</span> k) <span class="op">*</span> s2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -4758,7 +5134,7 @@ the supply robot is at [2 4 6]</code></pre>
 <p><strong>Check yourself <span class="math inline">[3, 6, 0]</span>.</strong> Does the explorer <span class="math inline">\mathbf{g}</span> depend on the supply robot with <span class="math inline">\mathbf{s}_1</span> and <span class="math inline">\mathbf{s}_2</span>?</p>
 <p><span class="math display">\mathbf{s}_1 = \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} \qquad \mathbf{g} = \begin{bmatrix} 2 \\ -1 \\ 1 \end{bmatrix}</span></p>
 <p>Find <span class="math inline">c</span> from the first slot and <span class="math inline">d</span> from the second, then say whether the third slot checks out. Type your answers in place of the blanks, and run the cell.</p>
-<div id="check-3-6-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.028971Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.028580Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.037525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.035848Z&quot;}}" data-execution_count="29">
+<div id="check-3-6-0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:56.605632Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:56.605305Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:56.611809Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:56.610224Z&quot;}}" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">0</span>]</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ___             <span class="co"># fill in the blank: from the first slot</span></span>
@@ -4773,16 +5149,16 @@ depends: you said (This is an empty blank. Find the ___ in your code, delete it,
 </div>
 </div>
 <p><strong>Your turn.</strong> Make up two explorers of your own: one that depends on the supply robot and one that is independent. For each, solve with the first two slots and check with the third. Then add them to the list in the cell below and look at them in the picture, tilted and edge-on.</p>
-<div id="sheet-your-turn-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.042010Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.041585Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.454989Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.453503Z&quot;}}" data-execution_count="30">
+<div id="sheet-your-turn-cell" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:56.615380Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:56.614913Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.015687Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.014509Z&quot;}}" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>])                  <span class="co"># this part's supply moves</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> np.array([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>])</span>
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>my_explorers <span class="op">=</span> [[<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">0</span>]]     <span class="co"># change me: add your two explorers to the list</span></span>
 <span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>supply_range(s1, s2, my_explorers)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="30">
-<div id="plot-tool-6ee1d5a110c2" class="plot-tool-figure" role="img" aria-label="A see-through sheet of range through the base, made of every c s1 + d s2 with s1 = [1, 0, 1] and s2 = [0, 1, 1], and the line of each explorer: [1, 2, 3], [1, 1, 0]." style="width: 100%; height: 620px;"></div>
+<div id="plot-tool-6c8e16f4bce2" class="plot-tool-figure" role="img" aria-label="A see-through sheet of range through the base, made of every c s1 + d s2 with s1 = [1, 0, 1] and s2 = [0, 1, 1], and the line of each explorer: [1, 2, 3], [1, 1, 0]." style="width: 100%; height: 620px;"></div>
 <script>
 (function () {
-  var element = document.getElementById("plot-tool-6ee1d5a110c2");
+  var element = document.getElementById("plot-tool-6c8e16f4bce2");
   var figure = {"data":[{"colorscale":[[0,"#9a9a9a"],[1,"#9a9a9a"]],"hoverinfo":"skip","opacity":0.3,"showscale":false,"x":[[-2.0,-2.0],[2.0,2.0]],"y":[[-2.0,2.0],[-2.0,2.0]],"z":[[-4.0,0.0],[0.0,4.0]],"type":"surface"},{"hoverinfo":"skip","line":{"color":"#6f6f6f","width":2},"mode":"lines","x":[-2.0,-2.0,null,-2.0,2.0,null,-1.0,-1.0,null,-2.0,2.0,null,0.0,0.0,null,-2.0,2.0,null,1.0,1.0,null,-2.0,2.0,null,2.0,2.0,null,-2.0,2.0,null],"y":[-2.0,2.0,null,-2.0,-2.0,null,-2.0,2.0,null,-1.0,-1.0,null,-2.0,2.0,null,0.0,0.0,null,-2.0,2.0,null,1.0,1.0,null,-2.0,2.0,null,2.0,2.0,null],"z":[-4.0,0.0,null,-4.0,0.0,null,-3.0,1.0,null,-3.0,1.0,null,-2.0,2.0,null,-2.0,2.0,null,-1.0,3.0,null,-1.0,3.0,null,0.0,4.0,null,0.0,4.0,null],"type":"scatter3d"},{"hoverinfo":"text","hovertext":["-1.2 minutes: [-1.2, -2.4, -3.6]","1.2 minutes: [1.2, 2.4, 3.6]"],"line":{"color":"#009E73","width":7},"mode":"lines","x":[-1.2,1.2],"y":[-2.4,2.4],"z":[-3.5999999999999996,3.5999999999999996],"type":"scatter3d"},{"hoverinfo":"text","hovertext":["-3.6 minutes: [-3.6, -3.6, 0]","3.6 minutes: [3.6, 3.6, 0]"],"line":{"color":"#CC79A7","width":7},"mode":"lines","x":[-3.6,3.6],"y":[-3.6,3.6],"z":[-0.0,0.0],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"#17242b","width":6},"mode":"lines","x":[0,1.0],"y":[0,0.0],"z":[0,1.0],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"#17242b"],[1,"#17242b"]],"hoverinfo":"skip","showscale":false,"sizemode":"absolute","sizeref":0.45,"u":[0.7071067811865475],"v":[0.0],"w":[0.7071067811865475],"x":[1.0],"y":[0.0],"z":[1.0],"type":"cone"},{"hoverinfo":"skip","line":{"color":"#17242b","width":6},"mode":"lines","x":[0,0.0],"y":[0,1.0],"z":[0,1.0],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"#17242b"],[1,"#17242b"]],"hoverinfo":"skip","showscale":false,"sizemode":"absolute","sizeref":0.45,"u":[0.0],"v":[0.7071067811865475],"w":[0.7071067811865475],"x":[0.0],"y":[1.0],"z":[1.0],"type":"cone"},{"hoverinfo":"text","hovertext":["the base, [0, 0, 0]"],"marker":{"color":"#17242b","size":6},"mode":"markers","x":[0],"y":[0],"z":[0],"type":"scatter3d"}],"layout":{"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"margin":{"l":0,"r":0,"t":50,"b":0},"scene":{"xaxis":{"title":{"text":"x"},"range":[-4.5,4.5]},"yaxis":{"title":{"text":"y"},"range":[-4.5,4.5]},"zaxis":{"title":{"text":"z"},"range":[-4.5,4.5]},"aspectratio":{"x":1.25,"y":1.25,"z":1.25},"camera":{"eye":{"x":-0.62,"y":-1.08,"z":0.6},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}},"aspectmode":"manual","annotations":[{"font":{"color":"#17242b","size":13},"showarrow":false,"text":"the supply robot's range","x":-2.0,"xanchor":"left","xshift":6,"y":-2.0,"yanchor":"bottom","z":-4.0},{"font":{"color":"#009E73","size":14},"showarrow":false,"text":"\u003cb\u003e[1, 2, 3]\u003c\u002fb\u003e","x":1.2,"xanchor":"left","xshift":6,"y":2.4,"yanchor":"bottom","z":3.5999999999999996},{"font":{"color":"#CC79A7","size":14},"showarrow":false,"text":"\u003cb\u003e[1, 1, 0]\u003c\u002fb\u003e","x":3.6,"xanchor":"left","xshift":6,"y":3.6,"yanchor":"bottom","z":0.0},{"font":{"color":"#17242b","size":15},"showarrow":false,"text":"\u003cb\u003es\u003csub\u003e1\u003c\u002fsub\u003e\u003c\u002fb\u003e","x":1.0,"xanchor":"left","xshift":6,"y":0.0,"yanchor":"bottom","z":1.0},{"font":{"color":"#17242b","size":15},"showarrow":false,"text":"\u003cb\u003es\u003csub\u003e2\u003c\u002fsub\u003e\u003c\u002fb\u003e","x":0.0,"xanchor":"left","xshift":6,"y":1.0,"yanchor":"bottom","z":1.0},{"font":{"color":"#17242b","size":13},"showarrow":false,"text":"base","x":0.0,"xanchor":"left","xshift":6,"y":0.0,"yanchor":"bottom","z":0.0}]},"height":620,"showlegend":false,"paper_bgcolor":"white","updatemenus":[{"buttons":[{"args":[{"scene.camera":{"eye":{"x":-0.62,"y":-1.08,"z":0.6},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}}}],"label":"Tilted view","method":"relayout"},{"args":[{"scene.camera":{"eye":{"x":0.9192388155425117,"y":-0.9192388155425117,"z":0.0},"up":{"x":0,"y":0,"z":1},"center":{"x":0,"y":0,"z":0},"projection":{"type":"orthographic"}}}],"label":"Edge-on view: look along the range","method":"relayout"}],"direction":"right","showactive":true,"type":"buttons","x":0,"xanchor":"left","y":1.07}],"annotations":[{"font":{"color":"#555555","size":12},"showarrow":false,"text":"z is up. Drag the picture to turn it.","x":1,"xanchor":"right","xref":"paper","y":1.0,"yref":"paper"}]}};
   var config = {"displaylogo": false, "responsive": true, "scrollZoom": false};
   function draw() { window.Plotly.newPlot(element, figure.data, figure.layout, config); }
@@ -4808,16 +5184,16 @@ depends: you said (This is an empty blank. Find the ___ in your code, delete it,
 <li>A list of vectors is <strong>linearly dependent</strong> when one of them is in the span of the others. That vector is <strong>redundant</strong>, a move the rest of the move kit can already replace: the others can do its job, as <span class="math inline">\mathbf{s}_1</span> does the job of <span class="math inline">\mathbf{s}_2</span> here. <span class="math display">\mathbf{s}_1 = \begin{bmatrix} 2 \\ 1 \end{bmatrix} \qquad \mathbf{s}_2 = \begin{bmatrix} 4 \\ 2 \end{bmatrix}</span></li>
 <li>A list of vectors is <strong>linearly independent</strong> when none of them is in the span of the others. Each one adds a new direction, like these three, the last of them an explorer: <span class="math display">\begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \qquad \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} \qquad \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix}</span></li>
 </ul>
-<p><strong>Round trips.</strong> If <span class="math inline">\mathbf{e} = c\mathbf{s}_1 + d\mathbf{s}_2</span>, then <span class="math inline">c\mathbf{s}_1 + d\mathbf{s}_2 - \mathbf{e} = \mathbf{0}</span>: drive the supply robot’s trip, then one minute of <span class="math inline">\mathbf{e}</span> in reverse, and you are back at the base. That is a round trip, as in Part 3.3: a nontrivial combination (the weight of <span class="math inline">\mathbf{e}</span> is <span class="math inline">-1</span>, not 0) that ends at the base, like <span class="math inline">2\mathbf{s}_1 - \mathbf{s}_2 = \mathbf{0}</span>. Staying parked, the trivial combination, always ends at the base too. In both of its uses, <em>nontrivial</em> means “not all zeros”: a nontrivial supply move (Part 3.5) is not the zero vector, and a nontrivial combination does not have every weight 0. So vectors are linearly dependent exactly when they have a round trip, and linearly independent when staying parked is the only way to end at the base.</p>
+<p><strong>Round trips.</strong> If <span class="math inline">\mathbf{e} = c\mathbf{s}_1 + d\mathbf{s}_2</span>, then <span class="math inline">c\mathbf{s}_1 + d\mathbf{s}_2 - \mathbf{e} = \mathbf{0}</span>: drive the supply robot’s trip, then one minute of <span class="math inline">\mathbf{e}</span> in reverse, and you are back at the base. That is a round trip, as in Part 3.3: a nontrivial combination (the weight of <span class="math inline">\mathbf{e}</span> is <span class="math inline">-1</span>, not 0) that ends at the base, like <span class="math inline">2\mathbf{s}_1 - \mathbf{s}_2 = \mathbf{0}</span>. Staying parked, the trivial combination, always ends at the base too. In both of its uses, <em>nontrivial</em> means “not all zeros”: a nontrivial supply move (Part 3.5) is not the zero vector, and a nontrivial combination does not have every weight 0. So we get a theorem. <strong>Theorem: round trips and dependence.</strong> Vectors are linearly dependent exactly when they have a round trip, and linearly independent when staying parked is the only way to end at the base.</p>
 <p><strong>With a partner.</strong> One of you writes down two or three vectors. The other says dependent or independent, and proves it: a round trip for dependent, or the slot that says no for independent. Then swap.</p>
-<p><strong>The zero vector.</strong> Careful: the explorer <span class="math inline">\mathbf{e} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span> is linearly independent of the zero vector, because the zero vector cannot reach it (Part 3.1). But the list <span class="math inline">\mathbf{0}</span>, <span class="math inline">\mathbf{e}</span> is linearly dependent, because the zero vector is the redundant one: <span class="math inline">0\mathbf{e}</span> already reaches it. In fact <span class="math inline">1\mathbf{0} = \mathbf{0}</span> is a round trip, so any list that holds the zero vector is linearly dependent.</p>
+<p><strong>The zero vector.</strong> Careful: the explorer <span class="math inline">\mathbf{e} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span> is linearly independent of the zero vector, because the zero vector cannot reach it (Part 3.1). But the list <span class="math inline">\mathbf{0}</span>, <span class="math inline">\mathbf{e}</span> is linearly dependent, because the zero vector is the redundant one: <span class="math inline">0\mathbf{e}</span> already reaches it. In fact <span class="math inline">1\mathbf{0} = \mathbf{0}</span> is a round trip, and that gives one more theorem. <strong>Theorem: the zero vector makes a list dependent.</strong> Any list that holds the zero vector is linearly dependent.</p>
 </section>
 <section id="your-turn-dependent-or-independent" class="level2">
 <h2 class="anchored" data-anchor-id="your-turn-dependent-or-independent">Your turn: dependent or independent?</h2>
 <p>For each supply robot and explorer, decide on paper whether the explorer depends on the supply robot. Solve, don’t search: use a slot that holds only one unknown to find it, the next slot for the next unknown, and any slot left over to check. If a check fails, the explorer is independent. Then try your numbers in the cell below.</p>
 <p><span class="math display">\begin{array}{lcc} &amp; \text{supply moves} &amp; \text{explorer} \\ \text{0.} &amp; \begin{bmatrix} 1 \\ 2 \end{bmatrix} &amp; \begin{bmatrix} 3 \\ 6 \end{bmatrix} \\ \text{1.} &amp; \begin{bmatrix} 1 \\ 2 \end{bmatrix} &amp; \begin{bmatrix} 2 \\ 1 \end{bmatrix} \\ \text{2.} &amp; \begin{bmatrix} 1 \\ 2 \end{bmatrix} \text{ and } \begin{bmatrix} 2 \\ 4 \end{bmatrix} &amp; \begin{bmatrix} 3 \\ 5 \end{bmatrix} \\ \text{3.} &amp; \begin{bmatrix} 1 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 1 \\ 1 \end{bmatrix} &amp; \begin{bmatrix} 5 \\ 7 \end{bmatrix} \\ \text{4.} &amp; \begin{bmatrix} 0 \\ 0 \end{bmatrix} &amp; \begin{bmatrix} 5 \\ 7 \end{bmatrix} \\ \text{5.} &amp; \begin{bmatrix} 1 \\ 0 \\ 1 \end{bmatrix} \text{ and } \begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix} &amp; \begin{bmatrix} 2 \\ 2 \\ 2 \end{bmatrix} \end{array}</span></p>
 <p>(In 3, which slot holds only one unknown?)</p>
-<div id="926a122f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.459861Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.459622Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.465669Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.464468Z&quot;}}" data-execution_count="31">
+<div id="926a122f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.021053Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.020812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.026094Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.024881Z&quot;}}" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>needs_tool(<span class="st">"supply"</span>, <span class="st">"Part 3.3"</span>)</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>s1 <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])          <span class="co"># change me: the supply robot's first supply move</span></span>
@@ -4836,7 +5212,7 @@ the explorer is [3 6]</code></pre>
 </div>
 </div>
 <p><strong>Check yourself <span class="math inline">[3, 0, 2]</span>.</strong> Now write down your verdicts. For each of the six, does the explorer depend on the supply robot? Answer <code>True</code> (it depends) or <code>False</code> (it is independent) in place of each blank, and run the cell.</p>
-<div id="check-3-0-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.472010Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.471814Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.479212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.478122Z&quot;}}" data-execution_count="32">
+<div id="check-3-0-2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.029982Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.029788Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.036488Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.035218Z&quot;}}" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">0</span>, <span class="dv">2</span>]</span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>my_0 <span class="op">=</span> ___      <span class="co"># fill in the blank: does [3, 6] depend on [1, 2]? True or False</span></span>
@@ -4870,11 +5246,11 @@ the explorer is [3 6]</code></pre>
 <p><strong>With a partner.</strong> Compare the two vectors slot by slot. What do you notice about each kid’s arm span and height?</p>
 <p>If you said that a kid’s arm span is about as long as their height, you have a good eye. It is a real pattern: for most people the two are close. Statisticians, who study data, call this a <strong>linear relationship</strong>: one list is close to a number times the other, here about 1 times. They happily say that data like this <em>fits a linear model</em>, even though every slot is a little off, and even when one kid is far off. That sense for lines in data is worth a lot.</p>
 <p>Linear algebra is stricter. Is <span class="math inline">\mathbf{a}</span> in the span of <span class="math inline">\mathbf{h}</span>? Only if <span class="math inline">\mathbf{a} = c\mathbf{h}</span> for one number <span class="math inline">c</span>, exactly, in every slot. Before you run the next cell, guess: will it print the same number five times?</p>
-<div id="almost-data" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.486791Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.486586Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.490490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.489508Z&quot;}}" data-execution_count="33">
+<div id="almost-data" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.073632Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.073401Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.077199Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.076046Z&quot;}}" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> np.array([<span class="dv">140</span>, <span class="dv">152</span>, <span class="dv">147</span>, <span class="dv">160</span>, <span class="dv">138</span>])     <span class="co"># heights in cm</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">141</span>, <span class="dv">151</span>, <span class="dv">148</span>, <span class="dv">162</span>, <span class="dv">137</span>])     <span class="co"># arm spans in cm</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="almost-ratios" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.494621Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.494367Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.499876Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.498713Z&quot;}}" data-execution_count="34">
+<div id="almost-ratios" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.094945Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.094656Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.100544Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.099199Z&quot;}}" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"arm span divided by height, slot by slot:"</span>, a <span class="op">/</span> h)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -4885,7 +5261,7 @@ the explorer is [3 6]</code></pre>
 <p>Some pairs really are dependent, exactly: the same lengths in centimeters and in inches (Deep 3), where every slot of one is 2.54 times the slot of the other, or the same prices in cents and in dollars, where every slot is 100 times. Others are only almost: heights and arm spans, or the number of pages and the weight of books printed on the same paper, where covers and glue spoil the exact multiple.</p>
 <p><strong>On paper.</strong> Sort these pairs of lists into <em>exactly dependent</em> and <em>only almost</em>: the same five recipes in cups and in tablespoons (1 cup is 16 tablespoons); five classmates’ heights this year and last year; the same five race times in minutes and in seconds; five dogs’ weights and how much food each one eats in a day.</p>
 <p>How close is almost? In Part 0.5 you measured how alike two vectors are with the normalized inner product, the cosine of the angle between them: it is 1 exactly when they point the same way. Before you run the next cell, guess: for <span class="math inline">\mathbf{h}</span> and <span class="math inline">\mathbf{a}</span>, will it be exactly 1?</p>
-<div id="almost-angle" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.503608Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.503380Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.509587Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.508352Z&quot;}}" data-execution_count="35">
+<div id="almost-angle" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.113724Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.113378Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.121543Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.119931Z&quot;}}" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a>cosine <span class="op">=</span> np.dot(h, a) <span class="op">/</span> (np.linalg.norm(h) <span class="op">*</span> np.linalg.norm(a))</span>
 <span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"normalized inner product of h and a:"</span>, cosine)</span>
@@ -4902,7 +5278,7 @@ angle between h and a, in degrees: 0.46043747222374165</code></pre>
 <h2 class="anchored" data-anchor-id="check-yourself">Check yourself</h2>
 <p>Each question has its own cell. Type your answers in place of the blanks, and run the cell.</p>
 <p><strong>Check yourself <span class="math inline">[3, 1, 1]</span>.</strong> True or false: any list of vectors that holds the zero vector is dependent. (Hint: what is <span class="math inline">0 \begin{bmatrix} 5 \\ 7 \end{bmatrix}</span>?)</p>
-<div id="check-3-1-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.513135Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.512893Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.518344Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.517203Z&quot;}}" data-execution_count="36">
+<div id="check-3-1-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.129630Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.129148Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.137102Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.135312Z&quot;}}" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">1</span>]</span>
 <span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>my_answer <span class="op">=</span> ___     <span class="co"># fill in the blank: True or False</span></span>
@@ -4916,7 +5292,7 @@ angle between h and a, in degrees: 0.46043747222374165</code></pre>
 <p><strong>Check yourself <span class="math inline">[3, 2, 1]</span>.</strong> Take an explorer and a supply robot whose only supply move is shown:</p>
 <p><span class="math display">\text{explorer } \begin{bmatrix} 3 \\ 6 \end{bmatrix} \qquad \text{supply move } \begin{bmatrix} 1 \\ 2 \end{bmatrix}</span></p>
 <p>Does the explorer depend on the supply robot? How many minutes of the supply move keep up with 10 minutes of the explorer?</p>
-<div id="check-3-2-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.521378Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.521088Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.527200Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.526032Z&quot;}}" data-execution_count="37">
+<div id="check-3-2-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.146730Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.146281Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.154824Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.153230Z&quot;}}" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>]</span>
 <span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>depends <span class="op">=</span> ___       <span class="co"># fill in the blank: True or False</span></span>
@@ -4934,7 +5310,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 <p>Which supply move is redundant? Write a round trip, a combination</p>
 <p><span class="math display">c \begin{bmatrix} 1 \\ 2 \end{bmatrix} + d \begin{bmatrix} 3 \\ 6 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}</span></p>
 <p>that is not staying parked.</p>
-<div id="check-3-3-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.531784Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.531519Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.537020Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.535840Z&quot;}}" data-execution_count="38">
+<div id="check-3-3-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.161590Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.161108Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.168836Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.167237Z&quot;}}" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>]</span>
 <span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ___        <span class="co"># fill in the blank: minutes of [1, 2] (not 0)</span></span>
@@ -4948,7 +5324,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 <p><strong>Check yourself <span class="math inline">[3, 4, 1]</span>.</strong> Here are a supply robot’s supply moves and an explorer:</p>
 <p><span class="math display">\text{supply moves } \begin{bmatrix} 1 \\ 0 \end{bmatrix} \text{ and } \begin{bmatrix} 0 \\ 1 \end{bmatrix} \qquad \text{explorer } \begin{bmatrix} -3 \\ 8 \end{bmatrix}</span></p>
 <p>Find <span class="math inline">c</span> and <span class="math inline">d</span> for the explorer.</p>
-<div id="check-3-4-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.542051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.541761Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.547739Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.546445Z&quot;}}" data-execution_count="39">
+<div id="check-3-4-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.177350Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.176861Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.184771Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.182976Z&quot;}}" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">1</span>]</span>
 <span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb63-3"><a href="#cb63-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> ___                <span class="co"># fill in the blank: minutes of [1, 0]</span></span>
@@ -4960,7 +5336,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 </div>
 </div>
 <p><strong>Check yourself <span class="math inline">[3, 5, 1]</span>.</strong> In the plane, can three supply moves ever be independent? Answer <code>True</code> (yes) or <code>False</code> (no).</p>
-<div id="check-3-5-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.552251Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.551929Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.559697Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.558328Z&quot;}}" data-execution_count="40">
+<div id="check-3-5-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.190013Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.189566Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.197771Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.196208Z&quot;}}" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">1</span>]</span>
 <span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a>three_can_be <span class="op">=</span> ___     <span class="co"># fill in the blank: True or False</span></span>
@@ -4978,7 +5354,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 <p><span class="math display">\text{0. } \begin{bmatrix} 3 \\ -1 \\ 2 \end{bmatrix} \qquad \text{1. } \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix}</span></p>
 <p>Answer each with <code>True</code> (in the range) or <code>False</code> (pierces it).</p>
 <p><strong>On paper.</strong> True or false: independent means perpendicular. Draw an example.</p>
-<div id="check-3-6-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.565023Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.564668Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.573294Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.571226Z&quot;}}" data-execution_count="41">
+<div id="check-3-6-1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.202914Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.202468Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.211095Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.209502Z&quot;}}" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>Check_Yourself <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">1</span>]</span>
 <span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Fill in every ___ before you run this cell.</span></span>
 <span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>my_3_minus_1_2 <span class="op">=</span> ___     <span class="co"># fill in the blank: is [3, -1, 2] in the range? True or False</span></span>
@@ -4999,7 +5375,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 <p>The Deep End uses these known moves from Modules 1 and 2, and the broken known move <span class="math inline">\mathbf{k}</span>:</p>
 <p><span class="math display">\mathbf{a} = \begin{bmatrix} 1 \\ 2 \end{bmatrix} \qquad \mathbf{b} = \begin{bmatrix} 3 \\ 1 \end{bmatrix} \qquad \mathbf{m} = \begin{bmatrix} 4 \\ 3 \end{bmatrix} \qquad \mathbf{k} = \begin{bmatrix} 2 \\ 4 \end{bmatrix}</span></p>
 <p>It also uses a yes-or-no test for “back at the base”, <code>is_home</code>. Run this cell first.</p>
-<div id="deep-setup" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.577252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.576843Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.583873Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.582464Z&quot;}}" data-execution_count="42">
+<div id="deep-setup" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.217079Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.216633Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.224087Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.222235Z&quot;}}" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>])</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> np.array([<span class="dv">3</span>, <span class="dv">1</span>])</span>
 <span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">3</span>])</span>
@@ -5013,7 +5389,7 @@ minutes * [1, 2] is (This is an empty blank. Find the ___ in your code, delete i
 <h2 class="anchored" data-anchor-id="deep-0-the-hidden-round-trip">Deep 0: The hidden round trip</h2>
 <p>These three known moves in 3D look completely different from each other. Are they independent? Guess first, then search.</p>
 <p>If you find a round trip, check it by hand.</p>
-<div id="e6474ab3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.587379Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.586940Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.619647Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.618262Z&quot;}}" data-execution_count="43">
+<div id="e6474ab3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.229903Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.229451Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.267556Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.265918Z&quot;}}" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])</span>
 <span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
@@ -5038,7 +5414,7 @@ round trip!  c = 1  d = -2  e = 1</code></pre>
 <p>NumPy has a tool that counts how many <strong>independent</strong> directions a set of known moves really has. It is called the rank. For now it is a black box. The known moves go in as the columns of a table, side by side, and <code>np.column_stack</code> makes that table.</p>
 <p>Predict the count for each set, then run. Make up three more sets and predict those.</p>
 <p><em>This leads to: rank and solving systems (Module 9).</em></p>
-<div id="12458624" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.623747Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.623359Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.632260Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.631037Z&quot;}}" data-execution_count="44">
+<div id="12458624" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.272020Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.271564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.282739Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.280869Z&quot;}}" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>])     <span class="co"># the three known moves in 3D from Deep 0</span></span>
 <span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
 <span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.array([<span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>])</span>
@@ -5061,7 +5437,7 @@ r, s and t: 2</code></pre>
 <p>Now <span class="math inline">\mathbf{a}</span> and <span class="math inline">\mathbf{k}_2</span> are independent, so the rover can reach the charger at <span class="math inline">\begin{bmatrix} 7 \\ 4 \end{bmatrix}</span>. Predict roughly how many minutes it takes. Then run.</p>
 <p>What does that tell you about known moves that are “nearly” dependent? What would happen with <span class="math inline">\begin{bmatrix} 2 \\ 4.000001 \end{bmatrix}</span>?</p>
 <p><em>This leads to: numerical methods. Some problems are solvable on paper but fragile on a computer.</em></p>
-<div id="50d3f1e9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.636494Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.636099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.645220Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.643830Z&quot;}}" data-execution_count="45">
+<div id="50d3f1e9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.286750Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.286286Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.296697Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.294891Z&quot;}}" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>k2 <span class="op">=</span> np.array([<span class="dv">2</span>, <span class="fl">4.001</span>])</span>
 <span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>charger <span class="op">=</span> np.array([<span class="dv">7</span>, <span class="dv">4</span>])</span>
@@ -5080,7 +5456,7 @@ r, s and t: 2</code></pre>
 <p>Each <strong>column</strong> of the table is a vector with five numbers. How many independent directions do the three columns have? Predict, then run.</p>
 <p>What does a redundant feature give your ML model? What if the inch measurements were rounded to whole inches?</p>
 <p><em>This leads to: why data scientists check their features before training.</em></p>
-<div id="8966c45e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.649629Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.649257Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.658794Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.657229Z&quot;}}" data-execution_count="46">
+<div id="8966c45e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.300650Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.300145Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.311052Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.309238Z&quot;}}" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="op">%%</span>guess_first</span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a>height_cm <span class="op">=</span> np.array([<span class="fl">140.0</span>, <span class="fl">152.0</span>, <span class="fl">147.0</span>, <span class="fl">160.0</span>, <span class="fl">138.0</span>])</span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>height_in <span class="op">=</span> height_cm <span class="op">/</span> <span class="fl">2.54</span></span>
@@ -5101,14 +5477,14 @@ independent directions: 2</code></pre>
 </section>
 <section id="deep-4-write-the-argument" class="level2">
 <h2 class="anchored" data-anchor-id="deep-4-write-the-argument">Deep 4: Write the argument</h2>
-<p>“Three known moves in the plane always have a round trip.” You tested it. Now explain why it <strong>must</strong> be true, in words, so that a friend would be convinced.</p>
+<p>“Three known moves in the plane always have a round trip.” That is Theorem: three vectors in the plane are dependent, from Part 3.5, said with round trips. You tested it. Now explain why it <strong>must</strong> be true, in words, so that a friend would be convinced.</p>
 <p>Hint: there are two cases. Either the first two known moves lie along the same line, or they do not. What can you say in each case?</p>
 <p>Then: how many known moves do you need in 3D before a round trip is guaranteed? In 10D?</p>
 </section>
 <section id="deep-5-a-general-round-trip-hunter" class="level2">
 <h2 class="anchored" data-anchor-id="deep-5-a-general-round-trip-hunter">Deep 5: A general round-trip hunter</h2>
 <p>Write a function <code>round_trips(moves, limit)</code> that takes a <strong>list</strong> of two known moves and returns a list of all round trips with weights from <code>-limit</code> to <code>limit</code>. Then make it work for three known moves.</p>
-<div id="89463b03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-29T23:33:20.667935Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-29T23:33:20.667489Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-29T23:33:20.679849Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-29T23:33:20.678240Z&quot;}}" data-execution_count="47">
+<div id="89463b03" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-30T22:26:57.315017Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-30T22:26:57.314570Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-30T22:26:57.327925Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-30T22:26:57.326286Z&quot;}}" data-execution_count="47">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> round_trips(moves, limit):</span>
 <span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>    trip <span class="op">=</span> <span class="kw">lambda</span> c, d: c <span class="op">*</span> moves[<span class="dv">0</span>] <span class="op">+</span> d <span class="op">*</span> moves[<span class="dv">1</span>]     <span class="co"># the trip rule for these two known moves</span></span>
 <span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>    found <span class="op">=</span> []</span>
@@ -5142,139 +5518,6 @@ independent directions: 2</code></pre>
 <li id="fn1"><p>A supply move is a robot move: a vector the robot can ride for any number of minutes, forward or backward, so it can take the robot anywhere along the line of that vector through the base. See Part 3.0, Robot moves.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
-<!-- Copyright © 2026-present CAehi.us -->
-<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
-<style>
-/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-29): before each Part and
-   each Mastery Coins heading, a stretch of page a few screens long in which a striped panel stays
-   pinned on screen while the page scrolls on, its words counting down to the heading; then it
-   scrolls away. Built from position: sticky, so nothing listens to the wheel: the wheel, a
-   touchpad, a touch screen, the keys and the scroll bar all pass it the same way. Yellow and
-   charcoal like a road bump: never blue or orange, which mean only the sign of an inner product.
-   No animation. */
-main.content .speed-bump {
-  --bump-panel: 45vh;                                  /* how tall the pinned panel is */
-  position: relative;
-  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel));
-  margin: 2.5rem 0 1.5rem 0;
-}
-main.content .speed-bump-panel {
-  position: sticky;
-  top: calc((100vh - var(--bump-panel)) / 2);         /* pinned in the middle of the window */
-  height: var(--bump-panel);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 1rem;
-  box-sizing: border-box;
-  border-radius: 0.6rem;
-  border: 3px solid #2B2B2B;
-  background: repeating-linear-gradient(-45deg, #F4D33A 0 28px, #2B2B2B 28px 56px);
-}
-main.content .speed-bump-words {
-  background: #FFFFFF;
-  color: #1A1A1A;
-  border: 2px solid #2B2B2B;
-  border-radius: 0.4rem;
-  padding: 0.5em 1em;
-  font-weight: 600;
-  text-align: center;
-  max-width: 40rem;
-}
-body.quarto-dark main.content .speed-bump-panel {
-  border-color: #111111;
-  background: repeating-linear-gradient(-45deg, #9C8A2A 0 28px, #1C1C1C 28px 56px);
-}
-body.quarto-dark main.content .speed-bump-words {
-  background: #1E1E1E;
-  color: #F2F2F2;
-  border-color: #9C8A2A;
-}
-</style>
-<script>
-// The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
-// enters that area, that it captures the mouse and scrolls several pages before the inner page is
-// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
-// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
-// only. Before each Part heading and each Mastery Coins heading this puts a stretch of page PAGES
-// screens long; inside it a striped panel is pinned on screen (CSS position: sticky) while the
-// page scrolls past, and its sign counts the screens down to the heading. Nothing here touches
-// scrolling: the browser scrolls the page as always, so no wheel, touchpad, touch screen, key or
-// scroll bar can slip past it or get stuck. The stretch is decoration: screen readers skip it.
-(function () {
-  var PAGES = 3;           // how many screens of scrolling the panel stays pinned for
-  var main = document.querySelector("main.content");
-  if (!main) return;
-  // The heading's own words, without the link icon Quarto may add to it.
-  function words(h) {
-    var copy = h.cloneNode(true);
-    var extras = copy.querySelectorAll(".anchorjs-link");
-    for (var i = 0; i < extras.length; i++) extras[i].remove();
-    return copy.textContent.replace(/\s+/g, " ").trim();
-  }
-  // Which headings get a bump: every "## Part ..." and every Mastery Coins heading, except the
-  // page's first Part: it sits right under the title and the setup (and at most a short warm-up),
-  // with no section above it to slow down from.
-  var headings = [];
-  var all = main.querySelectorAll("section > h2, section > h3.coins");
-  var firstPart = true;
-  for (var i = 0; i < all.length; i++) {
-    var h = all[i];
-    if (h.tagName === "H3") headings.push(h);
-    else if (/^Part\s/.test(words(h))) {
-      if (!firstPart) headings.push(h);
-      firstPart = false;
-    }
-  }
-  var bumps = [];
-  for (var j = 0; j < headings.length; j++) {
-    var heading = headings[j];
-    var bump = document.createElement("div");
-    bump.className = "speed-bump";
-    bump.setAttribute("aria-hidden", "true");
-    bump.style.setProperty("--bump-pages", PAGES);
-    var panel = document.createElement("div");
-    panel.className = "speed-bump-panel";
-    var said = document.createElement("div");
-    said.className = "speed-bump-words";
-    panel.appendChild(said);
-    bump.appendChild(panel);
-    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
-    // it, so a link to the section lands on its heading, not on the bump.
-    var place = heading;
-    var up = heading.parentElement;
-    if (up && up.tagName === "SECTION" && up.firstElementChild === heading) place = up;
-    place.parentNode.insertBefore(bump, place);
-    var title = words(heading);
-    // The countdown names the heading short ("Part 0.2"), the last line in full.
-    bumps.push({ bump: bump, panel: panel, said: said, title: title, short: title.split(":")[0] });
-  }
-  if (!bumps.length) return;
-  // The sign: how many screens of the bump are left before the panel lets go and the heading
-  // comes up. A bump below the window shows its full count, one above it the last line.
-  function count() {
-    for (var k = 0; k < bumps.length; k++) {
-      var b = bumps[k];
-      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
-      var screens = Math.ceil((left - 2) / window.innerHeight);
-      var text;
-      if (screens <= 0) text = "Here comes " + b.title;
-      else if (screens === 1) text = "Speed bump: 1 more screen before " + b.short + " \u2026";
-      else text = "Speed bump: " + screens + " more screens before " + b.short + " \u2026";
-      if (b.said.textContent !== text) b.said.textContent = text;
-    }
-  }
-  var waiting = false;     // at most one count per frame, however fast the page scrolls
-  function soon() {
-    if (waiting) return;
-    waiting = true;
-    requestAnimationFrame(function () { waiting = false; count(); });
-  }
-  count();
-  window.addEventListener("scroll", soon, { passive: true });
-  window.addEventListener("resize", soon);
-})();
-</script>
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 <style>
@@ -6019,7 +6262,7 @@ body.quarto-dark main.content .speed-bump-words {
 <p>Predict, then run.</p>
 </div>
     <div class="nav-footer-right">
-<p>v0.7.45</p>
+<p>v0.7.55</p>
 </div>
   </div>
 </footer>
