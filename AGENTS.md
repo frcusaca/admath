@@ -111,7 +111,7 @@ convention, add it here in the same commit.
 How the course writes vectors, matrices and symbols, the words it uses and how it
 indexes are in **`docs/conventions.md`** (moved there from this section on 2026-12-08):
 vectors are columns and a row is a transpose; fonts; no product signs; the Words table;
-"Indexing from 0 or from 1, counting from 1". Read it before writing or converting lesson
+"Named theorems" ("Theorem: ordering of Lp norms", never "theorem 0"); "Indexing from 0 or from 1, counting from 1". Read it before writing or converting lesson
 material, and record a new notation, word or indexing convention there, in the same
 commit. Like the rest of `docs/`, it is internal: lessons never link to it.
 
@@ -274,7 +274,13 @@ for the generated homework that draws its problems from the bank, the Admath wor
   where the list also shows the course's own skills, tagged "(course 0.2.1)".
 - **Every problem stands on its own**, so a generator can lift it alone into a worksheet: no
   "the previous problem", "the same vectors as above" or a setup shared by several problems; its
-  text names all its numbers, and its code cell defines everything it uses.
+  text names all its numbers, and its code cell defines everything it uses. Nor does it lean on a
+  label only the book gives, "theorem 0", "the book's rover", "as in the book's last coin",
+  "Check yourself [0, 3, 2]", "the table above": it says the fact itself, and names a theorem
+  only by its searchable name, "Theorem: ordering of Lp norms" (`docs/conventions.md`, "Named theorems"), $\lVert \mathbf{v}
+  \rVert_\infty \le \lVert \mathbf{v} \rVert_2 \le \lVert \mathbf{v} \rVert_1$ (user, 2026-12-29: A 0.3.1.8 "mentions
+  a "theorem 0" which caused confusion, we need to find a way to improve the readability of the
+  problems"). `check-problem-bank` flags these words.
 - Its sections are the book's **deepest sections**: in each `## Part m.p`, the Part's opening
   text before its first `###` heading is sub-section 0, and the `###` headings inside the Part
   (not "Mastery Coins" headings or the coins under them, not "About this notebook") are
@@ -595,7 +601,7 @@ inlined), `lib/angle-explorer.js` (ES module), `lib/angle-explorer.iife.js`, `ty
 | `check_clean.py` | No outputs in notebooks; `---` rules followed by a blank line (`--fix`). | `check-clean`, `strip` |
 | `check_coins.py` | Each Mastery Coin has exactly one answer-key row, and the reverse. | `check-coins` |
 | `check_your_turn.py` | Each "Your turn" is followed by a code cell; each `%%your_turn` has a valid, unique name; "Run all" never needs a name only a skipped cell makes; the blank `___` appears only in an exercise's cell; `%%guess_first` only as a cell's first line and never in an exercise's cell; no later cell reads a name a `%%guess_first` cell binds unless it, or a plain cell between, sets it again first (Python's `ast`, in order, statement by statement; a `%guess_first` line counts as its expression; a guess cell may read plain cells' names). | `check-your-turn` |
-| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, are indexed from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections (of any module's bank), and its "Assumes: K ≤ N." a code of `docs/assumed-knowledge/` (the list is `skills.md`). | `check-problem-bank` |
+| `check_problem_bank.py` | Each problem bank notebook's sections mirror its book's deepest sections (each Part's opening and its `###` headings, as `### a.b.c: Title`); problem ids `P a.b.c.n` are well formed, are indexed from 0 in their section and appear once; each problem names its kind and has a code cell (an (on paper) cell prints only labels and blanks); each problem has exactly one key row, and its "Also uses:" names only earlier sections (of any module's bank), and its "Assumes: K ≤ N." a code of `docs/assumed-knowledge/` (the list is `skills.md`); no problem leans on a label only the book gives (`BOOK_LABEL`: "theorem 0", "the book's", "Check yourself [", "the table above"). | `check-problem-bank` |
 | `assignments.py`, `assignments.toml` | The Admath worksheet assignments' library: read the worksheet problem bank and its key (`read_bank`), pick each section's New problems (`new_picks`) and draw its Old ones from every earlier section with weights e^(-uses) (`draw`, NumPy's `RandomState`); the settings file holds the seed and the sizes. | – |
 | `make_assignments.py` | Write the Admath worksheet assignments and their keys from the worksheet problem bank, one draw through every module, then `sync_setup.place_skip` adds the skip-the-setup line and anchor (`--check`: the committed ones match a fresh run, and no problem needs a section after its assignment; `--print-summary`: how often each bank problem is used). | `assignments`, `check-assignments` |
 | `make_appendix.py` | Write `notebooks/assumed_knowledge_teacher_appendix.ipynb` from `docs/assumed-knowledge/` (README.md and skills.md, Markdown with LaTeX, the source of truth): a title cell, the README, one markdown cell per heading of the list (each marked for `check-columns`), the Property License footer; `--check`: the committed one matches a fresh run. | `appendix`, `check-appendix` |

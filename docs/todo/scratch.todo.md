@@ -76,7 +76,6 @@ Words:
 - (160) Real linear algebra words (parent). (164) and (166) done; open children (161), (162), (163), (165), (167).
 - (161) Rows or columns. Decided 2026-12-08: columns; closed 2026-12-09 with (194), all modules converted (Log).
 - (162) Bridge the two meanings of "dimension". Waits on decision 2.
-- (163) Name the triangle inequality? Unnamed on purpose; waits on decision 3.
 - (165) Medium words. Mostly done (S0 to S4); left: subspace and the low items. No decision needed (package 2).
 - (167) A vocabulary box for each part. Nothing built; waits on decision 18.
 
@@ -549,6 +548,13 @@ Nothing open here; the switch to column vectors has its own aspect below. Notati
   - To decide with the user: the scheduling algorithm, where the learner's record lives, the package name, whether kids use it in Colab only or also offline, what a teacher sees.
 
 # Log
+
+## Named theorems; (163) and decision 3 settled; bank problems stand on their own
+*2026-12-29*
+
+User: A 0.3.1.8 "mentions a "theorem 0" which caused confusion, we need to find a way to improve the readability of the problems."; "Can we give them short names "ordering of lp-norms" if they don't have normal names? and the bolded name can be searched for "Theorem: ordering of lp-norms""; "if it's a identifiable/searcheable theorem, it should say "Theroem: such and such" when referring to it"; "yes, you'd use "Theorem: The Triangle Inequality(for vector addition)"". Module 0's theorems are named, never numbered (`docs/conventions.md`, "Named theorems"); every mention uses the name. Deep 7 names the triangle inequality (decision 3 and (163) settled: named in Deep 7; coins M 0.2.11 and M 0.3.10 stay silent). Bank rule 6: no problem leans on a label only the book gives (`check-problem-bank`); 13 problems rewritten.
+
+
 
 ## Housekeeping; (231) added; star shares settled; (215), (222), (227) to (230) done
 *2026-12-28*

@@ -322,6 +322,25 @@ conversion pass may move it.
   (a rule is a value you can name); ignore PEP 8's E731 in the lessons, and exempt
   the notebooks from it if a style checker is ever added.
 
+## Named theorems
+
+A theorem the course states gets a short name, and a lesson writes it in bold as
+**Theorem: ordering of Lp norms.**, in plain text with no math, so a reader can search a page
+for it. A well-known name keeps its "The" and its capitals, **Theorem: The Triangle Inequality (for vector
+addition).**, **Theorem: The Equivalence of Norms.**; a minor, obvious or course-made one is short and
+lowercase, without "The": **Theorem: ordering of Lp norms.** (user, 2026-12-29: "use "The" if it is a well
+known and used name. without The if it is minor/obvious/our-own"). Never number theorems ("theorem 0"): a numbered list of facts
+restarts in every section, and the number means nothing outside it. Every later mention
+writes the same words, "Theorem: ordering of Lp norms", in lessons, teacher guides, bank
+problems and keys, so a search finds them all; a bank problem also states the fact itself,
+since it must read on its own (user, 2026-12-29: "Can we give them short names "ordering of
+lp-norms" if they don't have normal names? and the bolded name can be searched for "Theorem:
+ordering of lp-norms""; "if it's a identifiable/searcheable theorem, it should say "Theroem:
+such and such" when referring to it"). Module 0's theorems: ordering of Lp norms and one
+nonzero slot (Part 0.3); The Equivalence of Norms, scaling a norm, and The Triangle Inequality (for vector addition)
+(Deep 7; user, 2026-12-29: "yes, you'd use "Theorem: The Triangle Inequality(for vector addition)"", which
+settles scratch (163); coins M 0.2.11 and M 0.3.10 stay silent about it).
+
 ## Indexing from 0 or from 1, counting from 1
 
 The course indexes in **two** ways, and kids must always know which one is in play
