@@ -990,6 +990,17 @@ class TestProblemBank:
         assert result.returncode == 1
         assert message in result.stderr
 
+    @pytest.mark.parametrize(
+        "text",
+        ["Do they come out in the order theorem 0 says?", "Square roots that cancel, as in the book.",
+         "The book's function adds.", "Check yourself $[0, 3, 2]$ again.", "Use the table above."],
+    )
+    def test_a_problem_never_leans_on_a_label_only_the_book_gives(self, course, text):
+        cells = [(k, s.replace("**(on paper)** Add more.", "**(on paper)** " + text)) for k, s in GOOD_CURRENT]
+        result = self.setup(course, cells)
+        assert result.returncode == 1
+        assert "P 2.0.0.1 leans on" in result.stderr and "a label only the book gives" in result.stderr
+
     def test_ids_count_from_0_in_each_section(self, course):
         cells = [(k, s.replace("#### P 2.0.0.1", "#### P 2.0.0.0")) for k, s in GOOD_CURRENT]
         result = self.setup(course, cells)

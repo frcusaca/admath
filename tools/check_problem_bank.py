@@ -38,7 +38,12 @@ indexed from 0. This fails when:
    ("Also uses: 0.2.0, 0.3.0."): the worksheets drawn from the bank rely on it;
 5. a key row's last cell says "Assumes: ..." with anything but one code of
    docs/assumed-knowledge/skills.md, "Assumes: K ≤ 11800.": the kid knows everything
-   that list numbers up to that code (scratch (216)).
+   that list numbers up to that code (scratch (216));
+6. a problem leans on a label only the book gives: "theorem 0", "as in the book",
+   "the book's last coin", "Check yourself [0, 3, 2]", "the table above". Every problem
+   stands on its own, in a worksheet far from the book: it says the fact itself (user,
+   2026-12-29: A 0.3.1.8 "mentions a "theorem 0" which caused confusion, we need to find a
+   way to improve the readability of the problems").
 """
 import ast
 import re
@@ -55,6 +60,9 @@ FILL_IN = "# Fill in every ___ before you run this cell."
 SKIPPED = ("Mastery Coins", "About this notebook")
 ASSUMED = ROOT / "docs" / "assumed-knowledge" / "skills.md"
 CODE = re.compile(r"\*\*K (\d+)\*\*")
+# Rule 6: labels that mean something only next to the book.
+BOOK_LABEL = re.compile(r"(?i)\b(theorem \d+|fact \d+|as in the book|the book'?s|in the book|"
+                        r"check yourself \$?\[|(?:the )?(?:table|picture|cell|example|list|vectors?) above)")
 
 
 def assumed_codes():
@@ -203,6 +211,10 @@ def layout_problems(name, cells, i, pid):
     kind = next((k for k in KINDS if body.startswith(k)), None)
     if kind is None:
         return [f"{name}: {pid} must start with its kind: {', '.join(KINDS)}"]
+    label = BOOK_LABEL.search(body)
+    if label:
+        return [f"{name}: {pid} leans on \"{label.group(0)}\", a label only the book gives; say the fact itself, "
+                "so the problem reads on its own in a worksheet"]
     after = cells[i + 1] if i + 1 < len(cells) else None
     if after is None or after["cell_type"] != "code":
         return [f"{name}: {pid} needs its own code cell right after it"]
