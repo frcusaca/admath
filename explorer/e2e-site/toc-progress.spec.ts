@@ -76,28 +76,93 @@ test("a Mastery Coins heading in a book page shows how many coins it holds", asy
   await expect(page.locator(`#TOC a[data-scroll-target="#${id}"]`)).toContainText(`(${want} coins)`);
 });
 
-test("the Part being read shows how much is left, and it changes as the reader scrolls", async ({ page }) => {
+test("the Part being read shows how much of it is below, named, and it changes as the reader scrolls", async ({ page }) => {
   await page.goto(BOOK);
   const first = page.locator("main section.level2").first();
   await first.evaluate((s) => window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY));
   const progress = page.locator("#TOC .toc-left-progress");
   await expect(progress).toHaveCount(1);
-  await expect(progress).toHaveText(/^\d{1,3}% left$/);
+  await expect(progress).toHaveText(/^\d{1,3}% of Part 0\.0 below$/);
   const before = await progress.textContent();
   await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2));
   await expect(progress).not.toHaveText(before ?? "");
 });
 
-test("on a long page, the table of contents follows the reader to a late Part and shows its bar", async ({ page }) => {
-  await page.goto(BANK);
-  const last = page.locator("main section.level2").last();
-  await last.evaluate((s) => window.scrollTo(0, s.getBoundingClientRect().top + window.scrollY + 10));
+// The bar's place on the screen, whether it is in the table of contents' list, and the list's
+// scrollTop.
+async function barOf(page: import("@playwright/test").Page) {
+  return page.evaluate(() => {
+    const bar = document.querySelector<HTMLElement>("#TOC .toc-left-progress")!;
+    let sc: HTMLElement | null = document.getElementById("TOC");
+    while (sc && !(/(auto|scroll)/.test(getComputedStyle(sc).overflowY) && sc.scrollHeight > sc.clientHeight)) sc = sc.parentElement;
+    const r = bar.getBoundingClientRect();
+    const box = sc!.getBoundingClientRect();
+    return {
+      top: r.top, left: r.left,
+      inList: !!bar.closest("#TOC ul"),
+      text: bar.textContent,
+      visible: getComputedStyle(bar).visibility !== "hidden" && r.height > 0,
+      inView: r.top >= Math.max(0, box.top) - 1 && r.bottom <= Math.min(box.bottom, window.innerHeight) + 1,
+      scrollTop: sc!.scrollTop,
+    };
+  });
+}
+const topOf = (page: import("@playwright/test").Page, id: string) =>
+  page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().top + window.scrollY - 4, id);
+async function go(page: import("@playwright/test").Page, y: number) {
+  await page.evaluate((y) => window.scrollTo(0, y), y);
+  await page.waitForTimeout(200);
+}
+
+test("deep in Part 0.0, the bar sits at the top of the table of contents, outside its list, and stays put while the list scrolls", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });   // no glide: each step lands at once
+  await page.goto(BOOK);
+  const subs = await page.locator("main section.level2").first().evaluate((s) =>
+    [...s.querySelectorAll(":scope > section.level3")].map((x) => x.id));
+  expect(subs.length).toBeGreaterThan(5);
+  await go(page, (await topOf(page, subs[subs.length - 3])) + 1);
+  const at = await barOf(page);
+  expect(at.inList).toBe(false);
+  expect(at.visible).toBe(true);
+  expect(at.inView).toBe(true);
+  expect(at.scrollTop).toBeGreaterThan(50);              // the list has scrolled down ...
+  expect(at.text).toMatch(/^\d{1,3}% of Part 0\.0 below$/);
+  await go(page, (await topOf(page, subs[subs.length - 2])) + 1);
+  const next = await barOf(page);
+  expect(next.scrollTop).toBeGreaterThan(at.scrollTop + 1);   // ... and scrolls on,
+  expect(Math.abs(next.top - at.top)).toBeLessThanOrEqual(1); // while the bar stays put
+  expect(Math.abs(next.left - at.left)).toBeLessThanOrEqual(1);
+  expect(next.inView).toBe(true);
+});
+
+test("the bar names the next Part once the reader reaches it", async ({ page }) => {
+  await page.goto(BOOK);
+  const ids = await page.locator("main section.level2").evaluateAll((ss) => ss.slice(0, 2).map((s) => s.id));
   const progress = page.locator("#TOC .toc-left-progress");
-  await expect(progress).toHaveCount(1);
-  await expect(progress).toBeInViewport();
-  const id = await last.evaluate((s) => s.id);
-  // the bar sits right under the entry of the Part being read
-  expect(await progress.evaluate((b) => b.previousElementSibling!.getAttribute("data-scroll-target"))).toBe(`#${id}`);
+  await go(page, (await topOf(page, ids[0])) + 1);
+  await expect(progress).toHaveText(/% of Part 0\.0 below$/);
+  await go(page, (await topOf(page, ids[1])) + 1);
+  await expect(progress).toHaveText(/% of Part 0\.1 below$/);
+  // above the first Part, under the title, there is nothing to measure: the bar is hidden
+  await go(page, 0);
+  await expect(progress).toBeHidden();
+});
+
+test("on a long page, deep in a late Part of the problem bank, the bar names it and stays in view", async ({ page }) => {
+  await page.goto(BANK);
+  // the last section of the page that sits in a Part, and that Part's name
+  const { deep, label } = await page.evaluate(() => {
+    const all = [...document.querySelectorAll<HTMLElement>("main section.level2 > section.level3")]
+      .filter((s) => /^Part \d+\.\d+/.test(s.parentElement!.querySelector("h2")!.textContent!.trim()));
+    const s = all[all.length - 1];
+    return { deep: s.id, label: /^Part \d+\.\d+/.exec(s.parentElement!.querySelector("h2")!.textContent!.trim())![0] };
+  });
+  await go(page, (await topOf(page, deep)) + 1);
+  const progress = page.locator("#TOC .toc-left-progress");
+  await expect(progress).toHaveText(new RegExp(`^\\d{1,3}% of ${label.replace(".", "\\.")} below$`));
+  const at = await barOf(page);
+  expect(at.inList).toBe(false);
+  expect(at.inView).toBe(true);
 });
 
 // Where an entry sits in the table of contents' own window, as a fraction of its height,
@@ -130,14 +195,13 @@ function over(bands: { top: number; bottom: number; opacity: number }[], link: {
   return bands.find((b) => b.top <= link.top + 1 && b.bottom >= link.bottom - 1 && b.bottom - b.top < link.bottom - link.top + 12);
 }
 
-test("loaded with #section, the table of contents puts that entry and its bar a quarter of the way down", async ({ page }) => {
+test("loaded with #section, the table of contents puts that entry a quarter of the way down", async ({ page }) => {
   await page.goto(BANK);
   const id = await page.locator("main section.level2").nth(3).evaluate((s) => s.id);
   await page.goto(`${BANK}#${id}`);
   await page.waitForLoadState("load");
   const progress = page.locator("#TOC .toc-left-progress");
-  await expect(progress).toHaveText(/^\d{1,3}% left$/);
-  expect(await progress.evaluate((b) => b.previousElementSibling!.getAttribute("data-scroll-target"))).toBe(`#${id}`);
+  await expect(progress).toHaveText(/^\d{1,3}% of Part \d+\.\d+ below$/);
   await expect(progress).toBeInViewport();
   await expect.poll(async () => {
     const p = await placeOf(page, id);

@@ -1,20 +1,28 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 <style>
-/* How much is left of the Part being read (user, 2026-12-27; scratch (229)): a thin bar
-   under its entry in the table of contents, with the words "40% left" beside it, so the
-   color is never the only signal. Deep aubergine like the section signs (site.css), light
-   lilac in dark mode; never blue or orange (AGENTS.md, Color). */
+/* How much of the Part being read is still below (user, 2026-12-27; scratch (229)): one thin
+   bar at the top of the table of contents, outside its scrolling list, so it never moves (user,
+   2026-12-30), with the words "40% of Part 0.4 below" beside it, so the color is never the only
+   signal. Deep aubergine like the section signs (site.css), light lilac in dark mode; never blue
+   or orange (AGENTS.md, Color). Its background is the sidebar's (set by the script), so the list
+   scrolling under it does not show through. */
 .toc-left-progress {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 0.4em;
-  margin: 0.1rem 0 0.25rem 0.6rem;
-  font-size: 0.7rem;
+  margin: 0 0 0.25rem 0;
+  padding: 0.4rem 0 0.35rem 0;
+  border-bottom: 1px solid rgba(42, 11, 63, 0.3);
+  font-size: 0.8rem;
   line-height: 1.2;
-  opacity: 0.85;
+  pointer-events: none;
 }
-.toc-left-progress-words { white-space: nowrap; }
+.quarto-dark .toc-left-progress { border-bottom-color: rgba(227, 204, 242, 0.35); }
+.toc-left-progress-words { opacity: 0.9; }
 .toc-left-progress-track {
   flex: 1 1 2.5rem;
   max-width: 5rem;
@@ -62,8 +70,9 @@
 //  1. Counts: on a problem bank or assignments page, every ### section and ## Part says how
 //     many problems it holds, "(24 problems)", after its heading and in the table of
 //     contents; in a book page, every "Mastery Coins" heading says how many coins it holds.
-//  2. How much is left: the ## Part being read gets a thin bar under its entry in the
-//     table of contents, with "40% left" in words, updated as the reader scrolls.
+//  2. How much is left: one thin bar at the top of the table of contents, outside its
+//     scrolling list, says how much of the ## Part being read is still below the window,
+//     "40% of Part 0.4 below" in words, updated as the reader scrolls.
 //  3. The table of contents follows the reader: the entry being read sits a quarter of the
 //     way down it, and the list slides up smoothly as the reader goes on.
 // A page without such headings is left alone.
@@ -164,6 +173,24 @@
   box.appendChild(words);
   box.title = "How much of this part is still below the window";
 
+  // The short name of a ## Part for the bar's words: "Part 0.4", "Assignment 0.4.2", "Deep 3",
+  // else the heading's words up to a colon ("Cheat sheet", "Proficiency check").
+  function partName(section) {
+    var h = section.querySelector("h2");
+    if (!h) return "this part";
+    var text = "";
+    for (var i = 0; i < h.childNodes.length; i++) {
+      var c = h.childNodes[i];
+      if (c.nodeType === 1 && (c.classList.contains("count-note") || c.classList.contains("anchorjs-link"))) continue;
+      text += c.textContent;
+    }
+    text = text.replace(/\s+/g, " ").trim();
+    var m = /^(Part|Assignment|Deep|Module) \d+(\.\d+)*/.exec(text);
+    if (m) return m[0];
+    text = text.split(":")[0].trim();
+    return text.length > 24 ? "this part" : text;
+  }
+
   // The section being read is the last one whose heading has come up to the top of the window
   // (a few pixels under it): a link or a load with #section puts the heading right there, and a
   // Part's first sub-section starts only a heading below it.
@@ -184,28 +211,54 @@
     return { total: total, below: below };
   }
 
-  // The ## Part being read, with its bar and "40% left".
+  // Put the bar at the top of the table of contents, just under its title ("On this page") and
+  // above its list; sticky, so it stays at the top of the table of contents' window while the
+  // list scrolls under it, with the sidebar's own background.
+  function placeBar() {
+    if (box.parentNode === toc) return;
+    var title = document.getElementById("toc-title");
+    if (title && title.parentNode === toc) toc.insertBefore(box, title.nextSibling);
+    else toc.insertBefore(box, toc.firstChild);
+  }
+  // A sticky box stops at the scrolling box's padding, so while it is stuck a shadow of the same
+  // background covers that strip too, and no words of the list peek out above the bar.
+  function paintBar() {
+    var el = box.parentNode, bg = "";
+    while (el && el.nodeType === 1) {
+      var c = getComputedStyle(el).backgroundColor;
+      if (c && c !== "transparent" && !/rgba\(.*,\s*0\)$/.test(c)) { bg = c; break; }
+      el = el.parentNode;
+    }
+    if (!bg) return;
+    box.style.backgroundColor = bg;
+    var s = scroller();
+    var pad = s ? parseFloat(getComputedStyle(s).paddingTop) || 0 : 0;
+    var stuck = s && pad > 0 && box.getBoundingClientRect().top - s.getBoundingClientRect().top <= pad + 0.5;
+    box.style.boxShadow = stuck ? "0 -" + (pad + 1) + "px 0 0 " + bg : "";
+  }
+
+  // The ## section being read (a Part, or the Warm-up, the cheat sheet, a Deep End problem),
+  // with "40% of Part 0.4 below" and its bar. Above the first ## section, the bar is hidden.
   function showProgress() {
     var line = readLine();
     var current = null;
     for (var k = 0; k < parts.length; k++) {
       if (parts[k].getBoundingClientRect().top <= line) current = parts[k];
     }
-    if (!current) {                       // above the first Part: nothing to show
-      if (box.parentNode) box.parentNode.removeChild(box);
+    placeBar();
+    if (!current) {
+      box.style.visibility = "hidden";
       return;
     }
+    box.style.visibility = "";
+    paintBar();
     var r = current.getBoundingClientRect();
     var b = bumpPixels(current);
     var left = Math.max(0, r.bottom - window.innerHeight) - b.below;   // reading below the window
     var percent = Math.round(100 * Math.max(0, left) / Math.max(1, r.height - b.total));
     percent = Math.min(100, percent);
-    words.textContent = percent + "% left";
+    words.textContent = percent + "% of " + partName(current) + " below";
     fill.style.width = (100 - percent) + "%";
-    var link = tocLink(current.id);
-    if (link && (box.parentNode !== link.parentNode || box.previousSibling !== link)) {
-      link.parentNode.insertBefore(box, link.nextSibling);
-    }
   }
 
   // 3. The table of contents follows the reader (user, 2026-12-30). On load, the entry of the
@@ -232,15 +285,9 @@
     }
   }
   function placeNow() { return place === null ? sc.clientHeight * QUARTER : place; }
-  // An entry's top inside the list. The bar jumps from Part to Part, so an entry of a later Part
-  // is measured as if the bar were not above it: where it will be once its Part is read.
+  // An entry's top inside the list.
   function entryY(link) {
-    var y = link.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
-    if (box.parentNode && !box.parentNode.contains(link) &&
-        (box.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING)) {
-      y -= box.offsetHeight;
-    }
-    return y;
+    return link.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop;
   }
   // The scrollTop that puts an entry at the place.
   function anchorFor(link) { return entryY(link) - placeNow(); }
@@ -316,11 +363,11 @@
         if (e.target === found) byHand();      // the scroll bar itself
       });
       found.addEventListener("scroll", function () {
+        soon();                                                   // the bar's shadow (paintBar)
         if (Math.abs(found.scrollTop - written) < 1) return;     // our own move
         // While the page loads, Quarto scrolls the sidebar itself: ours wins. After that, any
         // move we did not make is the reader's (the wheel, the scroll bar, a key, a focused link).
         if (performance.now() < handUntil || settled()) byHand();
-        else soon();
       }, { passive: true });
       watched = found;
     }
