@@ -1,112 +1,133 @@
 <!-- Copyright © 2026-present CAehi.us -->
 <!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
 <style>
-/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-30): before a heading, a
-   stretch of page a few screens long in which a striped panel stays pinned on screen while the
-   page scrolls on, its words counting down to the heading; then it scrolls away. Built from
-   position: sticky. Two kinds (user, 2026-12-30): a big red bump before each Part, a small yellow
-   one before Mastery Coins, Beyond the coins, the Deep End and the other big sections. A fast fling
-   of the wheel or a touchpad is held at the bump's stops; the keys, the scroll bar and links are
-   never held. Never blue or orange, which mean only the sign of an inner product; the sign's
-   words say which kind of bump it is, so the color is never the only signal. No animation. */
-/* While a fling is held, the page cannot scroll (for at most a second); the scroll bar keeps
-   its space, so nothing on the page moves sideways. */
+/* The speed bump (scratch (225), (230); user, 2026-12-16 to 2026-12-30): before a heading, a slim
+   striped bar, one or two lines of text tall. When the wheel or a touch brings the bar to the bottom
+   of the window, the page is held there, so the end of the section just read stays on screen above
+   the bar (user, 2026-12-30: "is there anyway to capture them as they enter the screen and
+   display(or move scroll) so that they're located at the bottom of the screen as we wait for next
+   section to come onto screen?"; "(I want to see text/images above the bumpers)"); more scrolling
+   spends the bump, and a progress bar in the bump's own color fills along its top edge. Two kinds: a
+   bright red one before each Part, a slimmer yellow one before Mastery Coins, Beyond the coins, the
+   Deep End and the other big sections. Never blue or orange, which mean only the sign of an inner
+   product; the words say which kind of bump it is and how much is left, so color is never the only
+   signal. No animation. No empty page height: the bar is all the bump adds (user, 2026-12-30: "I
+   noticed a white page scroll in the current bumper impl"). */
+/* While held, the page cannot scroll; the scroll bar keeps its space, so nothing moves sideways. */
 html.has-speed-bumps { scrollbar-gutter: stable; }
 html.speed-bump-held { overflow: hidden !important; }
 main.content .speed-bump {
   position: relative;
-  height: calc(var(--bump-pages, 3) * 100vh + var(--bump-panel, 45vh));
-  margin: 2.5rem 0 1.5rem 0;
-}
-main.content .speed-bump-panel {
-  position: sticky;
-  top: calc((100vh - var(--bump-panel, 45vh)) / 2);   /* pinned in the middle of the window */
-  height: var(--bump-panel, 45vh);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 1rem;
   box-sizing: border-box;
-  border-radius: 0.6rem;
+  margin: 1.5rem 0 1rem 0;
+  padding: 0.35rem 1rem;
+  border-radius: 0.5rem;
   border: 3px solid #2B2B2B;
+  overflow: hidden;
 }
-/* A Part: the whole wide column, red and charcoal (user, 2026-12-30: "Red sub-section speed
-   bumps"). */
-main.content .speed-bump-part .speed-bump-panel {
-  background: repeating-linear-gradient(-45deg, #C62828 0 32px, #2B2B2B 32px 64px);
+/* A Part: about two lines tall, bright red and charcoal (user, 2026-12-30: "narrow the red and
+   orange speed bumps to a one or two line (and then use a brighter red to increase visibility)"). */
+main.content .speed-bump-part {
+  min-height: 3.6rem;
+  background: repeating-linear-gradient(-45deg, #FF1F1F 0 28px, #2B2B2B 28px 56px);
 }
-/* A smaller section: a lower panel, yellow and charcoal (user, 2026-12-30: "orange/yellow for
-   smaller sections"; yellow, since orange means only the sign of an inner product). Both kinds
-   are the column's full width, so the pointer is over the bump wherever it is (user,
-   2026-12-30: "both should be 100% wide to capture the mouse"). */
-main.content .speed-bump-small .speed-bump-panel {
+/* A smaller section: about one line, yellow and charcoal (yellow, since orange means only the sign
+   of an inner product). */
+main.content .speed-bump-small {
+  min-height: 2.1rem;
+  padding: 0.15rem 1rem;
   border-width: 2px;
-  background: repeating-linear-gradient(-45deg, #F4D33A 0 20px, #2B2B2B 20px 40px);
+  background: repeating-linear-gradient(-45deg, #F4D33A 0 18px, #2B2B2B 18px 36px);
 }
+/* The words sit on a solid chip, dark on white (contrast about 17 to 1), whatever the stripes. */
 main.content .speed-bump-words {
+  position: relative;
   background: #FFFFFF;
   color: #1A1A1A;
   border: 2px solid #2B2B2B;
   border-radius: 0.4rem;
-  padding: 0.5em 1em;
+  padding: 0.25em 0.9em;
   font-weight: 600;
+  line-height: 1.3;
   text-align: center;
-  max-width: 40rem;
+  max-width: 44rem;
 }
-main.content .speed-bump-small .speed-bump-words { padding: 0.3em 0.8em; font-size: 0.9em; }
-body.quarto-dark main.content .speed-bump-panel { border-color: #111111; }
-body.quarto-dark main.content .speed-bump-part .speed-bump-panel {
-  background: repeating-linear-gradient(-45deg, #8E1B1B 0 32px, #1C1C1C 32px 64px);
+main.content .speed-bump-small .speed-bump-words { padding: 0.05em 0.7em; font-size: 0.85em; }
+/* The progress bar (user, 2026-12-30: "bumpers can please also trigger an equally colored progress
+   bar please"): along the bar's top edge, in the bump's own color on a pale track, shown while the
+   page is held and full once the bump lets go. */
+main.content .speed-bump-meter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7px;
+  background: #F2F2F2;
+  border-bottom: 1px solid #2B2B2B;
+  display: none;
 }
-body.quarto-dark main.content .speed-bump-small .speed-bump-panel {
-  background: repeating-linear-gradient(-45deg, #9C8A2A 0 20px, #1C1C1C 20px 40px);
+main.content .speed-bump.is-held .speed-bump-meter,
+main.content .speed-bump.is-spent .speed-bump-meter { display: block; }
+main.content .speed-bump-fill { height: 100%; width: 0; }
+main.content .speed-bump-part .speed-bump-fill { background: #FF1F1F; }
+main.content .speed-bump-small .speed-bump-fill { background: #E0B800; }
+body.quarto-dark main.content .speed-bump { border-color: #111111; }
+body.quarto-dark main.content .speed-bump-part {
+  background: repeating-linear-gradient(-45deg, #E01818 0 28px, #1C1C1C 28px 56px);
+}
+body.quarto-dark main.content .speed-bump-small {
+  background: repeating-linear-gradient(-45deg, #9C8A2A 0 18px, #1C1C1C 18px 36px);
 }
 body.quarto-dark main.content .speed-bump-words {
   background: #1E1E1E;
   color: #F2F2F2;
   border-color: #9C8A2A;
 }
+body.quarto-dark main.content .speed-bump-meter { background: #333333; }
 </style>
 <script>
 // The speed bump (user, 2026-12-27: "insert a hidden frame, 100% wide, whereby when the mouse
 // enters that area, that it captures the mouse and scrolls several pages before the inner page is
-// exhausted and the scroll is passed to the outter page"; 2026-12-29, after a band with a scroll
-// of its own could not stop the page from scrolling, the user chose the sticky panel). Website
-// only. Before some headings this puts a stretch of page a few screens long; inside it a striped
-// panel is pinned on screen (CSS position: sticky) while the page scrolls past, and its sign
-// counts the screens down to the heading. The stretch is decoration: screen readers skip it.
+// exhausted and the scroll is passed to the outter page"; rebuilt 2026-12-30: "the red bars are
+// very fat, is there anyway to capture them as they enter the screen and display(or move scroll)
+// so that they're located at the bottom of the screen as we wait for next section to come onto
+// screen? right now, it's a centered red box as we wait, which kind of .... not suggestive of
+// "hey, you better read all of that above""). Website only. Before some headings this puts a slim
+// striped bar. When a wheel or touch scroll down brings the bar's bottom to the window's bottom,
+// the page is held there: the end of the section just read fills the screen above the bar. While
+// held, scrolling down spends the bump instead of moving the page; the sign says how much of it is
+// left (user, 2026-12-30: "(% of bumper remaining being the text)") and a progress bar in the
+// bump's color fills. Once spent, the page scrolls on. The bar is decoration: screen readers skip it.
 //
-// Two kinds (user, 2026-12-30: "I want sub-part bumper to be wider and about 1.25% current
-// duration. then I want narrower and faster bumps in front of mastery coins, deeper, and other
-// significant sections"): TIERS below. A Part bump names the coming Part and the page's last one,
-// a small bump the heading right after it (user, 2026-12-30: "speed bumps should display "Before
-// Part 0.2 of 0.5" where 0.5 is last subpart, sub-part only display next subpart and last
-// subpart, sub sections shows next break of any kind").
+// The effort (TIERS): a Part bump takes "screens" window heights of wheel travel, and one gesture
+// (a flick, a swipe and its momentum: wheel steps with no pause of GAP ms, or one touch) spends at
+// most 1 / "gestures" of it, so a fast fling cannot pass; the gesture that brings the bar down
+// spends nothing. So a Part takes four flicks (the arriving one and three more), as the old
+// sticky bump with its three stops did, and a small bump two.
 //
-// The speed limit (user, 2026-12-29: "we need to put a maximum speed while traveling inside the
-// speedbump (if possible) Or otherwise require at least a 3rd scroll (human movement of the
-// mouse) before exiting the page. Another idea is to capture the fact that mouse didnt' move
-// between the scrolls and only allow scrolling outside after a mouse move"). A gesture is one
-// burst of wheel steps with no pause of GAP ms (a flick, a touchpad swipe and its momentum) or
-// one touch of a touch screen. Each bump has stops (its tier's "stops"), the last at its end,
-// where the sign says "Here comes ...". A gesture that started more than half a screen above a
-// stop is held at it: the page stays put until the gesture ends, the mouse really moves, a key or
-// a button is pressed, or a second has passed. Only the wheel and touch are held: the keys, the
-// scroll bar, links and find-in-page scroll as always. CSS scroll snapping was tried first
-// (scroll-snap-stop: always): Chrome let one burst of wheel steps run through every stop.
+// The hold: the root's overflow hidden plus a scroll listener that puts the page back, since
+// Chrome makes a gesture's later wheel steps uncancelable. Only the wheel and touch are held: the
+// keys, the scroll bar, links and find-in-page scroll as always, and a key or a mouse button ends
+// any hold. Scrolling up is never held (user, 2026-12-30: "don't block the other way, when
+// scrolling up, these shouldn't bump speeds"). A hold that spends nothing for IDLE_MAX ms lets go,
+// so nobody is trapped; the bump keeps what was spent, and the next gesture down at the bar is held
+// again. A reader who goes back up more than a screen above the bar finds it whole again.
 //
-// This script runs at the top of the body (include-before-body) and puts each bump in as soon as
+// This script runs at the top of the body (include-before-body) and puts each bar in as soon as
 // its heading has loaded: run at the end of the body, it made the bumps only once the whole page
-// had loaded, about 4 seconds after Module 0's first screens showed, and a reader who scrolled at
-// once went past the first bump before it was there (user, 2026-12-30: "for part 0, the first
-// speed bump fails but other work suitably").
+// had loaded, about 4 seconds after Module 0's first screens showed (user, 2026-12-30: "for part
+// 0, the first speed bump fails but other work suitably").
 (function () {
   var TIERS = {
-    // before each Part but the page's first: the wide column, 3.75 screens, three stops
-    part: { pages: 3.75, panel: "55vh", stops: [1 / 3, 2 / 3, 1] },
-    // before Mastery Coins, Beyond the coins, the Deep End and the other big sections of a
-    // module: a slim panel, 1.5 screens, one stop at its end
-    small: { pages: 1.5, panel: "26vh", stops: [1] }
+    // before each Part but the page's first: 3.75 screens of wheel travel, 3 gestures after the
+    // one that arrives
+    part: { screens: 3.75, gestures: 3 },
+    // before Mastery Coins, Beyond the coins, the Deep End and the other big sections of a module:
+    // 1.5 screens, 1 gesture after the one that arrives
+    small: { screens: 1.5, gestures: 1 }
   };
   var root = document.documentElement;
   // The book's modules (00_vectors_and_inner_product.html, not a teacher guide, the problem bank
@@ -127,7 +148,7 @@ body.quarto-dark main.content .speed-bump-words {
   var bumps = [];
   var done = [];           // headings already looked at
   var seenPart = false;    // the page's first Part has gone by
-  var grew = false;        // a bump went in since the last scroll (the browser may shift the page)
+  var grew = false;        // a bar went in since the last scroll (the browser may shift the page)
   // Which kind of bump a heading gets, or null for none.
   function tierOf(h) {
     var text = words(h);
@@ -153,26 +174,28 @@ body.quarto-dark main.content .speed-bump-words {
   }
   function put(h, tier) {
     var t = TIERS[tier];
-    var bump = document.createElement("div");
-    bump.className = "speed-bump speed-bump-" + tier;
-    bump.setAttribute("aria-hidden", "true");
-    bump.style.setProperty("--bump-pages", t.pages);
-    bump.style.setProperty("--bump-panel", t.panel);
-    var panel = document.createElement("div");
-    panel.className = "speed-bump-panel";
+    var bar = document.createElement("div");
+    bar.className = "speed-bump speed-bump-" + tier;
+    bar.setAttribute("aria-hidden", "true");
+    var meter = document.createElement("div");
+    meter.className = "speed-bump-meter";
+    var fill = document.createElement("div");
+    fill.className = "speed-bump-fill";
+    meter.appendChild(fill);
+    bar.appendChild(meter);
     var said = document.createElement("div");
     said.className = "speed-bump-words";
-    panel.appendChild(said);
-    bump.appendChild(panel);
-    // Quarto wraps each section in a <section> whose id links point at: the bump goes before
-    // it, so a link to the section lands on its heading, not on the bump.
+    bar.appendChild(said);
+    // Quarto wraps each section in a <section> whose id links point at: the bar goes before it,
+    // so a link to the section lands on its heading, not on the bar.
     var place = h;
     var up = h.parentElement;
     if (up && up.tagName === "SECTION" && up.firstElementChild === h) place = up;
-    place.parentNode.insertBefore(bump, place);
+    place.parentNode.insertBefore(bar, place);
     var title = words(h);
-    bumps.push({ bump: bump, panel: panel, said: said, tier: tier, stops: t.stops,
-                 title: title, short: title.split(":")[0] });
+    bumps.push({ bar: bar, fill: fill, said: said, tier: tier, title: title,
+                 short: title.split(":")[0], spent: 0, total: t.screens, per: t.screens / t.gestures,
+                 done: false });
     grew = true;
   }
   // Look at the headings that have loaded; "all" once the page has loaded.
@@ -204,66 +227,52 @@ body.quarto-dark main.content .speed-bump-words {
     if (loaded) last = found;
     return found;
   }
-  // The sign: how many screens of the bump are left before the panel lets go and the heading
-  // comes up. A bump below the window shows its full count, one above it the last line.
-  function count() {
-    for (var k = 0; k < bumps.length; k++) {
-      var b = bumps[k];
-      var left = b.bump.getBoundingClientRect().bottom - b.panel.getBoundingClientRect().bottom;
-      var screens = Math.ceil((left - 2) / window.innerHeight);
-      // A Part bump names the coming Parts up to the page's last one (user, 2026-12-30: "Get
-      // ready for Parts 0.2 to 0.6"); a small one names the very next break.
-      var ahead = "Before " + b.title;
-      if (b.tier === "part") {
-        var from = b.short.replace(/^Part\s+/, "");
-        var to = lastPart();
-        ahead = to && to !== from ? "Get ready for Parts " + from + " to " + to : "Get ready for Part " + from;
-      }
-      var text;
-      if (screens <= 0) text = "Here comes " + b.title;
-      else if (screens === 1) text = "Speed bump: 1 more screen \u00B7 " + ahead;
-      else text = "Speed bump: " + screens + " more screens \u00B7 " + ahead;
-      if (b.said.textContent !== text) b.said.textContent = text;
+  // The sign and the progress bar of one bump.
+  function show(b) {
+    var left = b.done ? 0 : Math.max(0, Math.ceil(100 * (1 - b.spent / b.total)));
+    if (!b.done && left === 0) left = 1;
+    // A Part bump names the coming Parts up to the page's last one (user, 2026-12-30: "Get ready
+    // for Parts 0.2 to 0.6"); a small one names the very next break.
+    var ahead = "Before " + b.title;
+    if (b.tier === "part") {
+      var from = b.short.replace(/^Part\s+/, "");
+      var to = lastPart();
+      ahead = to && to !== from ? "Get ready for Parts " + from + " to " + to : "Get ready for Part " + from;
     }
+    var text = b.done ? "Here comes " + b.title : "Speed bump: " + left + "% left \u00B7 " + ahead;
+    if (b.said.textContent !== text) b.said.textContent = text;
+    b.fill.style.width = (100 - left) + "%";
+    b.bar.classList.toggle("is-held", held !== null && held.bump === b);
+    b.bar.classList.toggle("is-spent", b.done);
   }
-  var waiting = false;     // at most one count per frame, however fast the page scrolls
-  function soon() {
-    if (waiting) return;
-    waiting = true;
-    requestAnimationFrame(function () { waiting = false; count(); });
-  }
+  function showAll() { for (var k = 0; k < bumps.length; k++) show(bumps[k]); }
   var loaded = false;
-  var watcher = new MutationObserver(function () { scan(false); soon(); });
+  var watcher = new MutationObserver(function () { scan(false); showAll(); });
   watcher.observe(document.body || root, { childList: true, subtree: true });
   document.addEventListener("DOMContentLoaded", function () {
     loaded = true;
     watcher.disconnect();
     scan(true);
-    count();
+    showAll();
   });
-  window.addEventListener("resize", soon);
 
-  // ---- The speed limit ----
+  // ---- The hold ----
   var GAP = 250;           // ms without a wheel step that ends a gesture
-  var HOLD_MAX = 1000;     // a gesture is never held at a stop longer than this, in ms
-  var MOVE_MIN = 250;      // ms a hold lasts before a move of the mouse may end it
-  var NEAR = 0.5;          // screens: a gesture that starts this close above a stop may pass it
+  var IDLE_MAX = 1500;     // ms a hold lasts without spending anything before it lets go
   var gesture = null;      // the wheel or touch gesture now moving the page, or null
   var gestures = 0;        // gestures counted so far, to tell them apart
   var lastWheel = -1e9;    // when the last wheel step came
   var touching = false;    // a finger is on the screen
+  var touchY = 0;          // where the finger was at the last touch event
   var lastTouch = -1e9;    // when the last finger left the screen
-  var held = null;         // the stop the page is held at, or null
+  var held = null;         // { bump, y, since, arrived }, or null
+  var free = null;         // a gesture that may go past the bar it was held at (after IDLE_MAX)
   var timer = 0;
-  var mouseX = 0;          // where the mouse is, to tell a real move from the browser's own
-  var mouseY = 0;
-  var mouseKnown = false;  // no mouse move seen yet: the first one only says where the mouse is
   var lastY = window.scrollY;
   function now() { return performance.now(); }
   function begin(kind) {
-    release(false);        // a new gesture after a pause is a new scroll by the reader
     gestures = gestures + 1;
-    gesture = { id: gestures, kind: kind, startY: window.scrollY };
+    gesture = { id: gestures, kind: kind, startY: window.scrollY, spent: 0 };
   }
   // Is a wheel or touch gesture moving the page right now? (Not the keys, a link, the scroll bar.)
   function driving() {
@@ -271,54 +280,57 @@ body.quarto-dark main.content .speed-bump-words {
     if (gesture.kind === "wheel") return now() - lastWheel <= GAP + 50;
     return touching || now() - lastTouch < 1500;
   }
-  // The stops, as scroll positions, measured now (pictures above may have changed the page): the
-  // panel pins at "start" and lets go at the bump's end.
-  function stops() {
-    var list = [];
-    for (var k = 0; k < bumps.length; k++) {
-      var b = bumps[k];
-      var rect = b.bump.getBoundingClientRect();
-      var panelHeight = b.panel.offsetHeight;
-      var start = rect.top + window.scrollY - (window.innerHeight - panelHeight) / 2;
-      var length = rect.height - panelHeight;
-      if (!b.open) b.open = [];
-      for (var s = 0; s < b.stops.length; s++) {
-        list.push({ y: Math.round(start + b.stops[s] * length), bump: b, which: s });
-      }
-    }
-    return list;
+  // Where the page is held for a bump: the bar's bottom at the window's bottom. Measured now, as
+  // pictures above may have changed the page.
+  function holdY(b) {
+    return Math.round(b.bar.getBoundingClientRect().bottom + window.scrollY - window.innerHeight);
   }
   function scrollToY(y) { window.scrollTo({ top: y, left: window.scrollX, behavior: "instant" }); }
-  function hold(stop) {
-    var b = stop.bump;
-    var first = b.open[stop.which];
-    // the time this gesture first reached this stop, so that it never waits more than HOLD_MAX
-    if (!first || first.id !== gesture.id) b.open[stop.which] = { id: gesture.id, since: now(), free: false };
-    held = { y: stop.y, stop: stop, id: gesture.id, since: now(),
-             mouseX: mouseKnown ? mouseX : null, mouseY: mouseY };
+  function hold(b, y) {
+    // the gesture that brought the bar down from above spends nothing; one that started at the
+    // bar (after a pause) spends at once
+    held = { bump: b, y: y, since: now(), arrived: gesture ? gesture.id : 0 };
+    if (gesture && gesture.startY >= y - 2) held.arrived = 0;
     root.classList.add("speed-bump-held");
-    scrollToY(stop.y);
-    lastY = stop.y;
+    scrollToY(y);
+    lastY = y;
     clearTimeout(timer);
-    timer = setTimeout(check, 50);
+    timer = setTimeout(check, 100);
+    show(b);
   }
-  // Let go of the page; with "free", the gesture holding it may also go on past the stop.
-  function release(free) {
+  function release() {
     if (!held) return;
-    if (free) held.stop.bump.open[held.stop.which].free = true;
+    var b = held.bump;
     held = null;
     clearTimeout(timer);
     root.classList.remove("speed-bump-held");
+    show(b);
   }
   function check() {
     if (!held) return;
-    var mark = held.stop.bump.open[held.stop.which];
-    if (now() - mark.since >= HOLD_MAX) release(true);                  // never trap a reader
-    else if (!driving()) release(false);                                 // the gesture is over
-    else timer = setTimeout(check, 50);
+    if (now() - held.since >= IDLE_MAX) {          // never trap a reader
+      if (gesture && driving()) free = gesture.id; // a gesture still going may pass this bar
+      release();
+    } else timer = setTimeout(check, 100);
+  }
+  // Scrolling down while held spends the bump, at most "per" screens for each gesture.
+  function spend(pixels) {
+    if (!held || !gesture) return;
+    if (gesture.id === held.arrived) return;
+    var b = held.bump;
+    var room = b.per - gesture.spent;
+    var add = Math.min(room, pixels / window.innerHeight);
+    if (add <= 0) return;
+    gesture.spent = gesture.spent + add;
+    b.spent = b.spent + add;
+    held.since = now();
+    if (b.spent >= b.total - 1e-6) {
+      b.done = true;
+      release();                                   // the rest of this gesture scrolls the page on
+    }
+    show(b);
   }
   function onScroll() {
-    soon();
     var y = window.scrollY;
     if (held) {
       if (Math.abs(y - held.y) > 1) scrollToY(held.y);
@@ -326,51 +338,71 @@ body.quarto-dark main.content .speed-bump-words {
     }
     var before = lastY;
     lastY = y;
-    // a bump that just went in above the window moves the page down: no stop was crossed
+    // a bar that just went in above the window moves the page down: no bar was reached
     if (grew) { grew = false; return; }
-    if (y <= before || !driving()) return;
-    var list = stops();
-    for (var k = 0; k < list.length; k++) {
-      var stop = list[k];
-      if (stop.y <= before || stop.y > y) continue;                      // not crossed just now
-      if (gesture.startY >= stop.y - NEAR * window.innerHeight) continue; // started right above it
-      var mark = stop.bump.open[stop.which];
-      if (mark && mark.id === gesture.id && mark.free) continue;          // let go already
-      hold(stop);
+    for (var k = 0; k < bumps.length; k++) {
+      var b = bumps[k];
+      var at = holdY(b);
+      // gone back up more than a screen above the bar: it is whole again
+      if (y < at - window.innerHeight && (b.done || b.spent > 0)) { b.done = false; b.spent = 0; show(b); }
+    }
+    if (y <= before || !driving()) return;         // up, or not the wheel or touch: never held
+    for (var j = 0; j < bumps.length; j++) {
+      var c = bumps[j];
+      if (c.done) continue;
+      var stop = holdY(c);
+      if (before > stop + 1 || y <= stop + 1) continue;     // not reached just now
+      if (free === gesture.id) continue;
+      hold(c, stop);
       return;
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", showAll);
+  function pixelsOf(event) {
+    if (event.deltaMode === 1) return event.deltaY * 40;
+    if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+    return event.deltaY;
+  }
   window.addEventListener("wheel", function (event) {
     if (event.deltaY === 0) return;
     var t = now();
     if (!gesture || gesture.kind !== "wheel" || t - lastWheel > GAP) begin("wheel");
     lastWheel = t;
+    if (event.deltaY < 0) { release(); return; }  // scrolling up is never held
+    if (!held && free !== gesture.id) {
+      // the page already waits at a bar (a hold that let go after IDLE_MAX): hold it again
+      for (var k = 0; k < bumps.length; k++) {
+        var at = holdY(bumps[k]);
+        if (!bumps[k].done && Math.abs(window.scrollY - at) <= 2) { hold(bumps[k], at); break; }
+      }
+    }
+    if (held) spend(pixelsOf(event));
   }, { passive: true, capture: true });
-  window.addEventListener("touchstart", function () {
+  window.addEventListener("touchstart", function (event) {
     touching = true;
+    touchY = event.touches.length ? event.touches[0].clientY : 0;
     begin("touch");
+  }, { passive: true, capture: true });
+  window.addEventListener("touchmove", function (event) {
+    if (!event.touches.length) return;
+    var y = event.touches[0].clientY;
+    var dy = touchY - y;                           // the finger going up scrolls the page down
+    touchY = y;
+    if (dy < 0) { release(); return; }             // scrolling up is never held
+    if (held) spend(dy);
   }, { passive: true, capture: true });
   window.addEventListener("touchend", function () {
     touching = false;
     lastTouch = now();
   }, { passive: true, capture: true });
   // Keys, buttons and the scroll bar are never held, and they end any hold.
-  function stopAll() { release(true); gesture = null; }
+  function stopAll() {
+    if (held && gesture) free = gesture.id;
+    release();
+    gesture = null;
+  }
   window.addEventListener("keydown", stopAll, true);
   window.addEventListener("mousedown", stopAll, true);
-  // A real move of the mouse lets the page go on, once the hold has lasted MOVE_MIN (a hand on
-  // the wheel shakes the mouse a little). The browser's own moves after a scroll keep the mouse
-  // where it was; the first move seen on a page only says where the mouse is, since before it the
-  // script cannot know (taking it for a move let the page's first hold go at once).
-  window.addEventListener("mousemove", function (event) {
-    mouseX = event.screenX;
-    mouseY = event.screenY;
-    mouseKnown = true;
-    if (!held) return;
-    if (held.mouseX === null) { held.mouseX = mouseX; held.mouseY = mouseY; return; }
-    var moved = Math.abs(mouseX - held.mouseX) + Math.abs(mouseY - held.mouseY);
-    if (moved > 10 && now() - held.since >= MOVE_MIN) release(true);
-  }, { passive: true, capture: true });
 })();
 </script>
