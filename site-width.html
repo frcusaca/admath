@@ -1,0 +1,63 @@
+<!-- Copyright © 2026-present CAehi.us -->
+<!-- SPDX-License-Identifier: LicenseRef-Prosperity-3.0.0 -->
+<style>
+/* The page-width choice (user, 2026-12-30: "we can put a selection at the top of the page to use a
+   default width (left/center justified choosable) and then also a full-width version"; "let's just
+   use words dropdown for simplicity"). Site only. */
+.page-width-choice {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4em;
+  font-size: 0.85rem;
+  margin: 0 0 0.5rem 0;
+}
+.page-width-choice select { font-size: 0.85rem; padding: 0.1em 0.3em; }
+</style>
+<script>
+// The reader picks one of three page widths; the choice is kept in this browser (localStorage)
+// and put on <html> as a class before the page is drawn, so there is no jump. site.css holds what
+// each class does: "narrow-left" (the default), "narrow-center", "full".
+(function () {
+  var KEY = "admath-page-width";
+  var CHOICES = [["narrow-left", "Narrow, left"], ["narrow-center", "Narrow, centered"], ["full", "Full width"]];
+  var root = document.documentElement;
+  function saved() {
+    try { return localStorage.getItem(KEY) || "narrow-left"; } catch (e) { return "narrow-left"; }
+  }
+  function apply(choice) {
+    for (var i = 0; i < CHOICES.length; i++) root.classList.remove("width-" + CHOICES[i][0]);
+    root.classList.add("width-" + choice);
+  }
+  apply(saved());
+  // The dropdown goes at the top of the page's text once it exists.
+  function place() {
+    var main = document.querySelector("main.content");
+    if (!main || main.querySelector(".page-width-choice")) return;
+    var box = document.createElement("div");
+    box.className = "page-width-choice";
+    var label = document.createElement("label");
+    label.textContent = "Page width:";
+    label.htmlFor = "page-width-select";
+    var select = document.createElement("select");
+    select.id = "page-width-select";
+    for (var i = 0; i < CHOICES.length; i++) {
+      var option = document.createElement("option");
+      option.value = CHOICES[i][0];
+      option.textContent = CHOICES[i][1];
+      select.appendChild(option);
+    }
+    select.value = saved();
+    select.addEventListener("change", function () {
+      try { localStorage.setItem(KEY, select.value); } catch (e) { /* private mode: this page only */ }
+      apply(select.value);
+      window.dispatchEvent(new Event("resize"));   // plotly pictures and the bumps measure again
+    });
+    box.appendChild(label);
+    box.appendChild(select);
+    main.insertBefore(box, main.firstChild);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", place);
+  else place();
+})();
+</script>

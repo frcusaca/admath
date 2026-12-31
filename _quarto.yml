@@ -42,6 +42,7 @@ format:
     # The speed bump starts at the top of the body, so its bumps go in while the page is still
     # loading (a bump made at the end came seconds late on Module 0's page, 2026-12-30).
     include-before-body:
+      - site-width.html       # the page-width dropdown, applied before the page is drawn (site only)
       - site-speedbump.html   # the speed bump at each section (site only)
     include-after-body:
       - site-progress.html    # problem and coin counts, how much of the Part is left (site only)

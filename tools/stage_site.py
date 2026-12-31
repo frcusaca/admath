@@ -39,7 +39,7 @@ STAGE = ROOT / ".build" / "site"
 
 # Everything the Quarto project needs, relative to the repo root.
 FILES = ["_quarto.yml", "_quarto-student.yml", "_quarto-teacher.yml", "_version.yml", "course.toml", "site.css", "site-speedbump.html",
-         "site-progress.html"]
+         "site-progress.html", "site-width.html"]
 GLOBS = ["*.qmd"]
 TREES = {"tools": ["tests", "__pycache__"]}
 RESOURCES = ["explorer/dist/standalone/angle-explorer.html"]
