@@ -37,16 +37,24 @@ div.sourceCode pre, div.sourceCode code, .cell-output pre, .cell-output code {
   white-space: pre-wrap;
 }
 
-/* Prose keeps a reading width (Quarto's old 800px column) while code and its
-   output use the whole wide column. */
+/* One reading width for everything (Quarto's old 800px column): prose, code cells and their
+   output, pictures and tables all stop at the same right edge (user, 2026-12-30: "the picture is
+   much wider than text ... their mismatching width is jarring"; "Pictures match text"; "same goes
+   for code blocks and tables"). Long code and output lines wrap (code-overflow: wrap). Only the
+   speed bumps (site-speedbump.html) span the whole column. */
 main.content p, main.content ul, main.content ol, main.content dl,
 main.content blockquote, main.content .callout,
 main.content h1, main.content h2, main.content h3, main.content h4,
-main.content .quarto-title {
+main.content .quarto-title,
+main.content .cell, main.content div.sourceCode, main.content pre,
+main.content .cell-output-display, main.content figure, main.content .quarto-figure,
+main.content table, main.content .table, main.content img, main.content iframe,
+main.content .big-math {
   max-width: 50rem;
 }
-main.content .cell-output p, main.content .cell-output ul, main.content .cell-output ol {
-  max-width: none;
+main.content .cell-output-display img, main.content .cell-output-display iframe,
+main.content .cell-output-display .plotly-graph-div {
+  max-width: 100%;
 }
 
 /* Section signs (user, 2026-12-16: "a large Section symbol that is 2x-3x as high as rest of the

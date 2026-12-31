@@ -138,27 +138,34 @@ test("every notebook page links its PDF", async ({ page }) => {
   }
 });
 
-test("at 1440px no printed output scrolls sideways, and prose keeps a reading width", async ({ page }) => {
-  // scratch (211): a wide column for code and output, prose at most 50rem
+test("at 1440px no printed output scrolls sideways, and text, code, pictures and tables share one width", async ({ page }) => {
+  // scratch (211), then the user, 2026-12-30: "their mismatching width is jarring"; "Pictures match
+  // text"; "same goes for code blocks and tables": everything stops at 50rem, but the speed bumps
   await page.setViewportSize({ width: 1440, height: 1000 });
   for (const name of ["00_vectors_and_inner_product", "05_matrix_arithmetic", "part_0_problem_bank"]) {
     await page.goto(`/notebooks/${name}.html`);
+    await page.waitForLoadState("load");
     const r = await page.evaluate(() => {
       const outputs = [...document.querySelectorAll(".cell-output pre")];
-      const prose = [...document.querySelectorAll("main.content p")].filter((p) => !p.closest(".cell-output"));
-      const code = document.querySelector("div.sourceCode");
+      const wide = (sel: string) => Math.max(0, ...[...document.querySelectorAll(sel)]
+        .filter((e) => !e.closest(".speed-bump"))
+        .map((e) => e.getBoundingClientRect().width));
       return {
         outputs: outputs.length,
         overflowing: outputs.filter((e) => e.scrollWidth > e.clientWidth + 1).length,
-        widestProse: Math.max(...prose.map((p) => p.getBoundingClientRect().width)),
-        codeWidth: code ? code.getBoundingClientRect().width : 0,
+        prose: wide("main.content p"),
+        code: wide("main.content div.sourceCode"),
+        pictures: wide("main.content .cell-output-display img, main.content .cell-output-display iframe, main.content .plotly-graph-div"),
+        tables: wide("main.content table"),
         rem: parseFloat(getComputedStyle(document.documentElement).fontSize),
       };
     });
     expect(r.outputs, name).toBeGreaterThan(0);
     expect(r.overflowing, name).toBe(0);
-    expect(r.widestProse, name).toBeLessThanOrEqual(50 * r.rem + 1);   // 50rem
-    expect(r.codeWidth, name).toBeGreaterThan(1000);           // the wide column
+    for (const k of ["prose", "code", "pictures", "tables"] as const) {
+      expect(r[k], `${name}: ${k}`).toBeLessThanOrEqual(50 * r.rem + 1);   // 50rem
+    }
+    expect(r.code, name).toBeGreaterThan(40 * r.rem);        // the code is as wide as the text, not narrower
   }
 });
 
