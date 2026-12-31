@@ -37,17 +37,65 @@ div.sourceCode pre, div.sourceCode code, .cell-output pre, .cell-output code {
   white-space: pre-wrap;
 }
 
-/* Prose keeps a reading width (Quarto's old 800px column) while code and its
-   output use the whole wide column. */
+/* One reading width for everything (Quarto's old 800px column): prose, code cells and their
+   output, pictures and tables all stop at the same right edge (user, 2026-12-30: "the picture is
+   much wider than text ... their mismatching width is jarring"; "Pictures match text"; "same goes
+   for code blocks and tables"). Long code and output lines wrap (code-overflow: wrap). Only the
+   speed bumps (site-speedbump.html) span the whole column. */
 main.content p, main.content ul, main.content ol, main.content dl,
 main.content blockquote, main.content .callout,
 main.content h1, main.content h2, main.content h3, main.content h4,
-main.content .quarto-title {
+main.content .quarto-title,
+main.content .cell, main.content div.sourceCode, main.content pre,
+main.content .cell-output-display, main.content figure, main.content .quarto-figure,
+main.content table, main.content .table, main.content img, main.content iframe,
+main.content .big-math {
   max-width: 50rem;
 }
-main.content .cell-output p, main.content .cell-output ul, main.content .cell-output ol {
+main.content .cell-output-display img, main.content .cell-output-display iframe,
+main.content .cell-output-display .plotly-graph-div {
+  max-width: 100%;
+}
+/* Pictures that cannot stretch (matplotlib images) sit centered under the text block, not against
+   its left edge (user, 2026-12-30: "they should be changed to centered"); pictures that can stretch
+   (plotly, iframes) fill the block. */
+main.content .cell-output-display img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+main.content .cell-output-display iframe, main.content .cell-output-display .plotly-graph-div {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* The page-width dropdown (site-width.html): "Narrow, centered" centers the text block in the
+   column; "Full width" lifts the 50rem cap from everything. */
+html.width-narrow-center main.content p, html.width-narrow-center main.content ul,
+html.width-narrow-center main.content ol, html.width-narrow-center main.content dl,
+html.width-narrow-center main.content blockquote, html.width-narrow-center main.content .callout,
+html.width-narrow-center main.content h1, html.width-narrow-center main.content h2,
+html.width-narrow-center main.content h3, html.width-narrow-center main.content h4,
+html.width-narrow-center main.content .quarto-title, html.width-narrow-center main.content .cell,
+html.width-narrow-center main.content div.sourceCode, html.width-narrow-center main.content pre,
+html.width-narrow-center main.content .cell-output-display, html.width-narrow-center main.content figure,
+html.width-narrow-center main.content .quarto-figure, html.width-narrow-center main.content table,
+html.width-narrow-center main.content .table, html.width-narrow-center main.content .big-math {
+  margin-left: auto;
+  margin-right: auto;
+}
+html.width-full main.content p, html.width-full main.content ul, html.width-full main.content ol,
+html.width-full main.content dl, html.width-full main.content blockquote,
+html.width-full main.content .callout, html.width-full main.content h1, html.width-full main.content h2,
+html.width-full main.content h3, html.width-full main.content h4, html.width-full main.content .quarto-title,
+html.width-full main.content .cell, html.width-full main.content div.sourceCode,
+html.width-full main.content pre, html.width-full main.content .cell-output-display,
+html.width-full main.content figure, html.width-full main.content .quarto-figure,
+html.width-full main.content table, html.width-full main.content .table,
+html.width-full main.content img, html.width-full main.content iframe,
+html.width-full main.content .big-math {
   max-width: none;
 }
+html.width-full main.content .cell-output-display img { max-width: 100%; }
 
 /* Section signs (user, 2026-12-16: "a large Section symbol that is 2x-3x as high as rest of the
    normal text ... a strange deep hue close to black so it stands out"): a big section sign in deep
